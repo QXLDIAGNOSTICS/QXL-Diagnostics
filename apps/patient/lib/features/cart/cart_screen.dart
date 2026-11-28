@@ -61,7 +61,24 @@ class CartScreen extends ConsumerWidget {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                if (refresh.isLoading) const LinearProgressIndicator(),
+                AnimatedSwitcher(
+                  duration: Motion.medium,
+                  child: refresh.isLoading
+                      ? Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Row(
+                            children: [
+                              const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+                              const SizedBox(width: 10),
+                              Text(
+                                'Checking latest prices…',
+                                style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        )
+                      : const SizedBox(width: double.infinity),
+                ),
                 if (refresh.hasError)
                   ErrorState(error: refresh.error!, compact: true, onRetry: () => ref.invalidate(_cartRefreshProvider)),
                 for (final item in cart.items) ...[_CartRow(item: item), const SizedBox(height: 10)],
@@ -95,16 +112,22 @@ class CartScreen extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Estimated total', style: context.text.labelMedium),
-                        Text(formatRupees(cart.estimatedTotalRupees), style: context.text.titleLarge),
+                        Text(
+                          'Estimated total',
+                          style: context.text.labelMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                        ),
+                        Text(formatRupees(cart.estimatedTotalRupees), style: context.text.headlineSmall),
                       ],
                     ),
                   ),
-                  FilledButton(
-                    onPressed: cart.bookable.isEmpty || refresh.isLoading
-                        ? null
-                        : () => _chooseHowToBook(context, cart),
-                    child: const Text('Continue'),
+                  SizedBox(
+                    width: 170,
+                    child: GradientButton(
+                      label: 'Continue',
+                      icon: Icons.arrow_forward,
+                      busy: refresh.isLoading,
+                      onPressed: cart.bookable.isEmpty ? null : () => _chooseHowToBook(context, cart),
+                    ),
                   ),
                 ],
               ),
@@ -120,46 +143,43 @@ class _CartRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Card(
-      child: InkWell(
-        onTap: () => context.push(item.kind == CatalogKind.package ? Routes.package(item.id) : Routes.test(item.id)),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.kind == CatalogKind.package ? 'Package' : 'Test',
-                      style: context.text.labelSmall?.copyWith(color: context.colors.onSurfaceVariant),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(item.name, style: context.text.titleSmall),
-                    const SizedBox(height: 6),
-                    if (item.unavailable)
-                      const StatusPill(label: 'Unavailable', tone: PillTone.danger)
-                    else
-                      Text(formatRupees(item.priceRupees), style: context.text.titleMedium),
-                    if (!item.homeCollectionAvailable && !item.unavailable) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        'Centre visit only',
-                        style: context.text.labelSmall?.copyWith(color: context.status.warning),
-                      ),
-                    ],
-                  ],
+    final package = item.kind == CatalogKind.package;
+    return BrandCard(
+      padding: const EdgeInsets.fromLTRB(14, 14, 4, 14),
+      onTap: () => context.push(package ? Routes.package(item.id) : Routes.test(item.id)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          IconTile(icon: package ? Icons.inventory_2_outlined : Icons.biotech_outlined, size: 44),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  package ? 'Package' : 'Test',
+                  style: context.text.labelSmall?.copyWith(color: context.colors.onSurfaceVariant),
                 ),
-              ),
-              IconButton(
-                tooltip: 'Remove ${item.name}',
-                onPressed: () => ref.read(cartProvider.notifier).remove(item),
-                icon: const Icon(Icons.delete_outline),
-              ),
-            ],
+                const SizedBox(height: 2),
+                Text(item.name, style: context.text.titleSmall),
+                const SizedBox(height: 8),
+                if (item.unavailable)
+                  const StatusPill(label: 'Unavailable', tone: PillTone.danger)
+                else
+                  Text(formatRupees(item.priceRupees), style: context.text.titleMedium),
+                if (!item.homeCollectionAvailable && !item.unavailable) ...[
+                  const SizedBox(height: 6),
+                  Tag('Centre visit only', color: context.status.warning, icon: Icons.store_mall_directory_outlined),
+                ],
+              ],
+            ),
           ),
-        ),
+          IconButton(
+            tooltip: 'Remove ${item.name}',
+            onPressed: () => ref.read(cartProvider.notifier).remove(item),
+            icon: Icon(Icons.delete_outline_rounded, color: context.colors.onSurfaceVariant),
+          ),
+        ],
       ),
     );
   }
@@ -178,30 +198,22 @@ Future<void> _chooseHowToBook(BuildContext context, CartState cart) async {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('How would you like to give your sample?', style: context.text.titleLarge),
-            const SizedBox(height: 12),
-            Card(
-              child: ListTile(
-                enabled: cart.homeCollectionPossible,
-                leading: const Icon(Icons.home_outlined),
-                title: const Text('Home sample collection'),
-                subtitle: Text(
-                  cart.homeCollectionPossible
-                      ? 'A QXL collector visits you. Track them live.'
-                      : 'Not available — some items need a centre visit.',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.pop(context, 'home'),
-              ),
+            const SizedBox(height: 16),
+            _BookOption(
+              icon: Icons.home_outlined,
+              title: 'Home sample collection',
+              subtitle: cart.homeCollectionPossible
+                  ? 'A QXL collector visits you. Track them live.'
+                  : 'Not available — some items need a centre visit.',
+              enabled: cart.homeCollectionPossible,
+              onTap: () => Navigator.pop(context, 'home'),
             ),
-            const SizedBox(height: 8),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.store_mall_directory_outlined),
-                title: const Text('Visit a QXL centre'),
-                subtitle: const Text('Pick a centre, date and time.'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.pop(context, 'centre'),
-              ),
+            const SizedBox(height: 10),
+            _BookOption(
+              icon: Icons.store_mall_directory_outlined,
+              title: 'Visit a QXL centre',
+              subtitle: 'Pick a centre, date and time.',
+              onTap: () => Navigator.pop(context, 'centre'),
             ),
           ],
         ),
@@ -213,5 +225,53 @@ Future<void> _chooseHowToBook(BuildContext context, CartState cart) async {
     await context.push(Routes.homeVisit);
   } else {
     await context.push('${Routes.checkout}?mode=centre');
+  }
+}
+
+class _BookOption extends StatelessWidget {
+  const _BookOption({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.enabled = true,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      child: Opacity(
+        opacity: enabled ? 1 : 0.5,
+        child: BrandCard(
+          onTap: enabled ? onTap : null,
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              IconTile(icon: icon, size: 48),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: context.text.titleSmall),
+                    const SizedBox(height: 2),
+                    Text(subtitle, style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

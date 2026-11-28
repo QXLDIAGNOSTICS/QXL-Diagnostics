@@ -102,14 +102,43 @@ class _ScanScreenState extends State<_ScanScreen> {
               ),
             ),
           ),
-          Center(
-            child: Container(
-              width: 280,
-              height: 160,
-              decoration: BoxDecoration(
-                border: Border.all(color: Brand.accent, width: 3),
-                borderRadius: BorderRadius.circular(16),
+          // Dimmed surround with a clear scan window and corner guides.
+          IgnorePointer(
+            child: ColorFiltered(
+              colorFilter: ColorFilter.mode(Colors.black.withValues(alpha: 0.55), BlendMode.srcOut),
+              child: Stack(
+                children: [
+                  Container(
+                    decoration: const BoxDecoration(color: Colors.transparent, backgroundBlendMode: BlendMode.dstOut),
+                  ),
+                  Center(
+                    child: Container(
+                      width: 280,
+                      height: 160,
+                      decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(20)),
+                    ),
+                  ),
+                ],
               ),
+            ),
+          ),
+          Center(
+            child: IgnorePointer(
+              child: Container(
+                width: 284,
+                height: 164,
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.9), width: 3),
+                  borderRadius: BorderRadius.circular(22),
+                ),
+              ),
+            ),
+          ),
+          Align(
+            alignment: const Alignment(0, -0.42),
+            child: Text(
+              'Line up the label inside the frame',
+              style: context.text.bodyMedium?.copyWith(color: Colors.white),
             ),
           ),
           Align(
@@ -118,6 +147,12 @@ class _ScanScreenState extends State<_ScanScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: FilledButton.tonalIcon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.white.withValues(alpha: 0.16),
+                    foregroundColor: Colors.white,
+                    iconColor: Colors.white,
+                    side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
+                  ),
                   onPressed: _manual,
                   icon: const Icon(Icons.keyboard_outlined),
                   label: const Text('Type label instead'),

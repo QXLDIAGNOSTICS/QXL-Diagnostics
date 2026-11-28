@@ -110,7 +110,7 @@ class BookingsList extends ConsumerWidget {
             },
             child: ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              padding: EdgeInsets.fromLTRB(16, 8, 16, context.bottomClearance),
               itemCount: page.items.length + (page.hasMore ? 1 : 0),
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, i) {
@@ -138,58 +138,51 @@ class BookingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final b = booking;
-    return Card(
-      child: InkWell(
-        onTap: () => context.push(Routes.booking(b.id)),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: Text(b.testName ?? 'Booking', style: context.text.titleSmall)),
-                  const SizedBox(width: 8),
-                  StatusPill(label: bookingStatusLabel(b.status), tone: bookingTone(b.status)),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Icon(
-                    b.collectionType == CollectionType.home ? Icons.home_outlined : Icons.store_mall_directory_outlined,
-                    size: 16,
-                    color: context.colors.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      [
-                        b.collectionType == CollectionType.home ? 'Home collection' : 'Centre visit',
-                        if (b.preferredDate != null) formatIsoDate(b.preferredDate),
-                        if (b.preferredTime != null) b.preferredTime!,
-                      ].join(' · '),
-                      style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (b.amountPaise != null) Text(formatPaise(b.amountPaise!), style: context.text.titleSmall),
-                  StatusPill(label: paymentStatusLabel(b.paymentStatus), tone: paymentTone(b.paymentStatus)),
-                  if (b.hasReport)
-                    Tag('Report available', icon: Icons.description_outlined, color: context.status.success),
-                ],
-              ),
-            ],
+    final home = b.collectionType == CollectionType.home;
+    return BrandCard(
+      onTap: () => context.push(Routes.booking(b.id)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          IconTile(icon: home ? Icons.home_outlined : Icons.store_mall_directory_outlined, size: 44),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: Text(b.testName ?? 'Booking', style: context.text.titleSmall)),
+                    const SizedBox(width: 8),
+                    StatusPill(label: bookingStatusLabel(b.status), tone: bookingTone(b.status)),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  [
+                    home ? 'Home collection' : 'Centre visit',
+                    if (b.preferredDate != null) formatIsoDate(b.preferredDate),
+                    if (b.preferredTime != null) b.preferredTime!,
+                  ].join(' · '),
+                  style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (b.amountPaise != null) Text(formatPaise(b.amountPaise!), style: context.text.titleSmall),
+                    StatusPill(label: paymentStatusLabel(b.paymentStatus), tone: paymentTone(b.paymentStatus)),
+                    if (b.hasReport)
+                      Tag('Report available', icon: Icons.description_outlined, color: context.status.success),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

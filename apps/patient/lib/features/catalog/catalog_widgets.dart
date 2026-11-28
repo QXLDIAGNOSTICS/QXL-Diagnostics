@@ -21,9 +21,19 @@ class CartToggleButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final inCart = ref.watch(cartProvider.select((c) => c.contains(item.kind, item.id)));
+    // List rows use a compact pill; detail pages use the full-height button.
+    final compact = expanded
+        ? null
+        : FilledButton.styleFrom(minimumSize: const Size(0, 40), padding: const EdgeInsets.symmetric(horizontal: 16));
     if (!bookable) {
       final phone = ref.watch(siteSettingsProvider).value?.phoneE164;
       final button = OutlinedButton.icon(
+        style: expanded
+            ? null
+            : OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 40),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+              ),
         onPressed: phone == null ? null : () => Launch.phone(context, phone),
         icon: const Icon(Icons.call_outlined, size: 18),
         label: const Text('Call to book'),
@@ -33,12 +43,14 @@ class CartToggleButton extends ConsumerWidget {
     final Widget button;
     if (inCart) {
       button = FilledButton.tonalIcon(
+        style: QxlButtons.tonal(context).merge(compact),
         onPressed: () => ref.read(cartProvider.notifier).remove(item),
         icon: const Icon(Icons.check_rounded, size: 18),
         label: const Text('Added'),
       );
     } else {
       button = FilledButton.icon(
+        style: compact,
         onPressed: () {
           ref.read(cartProvider.notifier).add(item);
           ScaffoldMessenger.of(context)
@@ -75,6 +87,7 @@ class PackageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = package;
     final accent = Brand.accentFor(p.category ?? p.name);
+    final accentInk = Color.lerp(accent, context.isDark ? Colors.white : Colors.black, context.isDark ? 0.3 : 0.25)!;
     return SizedBox(
       width: width,
       child: Card(
@@ -86,17 +99,26 @@ class PackageCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (p.tag != null) Tag(p.tag!, color: accent),
-                    if (p.mostBooked) Tag('Most booked', color: context.colors.tertiary, icon: Icons.trending_up),
-                    if (p.doctorRecommended)
-                      Tag('Doctor recommended', color: context.colors.primary, icon: Icons.verified_outlined),
+                    IconTile(icon: Icons.inventory_2_outlined, color: accentInk, size: 40),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          if (p.tag != null) Tag(p.tag!, color: accent),
+                          if (p.mostBooked) Tag('Most booked', color: context.colors.tertiary, icon: Icons.trending_up),
+                          if (p.doctorRecommended)
+                            Tag('Doctor recommended', color: context.colors.primary, icon: Icons.verified_outlined),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Text(p.name, style: context.text.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
                 if (p.parameters != null || p.category != null) ...[
                   const SizedBox(height: 4),
@@ -107,7 +129,7 @@ class PackageCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -146,9 +168,12 @@ class TestTile extends StatelessWidget {
       child: InkWell(
         onTap: () => context.push(Routes.test(t.id)),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+          padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const IconTile(icon: Icons.biotech_outlined, size: 40),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,8 +209,11 @@ class TestTile extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
-              CartToggleButton(item: CartItem.fromTest(t), bookable: t.isBookableOnline),
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: CartToggleButton(item: CartItem.fromTest(t), bookable: t.isBookableOnline),
+              ),
             ],
           ),
         ),

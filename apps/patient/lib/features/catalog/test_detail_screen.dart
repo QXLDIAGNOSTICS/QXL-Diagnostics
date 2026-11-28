@@ -24,15 +24,22 @@ class TestDetailScreen extends ConsumerWidget {
         data: (t) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
-            if (t.category != null) Align(alignment: Alignment.centerLeft, child: Tag(t.category!)),
-            const SizedBox(height: 12),
-            Semantics(header: true, child: Text(t.name, style: context.text.headlineSmall)),
-            const SizedBox(height: 12),
-            PriceView(price: t.price, large: true),
-            if (!t.isActive) ...[
-              const SizedBox(height: 12),
-              const StatusPill(label: 'Currently unavailable', tone: PillTone.danger),
-            ],
+            SummaryCard(
+              icon: Icons.biotech_outlined,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (t.category != null) ...[Tag(t.category!), const SizedBox(height: 12)],
+                  Semantics(header: true, child: Text(t.name, style: context.text.headlineSmall)),
+                  const SizedBox(height: 12),
+                  PriceView(price: t.price, large: true),
+                  if (!t.isActive) ...[
+                    const SizedBox(height: 12),
+                    const StatusPill(label: 'Currently unavailable', tone: PillTone.danger),
+                  ],
+                ],
+              ),
+            ),
             const SizedBox(height: 16),
             Card(
               child: Padding(

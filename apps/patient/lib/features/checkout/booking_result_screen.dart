@@ -78,24 +78,31 @@ class BookingResultScreen extends ConsumerWidget {
       child: Scaffold(
         body: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 48, 24, 24),
+            padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
             children: [
-              Icon(icon, size: 72, color: color),
-              const SizedBox(height: 16),
+              Center(
+                child: OutcomeBadge(icon: icon, color: color),
+              ),
+              const SizedBox(height: 12),
               Semantics(
                 header: true,
                 liveRegion: true,
                 child: Text(title, style: context.text.headlineSmall, textAlign: TextAlign.center),
               ),
               const SizedBox(height: 8),
-              Text(message, style: context.text.bodyLarge, textAlign: TextAlign.center),
-              const SizedBox(height: 24),
+              Text(
+                message,
+                style: context.text.bodyLarge?.copyWith(color: context.colors.onSurfaceVariant),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 28),
               Card(
                 child: Column(
                   children: [
                     if (r.bookings.isNotEmpty)
                       for (final b in r.bookings)
                         ListTile(
+                          leading: const IconTile(icon: Icons.receipt_long_outlined, size: 40),
                           title: Text(b.testName ?? 'Booking'),
                           subtitle: Text(
                             [
@@ -106,7 +113,11 @@ class BookingResultScreen extends ConsumerWidget {
                           ),
                         )
                     else
-                      for (final id in r.bookingIds) ListTile(title: Text('Booking ref ${bookingReference(id)}')),
+                      for (final id in r.bookingIds)
+                        ListTile(
+                          leading: const IconTile(icon: Icons.receipt_long_outlined, size: 40),
+                          title: Text('Booking ref ${bookingReference(id)}'),
+                        ),
                   ],
                 ),
               ),
@@ -119,9 +130,8 @@ class BookingResultScreen extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: 24),
-              if (!r.isGuest)
-                FilledButton(onPressed: () => context.go(Routes.bookings), child: const Text('View my bookings')),
-              const SizedBox(height: 8),
+              if (!r.isGuest) GradientButton(label: 'View my bookings', onPressed: () => context.go(Routes.bookings)),
+              const SizedBox(height: 10),
               OutlinedButton(onPressed: () => context.go(Routes.home), child: const Text('Back to home')),
             ],
           ),

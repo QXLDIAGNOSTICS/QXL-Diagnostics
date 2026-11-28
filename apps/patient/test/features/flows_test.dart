@@ -30,7 +30,7 @@ void main() {
       await settle(tester);
 
       expect(find.text('Online slot booking isn’t available right now.'), findsOneWidget);
-      final button = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Request booking'));
+      final button = tester.widget<GradientButton>(find.widgetWithText(GradientButton, 'Request booking'));
       expect(button.onPressed, isNull);
     });
 

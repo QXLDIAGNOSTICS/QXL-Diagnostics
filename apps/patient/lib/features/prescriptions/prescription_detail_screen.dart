@@ -260,7 +260,11 @@ class _TestSuggestion extends ConsumerWidget {
             ),
             if (bookable)
               inCart
-                  ? FilledButton.tonal(onPressed: () => context.push(Routes.cart), child: const Text('In cart'))
+                  ? FilledButton.tonal(
+                      style: QxlButtons.tonal(context),
+                      onPressed: () => context.push(Routes.cart),
+                      child: const Text('In cart'),
+                    )
                   : FilledButton(
                       onPressed: () => ref.read(cartProvider.notifier).add(CartItem.fromMatch(m)),
                       child: const Text('Add'),

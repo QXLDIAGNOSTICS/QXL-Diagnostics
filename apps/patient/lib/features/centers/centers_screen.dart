@@ -208,7 +208,11 @@ class CenterCard extends StatelessWidget {
                 const SizedBox(height: 12),
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton.tonal(onPressed: onTap, child: Text(actionLabel!)),
+                  child: FilledButton.tonal(
+                    style: QxlButtons.tonal(context),
+                    onPressed: onTap,
+                    child: Text(actionLabel!),
+                  ),
                 ),
               ],
             ],

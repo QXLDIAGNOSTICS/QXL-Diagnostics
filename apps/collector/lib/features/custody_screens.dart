@@ -153,7 +153,7 @@ class _HandoverScreenState extends ConsumerState<HandoverScreen> {
                 )
               else
                 centres.when(
-                  loading: () => const LinearProgressIndicator(),
+                  loading: () => const SkeletonBox(height: 56, radius: Radii.md),
                   error: (e, _) => ErrorState(error: e, compact: true, onRetry: () => ref.invalidate(centresProvider)),
                   data: (list) => DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -440,80 +440,131 @@ class ProfileScreen extends ConsumerWidget {
     if (me == null) return const Scaffold(body: LoadingState());
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return Scaffold(
-      appBar: AppBar(title: const Text('My profile')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Center(
-            child: ClipOval(
-              child: SizedBox(width: 96, height: 96, child: NetImage(me.photoUrl, fallbackIcon: Icons.person_outline)),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(me.name, style: context.text.headlineSmall, textAlign: TextAlign.center),
-          Text('${titleCase(me.role)} · ${me.employeeCode}', textAlign: TextAlign.center),
-          const SizedBox(height: 16),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Column(
-                children: [
-                  FactRow(icon: Icons.map_outlined, label: 'Zone', value: me.zone),
-                  FactRow(icon: Icons.schedule, label: 'Shift', value: '${me.shiftStart} – ${me.shiftEnd}'),
-                  FactRow(
-                    icon: Icons.calendar_month_outlined,
-                    label: 'Working days',
-                    value: me.workingDays.map((d) => d >= 0 && d < 7 ? days[d] : '?').join(', '),
+      body: CustomScrollView(
+        slivers: [
+          HeroSliverAppBar(
+            title: const Text('My profile'),
+            expandedContentHeight: 92,
+            expanded: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.5), width: 2),
                   ),
-                  if (me.qualification != null)
-                    FactRow(icon: Icons.school_outlined, label: 'Qualification', value: me.qualification!),
-                  if (me.competencies.isNotEmpty)
-                    FactRow(
-                      icon: Icons.verified_outlined,
-                      label: 'Competencies',
-                      value: me.competencies.map(titleCase).join(', '),
+                  child: ClipOval(
+                    child: SizedBox(
+                      width: 64,
+                      height: 64,
+                      child: NetImage(me.photoUrl, fallbackIcon: Icons.person_outline),
                     ),
-                ],
-              ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        me.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.titleLarge?.copyWith(color: Colors.white),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${titleCase(me.role)} · ${me.employeeCode}',
+                        style: context.text.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.8)),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 16),
-          ListTile(
-            leading: const Icon(Icons.sync),
-            title: const Text('Sync status'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push('/sync'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.password),
-            title: const Text('Change password'),
-            subtitle: const Text('Codes go to your phone and email. You’ll sign in again afterwards.'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () async {
-              if (ref.read(offlineQueueProvider).pendingCount > 0) {
-                showSnack(context, 'Sync your saved actions first — changing the password signs you out.');
-                return;
-              }
-              try {
-                final account = await ref.read(repositoryProvider).me();
-                if (!context.mounted) return;
-                await context.push('/change-password', extra: account?.email ?? account?.phone);
-              } catch (e) {
-                if (context.mounted) showSnack(context, describeError(e));
-              }
-            },
-          ),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: () async {
-              try {
-                await ref.read(sessionProvider.notifier).signOut();
-              } catch (e) {
-                if (context.mounted) showSnack(context, describeError(e));
-              }
-            },
-            icon: const Icon(Icons.logout),
-            label: const Text('Sign out'),
+          SliverPadding(
+            padding: const EdgeInsets.all(16),
+            sliver: SliverList.list(
+              children: [
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    child: Column(
+                      children: [
+                        FactRow(icon: Icons.map_outlined, label: 'Zone', value: me.zone),
+                        FactRow(icon: Icons.schedule, label: 'Shift', value: '${me.shiftStart} – ${me.shiftEnd}'),
+                        FactRow(
+                          icon: Icons.calendar_month_outlined,
+                          label: 'Working days',
+                          value: me.workingDays.map((d) => d >= 0 && d < 7 ? days[d] : '?').join(', '),
+                        ),
+                        if (me.qualification != null)
+                          FactRow(icon: Icons.school_outlined, label: 'Qualification', value: me.qualification!),
+                        if (me.competencies.isNotEmpty)
+                          FactRow(
+                            icon: Icons.verified_outlined,
+                            label: 'Competencies',
+                            value: me.competencies.map(titleCase).join(', '),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Card(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const IconTile(icon: Icons.sync_rounded, size: 38),
+                        title: const Text('Sync status'),
+                        trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                        shape: const RoundedRectangleBorder(),
+                        onTap: () => context.push('/sync'),
+                      ),
+                      const Divider(indent: 68, endIndent: 16),
+                      ListTile(
+                        leading: const IconTile(icon: Icons.password_rounded, size: 38),
+                        title: const Text('Change password'),
+                        subtitle: const Text('Codes go to your phone and email. You’ll sign in again afterwards.'),
+                        trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                        shape: const RoundedRectangleBorder(),
+                        onTap: () async {
+                          if (ref.read(offlineQueueProvider).pendingCount > 0) {
+                            showSnack(context, 'Sync your saved actions first — changing the password signs you out.');
+                            return;
+                          }
+                          try {
+                            final account = await ref.read(repositoryProvider).me();
+                            if (!context.mounted) return;
+                            await context.push('/change-password', extra: account?.email ?? account?.phone);
+                          } catch (e) {
+                            if (context.mounted) showSnack(context, describeError(e));
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: context.colors.error,
+                    side: BorderSide(color: context.colors.error.withValues(alpha: 0.4)),
+                  ),
+                  onPressed: () async {
+                    try {
+                      await ref.read(sessionProvider.notifier).signOut();
+                    } catch (e) {
+                      if (context.mounted) showSnack(context, describeError(e));
+                    }
+                  },
+                  icon: const Icon(Icons.logout),
+                  label: const Text('Sign out'),
+                ),
+              ],
+            ),
           ),
         ],
       ),

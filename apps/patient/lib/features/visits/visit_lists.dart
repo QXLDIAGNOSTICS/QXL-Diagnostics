@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:qxl_core/qxl_core.dart';
 
 import '../../data/models/collect.dart';
+import '../../routing/router.dart';
 import '../auth/auth_controller.dart';
+import '../catalog/explore_screen.dart';
 import '../bookings/bookings_screen.dart';
 import 'collect_providers.dart';
 import 'visit_screen.dart';
@@ -26,20 +28,24 @@ class VisitsList extends ConsumerWidget {
         child: list.isEmpty
             ? ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                children: const [
-                  SizedBox(height: 48),
+                children: [
+                  const SizedBox(height: 48),
                   EmptyState(
                     icon: Icons.home_work_outlined,
                     title: 'No home collections yet',
                     message: 'Add tests to your cart and choose home sample collection.',
+                    action: FilledButton(
+                      onPressed: () => context.go(Routes.exploreTab(ExploreTab.tests)),
+                      child: const Text('Browse tests'),
+                    ),
                   ),
                 ],
               )
             : ListView.separated(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: EdgeInsets.fromLTRB(16, 8, 16, context.bottomClearance),
                 itemCount: list.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 10),
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (_, i) => VisitCard(visit: list[i]),
               ),
       ),
@@ -63,41 +69,67 @@ class VisitCard extends StatelessWidget {
       'on_the_way' || 'arrived' => PillTone.info,
       _ => PillTone.neutral,
     };
-    return Card(
-      color: highlight ? Brand.accentSoft : null,
-      child: InkWell(
-        onTap: () => context.push('/visits/${v.id}'),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(child: Text(v.patientName, style: context.text.titleSmall)),
-                  StatusPill(label: visitStageLabel(v.stage), tone: tone),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                '${DateFormat('EEE, d MMM').format(v.slotDate)} · ${v.slotLabel}',
-                style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                v.tests.map((t) => t.name).join(', '),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.bodySmall,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Ref ${v.reference}',
-                style: context.text.labelSmall?.copyWith(color: context.colors.onSurfaceVariant),
-              ),
-            ],
+    final dark = context.isDark;
+    return BrandCard(
+      onTap: () => context.push('/visits/${v.id}'),
+      color: highlight ? (dark ? const Color(0xFF112A50) : const Color(0xFFEAF4FE)) : null,
+      borderColor: highlight ? context.colors.primary.withValues(alpha: dark ? 0.45 : 0.25) : null,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          IconTile(icon: v.isLive ? Icons.near_me_rounded : Icons.home_work_outlined, size: 44),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  highlight ? 'Your home collection' : v.patientName,
+                  style: context.text.titleSmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 6),
+                StatusPill(label: visitStageLabel(v.stage), tone: tone),
+                const SizedBox(height: 6),
+                Text(
+                  '${DateFormat('EEE, d MMM').format(v.slotDate)} · ${v.slotLabel}',
+                  style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  v.tests.map((t) => t.name).join(', '),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.bodySmall,
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        highlight ? '${v.patientName} · Ref ${v.reference}' : 'Ref ${v.reference}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.labelSmall?.copyWith(color: context.colors.onSurfaceVariant),
+                      ),
+                    ),
+                    if (highlight)
+                      Text(
+                        v.isLive ? 'Track live' : 'View details',
+                        style: context.text.labelLarge?.copyWith(color: context.tokens.link),
+                      ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 20,
+                      color: highlight ? context.tokens.link : context.colors.outline,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -117,7 +149,7 @@ class BookingsTabsScreen extends ConsumerWidget {
           title: const Text('My bookings'),
           bottom: auth.value == null
               ? null
-              : const TabBar(
+              : const PillTabBar(
                   tabs: [
                     Tab(text: 'Home collections'),
                     Tab(text: 'Other bookings'),
@@ -213,18 +245,14 @@ class InboxScreen extends ConsumerWidget {
             : RefreshIndicator(
                 onRefresh: () => ref.refresh(inboxProvider.future),
                 child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                   itemCount: data.items.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (_, i) {
                     final item = data.items[i];
-                    return ListTile(
-                      leading: Icon(
-                        item.read ? Icons.notifications_none : Icons.notifications_active,
-                        color: item.read ? context.colors.outline : Brand.accent,
-                      ),
-                      title: Text(item.title, style: item.read ? null : const TextStyle(fontWeight: FontWeight.w700)),
-                      subtitle: Text('${item.body}\n${formatDateTime(item.createdAt)}'),
-                      isThreeLine: true,
+                    return BrandCard(
+                      padding: const EdgeInsets.all(14),
+                      color: item.read ? null : (context.isDark ? const Color(0xFF102544) : const Color(0xFFF0F7FF)),
                       onTap: () async {
                         if (!item.read) {
                           await ref.read(collectRepositoryProvider).markInboxRead([item.id]);
@@ -232,6 +260,58 @@ class InboxScreen extends ConsumerWidget {
                         }
                         if (item.visitId != null && context.mounted) await context.push('/visits/${item.visitId}');
                       },
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          IconTile(
+                            icon: item.read ? Icons.notifications_none_rounded : Icons.notifications_active_outlined,
+                            color: item.read ? context.colors.onSurfaceVariant : context.colors.primary,
+                            size: 40,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        item.title,
+                                        style: context.text.titleSmall?.copyWith(
+                                          fontWeight: item.read ? FontWeight.w600 : FontWeight.w800,
+                                        ),
+                                      ),
+                                    ),
+                                    if (!item.read)
+                                      Semantics(
+                                        label: 'Unread',
+                                        child: Container(
+                                          width: 8,
+                                          height: 8,
+                                          decoration: BoxDecoration(
+                                            color: context.colors.primary,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  item.body,
+                                  style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  formatDateTime(item.createdAt),
+                                  style: context.text.labelSmall?.copyWith(color: context.colors.outline),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     );
                   },
                 ),

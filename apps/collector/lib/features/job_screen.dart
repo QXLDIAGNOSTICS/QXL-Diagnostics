@@ -198,7 +198,12 @@ class _JobScreenState extends ConsumerState<JobScreen> {
               ('vehicle_issue', 'Vehicle problem', Icons.two_wheeler_outlined),
               ('other', 'Something else', Icons.report_outlined),
             ])
-              ListTile(leading: Icon(icon), title: Text(label), onTap: () => Navigator.pop(context, key)),
+              ListTile(
+                leading: IconTile(icon: icon, size: 40),
+                title: Text(label),
+                trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                onTap: () => Navigator.pop(context, key),
+              ),
           ],
         ),
       ),
@@ -283,16 +288,31 @@ class _JobScreenState extends ConsumerState<JobScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
           children: [
             const SyncBanner(),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${DateFormat('EEE d MMM').format(job.slotDate)} · ${job.slotLabel}',
-                    style: context.text.titleMedium,
+            const SizedBox(height: 4),
+            BrandCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.schedule_rounded, size: 20, color: context.colors.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '${DateFormat('EEE d MMM').format(job.slotDate)} · ${job.slotLabel}',
+                          style: context.text.titleMedium,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                StatusPill(label: jobStatusLabel(job.status), tone: jobTone(job.status)),
-              ],
+                  const SizedBox(height: 8),
+                  StatusPill(label: jobStatusLabel(job.status), tone: jobTone(job.status)),
+                  if (_jobStep(job.status) >= 0) ...[
+                    const SizedBox(height: 16),
+                    StepTracker(steps: _jobSteps, current: _jobStep(job.status)),
+                  ],
+                ],
+              ),
             ),
             if (pendingSync)
               Padding(
@@ -336,7 +356,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                   Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-                      leading: const Icon(Icons.qr_code_2),
+                      leading: const IconTile(icon: Icons.qr_code_2, size: 40),
                       title: Text(s.barcode),
                       subtitle: Text(
                         '${s.containerType} · ${s.bookingIds.length} test(s)${s.pendingSync ? ' · waiting to sync' : ''}',
@@ -374,16 +394,8 @@ class _JobScreenState extends ConsumerState<JobScreen> {
   }
 
   Widget _primaryActions(JobDetail job) {
-    Widget button(String label, IconData icon, VoidCallback onTap) => SizedBox(
-      width: double.infinity,
-      child: FilledButton.icon(
-        onPressed: _busy ? null : onTap,
-        icon: _busy
-            ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-            : Icon(icon),
-        label: Text(label),
-      ),
-    );
+    Widget button(String label, IconData icon, VoidCallback onTap) =>
+        GradientButton(label: label, icon: icon, busy: _busy, onPressed: onTap);
     final secondary = TextButton(
       onPressed: _busy ? null : () => _unsuccessful(job),
       child: const Text('Couldn’t collect'),
@@ -425,9 +437,11 @@ class _JobScreenState extends ConsumerState<JobScreen> {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: FilledButton(
-                  onPressed: _busy || job.specimens.isEmpty ? null : () => _complete(job),
-                  child: const Text('Finish'),
+                child: GradientButton(
+                  label: 'Finish',
+                  icon: Icons.task_alt_rounded,
+                  busy: _busy,
+                  onPressed: job.specimens.isEmpty ? null : () => _complete(job),
                 ),
               ),
             ],
@@ -452,13 +466,29 @@ Future<String?> _pickReason(BuildContext context, String title, List<String> opt
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           children: [
-            Text(title, style: context.text.titleMedium),
-            for (final o in options) ListTile(title: Text(o), onTap: () => Navigator.pop(context, o)),
+            Text(title, style: context.text.titleLarge),
+            const SizedBox(height: 12),
+            Card(
+              child: Column(
+                children: [
+                  for (var i = 0; i < options.length; i++) ...[
+                    if (i > 0) const Divider(indent: 16, endIndent: 16),
+                    ListTile(
+                      shape: const RoundedRectangleBorder(),
+                      title: Text(options[i]),
+                      trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                      onTap: () => Navigator.pop(context, options[i]),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
             TextField(
               controller: other,
               decoration: const InputDecoration(labelText: 'Other reason'),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             FilledButton(
               onPressed: () => other.text.trim().isEmpty ? null : Navigator.pop(context, other.text.trim()),
               child: const Text('Use this reason'),
@@ -482,7 +512,7 @@ class _PatientCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            const CircleAvatar(child: Icon(Icons.person_outline)),
+            const IconTile(icon: Icons.person_outline_rounded, size: 48),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -498,9 +528,13 @@ class _PatientCard extends StatelessWidget {
                     style: context.text.bodySmall,
                   ),
                   if (job.amountDuePaise > 0)
-                    Text(
-                      'Collect ${formatPaise(job.amountDuePaise)} (cash or UPI)',
-                      style: context.text.labelLarge?.copyWith(color: Brand.navy),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Tag(
+                        'Collect ${formatPaise(job.amountDuePaise)} (cash or UPI)',
+                        color: context.colors.primary,
+                        icon: Icons.payments_outlined,
+                      ),
                     ),
                 ],
               ),
@@ -561,6 +595,7 @@ class _AddressCard extends ConsumerWidget {
                   ),
                 const SizedBox(height: 10),
                 FilledButton.tonalIcon(
+                  style: QxlButtons.tonal(context),
                   onPressed: () => Launch.directions(context, lat: job.lat, lng: job.lng, query: job.addressLine),
                   icon: const Icon(Icons.directions_outlined),
                   label: const Text('Navigate'),
@@ -591,7 +626,11 @@ class _RequirementTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
-        leading: Icon(Icons.science_outlined, color: Brand.accentFor(req.containerType ?? req.name)),
+        leading: IconTile(
+          icon: Icons.science_outlined,
+          color: _accent(context, req.containerType ?? req.name),
+          size: 40,
+        ),
         title: Text(req.name),
         subtitle: Text(lines.isEmpty ? 'Container not specified in catalogue — follow lab SOP.' : lines.join('\n')),
         isThreeLine: lines.length > 1,
@@ -898,3 +937,19 @@ class _CompleteScreenState extends State<_CompleteScreen> {
     );
   }
 }
+
+const _jobSteps = ['Assigned', 'Confirmed', 'On the way', 'Arrived', 'Collected'];
+
+/// Position of a job status on [_jobSteps]; -1 hides the tracker.
+int _jobStep(String status) => switch (status) {
+  'assigned' => 0,
+  'acknowledged' => 1,
+  'en_route' => 2,
+  'arrived' => 3,
+  'collected' || 'partially_collected' => 4,
+  _ => -1,
+};
+
+/// Readable tint of a category accent in both themes.
+Color _accent(BuildContext context, String key) =>
+    Color.lerp(Brand.accentFor(key), context.isDark ? Colors.white : Colors.black, context.isDark ? 0.3 : 0.25)!;

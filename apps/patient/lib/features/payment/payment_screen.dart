@@ -219,19 +219,13 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: _busy ? null : _pay,
-                    icon: _busy
-                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5))
-                        : const Icon(Icons.lock_outline),
-                    label: Text(
-                      _phase == _Phase.failed
-                          ? 'Try again · ${formatPaise(_order!.amountPaise)}'
-                          : 'Pay ${formatPaise(_order!.amountPaise)}',
-                    ),
-                  ),
+                GradientButton(
+                  busy: _busy,
+                  icon: Icons.lock_outline,
+                  onPressed: _pay,
+                  label: _phase == _Phase.failed
+                      ? 'Try again · ${formatPaise(_order!.amountPaise)}'
+                      : 'Pay ${formatPaise(_order!.amountPaise)}',
                 ),
                 const SizedBox(height: 4),
                 TextButton(onPressed: _busy ? null : () => _goToResult(paid: false), child: const Text('Pay later')),
@@ -258,19 +252,7 @@ class _Summary extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        if (failureMessage != null) ...[
-          Card(
-            color: context.colors.errorContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(failureMessage!, style: TextStyle(color: context.colors.onErrorContainer)),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-        ],
+        if (failureMessage != null) ...[FormErrorText(failureMessage), const SizedBox(height: 4)],
         Text('Booking request received', style: context.text.titleLarge),
         const SizedBox(height: 4),
         Text(
@@ -280,9 +262,17 @@ class _Summary extends StatelessWidget {
         const SizedBox(height: 16),
         Card(
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(18),
             child: Column(
               children: [
+                Row(
+                  children: [
+                    const IconTile(icon: Icons.receipt_long_outlined, size: 40),
+                    const SizedBox(width: 12),
+                    Text('Order summary', style: context.text.titleMedium),
+                  ],
+                ),
+                const SizedBox(height: 10),
                 for (final b in request.bookings)
                   _Line(
                     label: b.testName ?? 'Booking',
@@ -354,17 +344,21 @@ class _OrderFailed extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.payments_outlined, size: 56, color: context.colors.outline),
-            const SizedBox(height: 16),
+            OutcomeBadge(icon: Icons.payments_outlined, color: context.status.warning),
+            const SizedBox(height: 12),
             Text(
               "Your booking is saved, but payment couldn't start",
               style: context.text.titleMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
-            Text(describeError(error), textAlign: TextAlign.center),
+            Text(
+              describeError(error),
+              textAlign: TextAlign.center,
+              style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+            ),
             const SizedBox(height: 20),
-            FilledButton(onPressed: onRetry, child: const Text('Try again')),
+            GradientButton(label: 'Try again', icon: Icons.refresh_rounded, onPressed: onRetry),
             TextButton(onPressed: onLater, child: const Text('Pay later')),
           ],
         ),
@@ -384,8 +378,8 @@ class _Verifying extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(),
-            const SizedBox(height: 20),
+            const SizedBox(width: 44, height: 44, child: CircularProgressIndicator(strokeWidth: 3.5)),
+            const SizedBox(height: 24),
             Semantics(
               liveRegion: true,
               child: Text(
@@ -395,7 +389,11 @@ class _Verifying extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            const Text('Please don’t close the app.', textAlign: TextAlign.center),
+            Text(
+              'Please don’t close the app.',
+              textAlign: TextAlign.center,
+              style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+            ),
           ],
         ),
       ),

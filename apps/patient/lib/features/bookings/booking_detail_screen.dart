@@ -40,7 +40,9 @@ class BookingDetailScreen extends ConsumerWidget {
       ),
       bottomNavigationBar: booking.value?.canPay == true
           ? BottomActionBar(
-              child: FilledButton.icon(
+              child: GradientButton(
+                icon: Icons.lock_outline,
+                label: 'Pay ${formatPaise(booking.value!.amountPaise!)}',
                 onPressed: () async {
                   final b = booking.value!;
                   final user = ref.read(authControllerProvider).value;
@@ -59,8 +61,6 @@ class BookingDetailScreen extends ConsumerWidget {
                   ref.invalidate(bookingDetailProvider(id));
                   ref.invalidate(myBookingsProvider);
                 },
-                icon: const Icon(Icons.lock_outline),
-                label: Text('Pay ${formatPaise(booking.value!.amountPaise!)}'),
               ),
             )
           : null,
@@ -80,22 +80,30 @@ class _Body extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        Text(b.testName ?? 'Booking', style: context.text.headlineSmall),
-        const SizedBox(height: 4),
-        SelectableText(
-          'Reference ${bookingReference(b.id)}',
-          style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            StatusPill(label: bookingStatusLabel(b.status), tone: bookingTone(b.status)),
-            StatusPill(label: paymentStatusLabel(b.paymentStatus), tone: paymentTone(b.paymentStatus)),
-            if (b.isDelayed) const StatusPill(label: 'Running late', tone: PillTone.warning),
-            if (b.wasRescheduled) const StatusPill(label: 'Rescheduled', tone: PillTone.info),
-          ],
+        SummaryCard(
+          icon: b.collectionType == CollectionType.home ? Icons.home_outlined : Icons.store_mall_directory_outlined,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(b.testName ?? 'Booking', style: context.text.headlineSmall),
+              const SizedBox(height: 4),
+              SelectableText(
+                'Reference ${bookingReference(b.id)}',
+                style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  StatusPill(label: bookingStatusLabel(b.status), tone: bookingTone(b.status)),
+                  StatusPill(label: paymentStatusLabel(b.paymentStatus), tone: paymentTone(b.paymentStatus)),
+                  if (b.isDelayed) const StatusPill(label: 'Running late', tone: PillTone.warning),
+                  if (b.wasRescheduled) const StatusPill(label: 'Rescheduled', tone: PillTone.info),
+                ],
+              ),
+            ],
+          ),
         ),
         if (b.hasReport) ...[const SizedBox(height: 16), _ReportCard(url: b.reportUrl!)],
         if (!b.isCancelled && b.status != 'no_show') ...[const SizedBox(height: 16), _Timeline(status: b.status)],
@@ -218,39 +226,11 @@ class _Timeline extends StatelessWidget {
     };
     final current = _timeline.indexOf(effective);
     if (current < 0) return const SizedBox.shrink();
-    const labels = ['Requested', 'Confirmed', 'Sample collected', 'Report ready', 'Completed'];
+    const labels = ['Requested', 'Confirmed', 'Collected', 'Report ready', 'Completed'];
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            for (var i = 0; i < labels.length; i++)
-              Semantics(
-                label: '${labels[i]}, ${i <= current ? 'done' : 'pending'}',
-                excludeSemantics: true,
-                child: Row(
-                  children: [
-                    Icon(
-                      i <= current ? Icons.check_circle : Icons.radio_button_unchecked,
-                      color: i <= current ? context.status.success : context.colors.outline,
-                      size: 22,
-                    ),
-                    const SizedBox(width: 12),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Text(
-                        labels[i],
-                        style: context.text.bodyMedium?.copyWith(
-                          fontWeight: i == current ? FontWeight.w700 : FontWeight.w400,
-                          color: i <= current ? context.colors.onSurface : context.colors.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
+        padding: const EdgeInsets.fromLTRB(12, 18, 12, 14),
+        child: StepTracker(steps: labels, current: current),
       ),
     );
   }

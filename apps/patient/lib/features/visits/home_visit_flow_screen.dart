@@ -249,7 +249,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Book home collection')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: [
           _Section(
             title: 'Tests',
@@ -349,20 +349,11 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                     separatorBuilder: (_, _) => const SizedBox(width: 8),
                     itemBuilder: (_, i) {
                       final d = _days[i];
-                      final selected = d == _day;
-                      return ChoiceChip(
-                        label: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(i == 0 ? 'Today' : DateFormat('EEE').format(d)),
-                            Text(
-                              '${d.day} ${DateFormat('MMM').format(d)}',
-                              style: const TextStyle(fontWeight: FontWeight.w700),
-                            ),
-                          ],
-                        ),
-                        selected: selected,
-                        onSelected: (_) => setState(() {
+                      return DayPill(
+                        day: d,
+                        isToday: i == 0,
+                        selected: d == _day,
+                        onTap: () => setState(() {
                           _day = d;
                           _slot = null;
                         }),
@@ -377,7 +368,17 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                   ref
                       .watch(_slotsProvider((isoDate(_day), _address!.pincode)))
                       .when(
-                        loading: () => const LinearProgressIndicator(),
+                        loading: () => const Shimmer(
+                          child: Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              SkeletonBox(width: 150, height: 40, radius: 20),
+                              SkeletonBox(width: 150, height: 40, radius: 20),
+                              SkeletonBox(width: 150, height: 40, radius: 20),
+                            ],
+                          ),
+                        ),
                         error: (e, _) => ErrorState(
                           error: e,
                           compact: true,
@@ -412,18 +413,25 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
           if (prep.isNotEmpty)
             _Section(
               title: 'Before your collection',
-              child: Card(
-                color: context.colors.secondaryContainer,
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final p in prep)
-                        Padding(padding: const EdgeInsets.symmetric(vertical: 3), child: Text('• $p')),
-                    ],
-                  ),
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final p in prep)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Icon(Icons.check_circle_outline_rounded, size: 18, color: context.status.success),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(child: Text(p)),
+                        ],
+                      ),
+                    ),
+                ],
               ),
             ),
           _Section(
@@ -457,17 +465,17 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
               decoration: const InputDecoration(hintText: 'e.g. Patient is elderly, please call on arrival'),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           _ConsentBox(value: _consent, onChanged: (v) => setState(() => _consent = v)),
           if (_error != null) ...[const SizedBox(height: 12), ErrorState(error: _error!, compact: true)],
         ],
       ),
       bottomNavigationBar: BottomActionBar(
-        child: FilledButton(
-          onPressed: _submitting ? null : () => _review(items),
-          child: _submitting
-              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-              : const Text('Review booking'),
+        child: GradientButton(
+          label: 'Review booking',
+          icon: Icons.arrow_forward,
+          busy: _submitting,
+          onPressed: () => _review(items),
         ),
       ),
     );
@@ -480,18 +488,18 @@ class _Section extends StatelessWidget {
   final String title;
   final Widget child;
 
+  static const _icons = {
+    'Tests': Icons.biotech_outlined,
+    'Who is it for?': Icons.person_outline_rounded,
+    'Collection address': Icons.location_on_outlined,
+    'Date and time': Icons.event_outlined,
+    'Before your collection': Icons.checklist_rounded,
+    'Payment': Icons.payments_outlined,
+  };
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 18),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(header: true, child: Text(title, style: context.text.titleMedium)),
-        const SizedBox(height: 10),
-        child,
-      ],
-    ),
-  );
+  Widget build(BuildContext context) =>
+      FormSectionCard(title: title, icon: _icons[title] ?? Icons.edit_note_rounded, child: child);
 }
 
 class _ConsentBox extends ConsumerWidget {
@@ -503,9 +511,10 @@ class _ConsentBox extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(appConfigProvider);
-    return Card(
+    return BrandCard(
+      padding: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 8, 12, 8),
+        padding: const EdgeInsets.fromLTRB(4, 8, 12, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -513,9 +522,10 @@ class _ConsentBox extends ConsumerWidget {
               value: value,
               onChanged: (v) => onChanged(v ?? false),
               controlAffinity: ListTileControlAffinity.leading,
-              title: const Text(
+              title: Text(
                 'I consent to QXL collecting my sample at home, processing it at its laboratory, '
                 'and using my details (including health information) to deliver this service.',
+                style: context.text.bodyMedium,
               ),
             ),
             Wrap(

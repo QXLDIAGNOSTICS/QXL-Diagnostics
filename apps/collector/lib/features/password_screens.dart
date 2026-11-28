@@ -324,14 +324,5 @@ class _ErrorText extends StatelessWidget {
   final String? error;
 
   @override
-  Widget build(BuildContext context) {
-    if (error == null) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Semantics(
-        liveRegion: true,
-        child: Text(error!, style: TextStyle(color: context.colors.error)),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => FormErrorText(error);
 }

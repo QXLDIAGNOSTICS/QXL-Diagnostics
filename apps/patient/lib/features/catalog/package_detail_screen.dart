@@ -62,39 +62,47 @@ class _PackageBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            if (p.tag != null) Tag(p.tag!, color: Brand.accentFor(p.category ?? p.name)),
-            if (p.category != null) Tag(p.category!, color: context.colors.secondary),
-            if (p.doctorRecommended)
-              Tag('Doctor recommended', icon: Icons.verified_outlined, color: context.colors.primary),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Semantics(header: true, child: Text(p.name, style: context.text.headlineSmall)),
-        const SizedBox(height: 12),
-        PriceView(
-          price: p.isBookableOnline ? p.price : null,
-          oldPrice: p.oldPrice,
-          contactForPrice: !p.isBookableOnline,
-          large: true,
-        ),
-        if (p.hasDiscount && p.saveAmount != null && p.saveAmount! > 0) ...[
-          const SizedBox(height: 6),
-          Text(
-            'You save ${formatRupees(p.saveAmount!)}',
-            style: context.text.labelLarge?.copyWith(color: context.status.success),
+        SummaryCard(
+          icon: Icons.inventory_2_outlined,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  if (p.tag != null) Tag(p.tag!, color: Brand.accentFor(p.category ?? p.name)),
+                  if (p.category != null) Tag(p.category!, color: context.colors.secondary),
+                  if (p.doctorRecommended)
+                    Tag('Doctor recommended', icon: Icons.verified_outlined, color: context.colors.primary),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Semantics(header: true, child: Text(p.name, style: context.text.headlineSmall)),
+              const SizedBox(height: 12),
+              PriceView(
+                price: p.isBookableOnline ? p.price : null,
+                oldPrice: p.oldPrice,
+                contactForPrice: !p.isBookableOnline,
+                large: true,
+              ),
+              if (p.hasDiscount && p.saveAmount != null && p.saveAmount! > 0) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'You save ${formatRupees(p.saveAmount!)}',
+                  style: context.text.labelLarge?.copyWith(color: context.status.success),
+                ),
+              ],
+              if (!p.isBookableOnline) ...[
+                const SizedBox(height: 8),
+                Text(
+                  d.priceDisplay ?? 'This package is priced on request. Call QXL to arrange it.',
+                  style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                ),
+              ],
+            ],
           ),
-        ],
-        if (!p.isBookableOnline) ...[
-          const SizedBox(height: 8),
-          Text(
-            d.priceDisplay ?? 'This package is priced on request. Call QXL to arrange it.',
-            style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
-          ),
-        ],
+        ),
         const SizedBox(height: 16),
         Card(
           child: Padding(

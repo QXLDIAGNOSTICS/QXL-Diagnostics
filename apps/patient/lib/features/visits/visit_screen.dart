@@ -165,8 +165,6 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
               _StatusCard(visit: v),
-              const SizedBox(height: 12),
-              _Progress(stage: v.stage),
               if (v.isLive || v.lat != null) ...[const SizedBox(height: 12), _LiveMap(visit: v, tracking: _tracking)],
               if (v.collector != null) ...[
                 const SizedBox(height: 12),
@@ -186,22 +184,39 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                 ),
               ],
               const SectionHeader(title: 'Tests', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
-              for (final t in v.tests) _TestRow(test: t),
+              Card(
+                child: Column(
+                  children: [
+                    for (var i = 0; i < v.tests.length; i++) ...[
+                      if (i > 0) const Divider(indent: 16, endIndent: 16),
+                      _TestRow(test: v.tests[i]),
+                    ],
+                  ],
+                ),
+              ),
               if (v.specimens.isNotEmpty) ...[
                 const SectionHeader(title: 'Samples', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
-                for (final s in v.specimens)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.science_outlined),
-                    title: Text(s.containerType),
-                    subtitle: Text(
-                      [
-                        specimenStatusLabel(s.status),
-                        if (s.collectedAt != null) 'collected ${formatDateTime(s.collectedAt!)}',
-                        if (s.reason != null) titleCase(s.reason!),
-                      ].join(' · '),
-                    ),
+                Card(
+                  child: Column(
+                    children: [
+                      for (var i = 0; i < v.specimens.length; i++) ...[
+                        if (i > 0) const Divider(indent: 68, endIndent: 16),
+                        ListTile(
+                          leading: const IconTile(icon: Icons.science_outlined, size: 40),
+                          title: Text(v.specimens[i].containerType),
+                          subtitle: Text(
+                            [
+                              specimenStatusLabel(v.specimens[i].status),
+                              if (v.specimens[i].collectedAt != null)
+                                'collected ${formatDateTime(v.specimens[i].collectedAt!)}',
+                              if (v.specimens[i].reason != null) titleCase(v.specimens[i].reason!),
+                            ].join(' · '),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
+                ),
               ],
               if (v.reports.isNotEmpty) ...[
                 const SectionHeader(title: 'Reports', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
@@ -251,47 +266,78 @@ class _StatusCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final v = visit;
-    final (icon, color) = switch (v.stage) {
-      'cancelled' || 'unsuccessful' => (Icons.cancel_outlined, context.colors.error),
-      'report_ready' => (Icons.verified_outlined, context.status.success),
-      'on_the_way' => (Icons.directions_bike_rounded, Brand.accent),
-      'arrived' => (Icons.door_front_door_outlined, Brand.accent),
-      'awaiting_payment' => (Icons.payments_outlined, context.status.warning),
-      _ => (Icons.event_available_outlined, context.colors.primary),
+    final (icon, accent) = switch (v.stage) {
+      'cancelled' || 'unsuccessful' => (Icons.cancel_outlined, const Color(0xFFFF8A80)),
+      'report_ready' => (Icons.verified_outlined, const Color(0xFF7FE0A8)),
+      'on_the_way' => (Icons.directions_bike_rounded, const Color(0xFF8AC4FF)),
+      'arrived' => (Icons.door_front_door_outlined, const Color(0xFF8AC4FF)),
+      'awaiting_payment' => (Icons.payments_outlined, const Color(0xFFFFC56B)),
+      _ => (Icons.event_available_outlined, Colors.white),
     };
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 26,
-              backgroundColor: color.withValues(alpha: 0.15),
-              child: Icon(icon, color: color),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(liveRegion: true, child: Text(visitStageLabel(v.stage), style: context.text.titleMedium)),
-                  const SizedBox(height: 2),
-                  Text(
-                    '${DateFormat('EEE, d MMM').format(v.slotDate)} · ${v.slotLabel}',
-                    style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
-                  ),
-                  if (v.isDelayed && v.delayNote != null) ...[
-                    const SizedBox(height: 6),
-                    StatusPill(label: v.delayNote!, tone: PillTone.warning),
+    final radius = BorderRadius.circular(Radii.xl);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: const [BoxShadow(color: Color(0x33082C61), blurRadius: 24, offset: Offset(0, 10))],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: DecoratedBox(
+          decoration: BoxDecoration(gradient: context.tokens.heroGradient),
+          child: Stack(
+            children: [
+              const Positioned.fill(child: GlowOrbs(intensity: 0.45)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        GlassTile(
+                          padding: const EdgeInsets.all(12),
+                          child: Icon(icon, color: accent, size: 26),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Semantics(
+                                liveRegion: true,
+                                child: Text(
+                                  visitStageLabel(v.stage),
+                                  style: context.text.titleLarge?.copyWith(color: Colors.white),
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '${DateFormat('EEE, d MMM').format(v.slotDate)} · ${v.slotLabel}',
+                                style: context.text.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.8)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (v.isDelayed && v.delayNote != null) ...[
+                      const SizedBox(height: 10),
+                      StatusPill(label: v.delayNote!, tone: PillTone.warning),
+                    ],
+                    if (v.outcomeReason != null && (v.stage == 'unsuccessful' || v.stage == 'partially_collected')) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        v.outcomeReason!,
+                        style: context.text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.85)),
+                      ),
+                    ],
+                    _Progress(stage: v.stage),
                   ],
-                  if (v.outcomeReason != null && (v.stage == 'unsuccessful' || v.stage == 'partially_collected')) ...[
-                    const SizedBox(height: 6),
-                    Text(v.outcomeReason!, style: context.text.bodySmall),
-                  ],
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -307,6 +353,7 @@ const _steps = [
   ('Report ready', {'report_ready'}),
 ];
 
+/// Stage tracker drawn on the status card's gradient.
 class _Progress extends StatelessWidget {
   const _Progress({required this.stage});
 
@@ -315,40 +362,12 @@ class _Progress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (stage == 'cancelled' || stage == 'unsuccessful') return const SizedBox.shrink();
-    final current = _steps.indexWhere((s) => s.$2.contains(stage));
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-        child: Row(
-          children: [
-            for (var i = 0; i < _steps.length; i++)
-              Expanded(
-                child: Semantics(
-                  label: '${_steps[i].$1}, ${i <= current ? 'done' : 'pending'}',
-                  excludeSemantics: true,
-                  child: Column(
-                    children: [
-                      Icon(
-                        i < current
-                            ? Icons.check_circle
-                            : (i == current ? Icons.radio_button_checked : Icons.radio_button_unchecked),
-                        size: 22,
-                        color: i <= current
-                            ? (i == current ? Brand.accent : context.status.success)
-                            : context.colors.outline,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        _steps[i].$1,
-                        textAlign: TextAlign.center,
-                        style: context.text.labelSmall?.copyWith(fontWeight: i == current ? FontWeight.w700 : null),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: StepTracker(
+        onDark: true,
+        steps: [for (final s in _steps) s.$1],
+        current: _steps.indexWhere((s) => s.$2.contains(stage)),
       ),
     );
   }
@@ -461,6 +480,7 @@ class _CollectorCard extends ConsumerWidget {
               children: [
                 if (collector.phone != null && live)
                   FilledButton.tonalIcon(
+                    style: QxlButtons.tonal(context),
                     onPressed: () => Launch.phone(context, collector.phone!),
                     icon: const Icon(Icons.call_outlined),
                     label: const Text('Call collector'),
@@ -487,27 +507,37 @@ class _VisitCodeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: Brand.accentSoft,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            const Icon(Icons.pin_outlined, color: Brand.navy),
-            const SizedBox(width: 12),
-            Expanded(
+    return BrandCard(
+      color: context.colors.primaryContainer.withValues(alpha: context.isDark ? 0.6 : 1),
+      borderColor: context.colors.primary.withValues(alpha: 0.2),
+      child: Row(
+        children: [
+          const IconTile(icon: Icons.pin_outlined, size: 44),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'Visit code — the collector may ask for it to confirm your booking.',
+              style: context.text.bodyMedium?.copyWith(color: context.colors.onPrimaryContainer),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Semantics(
+            label: 'Visit code ${code.split('').join(' ')}',
+            excludeSemantics: true,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: context.tokens.card,
+                borderRadius: BorderRadius.circular(Radii.md),
+                border: Border.all(color: context.colors.primary.withValues(alpha: 0.25)),
+              ),
               child: Text(
-                'Visit code — the collector may ask for it to confirm your booking.',
-                style: context.text.bodyMedium?.copyWith(color: Brand.navyDeep),
+                code,
+                style: context.text.headlineSmall?.copyWith(color: context.colors.onPrimaryContainer, letterSpacing: 4),
               ),
             ),
-            Semantics(
-              label: 'Visit code ${code.split('').join(' ')}',
-              excludeSemantics: true,
-              child: Text(code, style: context.text.headlineSmall?.copyWith(color: Brand.navyDeep, letterSpacing: 4)),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -565,10 +595,14 @@ class _TestRow extends StatelessWidget {
       _ => PillTone.info,
     };
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          Expanded(child: Text(test.name, style: context.text.bodyLarge)),
+          const IconTile(icon: Icons.biotech_outlined, size: 36),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(test.name, style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+          ),
           const SizedBox(width: 8),
           StatusPill(label: labStatusLabel(test.labStatus), tone: tone),
         ],
@@ -587,25 +621,44 @@ class ReportTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = report;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
-        leading: Icon(
-          Icons.picture_as_pdf_outlined,
-          color: r.isCurrent ? context.colors.primary : context.colors.outline,
-        ),
-        title: Text(r.title),
-        subtitle: Text(
-          [
-            if (r.patientName != null) r.patientName!,
-            if (r.version > 1) 'Version ${r.version}',
-            if (r.isPartial) 'Partial',
-            if (!r.isCurrent) 'Replaced by a newer version',
-            if (r.releasedAt != null) formatDate(r.releasedAt!),
-          ].join(' · '),
-        ),
-        trailing: r.isCurrent ? const Icon(Icons.lock_open_outlined) : null,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: BrandCard(
         onTap: r.isCurrent ? onOpen : null,
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            IconTile(
+              icon: Icons.picture_as_pdf_outlined,
+              color: r.isCurrent ? context.colors.primary : context.colors.outline,
+              size: 44,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(r.title, style: context.text.titleSmall),
+                  const SizedBox(height: 2),
+                  Text(
+                    [
+                      if (r.patientName != null) r.patientName!,
+                      if (r.version > 1) 'Version ${r.version}',
+                      if (r.isPartial) 'Partial',
+                      if (!r.isCurrent) 'Replaced by a newer version',
+                      if (r.releasedAt != null) formatDate(r.releasedAt!),
+                    ].join(' · '),
+                    style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+            if (r.isCurrent) ...[
+              const SizedBox(width: 8),
+              Icon(Icons.open_in_new_rounded, size: 20, color: context.tokens.link),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -648,20 +701,60 @@ class _Timeline extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(top: 12),
       child: ExpansionTile(
-        shape: const Border(),
+        leading: const IconTile(icon: Icons.history_rounded, size: 38),
         title: const Text('Activity'),
+        subtitle: Text('${items.length} update${items.length == 1 ? '' : 's'}'),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         children: [
-          for (final e in items)
-            ListTile(
-              dense: true,
-              leading: const Icon(Icons.circle, size: 10),
-              title: Text(_eventLabel(e.event)),
-              subtitle: Text(
-                [
-                  formatDateTime(e.at),
-                  if (e.details?['reason'] != null) '${e.details!['reason']}',
-                  if (e.details?['note'] != null) '${e.details!['note']}',
-                ].join(' · '),
+          for (var i = 0; i < items.length; i++)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    width: 22,
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 6),
+                        Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: i == 0 ? context.colors.primary : context.colors.outline.withValues(alpha: 0.5),
+                          ),
+                        ),
+                        if (i < items.length - 1)
+                          Expanded(child: Container(width: 2, color: context.colors.outlineVariant)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _eventLabel(items[i].event),
+                            style: context.text.bodyMedium?.copyWith(
+                              fontWeight: i == 0 ? FontWeight.w700 : FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            [
+                              formatDateTime(items[i].at),
+                              if (items[i].details?['reason'] != null) '${items[i].details!['reason']}',
+                              if (items[i].details?['note'] != null) '${items[i].details!['note']}',
+                            ].join(' · '),
+                            style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
         ],
@@ -807,7 +900,16 @@ class _RescheduleSheetState extends ConsumerState<_RescheduleSheet> {
             ),
             const SizedBox(height: 8),
             if (_slots == null)
-              const LinearProgressIndicator()
+              const Shimmer(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    SkeletonBox(width: 140, height: 40, radius: 20),
+                    SkeletonBox(width: 140, height: 40, radius: 20),
+                  ],
+                ),
+              )
             else if (_slots!.isEmpty)
               const Text('No slots on this day.')
             else

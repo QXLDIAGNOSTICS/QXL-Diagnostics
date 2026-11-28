@@ -15,6 +15,28 @@ Nothing from this phase is committed, pushed or deployed yet.
 | Shared core | `qxl-mobile/packages/qxl_core` | API client, config, navy/gold theme, widgets, OSM map, push wrapper |
 | Ops portal | `qxl-admin/src/app/collect/*` | Dispatch, Live map (Leaflet + OSM), Collectors & areas, Lab receiving, Lab reports (+ ITDOSE sync queue), Collect dashboard; each page is shown only to roles with its permission |
 
+## Update 2026-11-29 — UI/UX redesign (both apps)
+
+UI only: no API, business-logic, auth, navigation or state changes.
+
+- **Design system** in `packages/qxl_core` (see `docs/DEVELOPMENT.md` → Design system): light and
+  dark palettes that both pass contrast, plus shared tokens (spacing, radii, motion, glass and
+  card surfaces), pill buttons, segmented pill tabs, shimmer skeletons, new empty/error/outcome
+  states, a step tracker, day pills, form section cards and one sign-in frame for both apps.
+- **Dark mode fixed**: no light-only colours remain, so cards, the home header, help card, cart
+  bar and visit cards now render correctly on dark phones.
+- **Patient app**: collapsing gradient home header (no more content under the status bar),
+  floating frosted navigation with a cart pill, card-based checkout and home-collection steps,
+  gradient tracker card with a connected stage tracker and activity timeline, restyled lists,
+  account, payment, booking result and detail pages. The stray progress line on the cart is
+  replaced by a small "checking prices" hint.
+- **Collector app**: gradient home with glass stats, duty switch and pill tabs, clearer job cards,
+  a stage tracker on the job screen, a dimmed scanner frame, a hero profile and tidier sheets;
+  each tab now has its own empty message.
+- Checks: `flutter analyze` clean in all three packages; tests pass (patient 55, collector 14).
+  Two accessibility issues the tests caught (tab tap targets, hint contrast) are fixed. Screens
+  were checked on the emulator in light and dark mode against a local backend.
+
 ## Update 2026-11-23 — accounts, passwords, payment checks, new look
 
 **Field staff accounts (admin → Field Team & Areas).** An administrator (permission

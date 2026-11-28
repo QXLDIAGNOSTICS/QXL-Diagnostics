@@ -59,11 +59,10 @@ class _ExploreScreenState extends State<ExploreScreen> with SingleTickerProvider
             icon: const Icon(Icons.shopping_bag_outlined),
           ),
         ],
-        bottom: TabBar(
+        bottom: PillTabBar(
           controller: _tabs,
           // Let labels breathe at large text sizes instead of clipping.
           isScrollable: MediaQuery.textScalerOf(context).scale(1) > 1.2,
-          tabAlignment: MediaQuery.textScalerOf(context).scale(1) > 1.2 ? TabAlignment.start : null,
           tabs: const [
             Tab(text: 'Packages'),
             Tab(text: 'Tests'),
@@ -119,7 +118,8 @@ class _PackagesTabState extends ConsumerState<_PackagesTab> with AutomaticKeepAl
                 child: SwitchListTile(
                   value: _bookableOnly,
                   onChanged: (v) => setState(() => _bookableOnly = v),
-                  title: const Text('Only show packages bookable online'),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+                  title: Text('Only packages bookable online', style: context.text.bodyMedium),
                   dense: true,
                 ),
               ),
@@ -130,7 +130,7 @@ class _PackagesTabState extends ConsumerState<_PackagesTab> with AutomaticKeepAl
                 )
               else
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                  padding: EdgeInsets.fromLTRB(16, 4, 16, context.bottomClearance),
                   sliver: SliverList.separated(
                     itemCount: visible.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
@@ -187,7 +187,7 @@ class _TestsTabState extends ConsumerState<_TestsTab> with AutomaticKeepAliveCli
                 )
               else
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                  padding: EdgeInsets.fromLTRB(16, 4, 16, context.bottomClearance),
                   sliver: SliverList.separated(
                     itemCount: visible.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 10),
@@ -221,12 +221,12 @@ class _SpecialitiesTab extends ConsumerWidget {
             builder: (context, constraints) {
               final columns = (constraints.maxWidth / 200).floor().clamp(2, 4);
               return GridView.builder(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.fromLTRB(16, 8, 16, context.bottomClearance),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: columns,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  childAspectRatio: 0.92 / MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.8),
+                  childAspectRatio: 0.9 / MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.8),
                 ),
                 itemCount: list.length,
                 itemBuilder: (_, i) => SpecialityCard(speciality: list[i]),

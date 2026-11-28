@@ -124,93 +124,45 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final config = ref.watch(appConfigProvider);
     final challenge = _challenge;
-    return Scaffold(
-      appBar: AppBar(
-        leading: challenge != null
-            ? IconButton(
-                tooltip: 'Change number',
-                icon: const BackButtonIcon(),
-                onPressed: _busy ? null : () => setState(() => _challenge = null),
-              )
-            : null,
-      ),
-      body: DecoratedBox(
-        decoration: const BoxDecoration(gradient: Brand.washGradient),
-        child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            children: [
-              BrandCard(
-                padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Center(child: QxlWordmark(size: 44)),
-                    const SizedBox(height: 24),
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        challenge == null ? 'Patient Portal' : 'Enter your code',
-                        textAlign: TextAlign.center,
-                        style: context.text.headlineSmall?.copyWith(color: Brand.navy, fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      challenge == null
-                          ? 'Secure sign-in with your mobile number and an 8-digit code. New to QXL? Your account is created when you verify.'
-                          : 'We sent a code to ${challenge.maskedPhone}${challenge.emailedToo ? ' and ${challenge.maskedEmail}' : ''}.',
-                      textAlign: TextAlign.center,
-                      style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
-                    ),
-                    const SizedBox(height: 24),
-                    if (challenge == null) _phoneStep() else _otpStep(),
-                    if (_error != null) ...[
-                      const SizedBox(height: 16),
-                      Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          _error!,
-                          textAlign: TextAlign.center,
-                          style: context.text.bodyMedium?.copyWith(color: context.colors.error),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 20),
-                    const Divider(),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text('By signing in, you agree to QXL’s ', style: context.text.bodySmall),
-                        InlineLink('Terms', onTap: () => Launch.web(context, config.termsUrl)),
-                        Text(' and ', style: context.text.bodySmall),
-                        InlineLink('Privacy Policy', onTap: () => Launch.web(context, config.privacyPolicyUrl)),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.lock_outline, size: 16, color: context.colors.onSurfaceVariant),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      'Your reports and health details stay private to your account.',
-                      textAlign: TextAlign.center,
-                      style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+    return QxlAuthScaffold(
+      icon: challenge == null ? Icons.phone_iphone_rounded : Icons.sms_outlined,
+      title: challenge == null ? 'Sign in' : 'Enter your code',
+      subtitle: challenge == null
+          ? 'Use your mobile number. New to QXL? Your account is created when you verify.'
+          : 'We sent a code to ${challenge.maskedPhone}${challenge.emailedToo ? ' and ${challenge.maskedEmail}' : ''}.',
+      backTooltip: challenge != null ? 'Change number' : 'Back',
+      onBack: challenge != null ? (_busy ? () {} : () => setState(() => _challenge = null)) : null,
+      footer: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.lock_outline, size: 16, color: context.colors.onSurfaceVariant),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              'Your reports and health details stay private to your account.',
+              textAlign: TextAlign.center,
+              style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+            ),
           ),
-        ),
+        ],
       ),
+      children: [
+        if (challenge == null) _phoneStep() else _otpStep(),
+        if (_error != null) ...[const SizedBox(height: 16), FormErrorText(_error)],
+        const SizedBox(height: 12),
+        const Divider(),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text('By signing in, you agree to QXL’s ', style: context.text.bodySmall),
+            InlineLink('Terms', onTap: () => Launch.web(context, config.termsUrl)),
+            Text(' and ', style: context.text.bodySmall),
+            InlineLink('Privacy Policy', onTap: () => Launch.web(context, config.privacyPolicyUrl)),
+          ],
+        ),
+      ],
     );
   }
 
@@ -240,7 +192,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               onFieldSubmitted: (_) => _requestCode(),
             ),
             const SizedBox(height: 20),
-            GradientButton(label: 'Send code', busy: _busy, onPressed: _requestCode),
+            GradientButton(label: 'Send code', icon: Icons.arrow_forward, busy: _busy, onPressed: _requestCode),
           ],
         ),
       ),

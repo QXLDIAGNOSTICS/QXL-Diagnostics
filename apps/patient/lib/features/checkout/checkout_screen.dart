@@ -326,7 +326,17 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                   AsyncValueView<SlotAvailability>(
                     value: availability,
                     compact: true,
-                    loading: const LinearProgressIndicator(),
+                    loading: const Shimmer(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          SkeletonBox(width: 150, height: 40, radius: 20),
+                          SkeletonBox(width: 150, height: 40, radius: 20),
+                          SkeletonBox(width: 150, height: 40, radius: 20),
+                        ],
+                      ),
+                    ),
                     onRetry: () => ref.invalidate(slotAvailabilityProvider(isoDate(_day))),
                     data: (a) => _SlotGrid(
                       availability: a,
@@ -436,7 +446,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 16),
             _ConsentText(),
             if (_error != null) ...[
               const SizedBox(height: 16),
@@ -457,16 +467,21 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Estimated total', style: context.text.labelMedium),
-                  Text(formatRupees(cart.estimatedTotalRupees), style: context.text.titleLarge),
+                  Text(
+                    'Estimated total',
+                    style: context.text.labelMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                  ),
+                  Text(formatRupees(cart.estimatedTotalRupees), style: context.text.headlineSmall),
                 ],
               ),
             ),
-            FilledButton(
-              onPressed: _submitting || availability.value?.slots.isEmpty == true ? null : () => _submit(items),
-              child: _submitting
-                  ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                  : Text(_locked ? 'Retry booking' : 'Request booking'),
+            SizedBox(
+              width: 190,
+              child: GradientButton(
+                label: _locked ? 'Retry booking' : 'Request booking',
+                busy: _submitting,
+                onPressed: availability.value?.slots.isEmpty == true ? null : () => _submit(items),
+              ),
             ),
           ],
         ),
@@ -483,15 +498,45 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Titles arrive as "1. Items"; show the number as a step badge.
+    final match = RegExp(r'^(\d+)\.\s*(.*)$').firstMatch(title);
+    final step = match?.group(1);
+    final label = match?.group(2) ?? title;
     return Padding(
-      padding: const EdgeInsets.only(top: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(header: true, child: Text(title, style: context.text.titleMedium)),
-          const SizedBox(height: 12),
-          child,
-        ],
+      padding: const EdgeInsets.only(top: 16),
+      child: BrandCard(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                if (step != null) ...[
+                  ExcludeSemantics(
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: Brand.ctaGradient),
+                      child: Text(step, style: context.text.labelLarge?.copyWith(color: Colors.white)),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    label: title,
+                    excludeSemantics: true,
+                    child: Text(label, style: context.text.titleMedium),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            child,
+          ],
+        ),
       ),
     );
   }
@@ -504,8 +549,10 @@ class _GuestBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return BrandCard(
       color: context.status.infoContainer,
+      borderColor: Colors.transparent,
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
         child: Row(
@@ -529,10 +576,11 @@ class _PartialBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return BrandCard(
       color: context.status.warningContainer,
+      borderColor: Colors.transparent,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.zero,
         child: Text(
           '$booked of $total items are already booked with these details. '
           'Retry to book the rest — details are locked so every item matches.',
@@ -552,13 +600,16 @@ class _CenterPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = center;
-    return Card(
+    return Material(
+      color: context.colors.surfaceContainer,
+      borderRadius: BorderRadius.circular(Radii.md),
       child: ListTile(
         onTap: onPick,
-        leading: Icon(Icons.location_on_outlined, color: context.colors.primary),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
+        leading: const IconTile(icon: Icons.location_on_outlined, size: 40),
         title: Text(c?.name ?? 'Choose a centre'),
         subtitle: c == null ? const Text('Required for a centre visit') : Text(c.address),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(Icons.chevron_right_rounded),
       ),
     );
   }
@@ -574,8 +625,8 @@ class _DayChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = selected ? context.colors.primary : context.colors.surfaceContainerHigh;
-    final fg = selected ? context.colors.onPrimary : context.colors.onSurface;
+    final bg = selected ? context.tokens.buttonFill : context.colors.surfaceContainer;
+    final fg = selected ? Colors.white : context.colors.onSurface;
     return Semantics(
       button: true,
       selected: selected,
@@ -583,12 +634,12 @@ class _DayChip extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: bg,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(18),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(18),
           onTap: onTap,
           child: SizedBox(
-            width: 64,
+            width: 62,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -626,7 +677,11 @@ class _SlotGrid extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (availability.slots.isEmpty) {
       final phone = ref.watch(siteSettingsProvider).value?.phoneE164;
-      return Card(
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: context.status.warningContainer.withValues(alpha: 0.7),
+          borderRadius: BorderRadius.circular(Radii.md),
+        ),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -699,10 +754,11 @@ class _ErrorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return BrandCard(
       color: context.colors.errorContainer,
+      borderColor: Colors.transparent,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.zero,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

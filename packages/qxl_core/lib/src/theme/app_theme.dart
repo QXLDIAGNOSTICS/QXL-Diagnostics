@@ -1,8 +1,13 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// QXL brand palette — the official qxldiagnostics.com design tokens
 /// (`public/qxl-design-tokens.css`): corporate navy, primary blue, light
 /// blue surfaces, medical teal and the logo gold as a sparing accent.
+///
+/// These are fixed brand colours. Anything that must change between light
+/// and dark mode is read from the theme instead ([ColorScheme],
+/// [StatusColors], [QxlTokens]).
 abstract final class Brand {
   /// `--qxl-corporate-navy` — headings, dark headers.
   static const navy = Color(0xFF082C61);
@@ -37,7 +42,7 @@ abstract final class Brand {
 
   /// `--qxl-surface-border` and the page canvas.
   static const border = Color(0xFFDCE8F5);
-  static const canvas = Color(0xFFF5F9FE);
+  static const canvas = Color(0xFFF4F8FD);
 
   static const ink = navy;
 
@@ -51,7 +56,19 @@ abstract final class Brand {
   static const dots = [sky, coral, lilac, teal, gold];
 
   /// The website's call-to-action gradient.
-  static const ctaGradient = LinearGradient(colors: [sky, blue], begin: Alignment.centerLeft, end: Alignment.centerRight);
+  static const ctaGradient = LinearGradient(
+    colors: [sky, blue],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
+
+  /// Hero headers: deep navy into the brand blue (white text ≥ 9:1).
+  static const heroGradient = LinearGradient(
+    colors: [navyDeep, navy, Color(0xFF0E4A96)],
+    stops: [0, 0.45, 1],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
 
   /// Soft page-top wash behind headers.
   static const washGradient = LinearGradient(
@@ -61,20 +78,53 @@ abstract final class Brand {
   );
 
   /// Dark header for the Collector app.
-  static const fieldGradient = LinearGradient(
-    colors: [navy, Color(0xFF0E4386)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
+  static const fieldGradient = heroGradient;
 
   /// Card shadow (`--qxl-shadow-md`).
-  static const cardShadow = [BoxShadow(color: Color(0x14082C61), blurRadius: 14, offset: Offset(0, 4))];
+  static const cardShadow = [BoxShadow(color: Color(0x12082C61), blurRadius: 18, offset: Offset(0, 6))];
 
   /// A stable accent for a label (e.g. a category name).
   static Color accentFor(String key) => dots[key.codeUnits.fold(0, (a, b) => a + b) % dots.length];
 
   /// Font family bundled in qxl_core (Plus Jakarta Sans, SIL OFL).
   static const fontFamily = 'packages/qxl_core/PlusJakartaSans';
+}
+
+/// Spacing scale (8-point, from `--qxl-space-*`), plus the half steps used
+/// inside dense components.
+abstract final class Space {
+  static const xxs = 4.0;
+  static const xs = 8.0;
+  static const sm = 12.0;
+  static const md = 16.0;
+  static const lg = 24.0;
+  static const xl = 32.0;
+  static const xxl = 48.0;
+
+  /// Horizontal page gutter.
+  static const page = 16.0;
+}
+
+/// Corner radii (`--qxl-radius-*`, extended for the app's larger surfaces).
+abstract final class Radii {
+  static const sm = 10.0;
+  static const md = 14.0;
+  static const lg = 20.0;
+  static const xl = 28.0;
+  static const pill = 999.0;
+
+  static const card = BorderRadius.all(Radius.circular(lg));
+  static const control = BorderRadius.all(Radius.circular(md));
+  static const sheet = BorderRadius.vertical(top: Radius.circular(xl));
+}
+
+/// Motion durations; every animation respects the platform's reduce-motion
+/// setting through [MediaQuery.disableAnimations].
+abstract final class Motion {
+  static const fast = Duration(milliseconds: 150);
+  static const medium = Duration(milliseconds: 250);
+  static const slow = Duration(milliseconds: 400);
+  static const curve = Curves.easeOutCubic;
 }
 
 /// Semantic colours not covered by [ColorScheme].
@@ -105,17 +155,17 @@ class StatusColors extends ThemeExtension<StatusColors> {
     warning: Color(0xFF8A5300),
     warningContainer: Color(0xFFFFEBCC),
     info: Color(0xFF1F4FB8),
-    infoContainer: Color(0xFFE2EAFE),
+    infoContainer: Color(0xFFE4EEFD),
   );
 
   static const dark = StatusColors(
     success: Color(0xFF7FD8A4),
     onSuccess: Color(0xFF003920),
-    successContainer: Color(0xFF16422C),
+    successContainer: Color(0xFF123A28),
     warning: Color(0xFFFFC56B),
-    warningContainer: Color(0xFF4A3200),
-    info: Color(0xFFAFC6FF),
-    infoContainer: Color(0xFF1D2F5C),
+    warningContainer: Color(0xFF3D2A06),
+    info: Color(0xFF9FC1FF),
+    infoContainer: Color(0xFF142B52),
   );
 
   @override
@@ -125,195 +175,544 @@ class StatusColors extends ThemeExtension<StatusColors> {
   StatusColors lerp(ThemeExtension<StatusColors>? other, double t) => t < 0.5 ? this : (other as StatusColors? ?? this);
 }
 
+/// Surface treatments that differ between light and dark mode: the glass
+/// fills and edges, the page backdrop and elevation.
+@immutable
+class QxlTokens extends ThemeExtension<QxlTokens> {
+  const QxlTokens({
+    required this.canvas,
+    required this.card,
+    required this.cardBorder,
+    required this.cardShadow,
+    required this.glassFill,
+    required this.glassBorder,
+    required this.glassShadow,
+    required this.chrome,
+    required this.link,
+    required this.heroGradient,
+    required this.orbs,
+    required this.buttonFill,
+    required this.skeleton,
+    required this.skeletonHighlight,
+  });
+
+  /// Page background.
+  final Color canvas;
+
+  /// Solid card fill and its hairline edge.
+  final Color card;
+  final Color cardBorder;
+  final List<BoxShadow> cardShadow;
+
+  /// Translucent fill for floating chrome (nav bar, action bars) drawn over
+  /// a blur, and its edge.
+  final Color glassFill;
+  final Color glassBorder;
+  final List<BoxShadow> glassShadow;
+
+  /// Opaque fill for bars that do not blur (sheets, app bars).
+  final Color chrome;
+
+  /// Readable link / accent text on the canvas.
+  final Color link;
+
+  final Gradient heroGradient;
+
+  /// Soft colour glows painted behind hero content.
+  final List<Color> orbs;
+
+  /// Solid filled-button colour (white text ≥ 4.5:1 in both modes).
+  final Color buttonFill;
+
+  final Color skeleton;
+  final Color skeletonHighlight;
+
+  static const light = QxlTokens(
+    canvas: Brand.canvas,
+    card: Colors.white,
+    cardBorder: Color(0xFFE2EBF6),
+    cardShadow: Brand.cardShadow,
+    glassFill: Color(0xD9FFFFFF),
+    glassBorder: Color(0xB3FFFFFF),
+    glassShadow: [BoxShadow(color: Color(0x1F082C61), blurRadius: 30, offset: Offset(0, 10))],
+    chrome: Colors.white,
+    link: Brand.blue,
+    heroGradient: Brand.heroGradient,
+    orbs: [Color(0xFF2F8BE6), Color(0xFF13B5B0), Color(0xFF6C7BFF)],
+    buttonFill: Brand.blue,
+    skeleton: Color(0xFFE6EEF8),
+    skeletonHighlight: Color(0xFFF5F9FE),
+  );
+
+  static const dark = QxlTokens(
+    canvas: Color(0xFF060E1C),
+    card: Color(0xFF0E1A2E),
+    cardBorder: Color(0x14FFFFFF),
+    cardShadow: [BoxShadow(color: Color(0x40000000), blurRadius: 18, offset: Offset(0, 6))],
+    glassFill: Color(0xCC0E1A2E),
+    glassBorder: Color(0x1FFFFFFF),
+    glassShadow: [BoxShadow(color: Color(0x66000000), blurRadius: 30, offset: Offset(0, 10))],
+    chrome: Color(0xFF0C1729),
+    link: Color(0xFF8AB4FF),
+    heroGradient: LinearGradient(
+      colors: [Color(0xFF07152E), Color(0xFF0A2454), Color(0xFF0F3B7E)],
+      stops: [0, 0.5, 1],
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    ),
+    orbs: [Color(0xFF2F6FE0), Color(0xFF0E8F8B), Color(0xFF5B5FE0)],
+    buttonFill: Color(0xFF1E66D0),
+    skeleton: Color(0xFF14233B),
+    skeletonHighlight: Color(0xFF1C2E4B),
+  );
+
+  @override
+  QxlTokens copyWith() => this;
+
+  @override
+  QxlTokens lerp(ThemeExtension<QxlTokens>? other, double t) => t < 0.5 ? this : (other as QxlTokens? ?? this);
+}
+
+/// Button styles that the theme cannot express per variant.
+abstract final class QxlButtons {
+  /// Soft tinted button for secondary actions (use with `FilledButton.tonal`).
+  static ButtonStyle tonal(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return FilledButton.styleFrom(
+      backgroundColor: scheme.secondaryContainer,
+      foregroundColor: scheme.onSecondaryContainer,
+      iconColor: scheme.onSecondaryContainer,
+      disabledBackgroundColor: scheme.onSurface.withValues(alpha: 0.08),
+    );
+  }
+}
+
 extension ThemeX on BuildContext {
   ThemeData get theme => Theme.of(this);
   ColorScheme get colors => Theme.of(this).colorScheme;
   TextTheme get text => Theme.of(this).textTheme;
   StatusColors get status => Theme.of(this).extension<StatusColors>() ?? StatusColors.light;
+  QxlTokens get tokens => Theme.of(this).extension<QxlTokens>() ?? QxlTokens.light;
+  bool get isDark => Theme.of(this).brightness == Brightness.dark;
+
+  /// Bottom padding a scroll view needs so its last item clears any
+  /// floating bar (navigation, cart) and the system gesture area.
+  double get bottomClearance => MediaQuery.paddingOf(this).bottom + Space.lg;
 }
 
 abstract final class AppTheme {
   static ThemeData light() => _build(
-    ColorScheme.fromSeed(
-      seedColor: Brand.blue,
+    const ColorScheme(
+      brightness: Brightness.light,
       primary: Brand.blue,
       onPrimary: Colors.white,
-      primaryContainer: Brand.blueSoft,
+      primaryContainer: Color(0xFFE3F0FD),
       onPrimaryContainer: Brand.blueDeep,
       secondary: Brand.navy,
       onSecondary: Colors.white,
-      secondaryContainer: Brand.skySoft,
+      secondaryContainer: Color(0xFFE6F1FC),
       onSecondaryContainer: Brand.navy,
-      tertiary: Brand.teal,
+      tertiary: Color(0xFF087F7E),
+      onTertiary: Colors.white,
+      tertiaryContainer: Color(0xFFD9F3F1),
+      onTertiaryContainer: Color(0xFF004F4E),
+      error: Color(0xFFB3261E),
+      onError: Colors.white,
+      errorContainer: Color(0xFFFCE4E2),
+      onErrorContainer: Color(0xFF8C1D18),
       surface: Colors.white,
       onSurface: Brand.text,
       onSurfaceVariant: Brand.muted,
-      outline: const Color(0xFF94A3B8),
-      outlineVariant: Brand.border,
+      outline: Color(0xFF8A9BB0),
+      outlineVariant: Color(0xFFDDE7F3),
       surfaceContainerLowest: Colors.white,
-      surfaceContainerLow: const Color(0xFFF7FAFE),
-      surfaceContainer: const Color(0xFFF0F6FD),
-      surfaceContainerHigh: const Color(0xFFE8F1FB),
-      surfaceContainerHighest: const Color(0xFFDFEAF7),
+      surfaceContainerLow: Color(0xFFF8FBFF),
+      surfaceContainer: Color(0xFFF1F6FC),
+      surfaceContainerHigh: Color(0xFFE9F1FA),
+      surfaceContainerHighest: Color(0xFFE0EAF6),
+      inverseSurface: Color(0xFF102542),
+      onInverseSurface: Colors.white,
+      inversePrimary: Color(0xFF8AB4FF),
+      shadow: Color(0xFF082C61),
+      scrim: Color(0xFF061F45),
+      surfaceTint: Colors.transparent,
     ),
     StatusColors.light,
-    canvas: Brand.canvas,
+    QxlTokens.light,
   );
 
   static ThemeData dark() => _build(
-    ColorScheme.fromSeed(
-      seedColor: Brand.blue,
+    const ColorScheme(
       brightness: Brightness.dark,
-      primary: const Color(0xFF93B4FF),
-      onPrimary: const Color(0xFF0A2463),
-      primaryContainer: const Color(0xFF1E3A8A),
-      onPrimaryContainer: const Color(0xFFDBE6FF),
-      secondary: const Color(0xFF7DD3FC),
-      onSecondary: const Color(0xFF053049),
-      surface: const Color(0xFF0B1424),
-      onSurface: const Color(0xFFE6EDF7),
-      surfaceContainerLow: const Color(0xFF101C30),
-      surfaceContainer: const Color(0xFF14223A),
-      surfaceContainerHigh: const Color(0xFF1A2A45),
-      surfaceContainerHighest: const Color(0xFF213351),
-      outlineVariant: const Color(0xFF26385A),
+      primary: Color(0xFF8AB4FF),
+      onPrimary: Color(0xFF04224F),
+      primaryContainer: Color(0xFF15305C),
+      onPrimaryContainer: Color(0xFFD6E4FF),
+      secondary: Color(0xFFA9C7F5),
+      onSecondary: Color(0xFF0A2147),
+      secondaryContainer: Color(0xFF16294A),
+      onSecondaryContainer: Color(0xFFD6E4FF),
+      tertiary: Color(0xFF5FD3C8),
+      onTertiary: Color(0xFF003734),
+      tertiaryContainer: Color(0xFF0B3B3A),
+      onTertiaryContainer: Color(0xFFB4F0E9),
+      error: Color(0xFFFFB4AB),
+      onError: Color(0xFF690005),
+      errorContainer: Color(0xFF4A1512),
+      onErrorContainer: Color(0xFFFFDAD6),
+      surface: Color(0xFF0C1729),
+      onSurface: Color(0xFFE6EDF7),
+      onSurfaceVariant: Color(0xFFA3B3C9),
+      outline: Color(0xFF6B7F9B),
+      outlineVariant: Color(0xFF1F3150),
+      surfaceContainerLowest: Color(0xFF081222),
+      surfaceContainerLow: Color(0xFF0E1A2E),
+      surfaceContainer: Color(0xFF122036),
+      surfaceContainerHigh: Color(0xFF172842),
+      surfaceContainerHighest: Color(0xFF1E3150),
+      inverseSurface: Color(0xFFE6EDF7),
+      onInverseSurface: Color(0xFF0C1729),
+      inversePrimary: Brand.blue,
+      shadow: Colors.black,
+      scrim: Colors.black,
+      surfaceTint: Colors.transparent,
     ),
     StatusColors.dark,
-    canvas: const Color(0xFF07101E),
+    QxlTokens.dark,
   );
 
-  static ThemeData _build(ColorScheme scheme, StatusColors status, {required Color canvas}) {
+  static ThemeData _build(ColorScheme scheme, StatusColors status, QxlTokens tokens) {
     final base = ThemeData(colorScheme: scheme, useMaterial3: true, fontFamily: Brand.fontFamily);
     final t = base.textTheme;
-    final text = t.copyWith(
-      displaySmall: t.displaySmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.8),
-      headlineLarge: t.headlineLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.8),
-      headlineMedium: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.6),
-      headlineSmall: t.headlineSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.4),
-      titleLarge: t.titleLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.2),
-      titleMedium: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-      titleSmall: t.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-      labelLarge: t.labelLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 0.1),
-      labelMedium: t.labelMedium?.copyWith(fontWeight: FontWeight.w600),
-      bodyLarge: t.bodyLarge?.copyWith(height: 1.45),
-      bodyMedium: t.bodyMedium?.copyWith(height: 1.45),
-    );
-    const radius = BorderRadius.all(Radius.circular(20));
-    const control = BorderRadius.all(Radius.circular(14));
+    final text = t
+        .copyWith(
+          displaySmall: t.displaySmall?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.8),
+          headlineLarge: t.headlineLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.8),
+          headlineMedium: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.6),
+          headlineSmall: t.headlineSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.4),
+          titleLarge: t.titleLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.3, fontSize: 21),
+          titleMedium: t.titleMedium?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.1),
+          titleSmall: t.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+          labelLarge: t.labelLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 0.1),
+          labelMedium: t.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+          labelSmall: t.labelSmall?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0.2),
+          bodyLarge: t.bodyLarge?.copyWith(height: 1.45),
+          bodyMedium: t.bodyMedium?.copyWith(height: 1.45),
+          bodySmall: t.bodySmall?.copyWith(height: 1.4),
+        )
+        .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+    const card = Radii.card;
+    const control = Radii.control;
+    const pill = StadiumBorder();
     final light = scheme.brightness == Brightness.light;
+    final buttonText = text.labelLarge?.copyWith(fontSize: 15, letterSpacing: 0.2);
     return base.copyWith(
       textTheme: text,
-      scaffoldBackgroundColor: canvas,
-      extensions: [status],
+      scaffoldBackgroundColor: tokens.canvas,
+      canvasColor: tokens.canvas,
+      extensions: [status, tokens],
+      splashFactory: InkSparkle.splashFactory,
+      visualDensity: VisualDensity.standard,
       appBarTheme: AppBarTheme(
-        backgroundColor: canvas,
+        backgroundColor: tokens.canvas,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
-        scrolledUnderElevation: 0.5,
-        shadowColor: scheme.outlineVariant,
+        elevation: 0,
+        // A soft shadow appears only once content scrolls under the bar.
+        scrolledUnderElevation: 2,
+        shadowColor: light ? const Color(0x33082C61) : Colors.black,
         centerTitle: false,
-        titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface, fontSize: 19),
+        titleSpacing: Space.md,
+        systemOverlayStyle: light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+        titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface, fontSize: 20),
+        iconTheme: IconThemeData(color: scheme.onSurface),
+        actionsIconTheme: IconThemeData(color: scheme.onSurface),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: light ? Colors.white : scheme.surfaceContainerLow,
-        shadowColor: const Color(0x140B2545),
-        shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: scheme.outlineVariant)),
+        color: tokens.card,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: card,
+          side: BorderSide(color: tokens.cardBorder),
+        ),
         clipBehavior: Clip.antiAlias,
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(64, 52),
-          shape: const RoundedRectangleBorder(borderRadius: control),
-          textStyle: text.labelLarge?.copyWith(fontSize: 15.5),
-          elevation: 0,
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size(64, 52)),
+          padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 22)),
+          shape: const WidgetStatePropertyAll(pill),
+          textStyle: WidgetStatePropertyAll(buttonText),
+          elevation: const WidgetStatePropertyAll(0),
+          // Filled buttons keep white text on brand blue in both modes.
+          // Tonal buttons pass [QxlButtons.tonal] to use their own colours.
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.10) : tokens.buttonFill,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.40) : Colors.white,
+          ),
+          iconColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.40) : Colors.white,
+          ),
+          overlayColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.pressed) ? Colors.white.withValues(alpha: 0.14) : null,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(64, 52),
-          shape: const RoundedRectangleBorder(borderRadius: control),
-          side: BorderSide(color: scheme.outlineVariant, width: 1.4),
+          padding: const EdgeInsets.symmetric(horizontal: 22),
+          shape: pill,
+          side: BorderSide(color: light ? const Color(0xFFCFDCEC) : const Color(0xFF2A3F62), width: 1.2),
           foregroundColor: light ? Brand.navy : scheme.onSurface,
-          textStyle: text.labelLarge?.copyWith(fontSize: 15.5),
+          backgroundColor: light ? Colors.white.withValues(alpha: 0.6) : Colors.white.withValues(alpha: 0.03),
+          textStyle: buttonText,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(minimumSize: const Size(48, 48), textStyle: text.labelLarge),
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          shape: pill,
+          foregroundColor: tokens.link,
+          textStyle: text.labelLarge,
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(minimumSize: const Size(48, 48))),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: const WidgetStatePropertyAll(pill),
+          side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
+          textStyle: WidgetStatePropertyAll(text.labelLarge),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? scheme.primaryContainer : tokens.card,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? scheme.onPrimaryContainer : scheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: tokens.buttonFill,
+        foregroundColor: Colors.white,
+        elevation: 2,
+        highlightElevation: 4,
+        shape: pill,
+        extendedTextStyle: buttonText,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: light ? Colors.white : scheme.surfaceContainer,
         border: const OutlineInputBorder(borderRadius: control),
-        enabledBorder: OutlineInputBorder(borderRadius: control, borderSide: BorderSide(color: scheme.outlineVariant)),
-        focusedBorder: OutlineInputBorder(borderRadius: control, borderSide: BorderSide(color: scheme.primary, width: 1.8)),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: control,
+          borderSide: BorderSide(color: light ? const Color(0xFFD5E1EF) : const Color(0xFF22375A)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: control,
+          borderSide: BorderSide(color: scheme.primary, width: 1.8),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: control,
+          borderSide: BorderSide(color: scheme.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: control,
+          borderSide: BorderSide(color: scheme.error, width: 1.8),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: control,
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         labelStyle: TextStyle(color: scheme.onSurfaceVariant),
+        floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+          (s) => TextStyle(
+            color: s.contains(WidgetState.error)
+                ? scheme.error
+                : s.contains(WidgetState.focused)
+                ? scheme.primary
+                : scheme.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        hintStyle: TextStyle(color: scheme.onSurfaceVariant),
+        prefixStyle: TextStyle(color: scheme.onSurface),
+        suffixStyle: TextStyle(color: scheme.onSurfaceVariant),
         prefixIconColor: scheme.onSurfaceVariant,
+        suffixIconColor: scheme.onSurfaceVariant,
       ),
       chipTheme: base.chipTheme.copyWith(
         shape: const StadiumBorder(),
-        side: BorderSide(color: scheme.outlineVariant),
-        labelStyle: text.labelLarge,
-        backgroundColor: light ? Colors.white : scheme.surfaceContainer,
+        side: WidgetStateBorderSide.resolveWith(
+          (s) => BorderSide(
+            color: s.contains(WidgetState.selected)
+                ? scheme.primary.withValues(alpha: light ? 0.45 : 0.6)
+                : (light ? const Color(0xFFD9E4F1) : const Color(0xFF22375A)),
+          ),
+        ),
+        labelStyle: text.labelLarge?.copyWith(color: scheme.onSurface),
+        secondaryLabelStyle: text.labelLarge?.copyWith(color: scheme.onPrimaryContainer),
+        backgroundColor: tokens.card,
         selectedColor: scheme.primaryContainer,
+        checkmarkColor: scheme.onPrimaryContainer,
+        showCheckmark: false,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 4),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: light ? Colors.white : scheme.surfaceContainer,
+        backgroundColor: tokens.chrome,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        height: 70,
+        height: 68,
         indicatorColor: scheme.primaryContainer,
-        indicatorShape: const RoundedRectangleBorder(borderRadius: control),
+        indicatorShape: const StadiumBorder(),
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.resolveWith(
-          (s) => IconThemeData(color: s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant),
+          (s) => IconThemeData(
+            size: 24,
+            color: s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
+          ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => text.labelMedium?.copyWith(
-            fontWeight: FontWeight.w700,
+            fontWeight: s.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
             color: s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
           ),
         ),
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: scheme.primary,
+        labelColor: Colors.white,
         unselectedLabelColor: scheme.onSurfaceVariant,
-        indicatorColor: scheme.primary,
+        indicator: ShapeDecoration(shape: const StadiumBorder(), color: tokens.buttonFill),
+        indicatorSize: TabBarIndicatorSize.tab,
+        dividerHeight: 0,
+        dividerColor: Colors.transparent,
         labelStyle: text.labelLarge,
         unselectedLabelStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-        dividerColor: scheme.outlineVariant,
+        splashFactory: NoSplash.splashFactory,
+        overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 14),
+        splashBorderRadius: const BorderRadius.all(Radius.circular(Radii.pill)),
       ),
       listTileTheme: ListTileThemeData(
         minVerticalPadding: 12,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16),
         iconColor: scheme.primary,
         titleTextStyle: text.titleSmall?.copyWith(color: scheme.onSurface, fontSize: 15),
+        subtitleTextStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+        shape: const RoundedRectangleBorder(borderRadius: control),
       ),
-      dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
+      expansionTileTheme: ExpansionTileThemeData(
+        shape: const Border(),
+        collapsedShape: const Border(),
+        iconColor: scheme.primary,
+        collapsedIconColor: scheme.onSurfaceVariant,
+        tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+      ),
+      dividerTheme: DividerThemeData(
+        color: scheme.outlineVariant.withValues(alpha: light ? 0.8 : 0.7),
+        space: 1,
+        thickness: 1,
+      ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: Brand.navy,
+        backgroundColor: light ? const Color(0xFF102542) : const Color(0xFF1E3150),
         contentTextStyle: text.bodyMedium?.copyWith(color: Colors.white),
-        shape: const RoundedRectangleBorder(borderRadius: control),
+        actionTextColor: const Color(0xFF8AB4FF),
+        elevation: 4,
+        insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         showDragHandle: true,
-        backgroundColor: light ? Colors.white : scheme.surfaceContainerLow,
+        dragHandleColor: scheme.outline.withValues(alpha: 0.5),
+        dragHandleSize: const Size(40, 4),
+        backgroundColor: tokens.chrome,
+        modalBackgroundColor: tokens.chrome,
         surfaceTintColor: Colors.transparent,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        elevation: 0,
+        modalElevation: 0,
+        clipBehavior: Clip.antiAlias,
+        shape: const RoundedRectangleBorder(borderRadius: Radii.sheet),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: light ? Colors.white : scheme.surfaceContainerLow,
+        backgroundColor: tokens.chrome,
         surfaceTintColor: Colors.transparent,
-        shape: const RoundedRectangleBorder(borderRadius: radius),
+        elevation: 0,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.xl))),
+        titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface),
+        contentTextStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+        barrierColor: Colors.black.withValues(alpha: light ? 0.35 : 0.6),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: tokens.chrome,
+        surfaceTintColor: Colors.transparent,
+        elevation: 6,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
+          side: BorderSide(color: tokens.cardBorder),
+        ),
+      ),
+      menuTheme: MenuThemeData(
+        style: MenuStyle(
+          backgroundColor: WidgetStatePropertyAll(tokens.chrome),
+          surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+          shape: const WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
+          ),
+        ),
       ),
       switchTheme: SwitchThemeData(
         trackOutlineColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? Colors.transparent : scheme.outline,
+          (s) => s.contains(WidgetState.selected) ? Colors.transparent : scheme.outline.withValues(alpha: 0.6),
         ),
       ),
-      progressIndicatorTheme: ProgressIndicatorThemeData(color: scheme.primary),
+      checkboxTheme: CheckboxThemeData(
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(6))),
+        side: BorderSide(color: scheme.outline, width: 1.6),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? scheme.primary : scheme.outline,
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.primary.withValues(alpha: 0.14),
+        linearMinHeight: 4,
+        borderRadius: const BorderRadius.all(Radius.circular(Radii.pill)),
+        circularTrackColor: Colors.transparent,
+        strokeCap: StrokeCap.round,
+      ),
+      badgeTheme: BadgeThemeData(backgroundColor: light ? const Color(0xFFD92D20) : const Color(0xFFFF6B5F)),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: light ? const Color(0xFF102542) : const Color(0xFF1E3150),
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+        ),
+        textStyle: text.bodySmall?.copyWith(color: Colors.white),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: tokens.chrome,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.xl))),
+        headerBackgroundColor: light ? Brand.navy : scheme.primaryContainer,
+        headerForegroundColor: Colors.white,
+      ),
+      timePickerTheme: TimePickerThemeData(
+        backgroundColor: tokens.chrome,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.xl))),
+      ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: scheme.primary,
+        selectionColor: scheme.primary.withValues(alpha: 0.25),
+        selectionHandleColor: scheme.primary,
+      ),
     );
   }
 }

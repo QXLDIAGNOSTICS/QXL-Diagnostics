@@ -87,6 +87,34 @@ Then run the admin panel (`cd qxl-admin && npm run dev`, it proxies `/api` to
 verifies, links two tubes, takes cash → hands to courier → courier accepts and sets the lab →
 lab receives, accepts, uploads and releases the report → patient sees "Report ready".
 
+## Design system (`packages/qxl_core`)
+
+Both apps share one visual language. Build screens from these pieces rather than raw colours:
+
+- **Tokens** (`theme/app_theme.dart`): `Brand` (fixed brand colours), `Space`, `Radii`, `Motion`,
+  plus theme extensions read through `context`: `context.colors` (Material scheme),
+  `context.status` (success/warning/info) and `context.tokens` (card, glass, hero gradient,
+  button fill, skeleton colours). Light and dark values live side by side, so a widget that
+  reads tokens is correct in both modes. Avoid `Brand.*` for surfaces and text.
+- **Surfaces** (`widgets/brand.dart`, `widgets/glass.dart`): `BrandCard`, `SummaryCard`,
+  `HeroHeader` / `HeroSliverAppBar` (gradient header that keeps the status bar legible),
+  `GlassTile` / `GlassIconButton` (translucent controls on gradients), `Glass` (frosted
+  surface — blur is opt-in and reserved for floating chrome such as `FloatingBar`).
+- **Controls**: `GradientButton` (primary call to action; `onDark` for gradients), filled
+  buttons (theme), `QxlButtons.tonal(context)` for tonal buttons, `PillTabBar` (segmented
+  tabs, 48dp targets), `DayPill`, `StepTracker` (stage progress), `StatusPill`, `Tag`,
+  `IconTile`.
+- **States** (`widgets/states.dart`): `EmptyState`, `ErrorState`, `LoadingState`,
+  `SkeletonList` / `SkeletonCard` / `SkeletonBox` (shimmer; wrap groups in `Shimmer` to
+  share one animation), `OutcomeBadge`, `FormErrorText`.
+- **Forms**: `FormSectionCard`, `QxlAuthScaffold` (sign-in and password screens).
+
+The patient shell uses `extendBody` under a floating frosted navigation bar, so scroll views on
+the four tab roots must end with `context.bottomClearance` of padding. Animations honour the
+system "remove animations" setting. Keep text contrast at 4.5:1 or above; the accessibility
+tests in `apps/patient/test/features/accessibility_test.dart` check tap targets, labels and
+contrast on the main screens.
+
 ## Tests
 
 - `apps/*/test/` — unit, widget and accessibility tests against fake HTTP adapters. They

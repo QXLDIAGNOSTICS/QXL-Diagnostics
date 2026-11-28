@@ -98,12 +98,14 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                 children: [
                   if (settings?.phoneE164 != null)
                     FilledButton.tonalIcon(
+                      style: QxlButtons.tonal(context),
                       onPressed: () => Launch.phone(context, settings!.phoneE164!),
                       icon: const Icon(Icons.call_outlined),
                       label: Text(settings?.phoneDisplay ?? 'Call'),
                     ),
                   if (settings?.whatsappNumber != null)
                     FilledButton.tonalIcon(
+                      style: QxlButtons.tonal(context),
                       onPressed: () => Launch.whatsapp(context, settings!.whatsappNumber!),
                       icon: const Icon(Icons.chat_outlined),
                       label: const Text('WhatsApp'),

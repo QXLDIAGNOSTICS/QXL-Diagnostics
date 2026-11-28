@@ -88,9 +88,10 @@ class PriceView extends StatelessWidget {
 }
 
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({super.key, required this.title, this.actionLabel, this.onAction, this.padding});
+  const SectionHeader({super.key, required this.title, this.actionLabel, this.onAction, this.padding, this.subtitle});
 
   final String title;
+  final String? subtitle;
   final String? actionLabel;
   final VoidCallback? onAction;
   final EdgeInsetsGeometry? padding;
@@ -98,13 +99,39 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: padding ?? const EdgeInsets.fromLTRB(16, 24, 8, 8),
+      padding: padding ?? const EdgeInsets.fromLTRB(16, 28, 8, 10),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
-            child: Semantics(header: true, child: Text(title, style: context.text.titleLarge)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(header: true, child: Text(title, style: context.text.titleLarge?.copyWith(fontSize: 19))),
+                if (subtitle != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(
+                      subtitle!,
+                      style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                    ),
+                  ),
+              ],
+            ),
           ),
-          if (actionLabel != null && onAction != null) TextButton(onPressed: onAction, child: Text(actionLabel!)),
+          if (actionLabel != null && onAction != null)
+            TextButton(
+              onPressed: onAction,
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(actionLabel!),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.chevron_right_rounded, size: 20),
+                ],
+              ),
+            ),
         ],
       ),
     );
@@ -126,8 +153,11 @@ class Tag extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final fg = Color.lerp(base, dark ? Colors.white : Colors.black, dark ? 0.35 : 0.45)!;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(color: base.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: base.withValues(alpha: dark ? 0.18 : 0.12),
+        borderRadius: BorderRadius.circular(Radii.pill),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -233,11 +263,27 @@ class StatusPill extends StatelessWidget {
       PillTone.neutral => (context.colors.surfaceContainerHighest, context.colors.onSurfaceVariant),
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
-      child: Text(
-        label,
-        style: context.text.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w700),
+      padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Radii.pill)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ExcludeSemantics(
+            child: Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(color: fg, shape: BoxShape.circle),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -284,7 +330,8 @@ class QxlLogo extends StatelessWidget {
   }
 }
 
-/// Bottom-anchored primary action that respects the safe area and keyboard.
+/// Bottom-anchored primary action that respects the safe area and keyboard:
+/// a raised sheet edge with rounded top corners.
 class BottomActionBar extends StatelessWidget {
   const BottomActionBar({super.key, required this.child});
 
@@ -292,12 +339,23 @@ class BottomActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: context.colors.surfaceContainer,
-      elevation: 3,
+    final tokens = context.tokens;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: tokens.chrome,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(Radii.xl)),
+        border: Border(top: BorderSide(color: tokens.cardBorder)),
+        boxShadow: [
+          BoxShadow(
+            color: context.isDark ? const Color(0x59000000) : const Color(0x14082C61),
+            blurRadius: 24,
+            offset: const Offset(0, -6),
+          ),
+        ],
+      ),
       child: SafeArea(
         top: false,
-        child: Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 12), child: child),
+        child: Padding(padding: const EdgeInsets.fromLTRB(16, 14, 16, 12), child: child),
       ),
     );
   }
