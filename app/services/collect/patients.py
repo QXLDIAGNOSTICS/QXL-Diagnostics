@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from datetime import date, datetime, time, timedelta
 
-from sqlalchemy import func, select, text
+from sqlalchemy import and_, func, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -17,7 +17,6 @@ from app.models.collect import (
     HomeVisit,
     PatientAddress,
     PatientProfile,
-    ServiceArea,
 )
 from app.models.user import User
 from app.services.booking_service import _normalize_time
@@ -204,20 +203,16 @@ async def delete_address(db: AsyncSession, user: User, address_id: uuid.UUID) ->
 # ── Serviceability ──────────────────────────────────────────────────────────
 
 
-async def service_area_for(db: AsyncSession, pincode: str) -> ServiceArea | None:
-    pincode = (pincode or "").strip()
-    if len(pincode) != 6 or not pincode.isdigit():
-        return None
-    return (
-        await db.execute(
-            select(ServiceArea).where(
-                ServiceArea.pincode == pincode, ServiceArea.is_active.is_(True)
-            )
-        )
-    ).scalar_one_or_none()
+async def service_area_for(
+    db: AsyncSession, pincode: str, lat: float | None = None, lng: float | None = None
+):
+    """The zone that serves this address (geofence first, then PIN), or None."""
+    from app.services import slot_rules
+
+    return await slot_rules.resolve_coverage(db, pincode, lat, lng)
 
 
-def collection_fee_paise(area: ServiceArea | None, items_total_paise: int) -> int:
+def collection_fee_paise(area, items_total_paise: int) -> int:
     """Per-PIN fee when configured, otherwise the site-wide rule the website
     already shows (flat fee below the free-collection threshold)."""
     if area is not None and area.collection_fee_paise is not None:
@@ -282,13 +277,41 @@ async def collectors_on_shift(
     return result
 
 
-async def slot_capacity(
-    db: AsyncSession, zone: str, day: date, start: time, end: time | None
-) -> int:
+async def slot_capacity_detail(
+    db: AsyncSession, zone: str, day: date, label: str, start: time, end: time | None, rules: list | None = None
+) -> tuple[int, str, int]:
+    """(capacity, source, collectors on shift). An admin rule for the zone
+    wins; otherwise collectors on shift × visits each; otherwise the
+    configured default."""
+    from app.services import slot_rules
+
     collectors = await collectors_on_shift(db, zone, day, start, end)
+    if rules is None:
+        rules = await slot_rules.rules_for(db, "home", zone=zone)
+    rule = slot_rules.pick_rule(rules, day, label)
+    if rule is not None:
+        return rule.capacity, "rule", len(collectors)
     if collectors:
-        return len(collectors) * max(settings.VISITS_PER_COLLECTOR_PER_SLOT, 1)
-    return max(settings.HOME_VISIT_DEFAULT_SLOT_CAPACITY, 0)
+        return len(collectors) * max(settings.VISITS_PER_COLLECTOR_PER_SLOT, 1), "collectors", len(collectors)
+    return max(settings.HOME_VISIT_DEFAULT_SLOT_CAPACITY, 0), "default", 0
+
+
+async def slot_capacity(
+    db: AsyncSession, zone: str, day: date, start: time, end: time | None, label: str | None = None
+) -> int:
+    label = label or next((s[0] for s in configured_slots() if s[1] == start and s[2] == end), "")
+    return (await slot_capacity_detail(db, zone, day, label, start, end))[0]
+
+
+def _holding_visit():
+    """Visits that occupy a slot: everything not cancelled, except unpaid
+    online bookings whose payment hold has run out. Compared in SQL because
+    ``created_at`` is the database server's own timestamp."""
+    hold = timedelta(minutes=max(settings.VISIT_PAYMENT_HOLD_MINUTES, 1))
+    return and_(
+        HomeVisit.status != "cancelled",
+        or_(HomeVisit.status != "pending_payment", HomeVisit.created_at >= func.now() - hold),
+    )
 
 
 async def booked_visits(db: AsyncSession, zone: str, day: date, label: str) -> int:
@@ -300,29 +323,34 @@ async def booked_visits(db: AsyncSession, zone: str, day: date, label: str) -> i
                 HomeVisit.zone == zone,
                 HomeVisit.slot_date == day,
                 HomeVisit.slot_label == label,
-                HomeVisit.status != "cancelled",
+                _holding_visit(),
             )
         )
     ) or 0
 
 
-async def visit_slots(db: AsyncSession, day: date, pincode: str) -> dict:
-    area = await service_area_for(db, pincode)
+async def visit_slots(
+    db: AsyncSession, day: date, pincode: str, lat: float | None = None, lng: float | None = None
+) -> dict:
+    from app.services import slot_rules
+
+    area = await slot_rules.resolve_coverage(db, pincode, lat, lng)
     if area is None:
         return {"date": day.isoformat(), "serviceable": False, "slots": []}
     if day < today_ist() or day > today_ist() + timedelta(days=settings.HOME_VISIT_BOOKING_DAYS):
-        return {"date": day.isoformat(), "serviceable": True, "slots": []}
+        return {"date": day.isoformat(), "serviceable": True, "zone": area.zone, "slots": []}
     now = now_ist()
+    rules = await slot_rules.rules_for(db, "home", zone=area.zone)
     options = []
     for label, start, end in configured_slots():
         cutoff = datetime.combine(day, end or start, tzinfo=IST)
-        capacity = await slot_capacity(db, area.zone, day, start, end)
+        capacity, _, _ = await slot_capacity_detail(db, area.zone, day, label, start, end, rules)
         booked = await booked_visits(db, area.zone, day, label)
         reason = None
         if cutoff <= now:
             reason = "past"
         elif capacity <= 0:
-            reason = "no_collectors"
+            reason = "closed" if slot_rules.pick_rule(rules, day, label) is not None else "no_collectors"
         elif booked >= capacity:
             reason = "full"
         options.append(
@@ -331,6 +359,7 @@ async def visit_slots(db: AsyncSession, day: date, pincode: str) -> dict:
                 "start": start.strftime("%H:%M"),
                 "end": end.strftime("%H:%M") if end else None,
                 "available": reason is None,
+                "capacity": capacity,
                 "remaining": max(capacity - booked, 0) if reason is None else 0,
                 "unavailable_reason": reason,
             }

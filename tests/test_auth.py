@@ -54,15 +54,21 @@ def test_mask_phone_keeps_last_digits_only():
     assert "987654" not in masked
 
 
-async def test_require_role_grants_when_matching(fake_user):
+async def test_require_role_grants_when_matching(fake_user, fake_db):
     fake_user.role = "admin"
     checker = require_role("admin")
-    result = await checker(user=fake_user)
+    result = await checker(user=fake_user, db=fake_db)
     assert result is fake_user
 
 
-async def test_require_role_denies_when_not_matching(fake_user):
+async def test_require_role_denies_when_not_matching(fake_user, fake_db, monkeypatch):
+    from app.core import roles
+
+    async def no_custom_role(_db, _role):
+        return None
+
+    monkeypatch.setattr(roles, "_custom_role_tier", no_custom_role)
     fake_user.role = "patient"
     checker = require_role("admin")
     with pytest.raises(PermissionDeniedError):
-        await checker(user=fake_user)
+        await checker(user=fake_user, db=fake_db)

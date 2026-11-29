@@ -474,6 +474,29 @@ class BookingRepository:
         avg_seconds = result.scalar_one_or_none()
         return round(avg_seconds / 60, 1) if avg_seconds is not None else None
 
+    async def people_by_time(self, date_str: str, center_id: uuid.UUID | None) -> dict[str, set[str]]:
+        """Distinct patients (by phone) per ``preferred_time`` on a date at
+        one centre — or, with ``center_id=None``, in the general pool of
+        bookings that name no centre. Bookings that belong to a home visit
+        are excluded (home visits have their own per-zone capacity), as are
+        cancelled and no-show bookings."""
+        q = (
+            select(Booking.preferred_time, Booking.patient_phone)
+            .where(
+                Booking.preferred_date == date_str,
+                Booking.preferred_time.isnot(None),
+                Booking.status.notin_(["cancelled", "no_show"]),
+                Booking.visit_id.is_(None),
+            )
+            .distinct()
+        )
+        q = q.where(Booking.center_id == center_id) if center_id else q.where(Booking.center_id.is_(None))
+        result: dict[str, set[str]] = {}
+        for label, phone in (await self.db.execute(q)).all():
+            if label:
+                result.setdefault(label, set()).add(phone or "")
+        return result
+
     async def counts_by_time_for_date(self, date_str: str) -> dict[str, int]:
         """Active (non-cancelled) booking counts per ``preferred_time`` on a
         given ``preferred_date`` — powers slot-capacity checks so a single

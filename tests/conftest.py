@@ -8,7 +8,13 @@ from unittest.mock import AsyncMock
 import pytest
 from httpx import ASGITransport, AsyncClient
 
-from app.api.deps import get_current_user, get_db
+from app.api.deps import (
+    get_current_user,
+    get_current_user_optional,
+    get_db,
+    get_session_user,
+    get_session_user_optional,
+)
 from app.main import app
 
 
@@ -40,6 +46,10 @@ async def client(fake_user, fake_db):
 
     app.dependency_overrides[get_db] = _override_db
     app.dependency_overrides[get_current_user] = _override_user
+    # Optional/session lookups call the session code directly, so override them too.
+    app.dependency_overrides[get_current_user_optional] = _override_user
+    app.dependency_overrides[get_session_user] = _override_user
+    app.dependency_overrides[get_session_user_optional] = _override_user
 
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as c:

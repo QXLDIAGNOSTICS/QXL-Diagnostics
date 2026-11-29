@@ -4,6 +4,7 @@ from __future__ import annotations
 import uuid
 from unittest.mock import AsyncMock
 
+from app.api.v1.endpoints import chat as chat_endpoints
 from app.services import chat_service, retrieval_service
 from app.services.embedding_service import chunk_text
 
@@ -56,13 +57,17 @@ async def test_retrieval_is_scoped_to_owner(monkeypatch):
 async def test_chat_stream_endpoint_emits_sse(client, monkeypatch):
     """The /chat/stream endpoint returns well-formed SSE ending with [DONE]."""
 
-    async def fake_stream(_db, _user, _question, _conversation_id=None):
+    async def fake_stream(_db, _user, _question, _conversation_id=None, **_kwargs):
         yield f"data: {{\"conversation_id\": \"{uuid.uuid4()}\"}}\n\n"
         yield 'data: {"delta": "Hello"}\n\n'
         yield 'data: {"delta": " world"}\n\n'
         yield "data: [DONE]\n\n"
 
+    async def fake_quota(*_args, **_kwargs):
+        return {"limit": 100, "remaining": 99, "kind": "user"}
+
     monkeypatch.setattr(chat_service, "stream_answer", fake_stream)
+    monkeypatch.setattr(chat_endpoints, "rl_check", fake_quota)
 
     async with client.stream(
         "POST", "/api/v1/chat/stream", json={"question": "hi"}

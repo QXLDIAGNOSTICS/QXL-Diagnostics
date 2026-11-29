@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from sqlalchemy import select
 
 from app.api.deps import DbSession, require_permission
+from app.core.config import settings
 from app.core.exceptions import NotFoundError, ValidationError
 from app.models.collect import LabReport, TransportManifest, VisitPayment
 from app.models.user import User
@@ -28,7 +29,10 @@ from app.schemas.collect import (
     RevokeIn,
     ServiceAreaIn,
     ServiceAreaOut,
+    SlotRuleIn,
+    ZoneIn,
 )
+from app.services import slot_rules
 from app.services.collect import custody, dispatch, lab, lis, metrics, team, visits
 from app.services.collect.common import now_utc, today_ist
 
@@ -250,6 +254,79 @@ async def ops_live(db: DbSession, user: User = Dispatcher) -> dict:
 @router.get("/ops/alerts")
 async def ops_alerts(db: DbSession, user: User = Dispatcher) -> list[dict]:
     return await dispatch.alerts(db)
+
+
+# ── Zones (geofences), slot limits and the slot board ─────────────────────
+
+
+@router.get("/ops/zones")
+async def ops_zones(db: DbSession, user: User = Dispatcher) -> list[dict]:
+    return await slot_rules.list_zones(db)
+
+
+@router.post("/ops/zones", status_code=201)
+async def ops_create_zone(body: ZoneIn, db: DbSession, user: User = Dispatcher) -> dict:
+    return await slot_rules.upsert_zone(db, body.model_dump(exclude_unset=True))
+
+
+@router.patch("/ops/zones/{zone_id}")
+async def ops_update_zone(zone_id: uuid.UUID, body: ZoneIn, db: DbSession, user: User = Dispatcher) -> dict:
+    data = body.model_dump(exclude_unset=True)
+    data.pop("code", None)  # the code links PINs, collectors and rules; it doesn't change
+    return await slot_rules.upsert_zone(db, data, zone_id)
+
+
+@router.get("/ops/slot-rules")
+async def ops_slot_rules(
+    db: DbSession,
+    user: User = Dispatcher,
+    scope: str | None = Query(default=None, pattern="^(home|centre)$"),
+    zone: str | None = None,
+    center_id: uuid.UUID | None = None,
+) -> list[dict]:
+    return await slot_rules.list_rules(db, scope, zone, center_id)
+
+
+@router.put("/ops/slot-rules")
+async def ops_upsert_slot_rule(body: SlotRuleIn, db: DbSession, user: User = Dispatcher) -> dict:
+    return await slot_rules.upsert_rule(db, body.model_dump(), user.id)
+
+
+@router.delete("/ops/slot-rules/{rule_id}", status_code=204)
+async def ops_delete_slot_rule(rule_id: uuid.UUID, db: DbSession, user: User = Dispatcher) -> None:
+    await slot_rules.delete_rule(db, rule_id)
+
+
+@router.get("/ops/slot-board")
+async def ops_slot_board(
+    db: DbSession,
+    date: date,  # noqa: A002
+    user: User = Dispatcher,
+    scope: str = Query(pattern="^(home|centre)$"),
+    zone: str | None = None,
+    center_id: uuid.UUID | None = None,
+) -> dict:
+    if scope == "home":
+        if not zone:
+            raise ValidationError("Choose a zone.")
+        return await slot_rules.home_board(db, zone, date)
+    if center_id is None:
+        raise ValidationError("Choose a centre.")
+    return await slot_rules.centre_board(db, center_id, date)
+
+
+@router.get("/ops/slot-config")
+async def ops_slot_config(user: User = Dispatcher) -> dict:
+    """The bookable slot windows and defaults the limits apply to."""
+    from app.services.collect.patients import configured_slots
+
+    return {
+        "slots": [s[0] for s in configured_slots()],
+        "centre_default_per_slot": settings.MAX_BOOKINGS_PER_SLOT,
+        "visits_per_collector_per_slot": settings.VISITS_PER_COLLECTOR_PER_SLOT,
+        "home_default_per_slot": settings.HOME_VISIT_DEFAULT_SLOT_CAPACITY,
+        "payment_hold_minutes": settings.VISIT_PAYMENT_HOLD_MINUTES,
+    }
 
 
 @router.get("/ops/service-areas", response_model=list[ServiceAreaOut])

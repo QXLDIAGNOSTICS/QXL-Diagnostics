@@ -42,27 +42,29 @@ async def create_booking(
 
 
 @router.get("/slot-availability")
-async def slot_availability(date: str, db: DbSession) -> dict:
-    """Public endpoint the booking form polls when a date is picked, so it
-    can grey out slots that are already full or in the past.
+async def slot_availability(date: str, db: DbSession, center_id: uuid.UUID | None = None) -> dict:
+    """Public endpoint the booking forms poll when a date (and centre) is
+    picked, so they can grey out slots that are full, closed or past.
 
     ``slots`` lists the server-defined bookable windows (``BOOKING_SLOTS``)
-    with their live availability for that date; it is empty when no slots are
-    configured or ``date`` is not a valid ISO date (YYYY-MM-DD)."""
+    with live availability for that date at that centre — capacity counts
+    people, and an admin can set a different limit per centre, weekday, date
+    or slot. Without ``center_id`` it reports the general pool. ``slots`` is
+    empty when no slots are configured or ``date`` isn't YYYY-MM-DD."""
     from datetime import date as _date
 
     from app.core.config import settings
 
-    counts = await BookingRepository(db).counts_by_time_for_date(date)
     try:
         slot_date = _date.fromisoformat(date)
     except ValueError:
         slot_date = None
-    slots = booking_service.slot_options(slot_date, counts) if slot_date else []
+    slots = await booking_service.centre_slot_board(db, center_id, slot_date) if slot_date else []
     return {
         "date": date,
+        "center_id": center_id,
         "max_per_slot": settings.MAX_BOOKINGS_PER_SLOT,
-        "booked": counts,
+        "booked": {s["label"]: s["booked"] for s in slots},
         "slots": slots,
     }
 

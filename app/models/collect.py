@@ -12,10 +12,12 @@ from datetime import date, datetime
 from sqlalchemy import (
     JSON,
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
@@ -125,6 +127,76 @@ class ServiceArea(Base, TimestampMixin):
     collection_fee_paise: Mapped[int | None] = mapped_column(Integer, nullable=True)
     lab_center_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("centers.id", ondelete="SET NULL"), nullable=True
+    )
+
+
+class ServiceZone(Base, TimestampMixin):
+    """A home-collection zone. ``code`` is the zone key used by service-area
+    PIN rows and collector profiles. A zone may carry a geofence (a polygon
+    and/or a circle); when it does, an address with a map pin must fall
+    inside it to be served."""
+
+    __tablename__ = "service_zones"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=new_uuid)
+    code: Mapped[str] = mapped_column(String(40), unique=True, nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(120), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # [[lat, lng], ...] — a closed ring is implied.
+    polygon: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    center_lat: Mapped[float | None] = mapped_column(Float, nullable=True)
+    center_lng: Mapped[float | None] = mapped_column(Float, nullable=True)
+    radius_km: Mapped[float | None] = mapped_column(Float, nullable=True)
+    collection_fee_paise: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    lab_center_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("centers.id", ondelete="SET NULL"), nullable=True
+    )
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+    @property
+    def has_geofence(self) -> bool:
+        return bool(self.polygon and len(self.polygon) >= 3) or (
+            self.center_lat is not None and self.center_lng is not None and (self.radius_km or 0) > 0
+        )
+
+
+class SlotCapacityRule(Base, TimestampMixin):
+    """An admin limit on how many appointments one slot can take.
+
+    ``scope`` is ``home`` (per zone) or ``centre`` (per centre). A rule may
+    be narrowed to a date or a weekday (0 = Monday) and to one slot label;
+    the most specific matching rule wins. Capacity 0 closes the slot."""
+
+    __tablename__ = "slot_capacity_rules"
+    __table_args__ = (
+        CheckConstraint("scope IN ('home', 'centre')", name="ck_slot_rules_scope"),
+        CheckConstraint("capacity >= 0", name="ck_slot_rules_capacity"),
+        CheckConstraint("weekday IS NULL OR (weekday >= 0 AND weekday <= 6)", name="ck_slot_rules_weekday"),
+        CheckConstraint("NOT (rule_date IS NOT NULL AND weekday IS NOT NULL)", name="ck_slot_rules_date_or_weekday"),
+        CheckConstraint(
+            "(scope = 'home' AND zone IS NOT NULL AND center_id IS NULL)"
+            " OR (scope = 'centre' AND center_id IS NOT NULL AND zone IS NULL)",
+            name="ck_slot_rules_target",
+        ),
+        Index("ix_slot_rules_lookup", "scope", "zone", "center_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=new_uuid)
+    scope: Mapped[str] = mapped_column(String(10), nullable=False)
+    zone: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    center_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("centers.id", ondelete="CASCADE"), nullable=True
+    )
+    rule_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    weekday: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    slot_label: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    capacity: Mapped[int] = mapped_column(Integer, nullable=False)
+    note: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    created_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
 
 

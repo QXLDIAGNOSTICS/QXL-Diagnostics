@@ -164,6 +164,7 @@ def slot_options(
     configured: list[str] | None = None,
     max_per_slot: int | None = None,
     now: datetime | None = None,
+    capacity_for=None,
 ) -> list[dict]:
     """The server-defined bookable windows for ``slot_date`` with live state.
 
@@ -187,11 +188,14 @@ def slot_options(
             continue
         seen.add(label)
         booked = counts.get(label, 0)
+        capacity = limit if capacity_for is None else capacity_for(label)
         cutoff = datetime.combine(slot_date, end or start, tzinfo=_IST)
         reason: str | None = None
         if cutoff < current:
             reason = "past"
-        elif booked >= limit:
+        elif capacity <= 0:
+            reason = "closed"
+        elif booked >= capacity:
             reason = "full"
         options.append(
             {
@@ -199,6 +203,8 @@ def slot_options(
                 "start": start.strftime("%H:%M"),
                 "end": end.strftime("%H:%M") if end else None,
                 "booked": booked,
+                "capacity": capacity,
+                "remaining": max(capacity - booked, 0) if reason is None else 0,
                 "available": reason is None,
                 "unavailable_reason": reason,
             }
@@ -249,11 +255,57 @@ async def _validate_slot(db: AsyncSession, data: dict) -> None:
             "That time slot has already passed. Please choose a later slot."
         )
 
-    counts = await BookingRepository(db).counts_by_time_for_date(date_str)
-    if counts.get(label, 0) >= settings.MAX_BOOKINGS_PER_SLOT:
+    center_id = data.get("center_id")
+    if isinstance(center_id, str):
+        try:
+            center_id = uuid.UUID(center_id)
+        except ValueError:
+            center_id = None
+    # One booking at a time per centre/slot so the last place can't be sold twice.
+    from sqlalchemy import text as _sql
+
+    await db.execute(
+        _sql("SELECT pg_advisory_xact_lock(hashtext(:k))"),
+        {"k": f"centre|{center_id or 'pool'}|{date_str}|{label}"},
+    )
+    capacity = await centre_slot_capacity(db, center_id, slot_date, label)
+    people = (await BookingRepository(db).people_by_time(date_str, center_id)).get(label, set())
+    phone = (data.get("patient_phone") or "").strip()
+    # Another test for someone already booked in this slot is the same appointment.
+    if phone and phone in people:
+        return
+    if capacity <= 0:
+        raise ValidationError(f"The {label} slot on {date_str} isn't available. Please choose another time.")
+    if len(people) >= capacity:
         raise ValidationError(
             f"The {label} slot on {date_str} is fully booked. Please choose another time."
         )
+
+
+async def centre_slot_capacity(db: AsyncSession, center_id: uuid.UUID | None, day: date, label: str) -> int:
+    """People one slot can take at a centre: the centre's admin rule when one
+    matches, otherwise ``MAX_BOOKINGS_PER_SLOT``."""
+    if center_id is None:
+        return settings.MAX_BOOKINGS_PER_SLOT
+    from app.services import slot_rules
+
+    rule = slot_rules.pick_rule(await slot_rules.rules_for(db, "centre", center_id=center_id), day, label)
+    return settings.MAX_BOOKINGS_PER_SLOT if rule is None else rule.capacity
+
+
+async def centre_slot_board(db: AsyncSession, center_id: uuid.UUID | None, slot_date: date) -> list[dict]:
+    """Bookable slots for a centre on a date with booked people, capacity and
+    what is left."""
+    from app.services import slot_rules
+
+    rules = await slot_rules.rules_for(db, "centre", center_id=center_id) if center_id else []
+    people = await BookingRepository(db).people_by_time(slot_date.isoformat(), center_id)
+
+    def capacity_for(label: str) -> int:
+        rule = slot_rules.pick_rule(rules, slot_date, label)
+        return settings.MAX_BOOKINGS_PER_SLOT if rule is None else rule.capacity
+
+    return slot_options(slot_date, {k: len(v) for k, v in people.items()}, capacity_for=capacity_for)
 
 
 def _normalize_catalog_name(name: str) -> str:

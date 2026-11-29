@@ -122,6 +122,9 @@ class Settings(BaseSettings):
     # Capacity per slot for a zone that has no collector rosters yet (0 = none).
     HOME_VISIT_DEFAULT_SLOT_CAPACITY: int = 0
     HOME_VISIT_BOOKING_DAYS: int = 14
+    # An unpaid online home-visit booking holds its slot this long; after
+    # that the slot is offered to others until the payment arrives.
+    VISIT_PAYMENT_HOLD_MINUTES: int = 30
     # Version of the consent/privacy text patients accept when booking.
     CONSENT_VERSION: str = "2026-11"
     # Live location older than this is not shown to patients.

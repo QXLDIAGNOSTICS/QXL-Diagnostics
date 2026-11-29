@@ -66,6 +66,33 @@ Admin/super-admin pass every check. Ops portal permissions: `dispatch.manage`,
   returns 409 and the app routes them to support. Refunds stay a staff action.
 - Report access: owner only, `released` only, returns a 5-minute signed URL and logs the access.
 
+## Service zones, slots and capacity
+
+**Where we collect (geofences).** A zone (`service_zones`, code = the `zone` used by PIN rows and
+collector profiles) may carry a polygon and/or a radius. Serviceability (`/service-areas/check`,
+`/home-collection/slots`, visit creation) is decided in this order:
+
+1. The address has a map pin and it falls inside an active zone's fence → that zone.
+2. Otherwise the PIN code's zone — unless that zone has a fence and the pin is outside it, or the
+   zone is switched off.
+
+Fees: PIN-level fee, then zone fee, then the site rule. Admin: **Zones & Geofences**
+(`/ops/zones`), with a map to draw fences and test an address.
+
+**How many per slot.** Slot windows still come from `BOOKING_SLOTS`. Admins set limits in
+`slot_capacity_rules` (**Slots & Limits**, `/ops/slot-rules`, `/ops/slot-board`): per home zone
+or per centre, for every day, a weekday or a date, for all slots or one slot. The most specific
+rule wins (date > weekday > every day; one slot > all slots). Capacity 0 closes the slot.
+
+- Home visits without a rule: collectors on shift × `VISITS_PER_COLLECTOR_PER_SLOT`, else
+  `HOME_VISIT_DEFAULT_SLOT_CAPACITY`. Unpaid online visits hold their slot for
+  `VISIT_PAYMENT_HOLD_MINUTES` (default 30); paying after the hold re-checks room.
+- Centre visits count **people** per centre and slot (several tests for one phone number in the
+  same slot are one appointment); default `MAX_BOOKINGS_PER_SLOT`. Bookings with no centre keep
+  the old shared pool. Tests inside a home visit never use centre capacity.
+- Both paths take a Postgres advisory lock per zone/centre + date + slot, so the last place
+  can't be sold twice.
+
 ## Endpoints (prefix `/api/v1`)
 
 Patient: `GET|POST /me/profiles`, `PATCH|DELETE /me/profiles/{id}`, `GET|POST /me/addresses`,

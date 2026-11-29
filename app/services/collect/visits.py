@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from datetime import date, datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -138,10 +138,37 @@ async def _validate_slot(db: AsyncSession, zone: str, day: date, label: str) -> 
     if datetime.combine(day, end or start, tzinfo=IST) <= now_ist():
         raise ConflictError("That time slot has already passed. Please pick a later one.")
     await patients.lock_slot(db, zone, day, canonical)
-    capacity = await patients.slot_capacity(db, zone, day, start, end)
+    capacity = await patients.slot_capacity(db, zone, day, start, end, canonical)
+    if capacity <= 0:
+        raise ConflictError("That slot isn't available that day. Please pick another time.")
     if await patients.booked_visits(db, zone, day, canonical) >= capacity:
         raise ConflictError("That slot was just booked up. Please pick another time.")
     return canonical
+
+
+async def ensure_slot_held(db: AsyncSession, visit: HomeVisit) -> None:
+    """Before an unpaid visit is paid: once its payment hold has run out the
+    slot may have gone to someone else, so re-check room for it."""
+    if visit.status != "pending_payment":
+        return
+    hold = timedelta(minutes=max(settings.VISIT_PAYMENT_HOLD_MINUTES, 1))
+    still_held = await db.scalar(
+        select(HomeVisit.created_at >= func.now() - hold).where(HomeVisit.id == visit.id)
+    )
+    if still_held:
+        return
+    match = next((s for s in patients.configured_slots() if s[0] == visit.slot_label), None)
+    if match is None:
+        return
+    _, start, end = match
+    if datetime.combine(visit.slot_date, end or start, tzinfo=IST) <= now_ist():
+        raise ConflictError("This visit's time slot has passed. Please reschedule it before paying.")
+    await patients.lock_slot(db, visit.zone, visit.slot_date, visit.slot_label)
+    capacity = await patients.slot_capacity(db, visit.zone, visit.slot_date, start, end, visit.slot_label)
+    if await patients.booked_visits(db, visit.zone, visit.slot_date, visit.slot_label) >= capacity:
+        raise ConflictError(
+            "Your slot was released while payment was pending and is now full. Please reschedule the visit."
+        )
 
 
 async def create_visit(
@@ -164,9 +191,11 @@ async def create_visit(
     profile = await patients.get_profile(db, user, data["profile_id"])
     address = data["address"]
     patients._validate_address(address)
-    area = await patients.service_area_for(db, address["pincode"])
+    area = await patients.service_area_for(db, address["pincode"], address.get("lat"), address.get("lng"))
     if area is None:
-        raise ValidationError(f"Home collection isn't available at PIN {address['pincode']} yet.")
+        raise ValidationError(
+            f"Home collection isn't available at this address (PIN {address['pincode']}) yet."
+        )
     resolved = await _resolve_items(db, data.get("items") or [])
     payment_mode = data.get("payment_mode") or "online"
     if payment_mode not in ("online", "pay_on_visit"):

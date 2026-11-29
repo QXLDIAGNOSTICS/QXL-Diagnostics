@@ -91,9 +91,12 @@ async def delete_address(address_id: uuid.UUID, user: CurrentUser, db: DbSession
 
 @router.get("/service-areas/check")
 async def check_service_area(
-    db: DbSession, pincode: str = Query(min_length=6, max_length=6)
+    db: DbSession,
+    pincode: str = Query(min_length=6, max_length=6),
+    lat: float | None = Query(default=None, ge=-90, le=90),
+    lng: float | None = Query(default=None, ge=-180, le=180),
 ) -> dict:
-    area = await patients.service_area_for(db, pincode)
+    area = await patients.service_area_for(db, pincode, lat, lng)
     if area is None:
         return {"pincode": pincode, "serviceable": False}
     return {
@@ -101,6 +104,8 @@ async def check_service_area(
         "serviceable": True,
         "locality": area.locality,
         "zone": area.zone,
+        "zone_name": area.zone_name,
+        "matched_by": area.matched_by,
         "collection_fee_paise": area.collection_fee_paise,
         "free_collection_above_paise": settings.HOME_COLLECTION_FREE_ABOVE * 100
         if area.collection_fee_paise is None
@@ -113,9 +118,13 @@ async def check_service_area(
 
 @router.get("/home-collection/slots")
 async def home_collection_slots(
-    db: DbSession, date: date, pincode: str = Query(min_length=6, max_length=6)
-) -> dict:  # noqa: A002
-    return await patients.visit_slots(db, date, pincode)
+    db: DbSession,
+    date: date,  # noqa: A002
+    pincode: str = Query(min_length=6, max_length=6),
+    lat: float | None = Query(default=None, ge=-90, le=90),
+    lng: float | None = Query(default=None, ge=-180, le=180),
+) -> dict:
+    return await patients.visit_slots(db, date, pincode, lat, lng)
 
 
 @router.get("/home-collection/config")
@@ -191,6 +200,7 @@ async def pay_visit(visit_id: uuid.UUID, user: CurrentUser, db: DbSession) -> Cr
         raise ValidationError("This visit is already paid.")
     if len(unpaid) != len([b for b in visit.bookings if b.status != "cancelled"]):
         raise ValidationError("Part of this visit is already paid. Please contact support.")
+    await visits.ensure_slot_held(db, visit)
     payment, bookings = await payment_service.create_order(
         db,
         booking_ids=[b.id for b in unpaid],

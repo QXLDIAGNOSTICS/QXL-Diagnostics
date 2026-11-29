@@ -299,6 +299,30 @@ class ServiceAreaOut(BaseModel):
     lab_center_id: uuid.UUID | None
 
 
+class ZoneIn(BaseModel):
+    code: str | None = Field(default=None, max_length=40)
+    name: str | None = Field(default=None, max_length=120)
+    is_active: bool | None = None
+    polygon: list[list[float]] | None = None
+    center_lat: float | None = Field(default=None, ge=-90, le=90)
+    center_lng: float | None = Field(default=None, ge=-180, le=180)
+    radius_km: float | None = Field(default=None, ge=0, le=100)
+    collection_fee_paise: int | None = Field(default=None, ge=0)
+    lab_center_id: uuid.UUID | None = None
+    notes: str | None = Field(default=None, max_length=1000)
+
+
+class SlotRuleIn(BaseModel):
+    scope: str = Field(pattern="^(home|centre)$")
+    zone: str | None = Field(default=None, max_length=40)
+    center_id: uuid.UUID | None = None
+    rule_date: date | None = None
+    weekday: int | None = Field(default=None, ge=0, le=6)
+    slot_label: str | None = Field(default=None, max_length=40)
+    capacity: int = Field(ge=0, le=500)
+    note: str | None = Field(default=None, max_length=200)
+
+
 class LabReceiveIn(BaseModel):
     barcodes: list[str] = Field(default_factory=list, max_length=500)
     seal_intact: bool | None = None

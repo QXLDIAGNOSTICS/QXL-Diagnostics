@@ -693,6 +693,11 @@ async def upsert_service_area(db: AsyncSession, data: dict) -> ServiceArea:
             setattr(area, field, data[field])
     if not area.zone:
         area.zone = "default"
+    # Every zone a PIN points at has a zone row (for geofence and limits).
+    from app.models.collect import ServiceZone
+
+    if (await db.execute(select(ServiceZone).where(ServiceZone.code == area.zone))).scalar_one_or_none() is None:
+        db.add(ServiceZone(code=area.zone, name=area.zone.replace("-", " ").title()))
     await db.commit()
     await db.refresh(area)
     return area
