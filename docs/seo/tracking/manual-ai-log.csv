@@ -1,0 +1,7 @@
+date,engine,prompt_id,signed_in,location_on,qxl_named,qxl_rank_in_answer,qxl_cited_url,facts_correct,competitors_named,screenshot_file,notes
+YYYY-MM-DD,Microsoft Copilot,p01,no,yes,,,,,,,
+YYYY-MM-DD,Grok,p01,no,yes,,,,,,,
+YYYY-MM-DD,Meta AI,p01,no,yes,,,,,,,
+YYYY-MM-DD,DeepSeek,p01,no,n/a,,,,,,,
+YYYY-MM-DD,ChatGPT app,p01,no,yes,,,,,,,
+YYYY-MM-DD,Gemini app,p01,no,yes,,,,,,,

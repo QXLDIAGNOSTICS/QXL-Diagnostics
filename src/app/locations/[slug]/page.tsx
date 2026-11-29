@@ -14,6 +14,7 @@ import { buildLocationPageSchema, SEO_FAQS } from "@/lib/seo/schema";
 import { homeCollectionAreas } from "@/lib/locationsData";
 import { allAccreditations } from "@/lib/accreditation";
 import { SERVICEABILITY_MASTER } from "@/lib/serviceabilityMaster";
+import { fitDescription } from "@/lib/seo/description";
 
 /**
  * Each laboratory uses its own NABL record (the same records that feed the centre
@@ -69,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const loc = LOCATIONS.find((l) => l.slug === slug);
   if (loc) {
     const title = `${loc.shortName} Diagnostic Lab | ${BUSINESS_NAME} Bengaluru`;
-    const description = `Visit ${loc.name} — NABL (${certificateFor(loc.slug)}) ${ISO_STANDARD} diagnostics near ${loc.shortName}. Home blood collection, CBC, thyroid, full body checkup. Call ${PHONE_DISPLAY}.`;
+    const description = fitDescription(`Visit ${loc.name} — NABL (${certificateFor(loc.slug)}) ${ISO_STANDARD} diagnostics near ${loc.shortName}. Home blood collection, CBC, thyroid, full body checkup. Call ${PHONE_DISPLAY}.`);
     return {
       title: { absolute: title },
       description,
@@ -98,7 +99,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const title = AREA_TITLE_OVERRIDES[areaLoc.slug] ?? `Blood Test at Home in ${areaLoc.name}, Bengaluru | QXL`;
     return {
       title: { absolute: title },
-      description: `Book blood test with free home collection in ${areaLoc.name}, Bengaluru. NABL Accredited lab, CBC, HbA1c, thyroid, lipid & full body checkup packages with same-day reports.`,
+      description: fitDescription(`Book blood test with free home collection in ${areaLoc.name}, Bengaluru. NABL Accredited lab, CBC, HbA1c, thyroid, lipid & full body checkup packages with same-day reports.`),
       alternates: {
         canonical: `https://qxldiagnostics.com/locations/${slug}`,
       },

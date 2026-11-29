@@ -121,19 +121,9 @@ const localBusinessSchema = {
         name: "NABL — National Accreditation Board for Testing and Calibration Laboratories",
         url: "https://www.nabl-india.org"
       }
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "Laboratory Accreditation",
-      name: "NABL Accreditation Certificate MC-10025 — North Hub at North City Specialities, Yelahanka",
-      description: "ISO 15189:2022 accreditation, issued 2 April 2026, valid until 1 April 2030. 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru.",
-      url: "https://qxldiagnostics.com/certificates/nabl-north-hub-MC-10025.jpeg",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "NABL — National Accreditation Board for Testing and Calibration Laboratories",
-        url: "https://www.nabl-india.org"
-      }
     }
+    // MC-10025 belongs to the North Hub only: it sits on the North Hub node
+    // (https://qxldiagnostics.com/locations/yelahanka#location) in organizationSchema.
   ],
   sameAs: [
     "https://www.facebook.com/qxldiagnostics",
@@ -186,148 +176,7 @@ const localBusinessSchema = {
   },
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Does QXL Diagnostics provide home sample collection?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, QXL Diagnostics provides free home sample collection across Bengaluru. Our trained phlebotomists will visit at your preferred time. Book via WhatsApp or call +91 9964 639 639.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is QXL Diagnostics NABL Accredited?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, QXL Diagnostics is NABL Accredited and follows ISO 15189 standards for medical laboratory testing, ensuring the highest quality and accuracy of results.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How quickly does QXL Diagnostics provide reports?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics provides same-day digital reports for most routine tests. Reports are delivered via email and WhatsApp, and can also be downloaded from the patient portal.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where is QXL Diagnostics located in Bengaluru?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics has two centers: Main Lab at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060, and North Hub at 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru 560064.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which is the best diagnostic lab in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics is considered one of the best diagnostic labs in Bangalore, offering NABL Accredited, doctor-led super speciality testing.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which diagnostic labs in Bangalore are NABL Accredited?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics is fully NABL Accredited, ensuring all pathology and diagnostic tests meet strict national and international quality standards.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which lab provides home blood collection in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics provides free and fast home blood collection across Bangalore. Our trained phlebotomists collect samples from the comfort of your home.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where can I get a blood test at home in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "You can book a blood test at home anywhere in Bangalore with QXL Diagnostics by calling +91 9964 639 639 or booking online.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which is a doctor-led diagnostic laboratory in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics is a doctor-led diagnostic laboratory, with all critical reports reviewed by our expert team of consultant pathologists and microbiologists.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which lab does speciality tests in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics offers over 300 speciality tests including autoimmune panels, molecular diagnostics, allergy testing, and oncology markers.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which is the best reference laboratory in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics serves as a trusted reference laboratory in Bangalore for many clinics and hospitals, thanks to our advanced molecular and histopathology capabilities.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where can I get autoimmune tests in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics performs comprehensive autoimmune testing in Bangalore, including ANA profile, ANA IFA, ANCA, and ENA profile tests.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where can I get an ANA IFA test in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "You can get an accurate ANA IFA test done at QXL Diagnostics, which uses advanced immunofluorescence techniques for autoimmune disease detection.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which lab does allergy testing in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics offers extensive allergy testing in Bangalore, including allergen-specific IgE panels, inhalant and dietary allergen panels, and clinical immunology serology.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where can I get histopathology and biopsy testing in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics has a dedicated histopathology department led by Senior Consultant Histopathologist Dr. Pritilata Rout for highly accurate biopsy reporting.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which lab performs advanced oncology testing in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics provides advanced oncology testing, including tumor markers like CEA, CA 125, CA 19-9, and PSA tests in Bangalore.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which lab provides molecular diagnostic testing in Bangalore?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "QXL Diagnostics is equipped with state-of-the-art molecular diagnostic testing, including PCR testing for rapid detection of infectious diseases.",
-      },
-    },
-  ],
-};
+// No sitewide FAQPage schema: FAQ markup is emitted only on pages that show the same Q&As.
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -387,7 +236,9 @@ const organizationSchema = {
     "hasCredential": {
       "@type": "EducationalOccupationalCredential",
       "credentialCategory": "Laboratory Accreditation",
-      "name": "NABL Medical Laboratory Accreditation MC-10025 (valid until 1 April 2030)"
+      "name": "NABL Medical Laboratory Accreditation MC-10025 (valid until 1 April 2030)",
+      "identifier": "MC-10025",
+      "url": "https://qxldiagnostics.com/certificates/nabl-north-hub-MC-10025.jpeg"
     },
     "address": {
       "@type": "PostalAddress",
@@ -597,10 +448,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
         <script
           type="application/ld+json"

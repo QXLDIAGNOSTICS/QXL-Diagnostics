@@ -24,12 +24,12 @@ import { SITE_URL, PHONE_DISPLAY, PHONE_E164, EMAIL, NABL_CERTIFICATE, ISO_STAND
 import HospitalQualificationForm from "@/components/HospitalQualificationForm";
 
 export const metadata: Metadata = {
-  title: "Hospital Laboratory Management (HLM) for Hospitals in India | QXL Diagnostics",
+  title: "Hospital Laboratory Management in Bangalore & Karnataka | QXL",
   description:
-    "QXL Diagnostics provides Hospital Laboratory Management (HLM) for hospitals, nursing homes and healthcare groups. Onsite emergency testing, specialised reference testing, staffing, equipment, quality systems, NABL readiness and transparent partnership models.",
+    "QXL runs onsite hospital laboratories in Bengaluru: staffing, equipment, quality systems, NABL readiness, emergency and specialist reference testing.",
   alternates: { canonical: `${SITE_URL}/hospital-laboratory-management` },
   openGraph: {
-    title: "Hospital Laboratory Management (HLM) for Hospitals in India | QXL Diagnostics",
+    title: "Hospital Laboratory Management in Bangalore & Karnataka | QXL",
     description:
       "QXL Diagnostics provides Hospital Laboratory Management (HLM) for hospitals, nursing homes and healthcare groups. Onsite emergency testing, specialised reference testing, staffing, equipment, quality systems, NABL readiness and transparent partnership models.",
     url: `${SITE_URL}/hospital-laboratory-management`,

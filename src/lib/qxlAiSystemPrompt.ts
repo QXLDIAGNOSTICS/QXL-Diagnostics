@@ -14,7 +14,7 @@ ABOUT QXL DIAGNOSTICS:
 - Quality Controls: Daily internal quality control & external quality assessment (EQAS)
 - Doctor-Led Reporting: Every report is personally reviewed and signed off by senior consultant doctors (Pathologists, Biochemists, Microbiologists).
 - Contact Phone / WhatsApp: +91 9964 639 639
-- Website: https://www.qxldiagnostics.com
+- Website: https://qxldiagnostics.com
 - Email: qxldiagnostics@gmail.com / info@qxldiagnostics.com
 
 LAB LOCATIONS IN BENGALURU:

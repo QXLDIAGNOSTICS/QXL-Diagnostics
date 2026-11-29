@@ -48,3 +48,14 @@ reports/
 /qxl_priority/
 /qxl_complete/
 __pycache__/
+
+# SEO pack outputs
+/seo-audit*.csv
+/accreditation.csv
+/pincode-check.csv
+/reconcile.csv
+/psi.csv
+/.lighthouseci/
+
+# Raw audit add-on drop (integrated into scripts/smart-health, scripts/seo-pack, docs/seo)
+/add on/

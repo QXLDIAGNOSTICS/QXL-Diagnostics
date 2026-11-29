@@ -38,6 +38,8 @@
   ],
   "exclude": [
     "node_modules",
-    ".next"
+    ".next",
+    "add on",
+    "docs/seo/code-pack-2026-11-28"
   ]
 }

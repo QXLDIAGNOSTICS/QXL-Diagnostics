@@ -32,6 +32,7 @@ import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator';
 import { SITE_CONTENT_DATE } from '@/lib/dateUtils';
 import { getMedicalReview } from '@/lib/medicalReviews';
+import { fitDescription } from "@/lib/seo/description";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: page.seoTitle || page.title,
-    description: page.description,
+    description: fitDescription(page.description),
     alternates: {
       canonical: canonicalUrl,
     },

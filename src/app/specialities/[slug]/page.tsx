@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/businessInfo";
 import type { Speciality } from "@/lib/api";
 import fallbackSpecialities from "@/data/specialitiesFallback.json";
 import SpecialityView from "./SpecialityView";
+import { fitDescription } from "@/lib/seo/description";
 
 // New content from the admin panel shows up within five minutes.
 export const revalidate = 300;
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const spec = (await loadSpecialities()).find((s) => s.slug === slug);
   if (!spec) return { title: "Speciality not found" };
   const title = spec.seo_title || `${spec.name} Testing in Bengaluru`;
-  const description = spec.seo_description || spec.hero_description || undefined;
+  const description = fitDescription(spec.seo_description || spec.hero_description) || undefined;
   const url = `${SITE_URL}/specialities/${spec.slug}`;
   return {
     title,

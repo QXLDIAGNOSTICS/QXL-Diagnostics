@@ -10,6 +10,7 @@
 // synchronized with the backend.
 
 import { cmsStore } from './cmsStore';
+import { MAIN_LAB_ACCREDITATION } from './accreditationMaster';
 
 export const BUSINESS_NAME = "QXL Diagnostics";
 export const BUSINESS_LEGAL_NAME = "QXL Diagnostics Super Speciality Lab";
@@ -192,8 +193,9 @@ export const ACCREDITATION_MASTER = {
   discipline: "Medical Testing (Clinical Biochemistry, Clinical Pathology, Haematology, Microbiology)",
   accreditedLegalEntity: `${BUSINESS_NAME} (${BUSINESS_PARENT_COMPANY})`,
   accreditedFacility: "3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060",
-  issueDate: "2024-09-18",
-  validityThrough: "2026-09-17",
+  // Synced with src/lib/accreditationMaster.ts (certificate issued 23 Nov 2026 in lieu of MC-6849).
+  issueDate: MAIN_LAB_ACCREDITATION.issue_date,
+  validityThrough: MAIN_LAB_ACCREDITATION.valid_until,
   status: "Active / Continuing under ISO 15189:2022 standard",
   issuingBodyName: "National Accreditation Board for Testing and Calibration Laboratories (NABL)",
   issuingBodyUrl: "https://nabl-india.org/",

@@ -67,6 +67,7 @@ export default function CollectPlatformPage() {
         pendingCount={pendingDispatchCount}
       />
 
+      <h1 className="sr-only">QXL Collect: book home sample collection and track lab samples in Bengaluru</h1>
       {/* Main Role Workstation Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
         {isLoading ? (

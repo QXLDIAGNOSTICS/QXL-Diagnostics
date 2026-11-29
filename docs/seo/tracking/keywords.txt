@@ -1,0 +1,35 @@
+# Bangalore rank tracking set (D15). One query per line; # lines ignored.
+# Brand
+QXL Diagnostics
+QXL Diagnostics Bengaluru
+QXL Diagnostics Kengeri
+# Local (tier A)
+diagnostic centre Kengeri
+blood test Kengeri
+diagnostic lab RR Nagar
+lab test Yelahanka
+diagnostic centre Yelahanka New Town
+blood test Nagarbhavi
+blood test Vidyaranyapura
+# Specialist (tier A)
+autoimmune panel test Bangalore
+food sensitivity test Bangalore
+faecal elastase test Bangalore
+histopathology lab Bangalore
+GLP-1 blood tests Bangalore
+STI test Bangalore
+# B2B (tier A)
+hospital laboratory management Bangalore
+lab outsourcing for hospitals Bangalore
+reference laboratory Bangalore
+lab to lab referral Karnataka
+# Head terms (tier B)
+home blood test Bangalore
+home sample collection Bangalore
+full body checkup Bangalore
+thyroid test price Bangalore
+vitamin D test price Bangalore
+NABL accredited lab Bangalore
+# Listicle terms (tier C)
+best diagnostic lab in Bangalore
+best pathology lab in Bangalore

@@ -350,15 +350,8 @@ export function buildRootSchemaGraph() {
         areaServed: { "@type": "City", name: "Bengaluru" },
         serviceType: "MedicalDiagnosticService",
       })),
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        mainEntity: SEO_FAQS.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
-        })),
-      },
+      // No FAQPage here: this graph is rendered sitewide by the root layout, and FAQ markup
+      // must only appear on pages where the same Q&As are visible.
       {
         "@type": "Certification",
         "@id": CERTIFICATION_ID,

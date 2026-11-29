@@ -5,7 +5,7 @@ import { SITE_URL, NABL_CERTIFICATE, ISO_STANDARD, PHONE_DISPLAY, EMAIL } from '
 
 export const metadata: Metadata = {
   title: "For Doctors & Reference Lab Services Bangalore | QXL Diagnostics",
-  description: "B2B reference laboratory services, hospital lab outsourcing, critical value alerts, and specialist pathologist consultation in Bengaluru. NABL Accredited (NABLM1126KA10694).",
+  description: "Reference lab services for doctors in Bangalore: specialist tests, critical value alerts, sample pickup and pathologist consults. NABL-accredited.",
   alternates: { canonical: `${SITE_URL}/for-doctors` },
   keywords: [
     "reference lab Bangalore",

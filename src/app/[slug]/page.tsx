@@ -10,7 +10,9 @@ import { getMedicalReview } from "@/lib/medicalReviews";
 import MedicalReviewerBadge from "@/components/MedicalReviewerBadge";
 import ReferenceRangesTable from "@/components/ReferenceRangesTable";
 import RelatedTestsGrid from "@/components/RelatedTestsGrid";
+import RelatedHealthTools from "@/components/RelatedHealthTools";
 import DoctorInterpretationNote from "@/components/DoctorInterpretationNote";
+import { fitDescription } from "@/lib/seo/description";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: pageData.title,
-    description: pageData.metaDescription,
+    description: fitDescription(pageData.metaDescription),
     alternates: { canonical },
     robots: {
       index: true,
@@ -582,6 +584,9 @@ export default async function DynamicSlugTestPage({ params }: Props) {
             {relatedTests.length > 0 && (
               <RelatedTestsGrid tests={relatedTests} />
             )}
+
+            {/* Companion Smart Health tools (internal links to /health-tools) */}
+            <RelatedHealthTools testSlug={slug} />
 
           </div>
 

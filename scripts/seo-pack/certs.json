@@ -1,0 +1,24 @@
+{
+  "_comment": "Must match src/lib/accreditationMaster.ts. ids = JSON-LD @ids allowed to carry each certificate.",
+  "labs": {
+    "kengeri-main-lab": {
+      "number": "NABLM1126KA10694",
+      "id": "https://qxldiagnostics.com/#lab",
+      "ids": [
+        "https://qxldiagnostics.com/#lab",
+        "https://qxldiagnostics.com/#organization"
+      ]
+    },
+    "yelahanka-north-hub": {
+      "number": "MC-10025",
+      "id": "https://qxldiagnostics.com/locations/yelahanka#location",
+      "ids": [
+        "https://qxldiagnostics.com/locations/yelahanka#location"
+      ]
+    }
+  },
+  "retired": [
+    "MC-6849"
+  ],
+  "testSitemapMatch": "sitemap-tests"
+}

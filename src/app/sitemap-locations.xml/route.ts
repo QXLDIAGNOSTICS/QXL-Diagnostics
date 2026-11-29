@@ -8,11 +8,7 @@ const BASE_URL = 'https://qxldiagnostics.com';
 const STATIC_LOCATIONS = [
   '/locations',
   '/centers',
-  '/diagnostic-lab-kengeri',
-  '/diagnostic-lab-yelahanka',
-  '/diagnostic-lab-rr-nagar',
-  '/diagnostic-lab-nagarabhavi',
-  '/diagnostic-lab-vijayanagar',
+  // /diagnostic-lab-* pages canonicalise to /locations/<area>, which are listed below.
 ];
 
 export async function GET() {

@@ -44,12 +44,21 @@ const nextConfig: NextConfig = {
   // that handles compression for non-streaming responses instead.
   compress: true,
   async rewrites() {
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${backendUrl}/api/:path*`,
-      },
-    ];
+    return {
+      // QXL Smart Health: 45 static, prebuilt tool pages in public/health-tools/<slug>/index.html
+      // (source: scripts/smart-health). Served at clean, slash-less URLs before app routes.
+      beforeFiles: [
+        { source: "/health-tools", destination: "/health-tools/index.html" },
+        { source: "/health-tools/:slug((?!assets$)[a-z0-9-]+)", destination: "/health-tools/:slug/index.html" },
+      ],
+      afterFiles: [
+        {
+          source: "/api/:path*",
+          destination: `${backendUrl}/api/:path*`,
+        },
+      ],
+      fallback: [],
+    };
   },
   async redirects() {
     return [
@@ -513,6 +522,32 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
           { key: "X-XSS-Protection", value: "1; mode=block" },
         ],
+      },
+      {
+        // Smart Health tools: no third-party code, no network calls with health values.
+        source: "/health-tools/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'none'",
+          },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        source: "/health-tools",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'none'",
+          },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        // Booking flow: keep out of the index, let crawlers follow links (audit P1).
+        source: "/book",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {
         source: "/(my-reports|my-bookings|profile|checkout|payment)/:path*",

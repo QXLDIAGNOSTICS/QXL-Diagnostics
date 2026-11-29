@@ -9,6 +9,9 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
       "qxl-platform/**",
+      "add on/**",
+      "docs/seo/code-pack-2026-11-28/**",
+      "public/health-tools/**",
       "**/*.js",
       "**/*.mjs",
       "node_modules/**"

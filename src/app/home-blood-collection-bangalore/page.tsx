@@ -13,7 +13,7 @@ const SITE_URL = "https://qxldiagnostics.com";
 
 export const metadata: Metadata = {
   title: "Home Blood Sample Collection in Bangalore | QXL",
-  description: "Book home blood collection across Bengaluru. NABL Accredited diagnostic laboratory (NABLM1126KA10694), trained phlebotomy specialists, temperature-controlled cold chain transport & same-day reports.",
+  description: "Book home blood sample collection across Bangalore, 7 AM–9 PM daily. NABL-accredited lab (NABLM1126KA10694), cold-chain transport, same-day reports.",
   alternates: enAlternates("/home-blood-collection-bangalore"),
   openGraph: {
     title: "Home Blood Sample Collection in Bangalore | QXL",

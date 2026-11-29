@@ -1081,6 +1081,14 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Single page H1 (audit P1): the primary entity + intent, in crawlable text. */}
+        <h1 className="text-center text-[15px] sm:text-xl font-black text-[#0f2d5e] leading-snug px-2 my-2 sm:my-3">
+          Doctor-Led, NABL-Accredited Diagnostic Lab in Bengaluru
+          <span className="block text-[11px] sm:text-sm font-semibold text-slate-500 mt-0.5">
+            Kengeri &amp; Yelahanka labs · Free home sample collection · Same-day reports for most routine tests
+          </span>
+        </h1>
+
         {/* ── 1. FIRST SLIDE: Lifestyle Health Story (With 10 Real-Data Slides) ── */}
         <LifestyleHeroSlider
           onSelectPackage={(pkg) =>

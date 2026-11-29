@@ -1,0 +1,4 @@
+import {calculate,validate} from './engine.mjs';
+const form=document.querySelector('#calculator');
+if(form){const tool=JSON.parse(document.querySelector('#tool-config').textContent);const out=document.querySelector('#result');const clinical=document.querySelector('#context');form.addEventListener('submit',e=>{e.preventDefault();const raw=Object.fromEntries(new FormData(form));const err=validate(tool,raw);const r=err?{headline:'Check your answers',detail:err,level:'invalid'}:calculate(tool.id,raw);out.hidden=false;out.dataset.level=r.level;out.querySelector('h2').textContent=r.headline;out.querySelector('p').textContent=r.detail;clinical.hidden=r.level!=='review';out.focus();});form.addEventListener('reset',()=>{out.hidden=true;clinical.hidden=true;});}
+if(form)document.querySelector('#calculate').disabled=false;

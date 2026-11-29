@@ -11,6 +11,9 @@ export default function TeamView({ doctors }: { doctors: Doctor[] }) {
 
   return (
     <div className="bg-[#f8faff] min-h-screen">
+      <h1 className="max-w-[1260px] mx-auto px-4 pt-10 text-3xl sm:text-4xl font-black text-[#0f2d5e] tracking-tight">
+        Founder &amp; Consultant Doctors at QXL Diagnostics, Bengaluru
+      </h1>
 
 
       <section className="py-14">

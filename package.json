@@ -19,7 +19,17 @@
     "seo:kit:test": "node --test scripts/content-kit/engine.test.mjs",
     "seo:kit:check": "node scripts/content-kit/build.mjs check",
     "seo:audit:regression": "python3 scripts/seo-kit/qxl_public_audit.py --out qxl_priority",
-    "test:seo-metadata": "npx tsx scripts/verifySeoMetadata.ts"
+    "test:seo-metadata": "npx tsx scripts/verifySeoMetadata.ts",
+    "seo:pack:audit": "node scripts/seo-pack/seo-audit.mjs --site https://qxldiagnostics.com --out seo-audit.csv",
+    "seo:pack:accreditation": "node scripts/seo-pack/validate-accreditation.mjs --site https://qxldiagnostics.com --certs scripts/seo-pack/certs.json",
+    "seo:pack:pincodes": "node scripts/seo-pack/verify-pincodes.mjs --site https://qxldiagnostics.com --all --postal",
+    "seo:pack:legacy": "node scripts/seo-pack/reconcile-legacy.mjs --site https://qxldiagnostics.com",
+    "seo:pack:psi": "node scripts/seo-pack/psi-benchmark.mjs",
+    "seo:pack:serp": "node scripts/seo-pack/track-serp.mjs",
+    "seo:pack:ai": "node scripts/seo-pack/track-ai.mjs",
+    "seo:pack:health": "bash scripts/seo-pack/audit-checks.sh",
+    "health-tools:build": "cd scripts/smart-health && QXL_OUT=../../public QXL_CLINICAL_RELEASE=1 QXL_REVIEW_DATE=2026-11-28 python3 build.py && node tests.mjs",
+    "health-tools:test": "node scripts/smart-health/tests.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

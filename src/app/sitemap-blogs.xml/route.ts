@@ -26,7 +26,12 @@ export async function GET() {
   </url>`;
 
   // Individual blog article entries with Google Image sitemap extension
-  const blogEntries = defaultBlogs.map((b) => {
+  // A post whose canonical points to another URL is listed under that URL instead.
+  const selfCanonical = (b: (typeof defaultBlogs)[number]) => {
+    const c = (b as any).canonical_url as string | undefined;
+    return !c || c.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") === `qxldiagnostics.com/blog/${b.slug}`;
+  };
+  const blogEntries = defaultBlogs.filter(selfCanonical).map((b) => {
     const rawDate = (b as any).created_at || (b as any).date;
     let lastmod = now;
     if (rawDate) {

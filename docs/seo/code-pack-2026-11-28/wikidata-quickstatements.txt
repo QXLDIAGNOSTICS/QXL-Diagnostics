@@ -1,0 +1,34 @@
+QuickStatements (https://quickstatements.toolforge.org) — paste as "V1" commands. Tab-separated.
+Log in to Wikidata first and state your conflict of interest on your user page (you are the founder).
+Every statement below carries a reference (S854 = reference URL). Add more references if you have them.
+
+=== STEP 1: Qualitify Healthtech (the company) ===
+CREATE
+LAST	Len	"Qualitify Healthtech"
+LAST	Den	"Indian diagnostics company headquartered in Bengaluru"
+LAST	Aen	"Qualitify Healthtech Pvt. Ltd."
+LAST	P31	Q4830453	S854	"https://www.digitalhealthnews.com/qxl-diagnostics-plans-60-hospital-laboratory-partnerships-in-bengaluru-by-2028"
+LAST	P17	Q668
+LAST	P159	Q1355	S854	"https://www.tribuneindia.com/news/business/qxl-diagnostics-targets-60-hospital-laboratory-partnerships-by-2028/"
+LAST	P571	+2020-00-00T00:00:00Z/9
+LAST	P856	"https://qxldiagnostics.com"
+LAST	P1448	en:"Qualitify Healthtech Private Limited"
+
+After it runs, note the new item's Q-id (QAAAA below). Then add by hand in the Wikidata UI:
+- "Corporate Identification Number" (search the property name) = U85320KA2020PTC140145
+- founded by = Dr. Shantakumar Muruda (create a person item only if he has independent coverage)
+
+=== STEP 2: QXL Diagnostics (the brand / laboratory), replace QAAAA ===
+CREATE
+LAST	Len	"QXL Diagnostics"
+LAST	Den	"medical laboratory in Bengaluru, India"
+LAST	Aen	"QXL Diagnostics Super Speciality Lab"
+LAST	P31	Q4830453	S854	"https://www.uniindia.com/business-wire-india/qxl-diagnostics-targets-60-hospital-laboratory-partnerships-by-2028-101689/181142"
+LAST	P749	QAAAA
+LAST	P17	Q668
+LAST	P159	Q1355
+LAST	P856	"https://qxldiagnostics.com"
+
+Then in the UI: "instance of" -> also "medical laboratory" (search it to pick the right item), and add
+social media identifiers (LinkedIn company ID, Facebook, Instagram, X username) once accounts are consistent.
+Finally add the Wikidata URL to ORG.sameAs in lib/site-facts.ts.

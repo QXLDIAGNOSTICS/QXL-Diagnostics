@@ -1,0 +1,27 @@
+# Weekly SEO + performance checks (D10, D13, D14). Also runs on demand.
+# Repo secrets: PSI_KEY (Google PageSpeed Insights API key; optional).
+name: seo-checks
+on:
+  schedule: [{ cron: "30 1 * * 1" }]   # Mondays 07:00 IST
+  workflow_dispatch:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      PSI_KEY: ${{ secrets.PSI_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Crawl audit (titles, H1, canonicals, schema, retired facts, duplicate sitemap URLs)
+        run: node scripts/seo-pack/seo-audit.mjs --site https://qxldiagnostics.com --out seo-audit.csv --fail-on-error
+      - name: Accreditation consistency (D14)
+        run: node scripts/seo-pack/validate-accreditation.mjs --site https://qxldiagnostics.com --certs scripts/seo-pack/certs.json --out accreditation.csv
+      - name: Lighthouse CI, mobile lab data (D13)
+        run: npx --yes @lhci/cli autorun
+      - name: Field data + competitor benchmark (PageSpeed API) (D13)
+        if: env.PSI_KEY != ''
+        run: node scripts/seo-pack/psi-benchmark.mjs --out psi.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: seo-reports, path: "*.csv" }

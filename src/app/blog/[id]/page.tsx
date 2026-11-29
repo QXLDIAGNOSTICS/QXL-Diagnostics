@@ -25,6 +25,7 @@ import BlogShareBar from "@/components/blog/BlogShareBar";
 import DoctorReviewerCard from "@/components/blog/DoctorReviewerCard";
 import BlogSidebar from "@/components/blog/BlogSidebar";
 import ClientBlogFallback from "@/components/ClientBlogFallback";
+import { fitDescription } from "@/lib/seo/description";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getBlogCategory(blog);
 
   const title = (blog as any).seo_title || `${blog.title} | QXL Diagnostics`;
-  const description = (blog as any).meta_description || blog.excerpt;
+  const description = fitDescription((blog as any).meta_description || blog.excerpt);
   const canonical = (blog as any).canonical_url || `https://qxldiagnostics.com/blog/${blog.slug}`;
   const imageUrl =
     (blog as any).image ||

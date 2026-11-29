@@ -56,6 +56,5 @@ export default function robots(): MetadataRoute.Robots {
       disallow: DISALLOWED_PRIVATE_ROUTES,
     })),
     sitemap: [`${SITE}/sitemap.xml`, `${SITE}/blog/feed.xml`],
-    host: SITE,
   };
 }
