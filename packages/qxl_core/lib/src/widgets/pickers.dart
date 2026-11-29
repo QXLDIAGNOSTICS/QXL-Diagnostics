@@ -217,3 +217,34 @@ class _StepDot extends StatelessWidget {
     };
   }
 }
+
+/// Slot chip text: the time window, plus a short muted note such as
+/// "2 left", "Full" or "Closed".
+class SlotChipLabel extends StatelessWidget {
+  const SlotChipLabel({super.key, required this.label, this.hint});
+
+  final String label;
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) {
+    if (hint == null) return Text(label);
+    return Semantics(
+      label: '$label, $hint',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label),
+          const SizedBox(width: 6),
+          Text(
+            hint!,
+            style: context.text.labelMedium?.copyWith(
+              color: hint!.endsWith('left') ? context.status.warning : context.colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

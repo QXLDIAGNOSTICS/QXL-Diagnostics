@@ -35,20 +35,26 @@ void main() {
       slotsJson(
         max: 3,
         slots: [
-          {'label': 'A', 'booked': 1, 'available': true},
-          {'label': 'B', 'booked': 3, 'available': false, 'unavailable_reason': 'full'},
+          {'label': 'A', 'booked': 2, 'capacity': 3, 'remaining': 1, 'available': true},
+          {'label': 'B', 'booked': 3, 'capacity': 3, 'remaining': 0, 'available': false, 'unavailable_reason': 'full'},
+          {'label': 'C', 'booked': 0, 'available': true},
         ],
       ),
     );
 
-    test('checks remaining capacity for every item in the cart', () {
+    test('capacity counts people, so one place fits a whole cart', () {
       final a = availability.slots.first;
-      expect(availability.canHold(a, 2), isTrue);
-      expect(availability.canHold(a, 3), isFalse);
+      expect(a.capacity, 3);
+      expect(availability.canHold(a, 1), isTrue);
+      expect(availability.canHold(a, 4), isTrue);
     });
 
     test('never allows an unavailable slot', () {
-      expect(availability.canHold(availability.slots.last, 1), isFalse);
+      expect(availability.canHold(availability.slots[1], 1), isFalse);
+    });
+
+    test('falls back to the global limit when the server sends no remaining count', () {
+      expect(availability.canHold(availability.slots.last, 2), isTrue);
     });
   });
 

@@ -9,7 +9,11 @@ import 'package:qxl_mobile/routing/router.dart';
 import '../support/app_harness.dart';
 import '../support/fake_api.dart';
 
-Map<String, dynamic> visitJson({String stage = 'awaiting_assignment', String status = 'confirmed', bool collector = false}) => {
+Map<String, dynamic> visitJson({
+  String stage = 'awaiting_assignment',
+  String status = 'confirmed',
+  bool collector = false,
+}) => {
   'id': 'v-1',
   'reference': 'QXL-HC-261116-AB12',
   'status': status,
@@ -54,7 +58,13 @@ void main() {
       ..on(
         'GET /me/profiles',
         (_) => FakeResponse.json([
-          {'id': 'p-1', 'reference': 'QXL-PAT-1', 'full_name': 'Asha Rao', 'date_of_birth': '1990-05-04', 'relation': 'self'},
+          {
+            'id': 'p-1',
+            'reference': 'QXL-PAT-1',
+            'full_name': 'Asha Rao',
+            'date_of_birth': '1990-05-04',
+            'relation': 'self',
+          },
         ]),
       )
       ..on(
@@ -91,7 +101,8 @@ void main() {
     tester.view.devicePixelRatio = 2.5;
     addTearDown(tester.view.reset);
     api.on('POST /home-visits', (_) => FakeResponse.json(visitJson(), status: 201));
-    final cart = MemoryCartStorage()..value = '[{"kind":"test","id":"t-1","name":"Lipid Profile","price":500,"home":true}]';
+    final cart = MemoryCartStorage()
+      ..value = '[{"kind":"test","id":"t-1","name":"Lipid Profile","price":500,"home":true}]';
     final container = await pumpApp(tester, api, session: session, cart: cart);
     unawaited(routerOf(container).push(Routes.homeVisit));
     await settle(tester, frames: 20);
@@ -99,7 +110,9 @@ void main() {
     // Profile and default address are preselected; the full slot can't be picked.
     expect(find.textContaining('Asha Rao (You)'), findsOneWidget);
     expect(find.textContaining('12, 3rd Cross'), findsOneWidget);
-    expect(find.text('10:00 AM - 12:00 PM · Full'), findsOneWidget);
+    expect(find.text('10:00 AM - 12:00 PM'), findsOneWidget);
+    expect(find.text('Full'), findsOneWidget);
+    expect(find.text('2 left'), findsOneWidget);
 
     await tester.tap(find.text('8:00 AM - 10:00 AM'));
     await tester.tap(find.text('Pay at collection'));

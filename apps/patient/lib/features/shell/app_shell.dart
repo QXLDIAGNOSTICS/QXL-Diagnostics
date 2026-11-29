@@ -65,10 +65,7 @@ class _CartBar extends StatelessWidget {
     final items = state.count == 1 ? '1 item' : '${state.count} items';
     final radius = BorderRadius.circular(22);
     return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: Brand.ctaGradient,
-        borderRadius: radius,
-      ),
+      decoration: BoxDecoration(gradient: Brand.ctaGradient, borderRadius: radius),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(

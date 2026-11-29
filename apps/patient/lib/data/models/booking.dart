@@ -122,6 +122,8 @@ class SlotOption {
     this.start,
     this.end,
     this.booked = 0,
+    this.capacity,
+    this.remaining,
     this.unavailableReason,
   });
 
@@ -130,6 +132,8 @@ class SlotOption {
     start: str(json['start']),
     end: str(json['end']),
     booked: intOrNull(json['booked']) ?? 0,
+    capacity: intOrNull(json['capacity']),
+    remaining: intOrNull(json['remaining']),
     available: boolOr(json['available'], false),
     unavailableReason: str(json['unavailable_reason']),
   );
@@ -137,10 +141,18 @@ class SlotOption {
   final String label;
   final String? start;
   final String? end;
+
+  /// People already booked in this slot.
   final int booked;
+
+  /// People this slot takes (set per centre by QXL); null from older servers.
+  final int? capacity;
+
+  /// Places left; null from older servers.
+  final int? remaining;
   final bool available;
 
-  /// `past` or `full`.
+  /// `past`, `full` or `closed`.
   final String? unavailableReason;
 }
 
@@ -158,9 +170,9 @@ class SlotAvailability {
   final int maxPerSlot;
   final List<SlotOption> slots;
 
-  /// Whether a slot can hold [count] more bookings (each cart item is its
-  /// own booking server-side and counts against the slot's capacity).
-  bool canHold(SlotOption slot, int count) => slot.available && slot.booked + count <= maxPerSlot;
+  /// Whether a slot has room for one more person. Capacity counts people:
+  /// every test one person books for the same slot is one appointment.
+  bool canHold(SlotOption slot, int count) => slot.available && (slot.remaining ?? (maxPerSlot - slot.booked)) >= 1;
 }
 
 /// `BookingCreate` request body for one item.

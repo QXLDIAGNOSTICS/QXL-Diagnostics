@@ -138,7 +138,7 @@ class VisitSlot {
   final bool available;
   final int remaining;
 
-  /// `past`, `full` or `no_collectors`.
+  /// `past`, `full`, `closed` or `no_collectors`.
   final String? reason;
 }
 

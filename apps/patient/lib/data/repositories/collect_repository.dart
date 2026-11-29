@@ -45,12 +45,24 @@ class CollectRepository {
   Future<void> deleteAddress(String id) => _api.delete('/me/addresses/$id');
 
   // Serviceability & slots
-  Future<ServiceCheck> checkPincode(String pincode) =>
-      _api.get('/service-areas/check', query: {'pincode': pincode}, decode: (j) => ServiceCheck.fromJson(asJson(j)));
+  /// Whether QXL collects at this address: by its map pin (zone geofences)
+  /// when it has one, otherwise by PIN code.
+  Future<ServiceCheck> checkPincode(String pincode, {double? lat, double? lng}) => _api.get(
+    '/service-areas/check',
+    query: {
+      'pincode': pincode,
+      if (lat != null && lng != null) ...{'lat': '$lat', 'lng': '$lng'},
+    },
+    decode: (j) => ServiceCheck.fromJson(asJson(j)),
+  );
 
-  Future<List<VisitSlot>> slots(DateTime day, String pincode) => _api.get(
+  Future<List<VisitSlot>> slots(DateTime day, String pincode, {double? lat, double? lng}) => _api.get(
     '/home-collection/slots',
-    query: {'date': isoDate(day), 'pincode': pincode},
+    query: {
+      'date': isoDate(day),
+      'pincode': pincode,
+      if (lat != null && lng != null) ...{'lat': '$lat', 'lng': '$lng'},
+    },
     decode: (j) => asJsonList(asJson(j)['slots']).map(VisitSlot.fromJson).toList(),
   );
 

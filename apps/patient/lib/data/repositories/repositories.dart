@@ -142,9 +142,11 @@ class BookingRepository {
   const BookingRepository(this._api);
   final ApiClient _api;
 
-  Future<SlotAvailability> slots(String isoDate) => _api.get(
+  /// Live slot availability for a date at one centre (or the general pool
+  /// when [centerId] is null).
+  Future<SlotAvailability> slots(String isoDate, {String? centerId}) => _api.get(
     '/bookings/slot-availability',
-    query: {'date': isoDate},
+    query: {'date': isoDate, 'center_id': ?centerId},
     decode: (j) => SlotAvailability.fromJson(asJson(j)),
   );
 

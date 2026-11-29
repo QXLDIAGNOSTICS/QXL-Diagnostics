@@ -18,8 +18,10 @@ import '../payment/payment_screen.dart';
 import '../profiles/profiles_screen.dart';
 import 'collect_providers.dart';
 
-final _slotsProvider = FutureProvider.autoDispose.family<List<VisitSlot>, (String, String)>(
-  (ref, key) => ref.watch(collectRepositoryProvider).slots(DateTime.parse(key.$1), key.$2),
+/// Slots for (ISO date, PIN code, map pin lat, lng) — the pin decides the
+/// zone when the address has one.
+final _slotsProvider = FutureProvider.autoDispose.family<List<VisitSlot>, (String, String, double?, double?)>(
+  (ref, key) => ref.watch(collectRepositoryProvider).slots(DateTime.parse(key.$1), key.$2, lat: key.$3, lng: key.$4),
 );
 
 const _bookingDays = 14;
@@ -70,7 +72,9 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
       _service = null;
     });
     try {
-      final check = await ref.read(collectRepositoryProvider).checkPincode(address.pincode);
+      final check = await ref
+          .read(collectRepositoryProvider)
+          .checkPincode(address.pincode, lat: address.lat, lng: address.lng);
       if (mounted && _address?.id == address.id) setState(() => _service = check);
     } catch (_) {}
   }
@@ -128,7 +132,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
     if (_profile == null) return 'Choose who the tests are for.';
     if (_address == null) return 'Choose the collection address.';
     if (!_address!.hasPin) return 'Add a map pin to this address.';
-    if (_service != null && !_service!.serviceable) return 'Home collection isn’t available at this PIN code yet.';
+    if (_service != null && !_service!.serviceable) return 'Home collection isn’t available at this address yet.';
     if (_slot == null) return 'Choose a time slot.';
     if (!_consent) return 'Please accept the consent and privacy notice.';
     return null;
@@ -321,7 +325,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                           Padding(
                             padding: const EdgeInsets.only(top: 8),
                             child: Text(
-                              'Home collection isn’t available at PIN ${_address!.pincode} yet. Choose another address or visit a centre.',
+                              'Home collection isn’t available at this address yet. Choose another address, add a map pin, or visit a centre.',
                               style: TextStyle(color: context.colors.error),
                             ),
                           ),
@@ -366,7 +370,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                   Text('Choose an address to see available slots.', style: context.text.bodySmall)
                 else
                   ref
-                      .watch(_slotsProvider((isoDate(_day), _address!.pincode)))
+                      .watch(_slotsProvider((isoDate(_day), _address!.pincode, _address!.lat, _address!.lng)))
                       .when(
                         loading: () => const Shimmer(
                           child: Wrap(
@@ -382,7 +386,9 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                         error: (e, _) => ErrorState(
                           error: e,
                           compact: true,
-                          onRetry: () => ref.invalidate(_slotsProvider((isoDate(_day), _address!.pincode))),
+                          onRetry: () => ref.invalidate(
+                            _slotsProvider((isoDate(_day), _address!.pincode, _address!.lat, _address!.lng)),
+                          ),
                         ),
                         data: (slots) => slots.isEmpty
                             ? const Text('No collection slots on this day. Try another date.')
@@ -392,14 +398,16 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                                 children: [
                                   for (final s in slots)
                                     ChoiceChip(
-                                      label: Text(
-                                        s.available
-                                            ? s.label
-                                            : '${s.label} · ${switch (s.reason) {
+                                      label: SlotChipLabel(
+                                        label: s.label,
+                                        hint: s.available
+                                            ? (s.remaining > 0 && s.remaining <= 3 ? '${s.remaining} left' : null)
+                                            : switch (s.reason) {
                                                 'past' => 'Passed',
                                                 'full' => 'Full',
+                                                'closed' => 'Closed',
                                                 _ => 'Unavailable',
-                                              }}',
+                                              },
                                       ),
                                       selected: _slot?.label == s.label,
                                       onSelected: s.available ? (_) => setState(() => _slot = s) : null,

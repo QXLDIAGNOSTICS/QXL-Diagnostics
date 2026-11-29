@@ -18,8 +18,9 @@ import '../payment/payment_gateway.dart';
 import '../payment/payment_screen.dart';
 import 'booking_submitter.dart';
 
-final slotAvailabilityProvider = FutureProvider.autoDispose.family<SlotAvailability, String>(
-  (ref, isoDay) => ref.watch(bookingRepositoryProvider).slots(isoDay),
+/// Slot availability for (ISO date, centre id or null for the general pool).
+final slotAvailabilityProvider = FutureProvider.autoDispose.family<SlotAvailability, (String, String?)>(
+  (ref, key) => ref.watch(bookingRepositoryProvider).slots(key.$1, centerId: key.$2),
 );
 
 /// How many days ahead patients can pick (UI choice; the server validates
@@ -106,7 +107,12 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
   Future<void> _pickCenter() async {
     final picked = await context.push<LabCenter>('${Routes.centers}?pick=1');
-    if (picked != null && mounted) setState(() => _center = picked);
+    if (picked != null && mounted) {
+      setState(() {
+        _center = picked;
+        _slot = null; // each centre has its own slots
+      });
+    }
   }
 
   BookingRequest _requestFor(CartItem item) {
@@ -129,11 +135,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     );
   }
 
+  /// Centre visits check the chosen centre's own slots.
+  (String, String?) get _slotKey => (isoDate(_day), _collection == CollectionType.center ? _center?.id : null);
+
   String? _validateSelection(int itemCount, SlotAvailability? availability) {
     if (_collection == CollectionType.center && _center == null) return 'Choose the centre you will visit.';
     if (_slot == null) return 'Choose a time slot.';
     if (availability != null && !availability.canHold(_slot!, itemCount)) {
-      return 'That slot no longer has room for $itemCount booking${itemCount == 1 ? '' : 's'}. Please pick another.';
+      return 'That slot is now full. Please pick another.';
     }
     return null;
   }
@@ -141,7 +150,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   Future<void> _submit(List<CartItem> items) async {
     setState(() => _attempted = true);
     final formOk = _formKey.currentState?.validate() ?? false;
-    final availability = ref.read(slotAvailabilityProvider(isoDate(_day))).value;
+    final availability = ref.read(slotAvailabilityProvider(_slotKey)).value;
     final selectionError = _validateSelection(items.length, availability);
     if (!formOk || selectionError != null) {
       if (selectionError != null) showSnack(context, selectionError);
@@ -160,7 +169,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
       setState(() => _error = e);
       // The slot may have filled up — show fresh capacity.
       if (e is ApiException && e.kind == ApiErrorKind.validation) {
-        ref.invalidate(slotAvailabilityProvider(isoDate(_day)));
+        ref.invalidate(slotAvailabilityProvider(_slotKey));
       }
     } finally {
       if (mounted) setState(() => _submitting = false);
@@ -208,7 +217,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
       );
     }
 
-    final availability = ref.watch(slotAvailabilityProvider(isoDate(_day)));
+    final availability = ref.watch(slotAvailabilityProvider(_slotKey));
 
     return Scaffold(
       appBar: AppBar(title: const Text('Book your tests')),
@@ -262,7 +271,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                         ),
                       ],
                       selected: {_collection},
-                      onSelectionChanged: (s) => setState(() => _collection = s.first),
+                      onSelectionChanged: (s) => setState(() {
+                        _collection = s.first;
+                        _slot = null;
+                      }),
                     ),
                   ),
                   if (!cart.homeCollectionPossible) ...[
@@ -319,29 +331,35 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  AsyncValueView<SlotAvailability>(
-                    value: availability,
-                    compact: true,
-                    loading: const Shimmer(
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          SkeletonBox(width: 150, height: 40, radius: 20),
-                          SkeletonBox(width: 150, height: 40, radius: 20),
-                          SkeletonBox(width: 150, height: 40, radius: 20),
-                        ],
+                  if (_collection == CollectionType.center && _center == null)
+                    Text(
+                      'Choose a centre to see its available times.',
+                      style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                    )
+                  else
+                    AsyncValueView<SlotAvailability>(
+                      value: availability,
+                      compact: true,
+                      loading: const Shimmer(
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            SkeletonBox(width: 150, height: 40, radius: 20),
+                            SkeletonBox(width: 150, height: 40, radius: 20),
+                            SkeletonBox(width: 150, height: 40, radius: 20),
+                          ],
+                        ),
+                      ),
+                      onRetry: () => ref.invalidate(slotAvailabilityProvider(_slotKey)),
+                      data: (a) => _SlotGrid(
+                        availability: a,
+                        itemCount: items.length,
+                        selected: _slot,
+                        enabled: !_locked,
+                        onSelected: (s) => setState(() => _slot = s),
                       ),
                     ),
-                    onRetry: () => ref.invalidate(slotAvailabilityProvider(isoDate(_day))),
-                    data: (a) => _SlotGrid(
-                      availability: a,
-                      itemCount: items.length,
-                      selected: _slot,
-                      enabled: !_locked,
-                      onSelected: (s) => setState(() => _slot = s),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -710,10 +728,13 @@ class _SlotGrid extends ConsumerWidget {
               final reason = switch (slot.unavailableReason) {
                 'past' => 'Passed',
                 'full' => 'Full',
-                _ => fits ? null : 'Not enough room',
+                'closed' => 'Closed',
+                _ => fits ? null : 'Full',
               };
+              final left = slot.remaining;
+              final hint = reason ?? (left != null && left <= 3 ? '$left left' : null);
               return ChoiceChip(
-                label: Text(reason == null ? slot.label : '${slot.label} · $reason'),
+                label: SlotChipLabel(label: slot.label, hint: hint),
                 selected: selected?.label == slot.label,
                 onSelected: enabled && fits ? (_) => onSelected(slot) : null,
               );
