@@ -12,6 +12,7 @@ const post = <T>(path: string, body?: unknown) =>
   });
 const put = <T>(path: string, body: unknown) => request<T>(path, { method: "PUT", body: JSON.stringify(body) });
 const del = <T>(path: string) => request<T>(path, { method: "DELETE" });
+const patch = <T>(path: string, body: unknown) => request<T>(path, { method: "PATCH", body: JSON.stringify(body) });
 
 const qs = (params: Record<string, string | number | boolean | undefined | null>) => {
   const s = new URLSearchParams();
@@ -128,6 +129,60 @@ export interface FieldUser {
   phone: string;
   role: string;
   has_profile: boolean;
+}
+
+export interface ServiceZone {
+  id: string;
+  code: string;
+  name: string;
+  is_active: boolean;
+  /** [[lat, lng], ...] */
+  polygon: [number, number][] | null;
+  center_lat: number | null;
+  center_lng: number | null;
+  radius_km: number | null;
+  collection_fee_paise: number | null;
+  lab_center_id: string | null;
+  notes: string | null;
+  has_geofence: boolean;
+  pincodes: string[];
+}
+
+export type ZoneInput = Partial<Omit<ServiceZone, "id" | "has_geofence" | "pincodes">>;
+
+export interface SlotRule {
+  id: string;
+  scope: "home" | "centre";
+  zone: string | null;
+  center_id: string | null;
+  rule_date: string | null;
+  /** 0 = Monday … 6 = Sunday */
+  weekday: number | null;
+  slot_label: string | null;
+  capacity: number;
+  note: string | null;
+}
+
+export type SlotRuleInput = Omit<SlotRule, "id">;
+
+export interface SlotBoardRow {
+  label: string;
+  capacity: number;
+  booked: number;
+  remaining: number;
+  source: "rule" | "collectors" | "default";
+  rule_id: string | null;
+  rule_level: string | null;
+  collectors_on_shift?: number;
+  past?: boolean;
+}
+
+export interface SlotConfig {
+  slots: string[];
+  centre_default_per_slot: number;
+  visits_per_collector_per_slot: number;
+  home_default_per_slot: number;
+  payment_hold_minutes: number;
 }
 
 export interface ServiceArea {
@@ -304,6 +359,16 @@ export const collectApi = {
   serviceAreas: () => get<ServiceArea[]>(`/ops/service-areas`),
   saveServiceArea: (body: Omit<ServiceArea, "id">) => put<ServiceArea>(`/ops/service-areas`, body),
   disableServiceArea: (pincode: string) => del<void>(`/ops/service-areas/${pincode}`),
+  zones: () => get<ServiceZone[]>(`/ops/zones`),
+  createZone: (body: ZoneInput) => post<ServiceZone>(`/ops/zones`, body),
+  updateZone: (id: string, body: ZoneInput) => patch<ServiceZone>(`/ops/zones/${id}`, body),
+  slotConfig: () => get<SlotConfig>(`/ops/slot-config`),
+  slotRules: (params: { scope?: "home" | "centre"; zone?: string; center_id?: string }) =>
+    get<SlotRule[]>(`/ops/slot-rules${qs(params)}`),
+  saveSlotRule: (body: SlotRuleInput) => put<SlotRule>(`/ops/slot-rules`, body),
+  deleteSlotRule: (id: string) => del<void>(`/ops/slot-rules/${id}`),
+  slotBoard: (params: { date: string; scope: "home" | "centre"; zone?: string; center_id?: string }) =>
+    get<{ date: string; slots: SlotBoardRow[] }>(`/ops/slot-board${qs(params)}`),
   metrics: (from: string, to: string) => get<Metrics>(`/ops/metrics${qs({ from, to })}`),
 
   labManifests: (status = "in_transit") => get<ManifestView[]>(`/lab/manifests${qs({ status })}`),
