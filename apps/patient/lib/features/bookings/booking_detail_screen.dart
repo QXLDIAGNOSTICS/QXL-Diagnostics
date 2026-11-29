@@ -41,7 +41,7 @@ class BookingDetailScreen extends ConsumerWidget {
       bottomNavigationBar: booking.value?.canPay == true
           ? BottomActionBar(
               child: GradientButton(
-                icon: Icons.lock_outline,
+                icon: LucideIcons.lockKeyhole,
                 label: 'Pay ${formatPaise(booking.value!.amountPaise!)}',
                 onPressed: () async {
                   final b = booking.value!;
@@ -81,7 +81,7 @@ class _Body extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
         SummaryCard(
-          icon: b.collectionType == CollectionType.home ? Icons.home_outlined : Icons.store_mall_directory_outlined,
+          icon: b.collectionType == CollectionType.home ? LucideIcons.house : LucideIcons.store,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -114,9 +114,7 @@ class _Body extends StatelessWidget {
             child: Column(
               children: [
                 FactRow(
-                  icon: b.collectionType == CollectionType.home
-                      ? Icons.home_outlined
-                      : Icons.store_mall_directory_outlined,
+                  icon: b.collectionType == CollectionType.home ? LucideIcons.house : LucideIcons.store,
                   label: 'Collection',
                   value: b.collectionType == CollectionType.home
                       ? 'Home collection${b.collectionAddress != null ? '\n${b.collectionAddress}' : ''}'
@@ -124,7 +122,7 @@ class _Body extends StatelessWidget {
                 ),
                 if (b.preferredDate != null || b.preferredTime != null)
                   FactRow(
-                    icon: Icons.event_outlined,
+                    icon: LucideIcons.calendar,
                     label: 'Preferred slot',
                     value: [
                       formatIsoDate(b.preferredDate),
@@ -132,7 +130,7 @@ class _Body extends StatelessWidget {
                     ].where((s) => s.isNotEmpty).join(' · '),
                   ),
                 FactRow(
-                  icon: Icons.person_outline,
+                  icon: LucideIcons.userRound,
                   label: 'Patient',
                   value: [
                     b.patientName,
@@ -141,10 +139,10 @@ class _Body extends StatelessWidget {
                   ].join(' · '),
                 ),
                 if (b.amountPaise != null)
-                  FactRow(icon: Icons.receipt_long_outlined, label: 'Amount', value: formatPaise(b.amountPaise!)),
+                  FactRow(icon: LucideIcons.receiptText, label: 'Amount', value: formatPaise(b.amountPaise!)),
                 if (b.createdAt != null)
-                  FactRow(icon: Icons.schedule_outlined, label: 'Booked on', value: formatDateTime(b.createdAt!)),
-                if (b.notes != null) FactRow(icon: Icons.notes_outlined, label: 'Notes', value: b.notes!),
+                  FactRow(icon: LucideIcons.clock, label: 'Booked on', value: formatDateTime(b.createdAt!)),
+                if (b.notes != null) FactRow(icon: LucideIcons.notebookPen, label: 'Notes', value: b.notes!),
               ],
             ),
           ),
@@ -180,7 +178,7 @@ class _ReportCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.description_outlined, color: context.status.success),
+                Icon(LucideIcons.fileText, color: context.status.success),
                 const SizedBox(width: 10),
                 Expanded(child: Text('Your report is ready', style: context.text.titleMedium)),
               ],
@@ -196,7 +194,7 @@ class _ReportCard extends StatelessWidget {
               const SizedBox(height: 12),
               FilledButton.icon(
                 onPressed: () => Launch.web(context, uri),
-                icon: const Icon(Icons.open_in_new),
+                icon: const Icon(LucideIcons.externalLink),
                 label: const Text('View report'),
               ),
             ],

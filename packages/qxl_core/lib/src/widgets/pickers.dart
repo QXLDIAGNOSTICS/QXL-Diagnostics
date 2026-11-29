@@ -1,7 +1,9 @@
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'glass.dart';
 
 /// Date pill for horizontal day pickers: weekday, day number and month.
 class DayPill extends StatelessWidget {
@@ -14,7 +16,9 @@ class DayPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = selected ? context.tokens.buttonFill : context.colors.surfaceContainer;
+    final bg = selected
+        ? context.tokens.buttonFill
+        : (context.isDark ? const Color(0x1AFFFFFF) : const Color(0x99FFFFFF));
     final fg = selected ? Colors.white : context.colors.onSurface;
     final sub = selected ? Colors.white.withValues(alpha: 0.85) : context.colors.onSurfaceVariant;
     return Semantics(
@@ -74,17 +78,11 @@ class FormSectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     return Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
-        decoration: BoxDecoration(
-          color: tokens.card,
-          borderRadius: Radii.card,
-          border: Border.all(color: tokens.cardBorder),
-          boxShadow: tokens.cardShadow,
-        ),
+        decoration: glassDecoration(context),
         // Tiles inside paint their ink on this transparent Material.
         child: Material(
           type: MaterialType.transparency,
@@ -187,7 +185,7 @@ class _StepDot extends StatelessWidget {
         width: 22,
         height: 22,
         decoration: BoxDecoration(color: done, shape: BoxShape.circle),
-        child: Icon(Icons.check_rounded, size: 15, color: onDark ? Brand.navyDeep : Colors.white),
+        child: Icon(LucideIcons.check, size: 15, color: onDark ? Brand.navyDeep : Colors.white),
       ),
       1 => Container(
         width: 26,

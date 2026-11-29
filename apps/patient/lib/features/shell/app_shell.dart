@@ -36,30 +36,16 @@ class AppShell extends ConsumerWidget {
                   child: _CartBar(state: cart),
                 ),
         ),
-        child: NavigationBar(
-          backgroundColor: Colors.transparent,
-          height: 66,
+        child: GlassDock(
           selectedIndex: shell.currentIndex,
-          onDestinationSelected: _onTap,
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.biotech_outlined),
-              selectedIcon: Icon(Icons.biotech_rounded),
-              label: 'Tests',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.event_note_outlined),
-              selectedIcon: Icon(Icons.event_note_rounded),
-              label: 'Bookings',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(Icons.person_rounded),
+          onSelected: _onTap,
+          items: const [
+            GlassDockItem(icon: LucideIcons.house, activeIcon: LucideIcons600.house, label: 'Home'),
+            GlassDockItem(icon: LucideIcons.flaskConical, activeIcon: LucideIcons600.flaskConical, label: 'Tests'),
+            GlassDockItem(icon: LucideIcons.calendarCheck, activeIcon: LucideIcons600.calendarCheck, label: 'Bookings'),
+            GlassDockItem(
+              icon: LucideIcons.circleUserRound,
+              activeIcon: LucideIcons600.circleUserRound,
               label: 'Account',
             ),
           ],
@@ -82,7 +68,6 @@ class _CartBar extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: Brand.ctaGradient,
         borderRadius: radius,
-        boxShadow: const [BoxShadow(color: Color(0x401055AE), blurRadius: 18, offset: Offset(0, 8))],
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -104,7 +89,7 @@ class _CartBar extends StatelessWidget {
                       color: Colors.white.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Icon(Icons.shopping_bag_outlined, color: Colors.white, size: 20),
+                    child: const Icon(LucideIcons.shoppingBag, color: Colors.white, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -124,7 +109,7 @@ class _CartBar extends StatelessWidget {
                     ),
                   ),
                   Text('View cart', style: context.text.labelLarge?.copyWith(color: Colors.white)),
-                  const Icon(Icons.chevron_right_rounded, color: Colors.white),
+                  const Icon(LucideIcons.chevronRight, color: Colors.white),
                 ],
               ),
             ),

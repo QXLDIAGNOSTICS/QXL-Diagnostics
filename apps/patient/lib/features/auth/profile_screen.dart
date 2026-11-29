@@ -83,7 +83,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         appBar: AppBar(title: const Text('Profile')),
         body: auth.isLoading
             ? const LoadingState()
-            : const EmptyState(icon: Icons.lock_outline, title: 'Please sign in to edit your profile'),
+            : const EmptyState(icon: LucideIcons.lockKeyhole, title: 'Please sign in to edit your profile'),
       );
     }
     _load(user);
@@ -131,20 +131,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             const SizedBox(height: 12),
             Card(
               child: ListTile(
-                leading: const Icon(Icons.cake_outlined),
+                leading: const Icon(LucideIcons.cake),
                 title: const Text('Date of birth (optional)'),
                 subtitle: Text(_dob == null ? 'Not set' : formatDate(_dob!)),
-                trailing: const Icon(Icons.edit_calendar_outlined),
+                trailing: const Icon(LucideIcons.calendarCog),
                 onTap: _pickDob,
               ),
             ),
             const SizedBox(height: 12),
             Card(
               child: ListTile(
-                leading: const Icon(Icons.phone_iphone_outlined),
+                leading: const Icon(LucideIcons.smartphone),
                 title: const Text('Mobile number'),
                 subtitle: Text(user.phone),
-                trailing: Icon(Icons.lock_outline, color: context.colors.outline),
+                trailing: Icon(LucideIcons.lockKeyhole, color: context.colors.outline),
               ),
             ),
             if (_error != null) ...[

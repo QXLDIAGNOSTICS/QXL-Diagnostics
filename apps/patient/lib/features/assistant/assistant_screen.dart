@@ -79,17 +79,17 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
         title: const Text('QXL Assistant'),
         actions: [
           if (signedIn)
-            IconButton(tooltip: 'Past conversations', onPressed: _showHistory, icon: const Icon(Icons.history_rounded)),
+            IconButton(tooltip: 'Past conversations', onPressed: _showHistory, icon: const Icon(LucideIcons.history)),
           IconButton(
             tooltip: 'New conversation',
             onPressed: state.streaming ? null : () => ref.read(assistantProvider.notifier).newConversation(),
-            icon: const Icon(Icons.add_comment_outlined),
+            icon: const Icon(LucideIcons.messageSquarePlus),
           ),
         ],
       ),
       body: !enabled
           ? const EmptyState(
-              icon: Icons.chat_bubble_outline,
+              icon: LucideIcons.messageCircle,
               title: 'The assistant is unavailable right now',
               message: 'Please call QXL or browse tests and packages in the app.',
             )
@@ -324,8 +324,8 @@ class _Composer extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               streaming
-                  ? IconButton.filledTonal(tooltip: 'Stop', onPressed: onStop, icon: const Icon(Icons.stop_rounded))
-                  : IconButton.filled(tooltip: 'Send', onPressed: onSend, icon: const Icon(Icons.send_rounded)),
+                  ? IconButton.filledTonal(tooltip: 'Stop', onPressed: onStop, icon: const Icon(LucideIcons.square))
+                  : IconButton.filled(tooltip: 'Send', onPressed: onSend, icon: const Icon(LucideIcons.send)),
             ],
           ),
         ),
@@ -347,7 +347,7 @@ class _HistorySheet extends ConsumerWidget {
         value: conversations,
         onRetry: () => ref.invalidate(conversationsProvider),
         data: (list) => list.isEmpty
-            ? const EmptyState(icon: Icons.history_rounded, title: 'No past conversations')
+            ? const EmptyState(icon: LucideIcons.history, title: 'No past conversations')
             : ListView(
                 controller: scroll,
                 children: [
@@ -357,7 +357,7 @@ class _HistorySheet extends ConsumerWidget {
                   ),
                   for (final c in list)
                     ListTile(
-                      leading: const Icon(Icons.chat_bubble_outline),
+                      leading: const Icon(LucideIcons.messageCircle),
                       title: Text(c.title ?? 'Conversation', maxLines: 1, overflow: TextOverflow.ellipsis),
                       subtitle: c.createdAt == null ? null : Text(formatDateTime(c.createdAt!)),
                       onTap: () => Navigator.pop(context, c.id),

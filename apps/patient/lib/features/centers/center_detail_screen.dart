@@ -43,15 +43,15 @@ class CenterDetailScreen extends ConsumerWidget {
                 children: [
                   Semantics(header: true, child: Text(c.name, style: context.text.headlineSmall)),
                   const SizedBox(height: 12),
-                  if (c.isNabl) Tag('NABL accredited', icon: Icons.verified_outlined, color: context.status.success),
+                  if (c.isNabl) Tag('NABL accredited', icon: LucideIcons.badgeCheck, color: context.status.success),
                   const SizedBox(height: 8),
                   FactRow(
-                    icon: Icons.location_on_outlined,
+                    icon: LucideIcons.mapPin,
                     label: 'Address',
                     value: [c.address, c.city].where((s) => s.isNotEmpty).join(', '),
                   ),
-                  if (c.hours != null) FactRow(icon: Icons.schedule_outlined, label: 'Hours', value: c.hours!),
-                  if (c.phone != null) FactRow(icon: Icons.call_outlined, label: 'Phone', value: c.phone!),
+                  if (c.hours != null) FactRow(icon: LucideIcons.clock, label: 'Hours', value: c.hours!),
+                  if (c.phone != null) FactRow(icon: LucideIcons.phone, label: 'Phone', value: c.phone!),
                   const SizedBox(height: 16),
                   Row(
                     children: [
@@ -59,7 +59,7 @@ class CenterDetailScreen extends ConsumerWidget {
                         Expanded(
                           child: OutlinedButton.icon(
                             onPressed: () => Launch.phone(context, c.phone!),
-                            icon: const Icon(Icons.call_outlined),
+                            icon: const Icon(LucideIcons.phone),
                             label: const Text('Call'),
                           ),
                         ),
@@ -68,7 +68,7 @@ class CenterDetailScreen extends ConsumerWidget {
                         child: OutlinedButton.icon(
                           onPressed: () =>
                               Launch.directions(context, lat: c.lat, lng: c.lng, query: '${c.name}, ${c.address}'),
-                          icon: const Icon(Icons.directions_outlined),
+                          icon: const Icon(LucideIcons.navigation),
                           label: const Text('Directions'),
                         ),
                       ),
@@ -86,7 +86,7 @@ class CenterDetailScreen extends ConsumerWidget {
                 onPressed: () => cartEmpty
                     ? context.go(Routes.exploreTab(ExploreTab.packages))
                     : context.push('${Routes.checkout}?center=${center.value!.id}'),
-                icon: const Icon(Icons.event_available_outlined),
+                icon: const Icon(LucideIcons.calendarCheck),
                 label: Text(cartEmpty ? 'Choose tests to book here' : 'Book a visit here'),
               ),
             )

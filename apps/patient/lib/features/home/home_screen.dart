@@ -60,7 +60,7 @@ class HomeScreen extends ConsumerWidget {
               actions: [
                 if (settings?.aiChatEnabled ?? true) ...[
                   GlassIconButton(
-                    icon: Icons.auto_awesome_outlined,
+                    icon: LucideIcons.sparkles,
                     tooltip: 'Ask the QXL assistant',
                     onPressed: () => context.push(Routes.assistant),
                   ),
@@ -68,7 +68,7 @@ class HomeScreen extends ConsumerWidget {
                 ],
                 if (user != null) ...[const _InboxButton(), const SizedBox(width: 8)],
                 GlassIconButton(
-                  icon: Icons.shopping_bag_outlined,
+                  icon: LucideIcons.shoppingBag,
                   tooltip: 'Cart',
                   onPressed: () => context.push(Routes.cart),
                 ),
@@ -100,7 +100,7 @@ class HomeScreen extends ConsumerWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.campaign_outlined, color: context.status.info),
+                        Icon(LucideIcons.megaphone, color: context.status.info),
                         const SizedBox(width: 10),
                         Expanded(child: Text(settings!.announcement!)),
                       ],
@@ -234,7 +234,7 @@ class _SearchField extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(18, 12, 8, 12),
                 child: Row(
                   children: [
-                    Icon(Icons.search_rounded, color: context.colors.primary),
+                    Icon(LucideIcons.search, color: context.colors.primary),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
@@ -247,7 +247,7 @@ class _SearchField extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(color: context.colors.primaryContainer, shape: BoxShape.circle),
-                      child: Icon(Icons.arrow_forward_rounded, size: 18, color: context.colors.onPrimaryContainer),
+                      child: Icon(LucideIcons.arrowRight, size: 18, color: context.colors.onPrimaryContainer),
                     ),
                   ],
                 ),
@@ -492,7 +492,7 @@ class _HomeCollectionCta extends StatelessWidget {
                               Tag(
                                 'Home sample collection',
                                 color: dark ? Brand.peach : Brand.gold,
-                                icon: Icons.home_rounded,
+                                icon: LucideIcons.house,
                               ),
                               const SizedBox(height: 10),
                               Text('A certified phlebotomist at your door', style: context.text.titleLarge),
@@ -500,7 +500,7 @@ class _HomeCollectionCta extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        const IconTile(icon: Icons.bloodtype_outlined, size: 52),
+                        const IconTile(icon: LucideIcons.droplets, size: 52),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -513,15 +513,15 @@ class _HomeCollectionCta extends StatelessWidget {
                       spacing: 8,
                       runSpacing: 8,
                       children: const [
-                        _Perk(icon: Icons.verified_outlined, label: 'Trained staff'),
-                        _Perk(icon: Icons.near_me_outlined, label: 'Live tracking'),
-                        _Perk(icon: Icons.description_outlined, label: 'Digital reports'),
+                        _Perk(icon: LucideIcons.badgeCheck, label: 'Trained staff'),
+                        _Perk(icon: LucideIcons.navigation, label: 'Live tracking'),
+                        _Perk(icon: LucideIcons.fileText, label: 'Digital reports'),
                       ],
                     ),
                     const SizedBox(height: 16),
                     GradientButton(
                       label: 'Book home collection',
-                      icon: Icons.arrow_forward,
+                      icon: LucideIcons.arrowRight,
                       onPressed: () => context.go(Routes.exploreTab(ExploreTab.tests)),
                     ),
                   ],
@@ -570,21 +570,21 @@ class _QuickActions extends ConsumerWidget {
     final aiEnabled = ref.watch(siteSettingsProvider).value?.aiChatEnabled ?? true;
     final actions = [
       (
-        Icons.biotech_outlined,
+        LucideIcons.flaskConical,
         'Book a test',
         context.isDark ? Brand.sky : Brand.blue,
         () => context.go(Routes.exploreTab(ExploreTab.tests)),
       ),
       (
-        Icons.inventory_2_outlined,
+        LucideIcons.package,
         'Health packages',
-        Brand.mint,
+        const Color(0xFF00A88F),
         () => context.go(Routes.exploreTab(ExploreTab.packages)),
       ),
-      (Icons.upload_file_outlined, 'Upload prescription', Brand.coral, () => context.push(Routes.prescriptions)),
-      (Icons.description_outlined, 'My reports', Brand.lilac, () => context.go(Routes.bookings)),
-      (Icons.location_on_outlined, 'Find a centre', Brand.sky, () => context.push(Routes.centers)),
-      if (aiEnabled) (Icons.auto_awesome_outlined, 'Ask assistant', Brand.peach, () => context.push(Routes.assistant)),
+      (LucideIcons.fileUp, 'Upload prescription', Brand.coral, () => context.push(Routes.prescriptions)),
+      (LucideIcons.fileText, 'My reports', Brand.lilac, () => context.go(Routes.bookings)),
+      (LucideIcons.mapPin, 'Find a centre', const Color(0xFF0FA3E0), () => context.push(Routes.centers)),
+      if (aiEnabled) (LucideIcons.sparkles, 'Ask assistant', Brand.peach, () => context.push(Routes.assistant)),
     ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
@@ -605,12 +605,7 @@ class _QuickActions extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
                     child: Column(
                       children: [
-                        IconTile(
-                          icon: icon,
-                          color: Theme.of(context).brightness == Brightness.dark
-                              ? Color.lerp(color, Colors.white, 0.35)
-                              : Color.lerp(color, Colors.black, 0.25),
-                        ),
+                        IconTile(icon: icon, color: color, size: 48),
                         const SizedBox(height: 8),
                         // Room for two lines on every tile so a row stays even.
                         ConstrainedBox(
@@ -748,7 +743,7 @@ class _Doctors extends ConsumerWidget {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 Expanded(
-                                  child: NetImage(d.photo, semanticLabel: d.name, fallbackIcon: Icons.person_outline),
+                                  child: NetImage(d.photo, semanticLabel: d.name, fallbackIcon: LucideIcons.userRound),
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.all(10),
@@ -869,7 +864,7 @@ class _HelpCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const IconTile(icon: Icons.support_agent_rounded),
+                const IconTile(icon: LucideIcons.headset),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -892,7 +887,7 @@ class _HelpCard extends StatelessWidget {
                 if (s?.phoneE164 != null) ...[
                   Expanded(
                     child: _HelpAction(
-                      icon: Icons.call_outlined,
+                      icon: LucideIcons.phone,
                       label: 'Call',
                       onTap: () => Launch.phone(context, s!.phoneE164!),
                     ),
@@ -902,7 +897,7 @@ class _HelpCard extends StatelessWidget {
                 if (s?.whatsappNumber != null) ...[
                   Expanded(
                     child: _HelpAction(
-                      icon: Icons.chat_outlined,
+                      icon: LucideIcons.messageCircle,
                       label: 'WhatsApp',
                       onTap: () => Launch.whatsapp(context, s!.whatsappNumber!),
                     ),
@@ -911,7 +906,7 @@ class _HelpCard extends StatelessWidget {
                 ],
                 Expanded(
                   child: _HelpAction(
-                    icon: Icons.help_outline_rounded,
+                    icon: LucideIcons.circleHelp,
                     label: 'FAQs',
                     onTap: () => context.push(Routes.faqs),
                   ),
@@ -974,7 +969,7 @@ class _InboxButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final unread = ref.watch(inboxProvider).value?.unread ?? 0;
     return GlassIconButton(
-      icon: Icons.notifications_none_rounded,
+      icon: LucideIcons.bell,
       tooltip: unread > 0 ? 'Notifications, $unread unread' : 'Notifications',
       badge: unread,
       onPressed: () => context.push(Routes.inbox),

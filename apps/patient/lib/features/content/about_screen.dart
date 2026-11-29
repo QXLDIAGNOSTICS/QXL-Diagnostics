@@ -34,28 +34,28 @@ class AboutScreen extends ConsumerWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.privacy_tip_outlined),
+                  leading: const Icon(LucideIcons.shieldHalf),
                   title: const Text('Privacy policy'),
-                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  trailing: const Icon(LucideIcons.externalLink, size: 18),
                   onTap: () => Launch.web(context, config.privacyPolicyUrl),
                 ),
                 const Divider(indent: 56),
                 ListTile(
-                  leading: const Icon(Icons.gavel_outlined),
+                  leading: const Icon(LucideIcons.scale),
                   title: const Text('Terms of use'),
-                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  trailing: const Icon(LucideIcons.externalLink, size: 18),
                   onTap: () => Launch.web(context, config.termsUrl),
                 ),
                 const Divider(indent: 56),
                 ListTile(
-                  leading: const Icon(Icons.receipt_long_outlined),
+                  leading: const Icon(LucideIcons.receiptText),
                   title: const Text('Payment & refund terms'),
-                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  trailing: const Icon(LucideIcons.externalLink, size: 18),
                   onTap: () => Launch.web(context, config.paymentTermsUrl),
                 ),
                 const Divider(indent: 56),
                 ListTile(
-                  leading: const Icon(Icons.description_outlined),
+                  leading: const Icon(LucideIcons.fileText),
                   title: const Text('Open-source licences'),
                   onTap: () => showLicensePage(
                     context: context,

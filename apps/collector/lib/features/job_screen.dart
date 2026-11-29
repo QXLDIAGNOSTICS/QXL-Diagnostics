@@ -58,7 +58,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
         await showDialog<void>(
           context: context,
           builder: (context) => AlertDialog(
-            icon: Icon(Icons.error_outline, color: context.colors.error),
+            icon: Icon(LucideIcons.circleAlert, color: context.colors.error),
             title: const Text('Can’t do that yet'),
             content: Text(describeError(e)),
             actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text('OK'))],
@@ -191,17 +191,17 @@ class _JobScreenState extends ConsumerState<JobScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final (key, label, icon) in const [
-              ('delay', 'Running late', Icons.schedule),
-              ('address_issue', 'Address or map pin is wrong', Icons.wrong_location_outlined),
-              ('patient_unavailable', 'Patient not reachable', Icons.phone_missed_outlined),
-              ('patient_unwell', 'Patient unwell', Icons.sick_outlined),
-              ('vehicle_issue', 'Vehicle problem', Icons.two_wheeler_outlined),
-              ('other', 'Something else', Icons.report_outlined),
+              ('delay', 'Running late', LucideIcons.clock),
+              ('address_issue', 'Address or map pin is wrong', LucideIcons.mapPinX),
+              ('patient_unavailable', 'Patient not reachable', LucideIcons.phoneMissed),
+              ('patient_unwell', 'Patient unwell', LucideIcons.thermometer),
+              ('vehicle_issue', 'Vehicle problem', LucideIcons.bike),
+              ('other', 'Something else', LucideIcons.flag),
             ])
               ListTile(
                 leading: IconTile(icon: icon, size: 40),
                 title: Text(label),
-                trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                trailing: Icon(LucideIcons.chevronRight, color: context.colors.outline),
                 onTap: () => Navigator.pop(context, key),
               ),
           ],
@@ -274,7 +274,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
             IconButton(
               tooltip: 'Report an issue',
               onPressed: _busy ? null : () => _issue(job),
-              icon: const Icon(Icons.flag_outlined),
+              icon: const Icon(LucideIcons.flag),
             ),
         ],
       ),
@@ -295,7 +295,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.schedule_rounded, size: 20, color: context.colors.primary),
+                      Icon(LucideIcons.clock, size: 20, color: context.colors.primary),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -338,7 +338,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 padding: const EdgeInsets.only(top: 8),
                 child: Row(
                   children: [
-                    Icon(Icons.share_location, color: context.status.success, size: 18),
+                    Icon(LucideIcons.mapPinned, color: context.status.success, size: 18),
                     const SizedBox(width: 6),
                     Text('Sharing your location with the patient', style: context.text.bodySmall),
                   ],
@@ -356,7 +356,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                   Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-                      leading: const IconTile(icon: Icons.qr_code_2, size: 40),
+                      leading: const IconTile(icon: LucideIcons.qrCode, size: 40),
                       title: Text(s.barcode),
                       subtitle: Text(
                         '${s.containerType} · ${s.bookingIds.length} test(s)${s.pendingSync ? ' · waiting to sync' : ''}',
@@ -364,7 +364,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                       trailing: job.status == 'arrived' && !s.pendingSync
                           ? IconButton(
                               tooltip: 'Void label ${s.barcode}',
-                              icon: const Icon(Icons.delete_outline),
+                              icon: const Icon(LucideIcons.trash2),
                               onPressed: _busy ? null : () => _void(job, s.barcode),
                             )
                           : null,
@@ -403,20 +403,20 @@ class _JobScreenState extends ConsumerState<JobScreen> {
     return switch (job.status) {
       'assigned' => button(
         'Acknowledge visit',
-        Icons.check,
+        LucideIcons.check,
         () => _act(() => ref.read(jobActionsProvider).acknowledge(job)),
       ),
       'acknowledged' => Column(
         mainAxisSize: MainAxisSize.min,
-        children: [button('Start journey', Icons.navigation_outlined, () => _start(job)), secondary],
+        children: [button('Start journey', LucideIcons.navigation, () => _start(job)), secondary],
       ),
       'en_route' => Column(
         mainAxisSize: MainAxisSize.min,
-        children: [button('I have arrived', Icons.door_front_door_outlined, () => _arrive(job)), secondary],
+        children: [button('I have arrived', LucideIcons.doorOpen, () => _arrive(job)), secondary],
       ),
       'arrived' when !job.identityVerified => Column(
         mainAxisSize: MainAxisSize.min,
-        children: [button('Verify patient identity', Icons.badge_outlined, () => _verify(job)), secondary],
+        children: [button('Verify patient identity', LucideIcons.idCard, () => _verify(job)), secondary],
       ),
       'arrived' => Column(
         mainAxisSize: MainAxisSize.min,
@@ -431,7 +431,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                           job,
                           recollectOf: job.recollect.isNotEmpty ? job.recollect.first['barcode'] as String? : null,
                         ),
-                  icon: const Icon(Icons.qr_code_scanner),
+                  icon: const Icon(LucideIcons.scanLine),
                   label: const Text('Scan label'),
                 ),
               ),
@@ -439,7 +439,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
               Expanded(
                 child: GradientButton(
                   label: 'Finish',
-                  icon: Icons.task_alt_rounded,
+                  icon: LucideIcons.circleCheckBig,
                   busy: _busy,
                   onPressed: job.specimens.isEmpty ? null : () => _complete(job),
                 ),
@@ -476,7 +476,7 @@ Future<String?> _pickReason(BuildContext context, String title, List<String> opt
                     ListTile(
                       shape: const RoundedRectangleBorder(),
                       title: Text(options[i]),
-                      trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                      trailing: Icon(LucideIcons.chevronRight, color: context.colors.outline),
                       onTap: () => Navigator.pop(context, options[i]),
                     ),
                   ],
@@ -512,7 +512,7 @@ class _PatientCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            const IconTile(icon: Icons.person_outline_rounded, size: 48),
+            const IconTile(icon: LucideIcons.userRound, size: 48),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -533,7 +533,7 @@ class _PatientCard extends StatelessWidget {
                       child: Tag(
                         'Collect ${formatPaise(job.amountDuePaise)} (cash or UPI)',
                         color: context.colors.primary,
-                        icon: Icons.payments_outlined,
+                        icon: LucideIcons.wallet,
                       ),
                     ),
                 ],
@@ -543,7 +543,7 @@ class _PatientCard extends StatelessWidget {
               IconButton.filledTonal(
                 tooltip: 'Call patient',
                 onPressed: () => Launch.phone(context, job.patientPhone!),
-                icon: const Icon(Icons.call_outlined),
+                icon: const Icon(LucideIcons.phone),
               ),
           ],
         ),
@@ -597,7 +597,7 @@ class _AddressCard extends ConsumerWidget {
                 FilledButton.tonalIcon(
                   style: QxlButtons.tonal(context),
                   onPressed: () => Launch.directions(context, lat: job.lat, lng: job.lng, query: job.addressLine),
-                  icon: const Icon(Icons.directions_outlined),
+                  icon: const Icon(LucideIcons.navigation),
                   label: const Text('Navigate'),
                 ),
               ],
@@ -626,11 +626,7 @@ class _RequirementTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
-        leading: IconTile(
-          icon: Icons.science_outlined,
-          color: _accent(context, req.containerType ?? req.name),
-          size: 40,
-        ),
+        leading: IconTile(icon: LucideIcons.testTube, color: _accent(context, req.containerType ?? req.name), size: 40),
         title: Text(req.name),
         subtitle: Text(lines.isEmpty ? 'Container not specified in catalogue — follow lab SOP.' : lines.join('\n')),
         isThreeLine: lines.length > 1,

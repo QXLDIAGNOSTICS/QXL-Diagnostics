@@ -72,7 +72,7 @@ class _Body extends ConsumerWidget {
           for (final w in s.whoShouldTake)
             ListTile(
               dense: true,
-              leading: Icon(Icons.person_search_outlined, color: context.colors.primary),
+              leading: Icon(LucideIcons.userSearch, color: context.colors.primary),
               title: Text(w, style: context.text.bodyMedium),
             ),
         ],
@@ -142,9 +142,9 @@ class _ProfileCard extends StatelessWidget {
               spacing: 8,
               runSpacing: 6,
               children: [
-                if (profile.turnaround != null) Tag(profile.turnaround!, icon: Icons.timer_outlined),
+                if (profile.turnaround != null) Tag(profile.turnaround!, icon: LucideIcons.timer),
                 if (profile.sample != null)
-                  Tag(profile.sample!, icon: Icons.water_drop_outlined, color: context.colors.secondary),
+                  Tag(profile.sample!, icon: LucideIcons.droplet, color: context.colors.secondary),
               ],
             ),
             const SizedBox(height: 12),

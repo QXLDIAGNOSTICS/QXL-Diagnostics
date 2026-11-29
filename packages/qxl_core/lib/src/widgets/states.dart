@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../network/api_exception.dart';
 import '../theme/app_theme.dart';
+import 'glass.dart';
 
 /// Renders an [AsyncValue] with consistent loading, error+retry and data
 /// states. Keeps showing previous data while refreshing.
@@ -120,11 +122,7 @@ class ErrorState extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(
-                offline ? Icons.wifi_off_rounded : Icons.error_outline_rounded,
-                color: context.colors.error,
-                size: 20,
-              ),
+              Icon(offline ? LucideIcons.wifiOff : LucideIcons.circleAlert, color: context.colors.error, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Padding(
@@ -148,7 +146,7 @@ class ErrorState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             _StateIcon(
-              icon: offline ? Icons.wifi_off_rounded : Icons.cloud_off_rounded,
+              icon: offline ? LucideIcons.wifiOff : LucideIcons.cloudOff,
               color: offline ? context.colors.onSurfaceVariant : context.colors.error,
             ),
             const SizedBox(height: 12),
@@ -171,7 +169,7 @@ class ErrorState extends StatelessWidget {
               FilledButton.tonalIcon(
                 style: QxlButtons.tonal(context),
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const Icon(LucideIcons.refreshCw),
                 label: const Text('Try again'),
               ),
             ],
@@ -325,15 +323,10 @@ class SkeletonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     return Container(
       height: height,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: tokens.card,
-        borderRadius: Radii.card,
-        border: Border.all(color: tokens.cardBorder),
-      ),
+      decoration: glassDecoration(context),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

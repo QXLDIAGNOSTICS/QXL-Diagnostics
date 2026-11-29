@@ -46,14 +46,14 @@ class _PackageBody extends StatelessWidget {
     final p = package;
     final d = p.details;
     final facts = <Widget>[
-      if (p.parameters != null) FactRow(icon: Icons.science_outlined, label: 'Parameters', value: p.parameters!),
-      if (d.fasting != null) FactRow(icon: Icons.no_food_outlined, label: 'Preparation', value: d.fasting!),
-      if (d.sampleType != null) FactRow(icon: Icons.water_drop_outlined, label: 'Sample', value: d.sampleType!),
-      if (d.turnaround != null) FactRow(icon: Icons.timer_outlined, label: 'Reports', value: d.turnaround!),
-      if (p.ageGroup != null) FactRow(icon: Icons.cake_outlined, label: 'Age group', value: p.ageGroup!),
-      if (p.gender != null) FactRow(icon: Icons.people_outline, label: 'Suitable for', value: p.gender!),
+      if (p.parameters != null) FactRow(icon: LucideIcons.testTube, label: 'Parameters', value: p.parameters!),
+      if (d.fasting != null) FactRow(icon: LucideIcons.utensilsCrossed, label: 'Preparation', value: d.fasting!),
+      if (d.sampleType != null) FactRow(icon: LucideIcons.droplet, label: 'Sample', value: d.sampleType!),
+      if (d.turnaround != null) FactRow(icon: LucideIcons.timer, label: 'Reports', value: d.turnaround!),
+      if (p.ageGroup != null) FactRow(icon: LucideIcons.cake, label: 'Age group', value: p.ageGroup!),
+      if (p.gender != null) FactRow(icon: LucideIcons.users, label: 'Suitable for', value: p.gender!),
       FactRow(
-        icon: Icons.home_outlined,
+        icon: LucideIcons.house,
         label: 'Home sample collection',
         value: p.homeCollectionAvailable ? 'Available' : 'Centre visit only',
       ),
@@ -63,7 +63,7 @@ class _PackageBody extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
         SummaryCard(
-          icon: Icons.inventory_2_outlined,
+          icon: LucideIcons.package,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -74,7 +74,7 @@ class _PackageBody extends StatelessWidget {
                   if (p.tag != null) Tag(p.tag!, color: Brand.accentFor(p.category ?? p.name)),
                   if (p.category != null) Tag(p.category!, color: context.colors.secondary),
                   if (p.doctorRecommended)
-                    Tag('Doctor recommended', icon: Icons.verified_outlined, color: context.colors.primary),
+                    Tag('Doctor recommended', icon: LucideIcons.badgeCheck, color: context.colors.primary),
                 ],
               ),
               const SizedBox(height: 12),
@@ -120,7 +120,7 @@ class _PackageBody extends StatelessWidget {
         ],
         if (d.guidanceLevel != null) ...[
           const SizedBox(height: 12),
-          FactRow(icon: Icons.assignment_ind_outlined, label: 'Guidance', value: d.guidanceLevel!),
+          FactRow(icon: LucideIcons.contact, label: 'Guidance', value: d.guidanceLevel!),
         ],
         if (d.beforeBooking != null) ...[
           const SectionHeader(title: 'Before you book', padding: EdgeInsets.fromLTRB(0, 24, 0, 8)),
@@ -172,7 +172,7 @@ class _Bullet extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Icon(Icons.check_circle_outline, size: 18, color: context.colors.primary),
+            child: Icon(LucideIcons.circleCheck, size: 18, color: context.colors.primary),
           ),
           const SizedBox(width: 10),
           Expanded(child: Text(text, style: context.text.bodyMedium)),

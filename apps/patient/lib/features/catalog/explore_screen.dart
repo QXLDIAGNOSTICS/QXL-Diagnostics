@@ -51,12 +51,12 @@ class _ExploreScreenState extends State<ExploreScreen> with SingleTickerProvider
           IconButton(
             tooltip: 'Search tests and packages',
             onPressed: () => context.push(Routes.search),
-            icon: const Icon(Icons.search_rounded),
+            icon: const Icon(LucideIcons.search),
           ),
           IconButton(
             tooltip: 'Cart',
             onPressed: () => context.push(Routes.cart),
-            icon: const Icon(Icons.shopping_bag_outlined),
+            icon: const Icon(LucideIcons.shoppingBag),
           ),
         ],
         bottom: PillTabBar(
@@ -126,7 +126,7 @@ class _PackagesTabState extends ConsumerState<_PackagesTab> with AutomaticKeepAl
               if (visible.isEmpty)
                 const SliverFillRemaining(
                   hasScrollBody: false,
-                  child: EmptyState(icon: Icons.inventory_2_outlined, title: 'No packages match these filters'),
+                  child: EmptyState(icon: LucideIcons.package, title: 'No packages match these filters'),
                 )
               else
                 SliverPadding(
@@ -183,7 +183,7 @@ class _TestsTabState extends ConsumerState<_TestsTab> with AutomaticKeepAliveCli
               if (visible.isEmpty)
                 const SliverFillRemaining(
                   hasScrollBody: false,
-                  child: EmptyState(icon: Icons.biotech_outlined, title: 'No tests in this category'),
+                  child: EmptyState(icon: LucideIcons.flaskConical, title: 'No tests in this category'),
                 )
               else
                 SliverPadding(
@@ -213,7 +213,7 @@ class _SpecialitiesTab extends ConsumerWidget {
       onRetry: () => ref.invalidate(specialitiesProvider),
       data: (list) {
         if (list.isEmpty) {
-          return const EmptyState(icon: Icons.medical_services_outlined, title: 'No specialities to show yet');
+          return const EmptyState(icon: LucideIcons.stethoscope, title: 'No specialities to show yet');
         }
         return RefreshIndicator(
           onRefresh: () => ref.refresh(specialitiesProvider.future),

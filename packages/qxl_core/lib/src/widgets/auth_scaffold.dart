@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
@@ -62,11 +63,7 @@ class QxlAuthScaffold extends StatelessWidget {
                               child: Row(
                                 children: [
                                   if (back != null) ...[
-                                    GlassIconButton(
-                                      icon: Icons.arrow_back_rounded,
-                                      tooltip: backTooltip,
-                                      onPressed: back,
-                                    ),
+                                    GlassIconButton(icon: LucideIcons.arrowLeft, tooltip: backTooltip, onPressed: back),
                                     const SizedBox(width: 12),
                                   ],
                                   Flexible(child: QxlWordmark(size: 36, subtitle: wordmarkSubtitle, onDark: true)),
@@ -90,8 +87,9 @@ class QxlAuthScaffold extends StatelessWidget {
                         offset: const Offset(0, -40),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: Space.page),
-                          child: BrandCard(
-                            radius: Radii.xl,
+                          child: Glass(
+                            blur: 30,
+                            borderRadius: BorderRadius.circular(Radii.xl),
                             padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -151,7 +149,7 @@ class FormErrorText extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.error_outline_rounded, color: context.colors.error, size: 20),
+                      Icon(LucideIcons.circleAlert, color: context.colors.error, size: 20),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(

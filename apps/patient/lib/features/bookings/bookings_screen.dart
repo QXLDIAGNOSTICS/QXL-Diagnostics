@@ -55,7 +55,7 @@ class BookingsScreen extends ConsumerWidget {
         error: (e, _) => ErrorState(error: e, onRetry: () => ref.read(authControllerProvider.notifier).reload()),
         data: (user) => user == null
             ? SignInPrompt(
-                icon: Icons.event_note_outlined,
+                icon: LucideIcons.calendarDays,
                 title: 'Your bookings and reports',
                 message: 'Sign in with your mobile number to see bookings made in the app and open your reports.',
               )
@@ -88,7 +88,7 @@ class BookingsList extends ConsumerWidget {
                 child: SizedBox(
                   height: c.maxHeight,
                   child: EmptyState(
-                    icon: Icons.event_available_outlined,
+                    icon: LucideIcons.calendarCheck,
                     title: 'No bookings yet',
                     message: 'When you book a test or package, it will appear here with its status and report.',
                     action: FilledButton(
@@ -144,7 +144,7 @@ class BookingCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconTile(icon: home ? Icons.home_outlined : Icons.store_mall_directory_outlined, size: 44),
+          IconTile(icon: home ? LucideIcons.house : LucideIcons.store, size: 44),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -175,8 +175,7 @@ class BookingCard extends StatelessWidget {
                   children: [
                     if (b.amountPaise != null) Text(formatPaise(b.amountPaise!), style: context.text.titleSmall),
                     StatusPill(label: paymentStatusLabel(b.paymentStatus), tone: paymentTone(b.paymentStatus)),
-                    if (b.hasReport)
-                      Tag('Report available', icon: Icons.description_outlined, color: context.status.success),
+                    if (b.hasReport) Tag('Report available', icon: LucideIcons.fileText, color: context.status.success),
                   ],
                 ),
               ],
@@ -204,7 +203,7 @@ class SignInPrompt extends StatelessWidget {
       message: message,
       action: FilledButton.icon(
         onPressed: () => context.push(Routes.login),
-        icon: const Icon(Icons.login_rounded),
+        icon: const Icon(LucideIcons.logIn),
         label: const Text('Sign in'),
       ),
     );

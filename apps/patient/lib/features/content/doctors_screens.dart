@@ -24,7 +24,7 @@ class DoctorsScreen extends ConsumerWidget {
         value: doctors,
         onRetry: () => ref.invalidate(doctorsProvider),
         data: (list) => list.isEmpty
-            ? const EmptyState(icon: Icons.medical_information_outlined, title: 'No doctor profiles yet')
+            ? const EmptyState(icon: LucideIcons.stethoscope, title: 'No doctor profiles yet')
             : ListView.separated(
                 padding: const EdgeInsets.all(16),
                 itemCount: list.length,
@@ -43,7 +43,7 @@ class DoctorsScreen extends ConsumerWidget {
                               child: SizedBox(
                                 width: 72,
                                 height: 72,
-                                child: NetImage(d.photo, fallbackIcon: Icons.person_outline),
+                                child: NetImage(d.photo, fallbackIcon: LucideIcons.userRound),
                               ),
                             ),
                             const SizedBox(width: 14),
@@ -61,7 +61,7 @@ class DoctorsScreen extends ConsumerWidget {
                                 ],
                               ),
                             ),
-                            const Icon(Icons.chevron_right),
+                            const Icon(LucideIcons.chevronRight),
                           ],
                         ),
                       ),
@@ -96,7 +96,7 @@ class DoctorDetailScreen extends ConsumerWidget {
                 child: SizedBox(
                   width: 160,
                   height: 180,
-                  child: NetImage(d.imageUrl ?? d.photo, semanticLabel: d.name, fallbackIcon: Icons.person_outline),
+                  child: NetImage(d.imageUrl ?? d.photo, semanticLabel: d.name, fallbackIcon: LucideIcons.userRound),
                 ),
               ),
             ),
@@ -111,14 +111,12 @@ class DoctorDetailScreen extends ConsumerWidget {
                 textAlign: TextAlign.center,
               ),
             const SizedBox(height: 16),
-            if (d.department != null)
-              FactRow(icon: Icons.apartment_outlined, label: 'Department', value: d.department!),
+            if (d.department != null) FactRow(icon: LucideIcons.building, label: 'Department', value: d.department!),
             if (d.specialization != null)
-              FactRow(icon: Icons.science_outlined, label: 'Specialisation', value: d.specialization!),
-            if (d.experience != null)
-              FactRow(icon: Icons.workspace_premium_outlined, label: 'Experience', value: d.experience!),
+              FactRow(icon: LucideIcons.testTube, label: 'Specialisation', value: d.specialization!),
+            if (d.experience != null) FactRow(icon: LucideIcons.award, label: 'Experience', value: d.experience!),
             if (d.registrationNumber != null)
-              FactRow(icon: Icons.badge_outlined, label: 'Registration', value: d.registrationNumber!),
+              FactRow(icon: LucideIcons.idCard, label: 'Registration', value: d.registrationNumber!),
             for (final (title, body) in [
               ('About', d.bio),
               ('Expertise', d.expertise),

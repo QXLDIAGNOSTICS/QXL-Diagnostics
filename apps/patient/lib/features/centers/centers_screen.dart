@@ -35,7 +35,7 @@ class _CentersScreenState extends ConsumerState<CentersScreen> {
     final allowed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        icon: const Icon(Icons.near_me_outlined),
+        icon: const Icon(LucideIcons.navigation),
         title: const Text('Sort centres by distance?'),
         content: const Text(
           'QXL will ask for your approximate location once, to show the nearest centres first. '
@@ -100,7 +100,7 @@ class _CentersScreenState extends ConsumerState<CentersScreen> {
                         onPressed: _locating ? null : _useLocation,
                         icon: _locating
                             ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                            : const Icon(Icons.near_me_outlined),
+                            : const Icon(LucideIcons.navigation),
                         label: const Text('Use my location'),
                       )
                     else
@@ -127,7 +127,7 @@ class _CentersScreenState extends ConsumerState<CentersScreen> {
                 if (visible.isEmpty)
                   const Padding(
                     padding: EdgeInsets.only(top: 48),
-                    child: EmptyState(icon: Icons.location_off_outlined, title: 'No centres to show'),
+                    child: EmptyState(icon: LucideIcons.mapPinOff, title: 'No centres to show'),
                   ),
                 for (final c in visible) ...[
                   CenterCard(
@@ -167,7 +167,7 @@ class CenterCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.location_on_outlined, color: context.colors.primary),
+                  Icon(LucideIcons.mapPin, color: context.colors.primary),
                   const SizedBox(width: 10),
                   Expanded(child: Text(c.name, style: context.text.titleSmall)),
                   if (c.distanceKm != null)
@@ -181,8 +181,8 @@ class CenterCard extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 6,
                 children: [
-                  if (c.isNabl) Tag('NABL accredited', icon: Icons.verified_outlined, color: context.status.success),
-                  if (c.hours != null) Tag(c.hours!, icon: Icons.schedule_outlined, color: context.colors.secondary),
+                  if (c.isNabl) Tag('NABL accredited', icon: LucideIcons.badgeCheck, color: context.status.success),
+                  if (c.hours != null) Tag(c.hours!, icon: LucideIcons.clock, color: context.colors.secondary),
                 ],
               ),
               if (actionLabel == null && (c.phone != null || c.hasCoordinates)) ...[
@@ -192,13 +192,13 @@ class CenterCard extends StatelessWidget {
                     if (c.phone != null)
                       TextButton.icon(
                         onPressed: () => Launch.phone(context, c.phone!),
-                        icon: const Icon(Icons.call_outlined, size: 18),
+                        icon: const Icon(LucideIcons.phone, size: 18),
                         label: const Text('Call'),
                       ),
                     TextButton.icon(
                       onPressed: () =>
                           Launch.directions(context, lat: c.lat, lng: c.lng, query: '${c.name}, ${c.address}'),
-                      icon: const Icon(Icons.directions_outlined, size: 18),
+                      icon: const Icon(LucideIcons.navigation, size: 18),
                       label: const Text('Directions'),
                     ),
                   ],

@@ -109,6 +109,13 @@ Both apps share one visual language. Build screens from these pieces rather than
   share one animation), `OutcomeBadge`, `FormErrorText`.
 - **Forms**: `FormSectionCard`, `QxlAuthScaffold` (sign-in and password screens).
 
+**Glass system (2026-11-30).** Every route is wrapped in `QxlBackdrop` (a cobalt/cyan/violet/teal colour
+field) by `QxlPageTransitionsBuilder` in the theme, and scaffolds are transparent. Content panels use
+`glassDecoration` (frosted fill + bright edge, no blur); real blur is reserved for floating chrome
+(`FloatingBar`, `BottomActionBar`, the sign-in card). Navigation in both apps is the icon-only
+`GlassDock` (labels are tooltips and screen-reader text). Icons come from `lucide_icons_flutter`
+(`LucideIcons`, `LucideIcons600` for active states), re-exported by `qxl_core`.
+
 The patient shell uses `extendBody` under a floating frosted navigation bar, so scroll views on
 the four tab roots must end with `context.bottomClearance` of padding. Animations honour the
 system "remove animations" setting. Keep text contrast at 4.5:1 or above; the accessibility

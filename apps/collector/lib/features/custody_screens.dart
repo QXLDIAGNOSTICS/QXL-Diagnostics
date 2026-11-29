@@ -100,7 +100,7 @@ class _HandoverScreenState extends ConsumerState<HandoverScreen> {
           final available = mine.where((s) => s.status == 'collected' || s.status == 'in_transit').toList();
           if (available.isEmpty) {
             return const EmptyState(
-              icon: Icons.inventory_2_outlined,
+              icon: LucideIcons.package,
               title: 'No specimens with you',
               message: 'Collected tubes appear here.',
             );
@@ -123,20 +123,20 @@ class _HandoverScreenState extends ConsumerState<HandoverScreen> {
                     '${s.containerType}${s.collectedAt != null ? ' · ${formatDateTime(s.collectedAt!)}' : ''}',
                   ),
                   secondary: Icon(
-                    _scanned.contains(s.barcode) ? Icons.check_circle : Icons.radio_button_unchecked,
+                    _scanned.contains(s.barcode) ? LucideIcons.circleCheck : LucideIcons.circle,
                     color: _scanned.contains(s.barcode) ? context.status.success : context.colors.outline,
                   ),
                 ),
               OutlinedButton.icon(
                 onPressed: () => _scan(available),
-                icon: const Icon(Icons.qr_code_scanner),
+                icon: const Icon(LucideIcons.scanLine),
                 label: const Text('Scan next tube'),
               ),
               const SectionHeader(title: 'Hand to', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
               SegmentedButton<bool>(
                 segments: const [
-                  ButtonSegment(value: false, label: Text('Courier'), icon: Icon(Icons.two_wheeler)),
-                  ButtonSegment(value: true, label: Text('Lab directly'), icon: Icon(Icons.science_outlined)),
+                  ButtonSegment(value: false, label: Text('Courier'), icon: Icon(LucideIcons.bike)),
+                  ButtonSegment(value: true, label: Text('Lab directly'), icon: Icon(LucideIcons.testTube)),
                 ],
                 selected: {_toLab},
                 onSelectionChanged: (v) => setState(() => _toLab = v.first),
@@ -328,7 +328,7 @@ class _ManifestScreenState extends ConsumerState<ManifestScreen> {
           for (final s in m.specimens)
             ListTile(
               leading: Icon(
-                !_awaitingMe || _scanned.contains(s.barcode) ? Icons.check_circle : Icons.radio_button_unchecked,
+                !_awaitingMe || _scanned.contains(s.barcode) ? LucideIcons.circleCheck : LucideIcons.circle,
                 color: !_awaitingMe || _scanned.contains(s.barcode) ? context.status.success : context.colors.outline,
               ),
               title: Text(s.barcode),
@@ -337,7 +337,7 @@ class _ManifestScreenState extends ConsumerState<ManifestScreen> {
           if (_awaitingMe) ...[
             OutlinedButton.icon(
               onPressed: _scan,
-              icon: const Icon(Icons.qr_code_scanner),
+              icon: const Icon(LucideIcons.scanLine),
               label: const Text('Scan tube'),
             ),
             SwitchListTile(
@@ -371,7 +371,7 @@ class SyncScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Sync')),
       body: queue.ops.isEmpty
-          ? const EmptyState(icon: Icons.cloud_done_outlined, title: 'Everything is synced')
+          ? const EmptyState(icon: LucideIcons.cloudCheck, title: 'Everything is synced')
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -384,7 +384,7 @@ class SyncScreen extends ConsumerWidget {
                   Card(
                     color: op.needsAttention ? context.colors.errorContainer : null,
                     child: ListTile(
-                      leading: Icon(op.needsAttention ? Icons.error_outline : Icons.schedule),
+                      leading: Icon(op.needsAttention ? LucideIcons.circleAlert : LucideIcons.clock),
                       title: Text(op.label),
                       subtitle: Text(
                         op.needsAttention ? 'Rejected: ${op.error}' : 'Waiting since ${formatDateTime(op.createdAt)}',
@@ -423,7 +423,7 @@ class SyncScreen extends ConsumerWidget {
           : BottomActionBar(
               child: FilledButton.icon(
                 onPressed: queue.flush,
-                icon: const Icon(Icons.sync),
+                icon: const Icon(LucideIcons.refreshCw),
                 label: const Text('Sync now'),
               ),
             ),
@@ -457,7 +457,7 @@ class ProfileScreen extends ConsumerWidget {
                     child: SizedBox(
                       width: 64,
                       height: 64,
-                      child: NetImage(me.photoUrl, fallbackIcon: Icons.person_outline),
+                      child: NetImage(me.photoUrl, fallbackIcon: LucideIcons.userRound),
                     ),
                   ),
                 ),
@@ -493,18 +493,18 @@ class ProfileScreen extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Column(
                       children: [
-                        FactRow(icon: Icons.map_outlined, label: 'Zone', value: me.zone),
-                        FactRow(icon: Icons.schedule, label: 'Shift', value: '${me.shiftStart} – ${me.shiftEnd}'),
+                        FactRow(icon: LucideIcons.map, label: 'Zone', value: me.zone),
+                        FactRow(icon: LucideIcons.clock, label: 'Shift', value: '${me.shiftStart} – ${me.shiftEnd}'),
                         FactRow(
-                          icon: Icons.calendar_month_outlined,
+                          icon: LucideIcons.calendarDays,
                           label: 'Working days',
                           value: me.workingDays.map((d) => d >= 0 && d < 7 ? days[d] : '?').join(', '),
                         ),
                         if (me.qualification != null)
-                          FactRow(icon: Icons.school_outlined, label: 'Qualification', value: me.qualification!),
+                          FactRow(icon: LucideIcons.graduationCap, label: 'Qualification', value: me.qualification!),
                         if (me.competencies.isNotEmpty)
                           FactRow(
-                            icon: Icons.verified_outlined,
+                            icon: LucideIcons.badgeCheck,
                             label: 'Competencies',
                             value: me.competencies.map(titleCase).join(', '),
                           ),
@@ -517,18 +517,18 @@ class ProfileScreen extends ConsumerWidget {
                   child: Column(
                     children: [
                       ListTile(
-                        leading: const IconTile(icon: Icons.sync_rounded, size: 38),
+                        leading: const IconTile(icon: LucideIcons.refreshCw, size: 38),
                         title: const Text('Sync status'),
-                        trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                        trailing: Icon(LucideIcons.chevronRight, color: context.colors.outline),
                         shape: const RoundedRectangleBorder(),
                         onTap: () => context.push('/sync'),
                       ),
                       const Divider(indent: 68, endIndent: 16),
                       ListTile(
-                        leading: const IconTile(icon: Icons.password_rounded, size: 38),
+                        leading: const IconTile(icon: LucideIcons.keyRound, size: 38),
                         title: const Text('Change password'),
                         subtitle: const Text('Codes go to your phone and email. You’ll sign in again afterwards.'),
-                        trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                        trailing: Icon(LucideIcons.chevronRight, color: context.colors.outline),
                         shape: const RoundedRectangleBorder(),
                         onTap: () async {
                           if (ref.read(offlineQueueProvider).pendingCount > 0) {
@@ -560,7 +560,7 @@ class ProfileScreen extends ConsumerWidget {
                       if (context.mounted) showSnack(context, describeError(e));
                     }
                   },
-                  icon: const Icon(Icons.logout),
+                  icon: const Icon(LucideIcons.logOut),
                   label: const Text('Sign out'),
                 ),
               ],

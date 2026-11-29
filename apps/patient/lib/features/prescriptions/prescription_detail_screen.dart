@@ -89,7 +89,7 @@ class _PrescriptionDetailScreenState extends ConsumerState<PrescriptionDetailScr
           children: [
             Card(
               child: ListTile(
-                leading: Icon(p.isPdf ? Icons.picture_as_pdf_outlined : Icons.image_outlined),
+                leading: Icon(p.isPdf ? LucideIcons.fileText : LucideIcons.image),
                 title: Text(p.filename),
                 subtitle: Text(analysisStatusLabel(p.analysisStatus)),
                 trailing: p.fileId == null
@@ -97,7 +97,7 @@ class _PrescriptionDetailScreenState extends ConsumerState<PrescriptionDetailScr
                     : IconButton(
                         tooltip: 'Open file',
                         onPressed: () => _openFile(p.fileId!),
-                        icon: const Icon(Icons.open_in_new),
+                        icon: const Icon(LucideIcons.externalLink),
                       ),
               ),
             ),
@@ -112,7 +112,7 @@ class _PrescriptionDetailScreenState extends ConsumerState<PrescriptionDetailScr
               ),
             if (p.isFailed)
               EmptyState(
-                icon: Icons.report_gmailerrorred_outlined,
+                icon: LucideIcons.octagonAlert,
                 title: 'We couldn’t read this prescription',
                 message: 'Try a clearer photo in good light, or call QXL and the team will help you book.',
                 action: OutlinedButton(
@@ -177,7 +177,7 @@ class _Analysis extends ConsumerWidget {
     final a = analysis;
     if (a == null || a.isEmpty) {
       return const EmptyState(
-        icon: Icons.find_in_page_outlined,
+        icon: LucideIcons.fileSearch,
         title: 'No tests found',
         message: 'We couldn’t find any lab tests on this prescription. Call QXL if you need help booking.',
       );

@@ -1,7 +1,9 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 import 'common.dart';
+import 'glass.dart';
 
 /// The primary call to action: a pill with the website's sky → blue
 /// gradient and a soft gloss along the top edge.
@@ -27,7 +29,7 @@ class GradientButton extends StatelessWidget {
 
   /// Forward arrows sit after the label; other icons lead.
   bool get _trailing =>
-      icon == Icons.arrow_forward || icon == Icons.arrow_forward_rounded || icon == Icons.chevron_right;
+      icon == LucideIcons.arrowRight || icon == LucideIcons.arrowRight || icon == LucideIcons.chevronRight;
 
   @override
   Widget build(BuildContext context) {
@@ -134,8 +136,7 @@ class GradientButton extends StatelessWidget {
   }
 }
 
-/// The standard content card: solid surface, hairline edge and a soft,
-/// navy-tinted shadow in light mode.
+/// The standard content card: a frosted glass panel over the backdrop.
 class BrandCard extends StatelessWidget {
   const BrandCard({
     super.key,
@@ -143,7 +144,7 @@ class BrandCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.onTap,
     this.color,
-    this.radius = Radii.lg,
+    this.radius = 24,
     this.borderColor,
   });
 
@@ -156,15 +157,9 @@ class BrandCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     final r = BorderRadius.circular(radius);
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color ?? tokens.card,
-        borderRadius: r,
-        border: Border.all(color: borderColor ?? tokens.cardBorder),
-        boxShadow: tokens.cardShadow,
-      ),
+      decoration: glassDecoration(context, radius: radius, tint: color, borderColor: borderColor),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
@@ -228,7 +223,8 @@ class QxlWordmark extends StatelessWidget {
   }
 }
 
-/// Rounded icon tile with a soft tinted gradient, used in lists and quick actions.
+/// Rounded icon tile: a saturated gradient tile with a white glyph and a
+/// soft coloured glow — the app's main colour accent.
 class IconTile extends StatelessWidget {
   const IconTile({super.key, required this.icon, this.color, this.size = 44});
 
@@ -238,24 +234,24 @@ class IconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = color ?? context.colors.primary;
-    final dark = context.isDark;
+    final base = color ?? context.tokens.buttonFill;
+    final hsl = HSLColor.fromColor(base);
+    // Keep the glyph readable: pale accents are deepened before use.
+    final c = hsl.lightness > 0.55 ? hsl.withLightness(0.5).toColor() : base;
+    final top = HSLColor.fromColor(c).withLightness((HSLColor.fromColor(c).lightness + 0.08).clamp(0, 0.62)).toColor();
+    final bottom = HSLColor.fromColor(c)
+        .withLightness((HSLColor.fromColor(c).lightness - 0.1).clamp(0.12, 1))
+        .toColor();
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(size * 0.32),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            c.withValues(alpha: dark ? 0.26 : 0.16),
-            c.withValues(alpha: dark ? 0.12 : 0.06),
-          ],
-        ),
-        border: Border.all(color: c.withValues(alpha: dark ? 0.22 : 0.10)),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [top, bottom]),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+        boxShadow: [BoxShadow(color: c.withValues(alpha: 0.32), blurRadius: size * 0.3, offset: Offset(0, size * 0.1))],
       ),
-      child: Icon(icon, color: c, size: size * 0.5),
+      child: Icon(icon, color: Colors.white, size: size * 0.48),
     );
   }
 }
@@ -271,17 +267,14 @@ class SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = context.isDark;
-    final radius = BorderRadius.circular(Radii.xl);
+    final accent = dark ? const Color(0x332E5BFF) : const Color(0x261F4FE0);
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: radius,
+      decoration: glassDecoration(context, radius: Radii.xl).copyWith(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: dark ? const [Color(0xFF132B52), Color(0xFF0E1A2E)] : const [Color(0xFFE6F2FE), Colors.white],
+          colors: dark ? [accent, const Color(0x0FFFFFFF)] : [const Color(0xF2FFFFFF), const Color(0xB3E3ECFF)],
         ),
-        border: Border.all(color: dark ? const Color(0x24FFFFFF) : const Color(0xFFD6E6F8)),
-        boxShadow: context.tokens.cardShadow,
       ),
       child: Padding(
         padding: const EdgeInsets.all(18),

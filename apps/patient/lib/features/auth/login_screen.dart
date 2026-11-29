@@ -125,7 +125,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final config = ref.watch(appConfigProvider);
     final challenge = _challenge;
     return QxlAuthScaffold(
-      icon: challenge == null ? Icons.phone_iphone_rounded : Icons.sms_outlined,
+      icon: challenge == null ? LucideIcons.smartphone : LucideIcons.messageSquareText,
       title: challenge == null ? 'Sign in' : 'Enter your code',
       subtitle: challenge == null
           ? 'Use your mobile number. New to QXL? Your account is created when you verify.'
@@ -135,7 +135,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       footer: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.lock_outline, size: 16, color: context.colors.onSurfaceVariant),
+          Icon(LucideIcons.lockKeyhole, size: 16, color: context.colors.onSurfaceVariant),
           const SizedBox(width: 6),
           Flexible(
             child: Text(
@@ -186,13 +186,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               decoration: const InputDecoration(
                 labelText: 'Mobile number',
                 prefixText: '+91 ',
-                prefixIcon: Icon(Icons.phone_iphone),
+                prefixIcon: Icon(LucideIcons.smartphone),
               ),
               validator: (v) => normalizeIndianPhone(v ?? '') == null ? 'Enter a valid 10-digit mobile number' : null,
               onFieldSubmitted: (_) => _requestCode(),
             ),
             const SizedBox(height: 20),
-            GradientButton(label: 'Send code', icon: Icons.arrow_forward, busy: _busy, onPressed: _requestCode),
+            GradientButton(label: 'Send code', icon: LucideIcons.arrowRight, busy: _busy, onPressed: _requestCode),
           ],
         ),
       ),

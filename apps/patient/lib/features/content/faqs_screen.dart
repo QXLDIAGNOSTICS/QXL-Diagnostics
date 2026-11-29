@@ -22,7 +22,7 @@ class FaqsScreen extends ConsumerWidget {
         data: (list) {
           if (list.isEmpty) {
             return EmptyState(
-              icon: Icons.help_outline,
+              icon: LucideIcons.circleHelp,
               title: 'No FAQs yet',
               action: OutlinedButton(
                 onPressed: () => context.push(Routes.contact),
@@ -44,7 +44,7 @@ class FaqsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(16),
                 child: OutlinedButton.icon(
                   onPressed: () => context.push(Routes.contact),
-                  icon: const Icon(Icons.mail_outline),
+                  icon: const Icon(LucideIcons.mail),
                   label: const Text('Still have a question? Contact us'),
                 ),
               ),

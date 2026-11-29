@@ -48,7 +48,7 @@ class BookingResultScreen extends ConsumerWidget {
     }
     final (icon, color, title, message) = r.paid
         ? (
-            Icons.check_circle_rounded,
+            LucideIcons.circleCheck,
             context.status.success,
             'Payment successful',
             'QXL has received your payment${r.amountPaise != null ? ' of ${formatPaise(r.amountPaise!)}' : ''}. '
@@ -56,13 +56,13 @@ class BookingResultScreen extends ConsumerWidget {
           )
         : r.paymentPending
         ? (
-            Icons.hourglass_top_rounded,
+            LucideIcons.hourglass,
             context.status.warning,
             'Booking received',
             'Your payment is being confirmed. Your booking will update once it is.',
           )
         : (
-            Icons.event_available_rounded,
+            LucideIcons.calendarCheck,
             context.colors.primary,
             'Booking requested',
             r.isGuest
@@ -102,7 +102,7 @@ class BookingResultScreen extends ConsumerWidget {
                     if (r.bookings.isNotEmpty)
                       for (final b in r.bookings)
                         ListTile(
-                          leading: const IconTile(icon: Icons.receipt_long_outlined, size: 40),
+                          leading: const IconTile(icon: LucideIcons.receiptText, size: 40),
                           title: Text(b.testName ?? 'Booking'),
                           subtitle: Text(
                             [
@@ -115,7 +115,7 @@ class BookingResultScreen extends ConsumerWidget {
                     else
                       for (final id in r.bookingIds)
                         ListTile(
-                          leading: const IconTile(icon: Icons.receipt_long_outlined, size: 40),
+                          leading: const IconTile(icon: LucideIcons.receiptText, size: 40),
                           title: Text('Booking ref ${bookingReference(id)}'),
                         ),
                   ],

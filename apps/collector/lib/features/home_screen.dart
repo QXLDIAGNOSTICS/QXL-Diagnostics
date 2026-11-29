@@ -20,56 +20,91 @@ class HomeScreen extends ConsumerWidget {
       length: 3,
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
-        child: Scaffold(
-          body: Column(
-            children: [
-              HeroHeader(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+        child: Builder(
+          builder: (context) {
+            final tabs = DefaultTabController.of(context);
+            return Scaffold(
+              // Lists scroll underneath the floating glass dock.
+              extendBody: true,
+              body: Column(
+                children: [
+                  HeroHeader(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Expanded(
+                        const SizedBox(
+                          height: 44,
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: QxlWordmark(size: 36, subtitle: 'Collector', onDark: true),
                           ),
                         ),
-                        GlassIconButton(
-                          icon: Icons.inventory_2_outlined,
-                          tooltip: 'Specimens with me',
-                          onPressed: () => context.push('/handover'),
-                        ),
-                        const SizedBox(width: 8),
-                        GlassIconButton(
-                          icon: Icons.person_outline_rounded,
-                          tooltip: 'Profile',
-                          onPressed: () => context.push('/profile'),
-                        ),
+                        const SizedBox(height: 18),
+                        _Header(me: me),
                       ],
                     ),
-                    const SizedBox(height: 18),
-                    _Header(me: me),
-                    const SizedBox(height: 14),
-                    const PillTabBar(
-                      onHero: true,
-                      margin: EdgeInsets.zero,
-                      tabs: [
-                        Tab(text: 'Today'),
-                        Tab(text: 'Upcoming'),
-                        Tab(text: 'History'),
-                      ],
+                  ),
+                  const SyncBanner(),
+                  ListenableBuilder(
+                    listenable: tabs,
+                    builder: (context, _) => Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            const ['Today’s visits', 'Upcoming visits', 'Past visits'][tabs.index],
+                            style: context.text.titleLarge,
+                          ),
+                        ),
+                      ),
                     ),
-                  ],
+                  ),
+                  const Expanded(
+                    child: TabBarView(children: [_JobList('today'), _JobList('upcoming'), _JobList('history')]),
+                  ),
+                ],
+              ),
+              bottomNavigationBar: ListenableBuilder(
+                listenable: tabs,
+                builder: (context, _) => FloatingBar(
+                  child: GlassDock(
+                    selectedIndex: tabs.index,
+                    onSelected: (i) {
+                      if (i < 3) {
+                        tabs.animateTo(i);
+                      } else if (i == 3) {
+                        context.push('/handover');
+                      } else {
+                        context.push('/profile');
+                      }
+                    },
+                    items: const [
+                      GlassDockItem(icon: LucideIcons.sun, activeIcon: LucideIcons600.sun, label: 'Today'),
+                      GlassDockItem(
+                        icon: LucideIcons.calendarPlus,
+                        activeIcon: LucideIcons600.calendarPlus,
+                        label: 'Upcoming',
+                      ),
+                      GlassDockItem(icon: LucideIcons.history, activeIcon: LucideIcons600.history, label: 'History'),
+                      GlassDockItem(
+                        icon: LucideIcons.package,
+                        activeIcon: LucideIcons600.package,
+                        label: 'Specimens with me',
+                      ),
+                      GlassDockItem(
+                        icon: LucideIcons.circleUserRound,
+                        activeIcon: LucideIcons600.circleUserRound,
+                        label: 'Profile',
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              const SyncBanner(),
-              const Expanded(
-                child: TabBarView(children: [_JobList('today'), _JobList('upcoming'), _JobList('history')]),
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
@@ -118,16 +153,16 @@ class _Header extends ConsumerWidget {
             _Stat(
               value: me.completedToday,
               label: 'Done',
-              icon: Icons.task_alt_rounded,
+              icon: LucideIcons.circleCheckBig,
               color: const Color(0xFF7FE0A8),
             ),
             const SizedBox(width: 8),
-            _Stat(value: me.pendingToday, label: 'To go', icon: Icons.schedule_rounded, color: const Color(0xFF8AC4FF)),
+            _Stat(value: me.pendingToday, label: 'To go', icon: LucideIcons.clock, color: const Color(0xFF8AC4FF)),
             const SizedBox(width: 8),
             _Stat(
               value: me.unsuccessfulToday,
               label: 'Unsuccessful',
-              icon: Icons.report_gmailerrorred_rounded,
+              icon: LucideIcons.octagonAlert,
               color: const Color(0xFFFFB4A8),
             ),
           ],
@@ -284,7 +319,7 @@ class SyncBanner extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               children: [
-                Icon(attention > 0 ? Icons.error_outline : Icons.cloud_off_outlined, color: fg, size: 20),
+                Icon(attention > 0 ? LucideIcons.circleAlert : LucideIcons.cloudOff, color: fg, size: 20),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Semantics(
@@ -292,7 +327,7 @@ class SyncBanner extends ConsumerWidget {
                     child: Text(text, style: TextStyle(color: fg)),
                   ),
                 ),
-                Icon(Icons.chevron_right, color: fg),
+                Icon(LucideIcons.chevronRight, color: fg),
               ],
             ),
           ),
@@ -329,17 +364,17 @@ class _JobList extends ConsumerWidget {
                     const SizedBox(height: 48),
                     switch (scope) {
                       'today' => const EmptyState(
-                        icon: Icons.event_available_outlined,
+                        icon: LucideIcons.calendarCheck,
                         title: 'No visits assigned today',
                         message: 'New assignments appear here. Pull down to refresh.',
                       ),
                       'upcoming' => const EmptyState(
-                        icon: Icons.date_range_outlined,
+                        icon: LucideIcons.calendarRange,
                         title: 'No upcoming visits',
                         message: 'Visits assigned for the coming days appear here.',
                       ),
                       _ => const EmptyState(
-                        icon: Icons.history_rounded,
+                        icon: LucideIcons.history,
                         title: 'No past visits yet',
                         message: 'Completed and closed visits appear here.',
                       ),
@@ -348,7 +383,7 @@ class _JobList extends ConsumerWidget {
                 )
               : ListView.separated(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                  padding: EdgeInsets.fromLTRB(16, 12, 16, context.bottomClearance),
                   itemCount: list.length + (cached ? 1 : 0),
                   separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (context, i) {
@@ -394,7 +429,7 @@ class JobCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.schedule_rounded, size: 16, color: context.colors.onPrimaryContainer),
+                    Icon(LucideIcons.clock, size: 16, color: context.colors.onPrimaryContainer),
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
@@ -412,7 +447,7 @@ class JobCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const IconTile(icon: Icons.person_outline_rounded, size: 40),
+              const IconTile(icon: LucideIcons.userRound, size: 40),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -422,7 +457,7 @@ class JobCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Row(
                       children: [
-                        Icon(Icons.location_on_outlined, size: 16, color: context.colors.onSurfaceVariant),
+                        Icon(LucideIcons.mapPin, size: 16, color: context.colors.onSurfaceVariant),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
@@ -435,7 +470,7 @@ class JobCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+              Icon(LucideIcons.chevronRight, color: context.colors.outline),
             ],
           ),
           const SizedBox(height: 10),
@@ -449,7 +484,7 @@ class JobCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.biotech_outlined, size: 16, color: context.colors.onSurfaceVariant),
+                Icon(LucideIcons.flaskConical, size: 16, color: context.colors.onSurfaceVariant),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -468,11 +503,12 @@ class JobCard extends StatelessWidget {
               spacing: 6,
               runSpacing: 6,
               children: [
-                if (j.kind == 'recollection') Tag('Recollection', color: context.colors.error, icon: Icons.replay),
+                if (j.kind == 'recollection')
+                  Tag('Recollection', color: context.colors.error, icon: LucideIcons.rotateCcw),
                 if (j.paymentMode == 'pay_on_visit')
-                  Tag('Collect payment', color: context.colors.primary, icon: Icons.payments_outlined),
+                  Tag('Collect payment', color: context.colors.primary, icon: LucideIcons.wallet),
                 if (j.isDelayed) Tag('Delayed', color: context.status.warning),
-                if (j.lat == null) Tag('No map pin', color: context.colors.error, icon: Icons.location_off_outlined),
+                if (j.lat == null) Tag('No map pin', color: context.colors.error, icon: LucideIcons.mapPinOff),
               ],
             ),
           ],
@@ -491,6 +527,23 @@ class _CourierHome extends ConsumerWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
+        extendBody: true,
+        bottomNavigationBar: FloatingBar(
+          child: GlassDock(
+            selectedIndex: 0,
+            onSelected: (i) {
+              if (i == 1) context.push('/profile');
+            },
+            items: const [
+              GlassDockItem(icon: LucideIcons.truck, activeIcon: LucideIcons600.truck, label: 'Specimen runs'),
+              GlassDockItem(
+                icon: LucideIcons.circleUserRound,
+                activeIcon: LucideIcons600.circleUserRound,
+                label: 'Profile',
+              ),
+            ],
+          ),
+        ),
         body: Column(
           children: [
             HeroHeader(
@@ -505,11 +558,6 @@ class _CourierHome extends ConsumerWidget {
                           alignment: Alignment.centerLeft,
                           child: QxlWordmark(size: 36, subtitle: 'Courier', onDark: true),
                         ),
-                      ),
-                      GlassIconButton(
-                        icon: Icons.person_outline_rounded,
-                        tooltip: 'Profile',
-                        onPressed: () => context.push('/profile'),
                       ),
                     ],
                   ),
@@ -553,16 +601,12 @@ class CourierManifests extends ConsumerWidget {
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: const [
                   SizedBox(height: 48),
-                  EmptyState(
-                    icon: Icons.local_shipping_outlined,
-                    title: 'No specimens to carry',
-                    message: 'Pull down to refresh.',
-                  ),
+                  EmptyState(icon: LucideIcons.truck, title: 'No specimens to carry', message: 'Pull down to refresh.'),
                 ],
               )
             : ListView.separated(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                padding: EdgeInsets.fromLTRB(16, 16, 16, context.bottomClearance),
                 itemCount: list.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (_, i) {
@@ -573,7 +617,7 @@ class CourierManifests extends ConsumerWidget {
                     onTap: () => context.push('/manifests/${m.id}', extra: m),
                     child: Row(
                       children: [
-                        IconTile(icon: mine ? Icons.local_shipping_outlined : Icons.qr_code_scanner, size: 44),
+                        IconTile(icon: mine ? LucideIcons.truck : LucideIcons.scanLine, size: 44),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -589,7 +633,7 @@ class CourierManifests extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                        Icon(LucideIcons.chevronRight, color: context.colors.outline),
                       ],
                     ),
                   );

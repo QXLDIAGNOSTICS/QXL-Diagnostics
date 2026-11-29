@@ -49,10 +49,10 @@ class _NewPasswordFieldsState extends State<_NewPasswordFields> {
           autofillHints: const [AutofillHints.newPassword],
           decoration: InputDecoration(
             labelText: 'New password',
-            prefixIcon: const Icon(Icons.lock_outline),
+            prefixIcon: const Icon(LucideIcons.lockKeyhole),
             suffixIcon: IconButton(
               tooltip: _obscure ? 'Show password' : 'Hide password',
-              icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+              icon: Icon(_obscure ? LucideIcons.eye : LucideIcons.eyeOff),
               onPressed: () => setState(() => _obscure = !_obscure),
             ),
           ),
@@ -63,7 +63,10 @@ class _NewPasswordFieldsState extends State<_NewPasswordFields> {
           obscureText: _obscure,
           autofillHints: const [AutofillHints.newPassword],
           onSubmitted: (_) => widget.onSubmitted?.call(),
-          decoration: const InputDecoration(labelText: 'Confirm new password', prefixIcon: Icon(Icons.lock_outline)),
+          decoration: const InputDecoration(
+            labelText: 'Confirm new password',
+            prefixIcon: Icon(LucideIcons.lockKeyhole),
+          ),
         ),
         const SizedBox(height: 8),
         Text(
@@ -135,7 +138,7 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return AuthScaffold(
-      icon: Icons.key_outlined,
+      icon: LucideIcons.key,
       title: 'Set your password',
       subtitle: 'You signed in with a temporary password from your administrator. Choose your own to continue.',
       children: [
@@ -147,7 +150,10 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
                 controller: _current,
                 obscureText: true,
                 autofillHints: const [AutofillHints.password],
-                decoration: const InputDecoration(labelText: 'Temporary password', prefixIcon: Icon(Icons.password)),
+                decoration: const InputDecoration(
+                  labelText: 'Temporary password',
+                  prefixIcon: Icon(LucideIcons.keyRound),
+                ),
               ),
               const SizedBox(height: 12),
               _NewPasswordFields(password: _password, confirm: _confirm, onSubmitted: _submit),
@@ -269,7 +275,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
   Widget build(BuildContext context) {
     final started = _started;
     return AuthScaffold(
-      icon: Icons.lock_reset_outlined,
+      icon: LucideIcons.lockKeyholeOpen,
       title: widget.signedIn ? 'Change password' : 'Reset password',
       subtitle: started == null
           ? 'We’ll send one code by SMS and another to your email. You need both.'
@@ -283,7 +289,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.username],
             onSubmitted: (_) => _send(),
-            decoration: const InputDecoration(labelText: 'Phone or email', prefixIcon: Icon(Icons.person_outline)),
+            decoration: const InputDecoration(labelText: 'Phone or email', prefixIcon: Icon(LucideIcons.userRound)),
           ),
           const SizedBox(height: 20),
           _ErrorText(_error),
@@ -294,14 +300,17 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
             keyboardType: TextInputType.number,
             autofillHints: const [AutofillHints.oneTimeCode],
             inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(8)],
-            decoration: const InputDecoration(labelText: 'Code from SMS', prefixIcon: Icon(Icons.sms_outlined)),
+            decoration: const InputDecoration(
+              labelText: 'Code from SMS',
+              prefixIcon: Icon(LucideIcons.messageSquareText),
+            ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _emailCode,
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(8)],
-            decoration: const InputDecoration(labelText: 'Code from email', prefixIcon: Icon(Icons.mail_outline)),
+            decoration: const InputDecoration(labelText: 'Code from email', prefixIcon: Icon(LucideIcons.mail)),
           ),
           const SizedBox(height: 12),
           _NewPasswordFields(password: _password, confirm: _confirm, onSubmitted: _reset),

@@ -50,7 +50,7 @@ class CartScreen extends ConsumerWidget {
       ),
       body: cart.isEmpty
           ? EmptyState(
-              icon: Icons.shopping_bag_outlined,
+              icon: LucideIcons.shoppingBag,
               title: 'Your cart is empty',
               message: 'Add tests or health packages to book a home collection or centre visit.',
               action: FilledButton(
@@ -124,7 +124,7 @@ class CartScreen extends ConsumerWidget {
                     width: 170,
                     child: GradientButton(
                       label: 'Continue',
-                      icon: Icons.arrow_forward,
+                      icon: LucideIcons.arrowRight,
                       busy: refresh.isLoading,
                       onPressed: cart.bookable.isEmpty ? null : () => _chooseHowToBook(context, cart),
                     ),
@@ -150,7 +150,7 @@ class _CartRow extends ConsumerWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconTile(icon: package ? Icons.inventory_2_outlined : Icons.biotech_outlined, size: 44),
+          IconTile(icon: package ? LucideIcons.package : LucideIcons.flaskConical, size: 44),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -169,7 +169,7 @@ class _CartRow extends ConsumerWidget {
                   Text(formatRupees(item.priceRupees), style: context.text.titleMedium),
                 if (!item.homeCollectionAvailable && !item.unavailable) ...[
                   const SizedBox(height: 6),
-                  Tag('Centre visit only', color: context.status.warning, icon: Icons.store_mall_directory_outlined),
+                  Tag('Centre visit only', color: context.status.warning, icon: LucideIcons.store),
                 ],
               ],
             ),
@@ -177,7 +177,7 @@ class _CartRow extends ConsumerWidget {
           IconButton(
             tooltip: 'Remove ${item.name}',
             onPressed: () => ref.read(cartProvider.notifier).remove(item),
-            icon: Icon(Icons.delete_outline_rounded, color: context.colors.onSurfaceVariant),
+            icon: Icon(LucideIcons.trash2, color: context.colors.onSurfaceVariant),
           ),
         ],
       ),
@@ -200,7 +200,7 @@ Future<void> _chooseHowToBook(BuildContext context, CartState cart) async {
             Text('How would you like to give your sample?', style: context.text.titleLarge),
             const SizedBox(height: 16),
             _BookOption(
-              icon: Icons.home_outlined,
+              icon: LucideIcons.house,
               title: 'Home sample collection',
               subtitle: cart.homeCollectionPossible
                   ? 'A QXL collector visits you. Track them live.'
@@ -210,7 +210,7 @@ Future<void> _chooseHowToBook(BuildContext context, CartState cart) async {
             ),
             const SizedBox(height: 10),
             _BookOption(
-              icon: Icons.store_mall_directory_outlined,
+              icon: LucideIcons.store,
               title: 'Visit a QXL centre',
               subtitle: 'Pick a centre, date and time.',
               onTap: () => Navigator.pop(context, 'centre'),
@@ -267,7 +267,7 @@ class _BookOption extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+              Icon(LucideIcons.chevronRight, color: context.colors.outline),
             ],
           ),
         ),

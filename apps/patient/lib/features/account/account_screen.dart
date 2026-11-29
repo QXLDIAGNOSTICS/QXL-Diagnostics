@@ -47,7 +47,7 @@ class AccountScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
                   child: GlassIconButton(
-                    icon: Icons.edit_outlined,
+                    icon: LucideIcons.pencil,
                     tooltip: 'Edit profile',
                     onPressed: () => context.push(Routes.profile),
                   ),
@@ -65,7 +65,7 @@ class AccountScreen extends ConsumerWidget {
                 : auth.hasError && user == null
                 ? Row(
                     children: [
-                      const Icon(Icons.cloud_off_rounded),
+                      const Icon(LucideIcons.cloudOff),
                       const SizedBox(width: 10),
                       Expanded(child: Text(describeError(auth.error!), maxLines: 2, overflow: TextOverflow.ellipsis)),
                       TextButton(
@@ -90,7 +90,7 @@ class AccountScreen extends ConsumerWidget {
                       GradientButton(
                         onDark: true,
                         height: 50,
-                        icon: Icons.login_rounded,
+                        icon: LucideIcons.logIn,
                         label: 'Sign in with mobile number',
                         onPressed: () => context.push(Routes.login),
                       ),
@@ -154,7 +154,7 @@ class AccountScreen extends ConsumerWidget {
                     onTap: () => context.push(Routes.profile),
                     child: Row(
                       children: [
-                        IconTile(icon: Icons.badge_outlined, color: context.status.warning, size: 40),
+                        IconTile(icon: LucideIcons.idCard, color: context.status.warning, size: 40),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -168,7 +168,7 @@ class AccountScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        Icon(Icons.chevron_right_rounded, color: context.status.warning),
+                        Icon(LucideIcons.chevronRight, color: context.status.warning),
                       ],
                     ),
                   ),
@@ -176,32 +176,32 @@ class AccountScreen extends ConsumerWidget {
               _Group(
                 title: 'Health',
                 tiles: [
-                  _Tile(Icons.event_note_outlined, 'My bookings & reports', () => context.go(Routes.bookings)),
-                  _Tile(Icons.description_outlined, 'My reports', () => context.push(Routes.reports)),
-                  _Tile(Icons.family_restroom_outlined, 'Family members', () => context.push(Routes.profiles)),
-                  _Tile(Icons.home_work_outlined, 'Saved addresses', () => context.push(Routes.addresses)),
-                  _Tile(Icons.notifications_none, 'Notifications', () => context.push(Routes.inbox)),
-                  _Tile(Icons.upload_file_outlined, 'Prescriptions', () => context.push(Routes.prescriptions)),
+                  _Tile(LucideIcons.calendarDays, 'My bookings & reports', () => context.go(Routes.bookings)),
+                  _Tile(LucideIcons.fileText, 'My reports', () => context.push(Routes.reports)),
+                  _Tile(LucideIcons.usersRound, 'Family members', () => context.push(Routes.profiles)),
+                  _Tile(LucideIcons.housePlus, 'Saved addresses', () => context.push(Routes.addresses)),
+                  _Tile(LucideIcons.bell, 'Notifications', () => context.push(Routes.inbox)),
+                  _Tile(LucideIcons.fileUp, 'Prescriptions', () => context.push(Routes.prescriptions)),
                   if (settings?.aiChatEnabled ?? true)
-                    _Tile(Icons.auto_awesome_outlined, 'QXL Assistant', () => context.push(Routes.assistant)),
+                    _Tile(LucideIcons.sparkles, 'QXL Assistant', () => context.push(Routes.assistant)),
                 ],
               ),
               _Group(
                 title: 'Explore',
                 tiles: [
-                  _Tile(Icons.location_on_outlined, 'Centres', () => context.push(Routes.centers)),
-                  _Tile(Icons.medical_information_outlined, 'Our doctors', () => context.push(Routes.doctors)),
-                  _Tile(Icons.article_outlined, 'Health articles', () => context.push(Routes.blog)),
+                  _Tile(LucideIcons.mapPin, 'Centres', () => context.push(Routes.centers)),
+                  _Tile(LucideIcons.stethoscope, 'Our doctors', () => context.push(Routes.doctors)),
+                  _Tile(LucideIcons.newspaper, 'Health articles', () => context.push(Routes.blog)),
                 ],
               ),
               _Group(
                 title: 'Help',
                 tiles: [
-                  _Tile(Icons.help_outline, 'FAQs', () => context.push(Routes.faqs)),
-                  _Tile(Icons.mail_outline, 'Contact us', () => context.push(Routes.contact)),
+                  _Tile(LucideIcons.circleHelp, 'FAQs', () => context.push(Routes.faqs)),
+                  _Tile(LucideIcons.mail, 'Contact us', () => context.push(Routes.contact)),
                   if (settings?.phoneE164 != null)
                     _Tile(
-                      Icons.call_outlined,
+                      LucideIcons.phone,
                       'Call ${settings!.phoneDisplay ?? settings.phoneE164!}',
                       () => Launch.phone(context, settings.phoneE164!),
                     ),
@@ -210,18 +210,14 @@ class AccountScreen extends ConsumerWidget {
               _Group(
                 title: 'Legal',
                 tiles: [
+                  _Tile(LucideIcons.shieldHalf, 'Privacy policy', () => Launch.web(context, config.privacyPolicyUrl)),
+                  _Tile(LucideIcons.scale, 'Terms of use', () => Launch.web(context, config.termsUrl)),
                   _Tile(
-                    Icons.privacy_tip_outlined,
-                    'Privacy policy',
-                    () => Launch.web(context, config.privacyPolicyUrl),
-                  ),
-                  _Tile(Icons.gavel_outlined, 'Terms of use', () => Launch.web(context, config.termsUrl)),
-                  _Tile(
-                    Icons.receipt_long_outlined,
+                    LucideIcons.receiptText,
                     'Payment & refund terms',
                     () => Launch.web(context, config.paymentTermsUrl),
                   ),
-                  _Tile(Icons.info_outline, 'About this app', () => context.push(Routes.about)),
+                  _Tile(LucideIcons.info, 'About this app', () => context.push(Routes.about)),
                 ],
               ),
               if (user != null)
@@ -233,7 +229,7 @@ class AccountScreen extends ConsumerWidget {
                       side: BorderSide(color: context.colors.error.withValues(alpha: 0.4)),
                     ),
                     onPressed: () => _signOut(context, ref),
-                    icon: const Icon(Icons.logout_rounded),
+                    icon: const Icon(LucideIcons.logOut),
                     label: const Text('Sign out'),
                   ),
                 ),
@@ -290,7 +286,7 @@ class _Group extends StatelessWidget {
                     shape: const RoundedRectangleBorder(),
                     leading: IconTile(icon: tiles[i].icon, size: 38),
                     title: Text(tiles[i].label),
-                    trailing: Icon(Icons.chevron_right_rounded, color: context.colors.outline),
+                    trailing: Icon(LucideIcons.chevronRight, color: context.colors.outline),
                     onTap: tiles[i].onTap,
                   ),
                 ],

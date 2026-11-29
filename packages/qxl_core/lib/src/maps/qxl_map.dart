@@ -1,5 +1,6 @@
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_config.dart';
@@ -95,9 +96,9 @@ class _PinIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, color) = switch (kind) {
-      MapPinKind.home => (Icons.home_rounded, Brand.navy),
-      MapPinKind.collector => (Icons.directions_bike_rounded, Brand.accent),
-      MapPinKind.lab => (Icons.science_rounded, Brand.mint),
+      MapPinKind.home => (LucideIcons.house, Brand.navy),
+      MapPinKind.collector => (LucideIcons.bike, Brand.accent),
+      MapPinKind.lab => (LucideIcons.testTube, Brand.mint),
     };
     return Container(
       decoration: BoxDecoration(
@@ -122,7 +123,7 @@ class CenterPin extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.only(bottom: 40),
           child: Icon(
-            Icons.location_on,
+            LucideIcons.mapPin,
             size: 48,
             color: Brand.navy,
             shadows: const [Shadow(blurRadius: 6, color: Colors.black38)],

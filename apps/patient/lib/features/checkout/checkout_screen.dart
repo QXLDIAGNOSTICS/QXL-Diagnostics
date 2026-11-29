@@ -204,11 +204,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     if (items.isEmpty && !_locked) {
       return Scaffold(
         appBar: AppBar(title: const Text('Book')),
-        body: const EmptyState(
-          icon: Icons.shopping_bag_outlined,
-          title: 'Nothing to book',
-          message: 'Your cart is empty.',
-        ),
+        body: const EmptyState(icon: LucideIcons.shoppingBag, title: 'Nothing to book', message: 'Your cart is empty.'),
       );
     }
 
@@ -234,7 +230,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       title: Text(item.name),
                       trailing: Text(formatRupees(item.priceRupees), style: context.text.titleSmall),
                       leading: Icon(
-                        _submitter.created.containsKey(item.key) ? Icons.check_circle : Icons.science_outlined,
+                        _submitter.created.containsKey(item.key) ? LucideIcons.circleCheck : LucideIcons.testTube,
                         color: _submitter.created.containsKey(item.key)
                             ? context.status.success
                             : context.colors.primary,
@@ -254,13 +250,13 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       segments: [
                         ButtonSegment(
                           value: CollectionType.home,
-                          icon: const Icon(Icons.home_outlined),
+                          icon: const Icon(LucideIcons.house),
                           label: const Text('At home'),
                           enabled: cart.homeCollectionPossible && !_locked && !widget.centreOnly,
                         ),
                         ButtonSegment(
                           value: CollectionType.center,
-                          icon: const Icon(Icons.store_mall_directory_outlined),
+                          icon: const Icon(LucideIcons.store),
                           label: const Text('At a centre'),
                           enabled: !_locked,
                         ),
@@ -557,7 +553,7 @@ class _GuestBanner extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
         child: Row(
           children: [
-            Icon(Icons.person_outline, color: context.status.info),
+            Icon(LucideIcons.userRound, color: context.status.info),
             const SizedBox(width: 12),
             const Expanded(child: Text('Sign in to track this booking and see your reports in the app.')),
             TextButton(onPressed: onSignIn, child: const Text('Sign in')),
@@ -606,10 +602,10 @@ class _CenterPicker extends StatelessWidget {
       child: ListTile(
         onTap: onPick,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
-        leading: const IconTile(icon: Icons.location_on_outlined, size: 40),
+        leading: const IconTile(icon: LucideIcons.mapPin, size: 40),
         title: Text(c?.name ?? 'Choose a centre'),
         subtitle: c == null ? const Text('Required for a centre visit') : Text(c.address),
-        trailing: const Icon(Icons.chevron_right_rounded),
+        trailing: const Icon(LucideIcons.chevronRight),
       ),
     );
   }
@@ -694,7 +690,7 @@ class _SlotGrid extends ConsumerWidget {
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
                   onPressed: () => Launch.phone(context, phone),
-                  icon: const Icon(Icons.call_outlined),
+                  icon: const Icon(LucideIcons.phone),
                   label: const Text('Call QXL'),
                 ),
               ],

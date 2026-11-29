@@ -95,7 +95,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                 final created = await context.push<SavedAddress>('/addresses/edit');
                 if (created != null && context.mounted) Navigator.pop(context, created);
               },
-              icon: const Icon(Icons.add_location_alt_outlined),
+              icon: const Icon(LucideIcons.mapPinPlus),
               label: const Text('Add a new address'),
             ),
           ],
@@ -217,7 +217,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
       return Scaffold(
         appBar: AppBar(title: const Text('Home collection')),
         body: EmptyState(
-          icon: Icons.lock_outline,
+          icon: LucideIcons.lockKeyhole,
           title: 'Sign in to book a home collection',
           message: 'We use your account to keep the patient’s bookings, live tracking and reports together.',
           action: FilledButton(onPressed: () => context.push('/login'), child: const Text('Sign in')),
@@ -259,7 +259,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.science_outlined),
+                    leading: const Icon(LucideIcons.testTube),
                     title: Text(i.name),
                     trailing: Text(formatRupees(i.priceRupees)),
                   ),
@@ -280,13 +280,13 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                 children: [
                   for (final p in list)
                     ChoiceChip(
-                      avatar: Icon(p.isSelf ? Icons.person : Icons.people_outline, size: 18),
+                      avatar: Icon(p.isSelf ? LucideIcons.userRound : LucideIcons.users, size: 18),
                       label: Text('${p.fullName} (${p.relationLabel})'),
                       selected: _profile?.id == p.id,
                       onSelected: (_) => setState(() => _profile = p),
                     ),
                   ActionChip(
-                    avatar: const Icon(Icons.add, size: 18),
+                    avatar: const Icon(LucideIcons.plus, size: 18),
                     label: Text(list.isEmpty ? 'Add patient details' : 'Add family member'),
                     onPressed: () async {
                       final created = await showProfileSheet(context, ref);
@@ -310,7 +310,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                               if (a != null) _selectAddress(a);
                             })
                           : _pickAddress(list),
-                      icon: const Icon(Icons.add_location_alt_outlined),
+                      icon: const Icon(LucideIcons.mapPinPlus),
                       label: const Text('Add the collection address'),
                     )
                   : Column(
@@ -424,7 +424,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
                         children: [
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
-                            child: Icon(Icons.check_circle_outline_rounded, size: 18, color: context.status.success),
+                            child: Icon(LucideIcons.circleCheck, size: 18, color: context.status.success),
                           ),
                           const SizedBox(width: 8),
                           Expanded(child: Text(p)),
@@ -473,7 +473,7 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
       bottomNavigationBar: BottomActionBar(
         child: GradientButton(
           label: 'Review booking',
-          icon: Icons.arrow_forward,
+          icon: LucideIcons.arrowRight,
           busy: _submitting,
           onPressed: () => _review(items),
         ),
@@ -489,17 +489,17 @@ class _Section extends StatelessWidget {
   final Widget child;
 
   static const _icons = {
-    'Tests': Icons.biotech_outlined,
-    'Who is it for?': Icons.person_outline_rounded,
-    'Collection address': Icons.location_on_outlined,
-    'Date and time': Icons.event_outlined,
-    'Before your collection': Icons.checklist_rounded,
-    'Payment': Icons.payments_outlined,
+    'Tests': LucideIcons.flaskConical,
+    'Who is it for?': LucideIcons.userRound,
+    'Collection address': LucideIcons.mapPin,
+    'Date and time': LucideIcons.calendar,
+    'Before your collection': LucideIcons.listChecks,
+    'Payment': LucideIcons.wallet,
   };
 
   @override
   Widget build(BuildContext context) =>
-      FormSectionCard(title: title, icon: _icons[title] ?? Icons.edit_note_rounded, child: child);
+      FormSectionCard(title: title, icon: _icons[title] ?? LucideIcons.notebookPen, child: child);
 }
 
 class _ConsentBox extends ConsumerWidget {
@@ -575,14 +575,14 @@ class _ReviewSheet extends StatelessWidget {
           Text('Review your booking', style: context.text.titleLarge),
           const SizedBox(height: 12),
           FactRow(
-            icon: Icons.person_outline,
+            icon: LucideIcons.userRound,
             label: 'Patient',
             value: '${profile.fullName} · born ${formatDate(profile.dateOfBirth)}',
           ),
-          FactRow(icon: Icons.location_on_outlined, label: 'Address', value: address.line),
-          FactRow(icon: Icons.event_outlined, label: 'When', value: '${DateFormat('EEE, d MMM').format(day)} · $slot'),
+          FactRow(icon: LucideIcons.mapPin, label: 'Address', value: address.line),
+          FactRow(icon: LucideIcons.calendar, label: 'When', value: '${DateFormat('EEE, d MMM').format(day)} · $slot'),
           FactRow(
-            icon: Icons.payments_outlined,
+            icon: LucideIcons.wallet,
             label: 'Payment',
             value: paymentMode == 'online' ? 'Pay now (Razorpay)' : 'Pay the collector at the visit',
           ),

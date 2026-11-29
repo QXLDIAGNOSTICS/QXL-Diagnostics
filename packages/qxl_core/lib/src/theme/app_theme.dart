@@ -1,5 +1,8 @@
 import 'package:flutter/services.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
+
+import '../widgets/backdrop.dart';
 
 /// QXL brand palette — the official qxldiagnostics.com design tokens
 /// (`public/qxl-design-tokens.css`): corporate navy, primary blue, light
@@ -15,7 +18,7 @@ abstract final class Brand {
 
   /// `--qxl-neutral-text` / `--qxl-muted-text`.
   static const text = Color(0xFF142A43);
-  static const muted = Color(0xFF52677D);
+  static const muted = Color(0xFF3E5068);
 
   /// `--qxl-primary-blue` — primary actions and links (7:1 on white).
   static const blue = Color(0xFF1055AE);
@@ -47,25 +50,25 @@ abstract final class Brand {
   static const ink = navy;
 
   // Logo ring colours, for category accents.
-  static const coral = Color(0xFFF08A7E);
-  static const peach = Color(0xFFF6C58E);
-  static const lilac = Color(0xFF9D7CC0);
+  static const coral = Color(0xFFF0475A);
+  static const peach = Color(0xFFF58A1F);
+  static const lilac = Color(0xFF7A4DFF);
   static const mint = teal;
   static const amber = Color(0xFFF59E0B);
 
-  static const dots = [sky, coral, lilac, teal, gold];
+  static const dots = [Color(0xFF1F7BFF), coral, lilac, Color(0xFF00A88F), peach];
 
   /// The website's call-to-action gradient.
   static const ctaGradient = LinearGradient(
-    colors: [sky, blue],
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
+    colors: [Color(0xFF2A62F5), Color(0xFF1838C4)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
   );
 
   /// Hero headers: deep navy into the brand blue (white text ≥ 9:1).
   static const heroGradient = LinearGradient(
-    colors: [navyDeep, navy, Color(0xFF0E4A96)],
-    stops: [0, 0.45, 1],
+    colors: [Color(0xFF071A5C), Color(0xFF1238B8), Color(0xFF1E5BEA)],
+    stops: [0, 0.55, 1],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -228,42 +231,42 @@ class QxlTokens extends ThemeExtension<QxlTokens> {
   final Color skeletonHighlight;
 
   static const light = QxlTokens(
-    canvas: Brand.canvas,
-    card: Colors.white,
-    cardBorder: Color(0xFFE2EBF6),
-    cardShadow: Brand.cardShadow,
-    glassFill: Color(0xD9FFFFFF),
-    glassBorder: Color(0xB3FFFFFF),
-    glassShadow: [BoxShadow(color: Color(0x1F082C61), blurRadius: 30, offset: Offset(0, 10))],
-    chrome: Colors.white,
-    link: Brand.blue,
+    canvas: Color(0xFFE8F0FF),
+    card: Color(0xB8FFFFFF),
+    cardBorder: Color(0xD9FFFFFF),
+    cardShadow: [BoxShadow(color: Color(0x101D3FB0), blurRadius: 22, offset: Offset(0, 10))],
+    glassFill: Color(0xA6FFFFFF),
+    glassBorder: Color(0xE6FFFFFF),
+    glassShadow: [BoxShadow(color: Color(0x2E1D3FB0), blurRadius: 34, offset: Offset(0, 14))],
+    chrome: Color(0xF5F6F9FF),
+    link: Color(0xFF1A47C8),
     heroGradient: Brand.heroGradient,
-    orbs: [Color(0xFF2F8BE6), Color(0xFF13B5B0), Color(0xFF6C7BFF)],
-    buttonFill: Brand.blue,
-    skeleton: Color(0xFFE6EEF8),
-    skeletonHighlight: Color(0xFFF5F9FE),
+    orbs: [Color(0xFF3D6BFF), Color(0xFF19C3F0), Color(0xFF8B5CFF), Color(0xFF14C2A3)],
+    buttonFill: Color(0xFF1F4FE0),
+    skeleton: Color(0x8CFFFFFF),
+    skeletonHighlight: Color(0xF2FFFFFF),
   );
 
   static const dark = QxlTokens(
-    canvas: Color(0xFF060E1C),
-    card: Color(0xFF0E1A2E),
-    cardBorder: Color(0x14FFFFFF),
-    cardShadow: [BoxShadow(color: Color(0x40000000), blurRadius: 18, offset: Offset(0, 6))],
-    glassFill: Color(0xCC0E1A2E),
-    glassBorder: Color(0x1FFFFFFF),
-    glassShadow: [BoxShadow(color: Color(0x66000000), blurRadius: 30, offset: Offset(0, 10))],
-    chrome: Color(0xFF0C1729),
+    canvas: Color(0xFF050B1D),
+    card: Color(0x17FFFFFF),
+    cardBorder: Color(0x26FFFFFF),
+    cardShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 22, offset: Offset(0, 10))],
+    glassFill: Color(0x9E0B1530),
+    glassBorder: Color(0x2EFFFFFF),
+    glassShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 34, offset: Offset(0, 14))],
+    chrome: Color(0xF70C1631),
     link: Color(0xFF8AB4FF),
     heroGradient: LinearGradient(
-      colors: [Color(0xFF07152E), Color(0xFF0A2454), Color(0xFF0F3B7E)],
-      stops: [0, 0.5, 1],
+      colors: [Color(0xFF071547), Color(0xFF1435A8), Color(0xFF1F55E0)],
+      stops: [0, 0.55, 1],
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     ),
-    orbs: [Color(0xFF2F6FE0), Color(0xFF0E8F8B), Color(0xFF5B5FE0)],
-    buttonFill: Color(0xFF1E66D0),
-    skeleton: Color(0xFF14233B),
-    skeletonHighlight: Color(0xFF1C2E4B),
+    orbs: [Color(0xFF2E5BFF), Color(0xFF0090C0), Color(0xFF7A4DFF), Color(0xFF00A88F)],
+    buttonFill: Color(0xFF2E5BFF),
+    skeleton: Color(0x14FFFFFF),
+    skeletonHighlight: Color(0x2EFFFFFF),
   );
 
   @override
@@ -304,7 +307,7 @@ abstract final class AppTheme {
   static ThemeData light() => _build(
     const ColorScheme(
       brightness: Brightness.light,
-      primary: Brand.blue,
+      primary: Color(0xFF1F4FE0),
       onPrimary: Colors.white,
       primaryContainer: Color(0xFFE3F0FD),
       onPrimaryContainer: Brand.blueDeep,
@@ -408,19 +411,19 @@ abstract final class AppTheme {
     final buttonText = text.labelLarge?.copyWith(fontSize: 15, letterSpacing: 0.2);
     return base.copyWith(
       textTheme: text,
-      scaffoldBackgroundColor: tokens.canvas,
-      canvasColor: tokens.canvas,
+      // Pages are transparent: [QxlBackdrop] paints the colour field behind
+      // every route (see [QxlPageTransitionsBuilder]).
+      scaffoldBackgroundColor: Colors.transparent,
+      canvasColor: tokens.chrome,
       extensions: [status, tokens],
       splashFactory: InkSparkle.splashFactory,
       visualDensity: VisualDensity.standard,
       appBarTheme: AppBarTheme(
-        backgroundColor: tokens.canvas,
+        backgroundColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        // A soft shadow appears only once content scrolls under the bar.
-        scrolledUnderElevation: 2,
-        shadowColor: light ? const Color(0x33082C61) : Colors.black,
+        scrolledUnderElevation: 0,
         centerTitle: false,
         titleSpacing: Space.md,
         systemOverlayStyle: light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
@@ -506,7 +509,7 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: light ? Colors.white : scheme.surfaceContainer,
+        fillColor: light ? const Color(0xD9FFFFFF) : const Color(0x12FFFFFF),
         border: const OutlineInputBorder(borderRadius: control),
         enabledBorder: OutlineInputBorder(
           borderRadius: control,
@@ -680,6 +683,12 @@ abstract final class AppTheme {
         fillColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected) ? scheme.primary : scheme.outline,
         ),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: QxlPageTransitionsBuilder(FadeForwardsPageTransitionsBuilder()),
+          TargetPlatform.iOS: QxlPageTransitionsBuilder(CupertinoPageTransitionsBuilder()),
+        },
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: scheme.primary,

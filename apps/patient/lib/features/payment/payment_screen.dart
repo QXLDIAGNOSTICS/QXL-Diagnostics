@@ -187,7 +187,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     if (widget.request == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(icon: Icons.payments_outlined, title: 'Nothing to pay for'),
+        body: const EmptyState(icon: LucideIcons.wallet, title: 'Nothing to pay for'),
       );
     }
     final leaveToResult =
@@ -221,7 +221,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
               children: [
                 GradientButton(
                   busy: _busy,
-                  icon: Icons.lock_outline,
+                  icon: LucideIcons.lockKeyhole,
                   onPressed: _pay,
                   label: _phase == _Phase.failed
                       ? 'Try again · ${formatPaise(_order!.amountPaise)}'
@@ -267,7 +267,7 @@ class _Summary extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const IconTile(icon: Icons.receipt_long_outlined, size: 40),
+                    const IconTile(icon: LucideIcons.receiptText, size: 40),
                     const SizedBox(width: 12),
                     Text('Order summary', style: context.text.titleMedium),
                   ],
@@ -290,7 +290,7 @@ class _Summary extends StatelessWidget {
         const SizedBox(height: 16),
         Row(
           children: [
-            Icon(Icons.verified_user_outlined, size: 18, color: context.colors.onSurfaceVariant),
+            Icon(LucideIcons.shieldCheck, size: 18, color: context.colors.onSurfaceVariant),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -344,7 +344,7 @@ class _OrderFailed extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            OutcomeBadge(icon: Icons.payments_outlined, color: context.status.warning),
+            OutcomeBadge(icon: LucideIcons.wallet, color: context.status.warning),
             const SizedBox(height: 12),
             Text(
               "Your booking is saved, but payment couldn't start",
@@ -358,7 +358,7 @@ class _OrderFailed extends StatelessWidget {
               style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
             ),
             const SizedBox(height: 20),
-            GradientButton(label: 'Try again', icon: Icons.refresh_rounded, onPressed: onRetry),
+            GradientButton(label: 'Try again', icon: LucideIcons.refreshCw, onPressed: onRetry),
             TextButton(onPressed: onLater, child: const Text('Pay later')),
           ],
         ),
@@ -409,7 +409,7 @@ class _PendingConfirmation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return EmptyState(
-      icon: Icons.hourglass_top_rounded,
+      icon: LucideIcons.hourglass,
       title: 'Payment is being confirmed',
       message:
           'We haven’t received confirmation from the payment provider yet. '

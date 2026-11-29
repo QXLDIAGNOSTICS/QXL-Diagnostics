@@ -82,7 +82,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 ? null
                 : IconButton(
                     tooltip: 'Clear search',
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(LucideIcons.x),
                     onPressed: () {
                       _controller.clear();
                       setState(() => _query = '');
@@ -96,7 +96,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   }
 
   Widget _hint(BuildContext context) => const EmptyState(
-    icon: Icons.manage_search_rounded,
+    icon: LucideIcons.fileSearch,
     title: 'Find a test or package',
     message: 'Type at least two letters, for example "thyroid" or "vitamin".',
   );
@@ -109,7 +109,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       data: (r) {
         if (r.isEmpty) {
           return EmptyState(
-            icon: Icons.search_off_rounded,
+            icon: LucideIcons.searchX,
             title: 'No matches for "$_query"',
             message: 'Try a different spelling, or upload a prescription and we will look for the tests on it.',
           );

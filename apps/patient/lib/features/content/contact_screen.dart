@@ -76,7 +76,7 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
       return Scaffold(
         appBar: AppBar(title: const Text('Contact us')),
         body: EmptyState(
-          icon: Icons.mark_email_read_outlined,
+          icon: LucideIcons.mailCheck,
           title: 'Message sent',
           message: 'Thanks for reaching out. The QXL team will get back to you.',
           action: FilledButton(onPressed: () => context.pop(), child: const Text('Done')),
@@ -100,14 +100,14 @@ class _ContactScreenState extends ConsumerState<ContactScreen> {
                     FilledButton.tonalIcon(
                       style: QxlButtons.tonal(context),
                       onPressed: () => Launch.phone(context, settings!.phoneE164!),
-                      icon: const Icon(Icons.call_outlined),
+                      icon: const Icon(LucideIcons.phone),
                       label: Text(settings?.phoneDisplay ?? 'Call'),
                     ),
                   if (settings?.whatsappNumber != null)
                     FilledButton.tonalIcon(
                       style: QxlButtons.tonal(context),
                       onPressed: () => Launch.whatsapp(context, settings!.whatsappNumber!),
-                      icon: const Icon(Icons.chat_outlined),
+                      icon: const Icon(LucideIcons.messageCircle),
                       label: const Text('WhatsApp'),
                     ),
                 ],

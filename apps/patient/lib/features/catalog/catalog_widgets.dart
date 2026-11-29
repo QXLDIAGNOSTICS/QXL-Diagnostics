@@ -35,7 +35,7 @@ class CartToggleButton extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 14),
               ),
         onPressed: phone == null ? null : () => Launch.phone(context, phone),
-        icon: const Icon(Icons.call_outlined, size: 18),
+        icon: const Icon(LucideIcons.phone, size: 18),
         label: const Text('Call to book'),
       );
       return expanded ? SizedBox(width: double.infinity, child: button) : button;
@@ -45,7 +45,7 @@ class CartToggleButton extends ConsumerWidget {
       button = FilledButton.tonalIcon(
         style: QxlButtons.tonal(context).merge(compact),
         onPressed: () => ref.read(cartProvider.notifier).remove(item),
-        icon: const Icon(Icons.check_rounded, size: 18),
+        icon: const Icon(LucideIcons.check, size: 18),
         label: const Text('Added'),
       );
     } else {
@@ -64,7 +64,7 @@ class CartToggleButton extends ConsumerWidget {
               ),
             );
         },
-        icon: const Icon(Icons.add_rounded, size: 18),
+        icon: const Icon(LucideIcons.plus, size: 18),
         label: const Text('Add'),
       );
     }
@@ -102,7 +102,7 @@ class PackageCard extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    IconTile(icon: Icons.inventory_2_outlined, color: accentInk, size: 40),
+                    IconTile(icon: LucideIcons.package, color: accentInk, size: 40),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Wrap(
@@ -110,9 +110,10 @@ class PackageCard extends StatelessWidget {
                         runSpacing: 6,
                         children: [
                           if (p.tag != null) Tag(p.tag!, color: accent),
-                          if (p.mostBooked) Tag('Most booked', color: context.colors.tertiary, icon: Icons.trending_up),
+                          if (p.mostBooked)
+                            Tag('Most booked', color: context.colors.tertiary, icon: LucideIcons.trendingUp),
                           if (p.doctorRecommended)
-                            Tag('Doctor recommended', color: context.colors.primary, icon: Icons.verified_outlined),
+                            Tag('Doctor recommended', color: context.colors.primary, icon: LucideIcons.badgeCheck),
                         ],
                       ),
                     ),
@@ -172,7 +173,7 @@ class TestTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const IconTile(icon: Icons.biotech_outlined, size: 40),
+              const IconTile(icon: LucideIcons.flaskConical, size: 40),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -192,7 +193,7 @@ class TestTile extends StatelessWidget {
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          Icon(Icons.schedule_outlined, size: 14, color: context.colors.onSurfaceVariant),
+                          Icon(LucideIcons.clock, size: 14, color: context.colors.onSurfaceVariant),
                           const SizedBox(width: 4),
                           Flexible(
                             child: Text(
@@ -238,7 +239,7 @@ class SpecialityCard extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 16 / 10,
-              child: NetImage(s.cardImageUrl, fit: BoxFit.cover, fallbackIcon: Icons.medical_services_outlined),
+              child: NetImage(s.cardImageUrl, fit: BoxFit.cover, fallbackIcon: LucideIcons.stethoscope),
             ),
             Padding(
               padding: const EdgeInsets.all(12),

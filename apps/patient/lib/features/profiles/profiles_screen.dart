@@ -18,7 +18,7 @@ class ProfilesScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Family members')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showProfileSheet(context, ref),
-        icon: const Icon(Icons.person_add_alt_1_outlined),
+        icon: const Icon(LucideIcons.userPlus),
         label: const Text('Add member'),
       ),
       body: AsyncValueView<List<PatientProfile>>(
@@ -26,7 +26,7 @@ class ProfilesScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(profilesProvider),
         data: (list) => list.isEmpty
             ? const EmptyState(
-                icon: Icons.family_restroom_outlined,
+                icon: LucideIcons.usersRound,
                 title: 'No patients yet',
                 message: 'Add yourself and family members to book tests for them and keep their reports together.',
               )
@@ -44,7 +44,7 @@ class ProfilesScreen extends ConsumerWidget {
                       ),
                       title: Text(p.fullName),
                       subtitle: Text('${p.relationLabel} · born ${formatDate(p.dateOfBirth)}'),
-                      trailing: const Icon(Icons.edit_outlined),
+                      trailing: const Icon(LucideIcons.pencil),
                       onTap: () => showProfileSheet(context, ref, existing: p),
                     ),
                   );
@@ -172,10 +172,10 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
               const SizedBox(height: 12),
               Card(
                 child: ListTile(
-                  leading: const Icon(Icons.cake_outlined),
+                  leading: const Icon(LucideIcons.cake),
                   title: const Text('Date of birth'),
                   subtitle: Text(_dob == null ? 'Required' : formatDate(_dob!)),
-                  trailing: const Icon(Icons.edit_calendar_outlined),
+                  trailing: const Icon(LucideIcons.calendarCog),
                   onTap: _pickDob,
                 ),
               ),

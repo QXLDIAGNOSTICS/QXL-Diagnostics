@@ -29,7 +29,7 @@ class BlogListScreen extends ConsumerWidget {
         loading: const SkeletonList(itemHeight: 110),
         onRetry: () => ref.invalidate(blogListProvider),
         data: (page) => page.items.isEmpty
-            ? const EmptyState(icon: Icons.article_outlined, title: 'No articles yet')
+            ? const EmptyState(icon: LucideIcons.newspaper, title: 'No articles yet')
             : RefreshIndicator(
                 onRefresh: () => ref.refresh(blogListProvider.future),
                 child: ListView.separated(

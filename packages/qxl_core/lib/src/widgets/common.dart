@@ -1,4 +1,7 @@
+import 'dart:ui' as ui;
+
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../format.dart';
@@ -11,7 +14,7 @@ class NetImage extends StatelessWidget {
     super.key,
     this.fit = BoxFit.cover,
     this.semanticLabel,
-    this.fallbackIcon = Icons.image_outlined,
+    this.fallbackIcon = LucideIcons.image,
   });
 
   final String? url;
@@ -128,7 +131,7 @@ class SectionHeader extends StatelessWidget {
                 children: [
                   Text(actionLabel!),
                   const SizedBox(width: 2),
-                  const Icon(Icons.chevron_right_rounded, size: 20),
+                  const Icon(LucideIcons.chevronRight, size: 20),
                 ],
               ),
             ),
@@ -231,7 +234,7 @@ class MedicalNotice extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline, size: 20, color: context.status.info),
+          Icon(LucideIcons.info, size: 20, color: context.status.info),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -340,22 +343,22 @@ class BottomActionBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: tokens.chrome,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(Radii.xl)),
-        border: Border(top: BorderSide(color: tokens.cardBorder)),
-        boxShadow: [
-          BoxShadow(
-            color: context.isDark ? const Color(0x59000000) : const Color(0x14082C61),
-            blurRadius: 24,
-            offset: const Offset(0, -6),
+    const radius = BorderRadius.vertical(top: Radius.circular(Radii.xl));
+    return ClipRRect(
+      borderRadius: radius,
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: tokens.glassFill,
+            borderRadius: radius,
+            border: Border(top: BorderSide(color: tokens.glassBorder, width: 1.2)),
           ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(padding: const EdgeInsets.fromLTRB(16, 14, 16, 12), child: child),
+          child: SafeArea(
+            top: false,
+            child: Padding(padding: const EdgeInsets.fromLTRB(16, 14, 16, 12), child: child),
+          ),
+        ),
       ),
     );
   }

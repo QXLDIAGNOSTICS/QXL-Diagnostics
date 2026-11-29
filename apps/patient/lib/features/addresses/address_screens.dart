@@ -23,7 +23,7 @@ class AddressesScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Saved addresses')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push<SavedAddress>('/addresses/edit'),
-        icon: const Icon(Icons.add_location_alt_outlined),
+        icon: const Icon(LucideIcons.mapPinPlus),
         label: const Text('Add address'),
       ),
       body: AsyncValueView<List<SavedAddress>>(
@@ -31,7 +31,7 @@ class AddressesScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(addressesProvider),
         data: (list) => list.isEmpty
             ? const EmptyState(
-                icon: Icons.home_work_outlined,
+                icon: LucideIcons.housePlus,
                 title: 'No saved addresses',
                 message: 'Save your home or office with an exact map pin so collectors find you quickly.',
               )
@@ -63,7 +63,7 @@ class AddressTile extends StatelessWidget {
       child: ListTile(
         onTap: onTap,
         leading: Icon(
-          address.label.toLowerCase().contains('office') ? Icons.business_outlined : Icons.home_outlined,
+          address.label.toLowerCase().contains('office') ? LucideIcons.building2 : LucideIcons.house,
           color: context.colors.primary,
         ),
         title: Row(
@@ -77,7 +77,9 @@ class AddressTile extends StatelessWidget {
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
         ),
-        trailing: selected ? Icon(Icons.check_circle, color: context.colors.primary) : const Icon(Icons.chevron_right),
+        trailing: selected
+            ? Icon(LucideIcons.circleCheck, color: context.colors.primary)
+            : const Icon(LucideIcons.chevronRight),
       ),
     );
   }
@@ -150,7 +152,7 @@ class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        icon: const Icon(Icons.my_location),
+        icon: const Icon(LucideIcons.locateFixed),
         title: const Text('Use your current location?'),
         content: const Text(
           'QXL uses it once to place the pin on the map. You can then drag the map to the exact building. '
@@ -220,7 +222,7 @@ class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> {
           if (widget.existing != null)
             IconButton(
               tooltip: 'Delete address',
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(LucideIcons.trash2),
               onPressed: () async {
                 await ref.read(collectRepositoryProvider).deleteAddress(widget.existing!.id);
                 ref.invalidate(addressesProvider);
@@ -262,7 +264,7 @@ class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> {
                       onPressed: _locating ? null : _useGps,
                       child: _locating
                           ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Icon(Icons.my_location),
+                          : const Icon(LucideIcons.locateFixed),
                     ),
                   ),
                 ],
@@ -323,7 +325,7 @@ class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> {
                     Row(
                       children: [
                         Icon(
-                          _service!.serviceable ? Icons.check_circle_outline : Icons.info_outline,
+                          _service!.serviceable ? LucideIcons.circleCheck : LucideIcons.info,
                           size: 18,
                           color: _service!.serviceable ? context.status.success : context.status.warning,
                         ),

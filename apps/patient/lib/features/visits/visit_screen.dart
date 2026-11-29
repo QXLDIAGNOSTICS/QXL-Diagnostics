@@ -145,7 +145,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
         actions: [
           IconButton(
             tooltip: 'Refresh',
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(LucideIcons.refreshCw),
             onPressed: () {
               ref.invalidate(visitProvider(widget.id));
               _pollTracking();
@@ -202,7 +202,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                       for (var i = 0; i < v.specimens.length; i++) ...[
                         if (i > 0) const Divider(indent: 68, endIndent: 16),
                         ListTile(
-                          leading: const IconTile(icon: Icons.science_outlined, size: 40),
+                          leading: const IconTile(icon: LucideIcons.testTube, size: 40),
                           title: Text(v.specimens[i].containerType),
                           subtitle: Text(
                             [
@@ -228,15 +228,15 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Column(
                     children: [
-                      FactRow(icon: Icons.person_outline, label: 'Patient', value: v.patientName),
+                      FactRow(icon: LucideIcons.userRound, label: 'Patient', value: v.patientName),
                       FactRow(
-                        icon: Icons.event_outlined,
+                        icon: LucideIcons.calendar,
                         label: 'Slot',
                         value: '${DateFormat('EEE, d MMM yyyy').format(v.slotDate)} · ${v.slotLabel}',
                       ),
-                      FactRow(icon: Icons.location_on_outlined, label: 'Address', value: v.addressLine),
+                      FactRow(icon: LucideIcons.mapPin, label: 'Address', value: v.addressLine),
                       FactRow(
-                        icon: Icons.receipt_long_outlined,
+                        icon: LucideIcons.receiptText,
                         label: 'Amount',
                         value:
                             '${formatPaise(v.totalPaise)}'
@@ -267,12 +267,12 @@ class _StatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final v = visit;
     final (icon, accent) = switch (v.stage) {
-      'cancelled' || 'unsuccessful' => (Icons.cancel_outlined, const Color(0xFFFF8A80)),
-      'report_ready' => (Icons.verified_outlined, const Color(0xFF7FE0A8)),
-      'on_the_way' => (Icons.directions_bike_rounded, const Color(0xFF8AC4FF)),
-      'arrived' => (Icons.door_front_door_outlined, const Color(0xFF8AC4FF)),
-      'awaiting_payment' => (Icons.payments_outlined, const Color(0xFFFFC56B)),
-      _ => (Icons.event_available_outlined, Colors.white),
+      'cancelled' || 'unsuccessful' => (LucideIcons.circleX, const Color(0xFFFF8A80)),
+      'report_ready' => (LucideIcons.badgeCheck, const Color(0xFF7FE0A8)),
+      'on_the_way' => (LucideIcons.bike, const Color(0xFF8AC4FF)),
+      'arrived' => (LucideIcons.doorOpen, const Color(0xFF8AC4FF)),
+      'awaiting_payment' => (LucideIcons.wallet, const Color(0xFFFFC56B)),
+      _ => (LucideIcons.calendarCheck, Colors.white),
     };
     final radius = BorderRadius.circular(Radii.xl);
     return DecoratedBox(
@@ -413,7 +413,7 @@ class _LiveMap extends ConsumerWidget {
                 liveRegion: true,
                 child: Row(
                   children: [
-                    const Icon(Icons.schedule, size: 18),
+                    const Icon(LucideIcons.clock, size: 18),
                     const SizedBox(width: 8),
                     Expanded(child: Text(eta, style: context.text.titleSmall)),
                   ],
@@ -450,7 +450,7 @@ class _CollectorCard extends ConsumerWidget {
                     child: NetImage(
                       collector.photoUrl,
                       semanticLabel: collector.name,
-                      fallbackIcon: Icons.person_outline,
+                      fallbackIcon: LucideIcons.userRound,
                     ),
                   ),
                 ),
@@ -466,7 +466,7 @@ class _CollectorCard extends ConsumerWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.verified_user_outlined, color: context.status.success),
+                Icon(LucideIcons.shieldCheck, color: context.status.success),
               ],
             ),
             const SizedBox(height: 8),
@@ -482,13 +482,13 @@ class _CollectorCard extends ConsumerWidget {
                   FilledButton.tonalIcon(
                     style: QxlButtons.tonal(context),
                     onPressed: () => Launch.phone(context, collector.phone!),
-                    icon: const Icon(Icons.call_outlined),
+                    icon: const Icon(LucideIcons.phone),
                     label: const Text('Call collector'),
                   ),
                 if (support != null)
                   OutlinedButton.icon(
                     onPressed: () => Launch.phone(context, support),
-                    icon: const Icon(Icons.support_agent_outlined),
+                    icon: const Icon(LucideIcons.headset),
                     label: const Text('QXL support'),
                   ),
               ],
@@ -512,7 +512,7 @@ class _VisitCodeCard extends StatelessWidget {
       borderColor: context.colors.primary.withValues(alpha: 0.2),
       child: Row(
         children: [
-          const IconTile(icon: Icons.pin_outlined, size: 44),
+          const IconTile(icon: LucideIcons.hash, size: 44),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -570,7 +570,7 @@ class _PayCard extends ConsumerWidget {
                   prefill: PaymentPrefill(name: visit.patientName, phone: user?.phone, email: user?.email),
                 ),
               ),
-              icon: const Icon(Icons.lock_outline),
+              icon: const Icon(LucideIcons.lockKeyhole),
               label: Text('Pay ${formatPaise(visit.totalPaise)}'),
             ),
           ],
@@ -598,7 +598,7 @@ class _TestRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          const IconTile(icon: Icons.biotech_outlined, size: 36),
+          const IconTile(icon: LucideIcons.flaskConical, size: 36),
           const SizedBox(width: 12),
           Expanded(
             child: Text(test.name, style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
@@ -629,7 +629,7 @@ class ReportTile extends StatelessWidget {
         child: Row(
           children: [
             IconTile(
-              icon: Icons.picture_as_pdf_outlined,
+              icon: LucideIcons.fileText,
               color: r.isCurrent ? context.colors.primary : context.colors.outline,
               size: 44,
             ),
@@ -655,7 +655,7 @@ class ReportTile extends StatelessWidget {
             ),
             if (r.isCurrent) ...[
               const SizedBox(width: 8),
-              Icon(Icons.open_in_new_rounded, size: 20, color: context.tokens.link),
+              Icon(LucideIcons.externalLink, size: 20, color: context.tokens.link),
             ],
           ],
         ),
@@ -701,7 +701,7 @@ class _Timeline extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(top: 12),
       child: ExpansionTile(
-        leading: const IconTile(icon: Icons.history_rounded, size: 38),
+        leading: const IconTile(icon: LucideIcons.history, size: 38),
         title: const Text('Activity'),
         subtitle: Text('${items.length} update${items.length == 1 ? '' : 's'}'),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -780,7 +780,7 @@ class _Actions extends ConsumerWidget {
         if (visit.canReschedule)
           OutlinedButton.icon(
             onPressed: onReschedule,
-            icon: const Icon(Icons.edit_calendar_outlined),
+            icon: const Icon(LucideIcons.calendarCog),
             label: const Text('Reschedule'),
           ),
         if (visit.canCancel) ...[
@@ -796,13 +796,13 @@ class _Actions extends ConsumerWidget {
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: () => Launch.phone(context, support!.phoneE164!),
-            icon: const Icon(Icons.call_outlined),
+            icon: const Icon(LucideIcons.phone),
             label: const Text('Call support'),
           ),
           if (support?.whatsappNumber != null)
             TextButton.icon(
               onPressed: () => Launch.whatsapp(context, support!.whatsappNumber!, text: 'Booking ${visit.reference}'),
-              icon: const Icon(Icons.chat_outlined),
+              icon: const Icon(LucideIcons.messageCircle),
               label: const Text('WhatsApp support'),
             ),
         ],

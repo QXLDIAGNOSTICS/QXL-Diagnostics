@@ -31,7 +31,7 @@ class VisitsList extends ConsumerWidget {
                 children: [
                   const SizedBox(height: 48),
                   EmptyState(
-                    icon: Icons.home_work_outlined,
+                    icon: LucideIcons.housePlus,
                     title: 'No home collections yet',
                     message: 'Add tests to your cart and choose home sample collection.',
                     action: FilledButton(
@@ -77,7 +77,7 @@ class VisitCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconTile(icon: v.isLive ? Icons.near_me_rounded : Icons.home_work_outlined, size: 44),
+          IconTile(icon: v.isLive ? LucideIcons.navigation : LucideIcons.housePlus, size: 44),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -120,7 +120,7 @@ class VisitCard extends StatelessWidget {
                         style: context.text.labelLarge?.copyWith(color: context.tokens.link),
                       ),
                     Icon(
-                      Icons.chevron_right_rounded,
+                      LucideIcons.chevronRight,
                       size: 20,
                       color: highlight ? context.tokens.link : context.colors.outline,
                     ),
@@ -161,7 +161,7 @@ class BookingsTabsScreen extends ConsumerWidget {
           error: (e, _) => ErrorState(error: e, onRetry: () => ref.read(authControllerProvider.notifier).reload()),
           data: (user) => user == null
               ? const SignInPrompt(
-                  icon: Icons.event_note_outlined,
+                  icon: LucideIcons.calendarDays,
                   title: 'Your bookings and reports',
                   message: 'Sign in with your mobile number to see your home collections, bookings and reports.',
                 )
@@ -185,7 +185,7 @@ class ReportsScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(myReportsProvider),
         data: (list) => list.isEmpty
             ? const EmptyState(
-                icon: Icons.description_outlined,
+                icon: LucideIcons.fileText,
                 title: 'No reports yet',
                 message: 'Reports appear here once the lab has authorized and released them.',
               )
@@ -241,7 +241,7 @@ class InboxScreen extends ConsumerWidget {
         value: inbox,
         onRetry: () => ref.invalidate(inboxProvider),
         data: (data) => data.items.isEmpty
-            ? const EmptyState(icon: Icons.notifications_none, title: 'No notifications yet')
+            ? const EmptyState(icon: LucideIcons.bell, title: 'No notifications yet')
             : RefreshIndicator(
                 onRefresh: () => ref.refresh(inboxProvider.future),
                 child: ListView.separated(
@@ -264,7 +264,7 @@ class InboxScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           IconTile(
-                            icon: item.read ? Icons.notifications_none_rounded : Icons.notifications_active_outlined,
+                            icon: item.read ? LucideIcons.bell : LucideIcons.bellRing,
                             color: item.read ? context.colors.onSurfaceVariant : context.colors.primary,
                             size: 40,
                           ),

@@ -1,6 +1,9 @@
 /// Shared foundations for the QXL patient and collector apps.
 library;
 
+export 'package:lucide_icons_flutter/lucide_icons.dart' show LucideIcons;
+export 'package:lucide_icons_flutter/lucide_icons_600.dart' show LucideIcons600;
+
 export 'src/config/app_config.dart';
 export 'src/format.dart';
 export 'src/json.dart';
@@ -11,6 +14,7 @@ export 'src/network/api_exception.dart';
 export 'src/network/session_store.dart';
 export 'src/theme/app_theme.dart';
 export 'src/widgets/auth_scaffold.dart';
+export 'src/widgets/backdrop.dart';
 export 'src/widgets/brand.dart';
 export 'src/widgets/common.dart';
 export 'src/widgets/glass.dart';

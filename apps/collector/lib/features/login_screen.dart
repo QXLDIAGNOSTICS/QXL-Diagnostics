@@ -117,7 +117,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final challenge = _challenge;
     return AuthScaffold(
-      icon: challenge == null ? Icons.badge_outlined : Icons.sms_outlined,
+      icon: challenge == null ? LucideIcons.idCard : LucideIcons.messageSquareText,
       title: challenge == null ? 'Sign in' : 'Verify it’s you',
       subtitle: challenge == null
           ? 'Use the phone number or email and password from your QXL administrator.'
@@ -135,7 +135,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
                     labelText: 'Phone or email',
-                    prefixIcon: Icon(Icons.person_outline),
+                    prefixIcon: Icon(LucideIcons.userRound),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -146,10 +146,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   onSubmitted: (_) => _submitPassword(),
                   decoration: InputDecoration(
                     labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock_outline),
+                    prefixIcon: const Icon(LucideIcons.lockKeyhole),
                     suffixIcon: IconButton(
                       tooltip: _obscure ? 'Show password' : 'Hide password',
-                      icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                      icon: Icon(_obscure ? LucideIcons.eye : LucideIcons.eyeOff),
                       onPressed: () => setState(() => _obscure = !_obscure),
                     ),
                   ),
@@ -166,7 +166,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
           const SizedBox(height: 4),
           FormErrorText(_error),
-          GradientButton(label: 'Continue', icon: Icons.arrow_forward, busy: _busy, onPressed: _submitPassword),
+          GradientButton(label: 'Continue', icon: LucideIcons.arrowRight, busy: _busy, onPressed: _submitPassword),
         ] else ...[
           TextField(
             controller: _otp,
@@ -183,7 +183,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           FormErrorText(_error),
           GradientButton(
             label: 'Verify and sign in',
-            icon: Icons.verified_user_outlined,
+            icon: LucideIcons.shieldCheck,
             busy: _busy,
             onPressed: _submitOtp,
           ),

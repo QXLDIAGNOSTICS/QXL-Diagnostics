@@ -6,6 +6,27 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 
+/// Frosted-glass box decoration for content panels: a diagonal sheen from
+/// brighter to clearer, a bright hairline edge and a faint lift. No blur —
+/// the backdrop behind is already soft, so panels stay cheap in long lists.
+BoxDecoration glassDecoration(BuildContext context, {double radius = 24, Color? tint, Color? borderColor}) {
+  final t = context.tokens;
+  final dark = context.isDark;
+  return BoxDecoration(
+    borderRadius: BorderRadius.circular(radius),
+    color: tint,
+    gradient: tint != null
+        ? null
+        : LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: dark ? const [Color(0x24FFFFFF), Color(0x0DFFFFFF)] : const [Color(0xE6FFFFFF), Color(0x9EFFFFFF)],
+          ),
+    border: Border.all(color: borderColor ?? t.cardBorder, width: 1.2),
+    boxShadow: t.cardShadow,
+  );
+}
+
 /// A frosted surface. Blur is opt-in and reserved for floating chrome that
 /// sits over scrolling content (navigation, cart and action bars), so the
 /// cost stays at one backdrop filter per screen.
@@ -245,7 +266,7 @@ class PillTabBar extends StatelessWidget implements PreferredSizeWidget {
   /// Draws a translucent track for use on a [HeroHeader].
   final bool onHero;
 
-  static const _height = 52.0;
+  static const _height = 55.0;
 
   @override
   Size get preferredSize => const Size.fromHeight(_height + Space.xxs + Space.xs);
@@ -255,7 +276,7 @@ class PillTabBar extends StatelessWidget implements PreferredSizeWidget {
     final dark = context.isDark;
     final track = onHero
         ? Colors.white.withValues(alpha: 0.12)
-        : (dark ? const Color(0xFF101D33) : const Color(0xFFE7EFF9));
+        : (dark ? const Color(0x1AFFFFFF) : const Color(0x8CFFFFFF));
     return Padding(
       padding: margin,
       child: Container(
@@ -264,7 +285,10 @@ class PillTabBar extends StatelessWidget implements PreferredSizeWidget {
         decoration: BoxDecoration(
           color: track,
           borderRadius: BorderRadius.circular(Radii.pill),
-          border: onHero ? Border.all(color: Colors.white.withValues(alpha: 0.16)) : null,
+          border: Border.all(
+            color: onHero ? Colors.white.withValues(alpha: 0.16) : context.tokens.cardBorder,
+            width: 1.2,
+          ),
         ),
         child: TabBar(
           controller: controller,
@@ -304,7 +328,7 @@ class FloatingBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     return Padding(
-      padding: EdgeInsets.fromLTRB(12, 0, 12, bottomInset > 0 ? bottomInset : 12),
+      padding: EdgeInsets.fromLTRB(20, 0, 20, bottomInset > 0 ? bottomInset + 4 : 16),
       child: MediaQuery.removePadding(
         context: context,
         removeBottom: true,
@@ -313,7 +337,7 @@ class FloatingBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ?top,
-            Glass(blur: 24, borderRadius: BorderRadius.circular(26), child: child),
+            Glass(blur: 28, borderRadius: BorderRadius.circular(34), child: child),
           ],
         ),
       ),
@@ -423,6 +447,132 @@ class _HeroFlexible extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One destination in a [GlassDock].
+class GlassDockItem {
+  const GlassDockItem({required this.icon, required this.activeIcon, required this.label, this.badge = 0});
+
+  final IconData icon;
+  final IconData activeIcon;
+
+  /// Read by screen readers and shown as a tooltip; not drawn.
+  final String label;
+
+  /// Count shown as a small badge (visual only; also put it in [label]).
+  final int badge;
+}
+
+/// Icon-only navigation dock for a [FloatingBar]. The selected item sits in
+/// a glowing gradient disc; labels are announced and shown on long-press.
+class GlassDock extends StatelessWidget {
+  const GlassDock({super.key, required this.items, required this.selectedIndex, required this.onSelected});
+
+  final List<GlassDockItem> items;
+
+  /// Index of the current destination, or null when none is current.
+  final int? selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      child: Row(
+        children: [
+          for (var i = 0; i < items.length; i++)
+            Expanded(
+              child: _DockButton(
+                item: items[i],
+                index: i,
+                count: items.length,
+                selected: i == selectedIndex,
+                onTap: () => onSelected(i),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DockButton extends StatelessWidget {
+  const _DockButton({
+    required this.item,
+    required this.index,
+    required this.count,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final GlassDockItem item;
+  final int index;
+  final int count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = context.isDark;
+    final idle = dark ? const Color(0xFFB4C2DC) : const Color(0xFF34466A);
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final duration = reduce ? Duration.zero : Motion.medium;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '${item.label}, ${index + 1} of $count',
+      excludeSemantics: true,
+      child: Tooltip(
+        message: item.label,
+        child: InkResponse(
+          onTap: onTap,
+          radius: 30,
+          highlightShape: BoxShape.circle,
+          child: SizedBox(
+            height: 56,
+            child: Center(
+              child: AnimatedContainer(
+                duration: duration,
+                curve: Motion.curve,
+                width: selected ? 54 : 46,
+                height: selected ? 54 : 46,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: selected
+                      ? const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xFF3B7BFF), Color(0xFF1A3FD0)],
+                        )
+                      : null,
+                  border: selected ? Border.all(color: Colors.white.withValues(alpha: 0.5), width: 1.2) : null,
+                  boxShadow: selected
+                      ? const [BoxShadow(color: Color(0x662A5BFF), blurRadius: 18, offset: Offset(0, 6))]
+                      : null,
+                ),
+                child: Center(
+                  child: Badge(
+                    isLabelVisible: item.badge > 0,
+                    label: Text('${item.badge}'),
+                    child: AnimatedSwitcher(
+                      duration: duration,
+                      transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
+                      child: Icon(
+                        selected ? item.activeIcon : item.icon,
+                        key: ValueKey(selected),
+                        size: selected ? 25 : 26,
+                        color: selected ? Colors.white : idle,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

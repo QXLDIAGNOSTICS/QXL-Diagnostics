@@ -151,17 +151,17 @@ class _PrescriptionsScreenState extends ConsumerState<PrescriptionsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.photo_camera_outlined),
+              leading: const Icon(LucideIcons.camera),
               title: const Text('Take a photo'),
               onTap: () => Navigator.pop(context, _Source.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
+              leading: const Icon(LucideIcons.images),
               title: const Text('Choose from photos'),
               onTap: () => Navigator.pop(context, _Source.gallery),
             ),
             ListTile(
-              leading: const Icon(Icons.picture_as_pdf_outlined),
+              leading: const Icon(LucideIcons.fileText),
               title: const Text('Choose a PDF'),
               onTap: () => Navigator.pop(context, _Source.pdf),
             ),
@@ -179,7 +179,7 @@ class _PrescriptionsScreenState extends ConsumerState<PrescriptionsScreen> {
       appBar: AppBar(title: const Text('Prescriptions')),
       body: user == null
           ? const SignInPrompt(
-              icon: Icons.upload_file_outlined,
+              icon: LucideIcons.fileUp,
               title: 'Upload a prescription',
               message: 'Sign in to upload a prescription. QXL will help you find the tests your doctor asked for.',
             )
@@ -240,7 +240,7 @@ class _PrescriptionsScreenState extends ConsumerState<PrescriptionsScreen> {
                       width: double.infinity,
                       child: FilledButton.icon(
                         onPressed: remaining == null || remaining <= 0 ? null : _chooseSource,
-                        icon: const Icon(Icons.upload_file_outlined),
+                        icon: const Icon(LucideIcons.fileUp),
                         label: Text(
                           remaining != null && remaining <= 0 ? 'Monthly limit reached' : 'Upload prescription',
                         ),
@@ -269,10 +269,10 @@ class _PrescriptionsScreenState extends ConsumerState<PrescriptionsScreen> {
                       for (final p in page.items) ...[
                         Card(
                           child: ListTile(
-                            leading: Icon(p.isPdf ? Icons.picture_as_pdf_outlined : Icons.image_outlined),
+                            leading: Icon(p.isPdf ? LucideIcons.fileText : LucideIcons.image),
                             title: Text(p.filename, maxLines: 1, overflow: TextOverflow.ellipsis),
                             subtitle: Text(analysisStatusLabel(p.analysisStatus)),
-                            trailing: const Icon(Icons.chevron_right),
+                            trailing: const Icon(LucideIcons.chevronRight),
                             onTap: () => context.push(Routes.prescription(p.id)),
                           ),
                         ),

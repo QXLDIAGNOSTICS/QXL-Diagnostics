@@ -25,7 +25,7 @@ class TestDetailScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
             SummaryCard(
-              icon: Icons.biotech_outlined,
+              icon: LucideIcons.flaskConical,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -47,17 +47,17 @@ class TestDetailScreen extends ConsumerWidget {
                 child: Column(
                   children: [
                     if (t.description != null)
-                      FactRow(icon: Icons.science_outlined, label: 'What it measures', value: t.description!),
+                      FactRow(icon: LucideIcons.testTube, label: 'What it measures', value: t.description!),
                     if (t.preparation != null)
-                      FactRow(icon: Icons.no_food_outlined, label: 'Preparation', value: t.preparation!),
+                      FactRow(icon: LucideIcons.utensilsCrossed, label: 'Preparation', value: t.preparation!),
                     if (t.turnaroundHours != null)
                       FactRow(
-                        icon: Icons.timer_outlined,
+                        icon: LucideIcons.timer,
                         label: 'Report turnaround',
                         value: formatTurnaround(t.turnaroundHours!),
                       ),
                     FactRow(
-                      icon: Icons.home_outlined,
+                      icon: LucideIcons.house,
                       label: 'Home sample collection',
                       value: t.homeCollectionAvailable ? 'Available' : 'Centre visit only',
                     ),
