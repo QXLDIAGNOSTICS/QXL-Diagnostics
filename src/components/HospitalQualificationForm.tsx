@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Building2, CheckCircle2, ShieldCheck, Send, Clock, Phone, Mail, User, AlertCircle } from "lucide-react";
+import { api } from "@/lib/api";
 
 export default function HospitalQualificationForm() {
   const [form, setForm] = useState({
@@ -55,13 +56,30 @@ export default function HospitalQualificationForm() {
         },
       };
 
-      // Dispatched to lead event handler without exposing medical or patient identifiers
+      // Store the lead first-party in the CMS (admin → Leads). Previously the lead only reached the
+      // GTM dataLayer, so it was lost whenever GTM did not load (QXL-010).
+      await api.leads.collaboration({
+        name: payload.FirstName,
+        phone: payload.Phone,
+        email: payload.EmailAddress,
+        city: payload.City,
+        interest: `Hospital laboratory management (${payload.CustomFields.PartnershipModel})`,
+        message: [
+          `Ref ${ref}`,
+          `${payload.JobTitle} at ${payload.Company}`,
+          `Beds: ${payload.CustomFields.BedCount}`,
+          `Monthly workload: ${payload.CustomFields.MonthlyWorkload}`,
+          `Preferred time: ${payload.CustomFields.PreferredDiscussionTiming}`,
+          payload.CustomFields.Notes ? `Notes: ${payload.CustomFields.Notes}` : "",
+        ].filter(Boolean).join("\n"),
+      });
+
+      // Aggregate, non-identifying conversion signal only
       if (typeof window !== "undefined" && (window as any).dataLayer) {
         (window as any).dataLayer.push({
           event: "generate_lead",
           lead_type: "b2b_hlm",
-          lead_id: ref,
-          lead_data: payload,
+          // No contact details (name/phone/email) in the dataLayer (QXL-010).
           partnership_model: form.partnershipModel,
         });
       }

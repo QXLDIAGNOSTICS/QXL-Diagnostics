@@ -49,7 +49,23 @@ const FORBIDDEN_PII_KEYS = new Set([
   "medicalhistory",
   "dob",
   "age",
-  "gender"
+  "gender",
+  // Health / identity data that must never reach ad or analytics tags (QXL-010)
+  "testname",
+  "testslug",
+  "items",
+  "itemname",
+  "itemsbooked",
+  "eventlabel",
+  "bookingid",
+  "bookingids",
+  "transactionid",
+  "patient",
+  "patientid",
+  "leaddata",
+  "symptom",
+  "symptoms",
+  "condition"
 ]);
 
 /**

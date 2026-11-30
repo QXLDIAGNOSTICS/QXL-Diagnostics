@@ -19,6 +19,18 @@ export const SITE_CONTENT_DATE = "2026-10-20";
 export const SITE_CONTENT_DATE_DISPLAY = "October 20, 2026";
 export const SITE_CONTENT_DATETIME = "2026-10-20T09:00:00+05:30";
 
+/**
+ * Formats a date-only string ("YYYY-MM-DD") as "23 November 2026" without going through
+ * local-time Date parsing, so the output never shifts by a day on UTC servers (audit QXL-001).
+ * Use this for certificate issue/expiry dates and any other calendar date.
+ */
+export function formatDateOnly(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) throw new Error(`formatDateOnly expects YYYY-MM-DD, got "${iso}"`);
+  const [, y, mo, d] = m;
+  return `${Number(d)} ${MONTH_NAMES[Number(mo) - 1]} ${y}`;
+}
+
 function anchorDate(daysOffset = 0): Date {
   const [y, m, d] = SITE_CONTENT_DATE.split("-").map(Number);
   const date = new Date(Date.UTC(y, m - 1, d, 12));

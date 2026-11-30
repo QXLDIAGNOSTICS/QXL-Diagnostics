@@ -29,7 +29,9 @@
     "seo:pack:ai": "node scripts/seo-pack/track-ai.mjs",
     "seo:pack:health": "bash scripts/seo-pack/audit-checks.sh",
     "health-tools:build": "cd scripts/smart-health && QXL_OUT=../../public QXL_CLINICAL_RELEASE=1 QXL_REVIEW_DATE=2026-11-28 python3 build.py && node tests.mjs",
-    "health-tools:test": "node scripts/smart-health/tests.mjs"
+    "health-tools:test": "node scripts/smart-health/tests.mjs",
+    "catalogue:parity": "npx tsx scripts/check-catalogue-parity.ts",
+    "facts:check": "npx tsx scripts/check-entity-facts.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

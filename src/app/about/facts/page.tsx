@@ -23,6 +23,7 @@ import {
 } from "@/lib/businessInfo";
 import { MAIN_LAB_ACCREDITATION, NORTH_HUB_ACCREDITATION } from "@/lib/accreditationMaster";
 import { getAllDoctors } from "@/lib/doctorMaster";
+import { formatDateOnly } from "@/lib/dateUtils";
 
 const PAGE_PATH = "/about/facts";
 const LAST_UPDATED = "2026-11-29";
@@ -40,8 +41,8 @@ export const metadata: Metadata = {
   },
 };
 
-const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00+05:30`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+// Date-only formatting: never parse certificate dates through local-time Date (audit QXL-001).
+const formatDate = formatDateOnly;
 
 const kengeri = LOCATIONS.find((l) => l.slug === "kengeri-main-lab")!;
 

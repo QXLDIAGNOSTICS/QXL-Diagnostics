@@ -9,7 +9,42 @@ const backendUrl =
     ? "http://localhost:8000"
     : "https://qxl-diagnostics-production.up.railway.app");
 
+// Patient, account, auth, upload and payment routes (QXL-007 / QXL-009 / QXL-017).
+const PRIVATE_ROUTES =
+  "my-reports|my-bookings|profile|checkout|payment|report|reports|login|dashboard|bookings|appointment|upload-prescription|cart|collect|admin|delivery-control-centre";
+const PRIVATE_HEADERS = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+  { key: "Cache-Control", value: "private, no-store, max-age=0" },
+  { key: "Referrer-Policy", value: "no-referrer" },
+];
+
+// Content-Security-Policy in REPORT-ONLY mode, enabled only where QXL_CSP_REPORT_ONLY=1 (staging).
+// Trial it, collect violations from the browser console, tighten the allowlist, and only then
+// switch to an enforced header (QXL-009). Never ship 'unsafe-inline' as a final enforced policy.
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self' https://api.razorpay.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://bzrcdn.openai.com https://checkout.razorpay.com https://translate.google.com https://translate.googleapis.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://translate.google.com https://www.gstatic.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  `connect-src 'self' ${backendUrl} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://bzr.openai.com https://api.razorpay.com https://lumberjack.razorpay.com`,
+  "frame-src https://api.razorpay.com https://checkout.razorpay.com https://www.google.com https://www.youtube.com",
+].join("; ");
+const cspHeaders =
+  process.env.QXL_CSP_REPORT_ONLY === "1"
+    ? [{ key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY }]
+    : [];
+
+// Staging must never be indexed (QXL-027): set QXL_NOINDEX=1 on the staging deployment.
+const stagingHeaders =
+  process.env.QXL_NOINDEX === "1" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : [];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   env: {
     QXL_SYMPTOM_CONTENT_APPROVED: process.env.QXL_SYMPTOM_CONTENT_APPROVED || "true",
     QXL_SEXUAL_FAQ_APPROVED: process.env.QXL_SEXUAL_FAQ_APPROVED || "true",
@@ -521,6 +556,8 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(self)" },
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
           { key: "X-XSS-Protection", value: "1; mode=block" },
+          ...cspHeaders,
+          ...stagingHeaders,
         ],
       },
       {
@@ -550,16 +587,14 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {
-        source: "/(my-reports|my-bookings|profile|checkout|payment)/:path*",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-        ],
+        // Patient / account / payment areas: never cached by browsers, CDNs or proxies, never
+        // indexed, no referrer leakage (audit 30 Nov 2026, QXL-007 / QXL-009).
+        source: `/(${PRIVATE_ROUTES})/:path*`,
+        headers: PRIVATE_HEADERS,
       },
       {
-        source: "/(my-reports|my-bookings|profile|checkout|payment)",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-        ],
+        source: `/(${PRIVATE_ROUTES})`,
+        headers: PRIVATE_HEADERS,
       },
       {
         source: "/images/:path*",

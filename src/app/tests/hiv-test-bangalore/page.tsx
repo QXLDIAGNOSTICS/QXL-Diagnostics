@@ -98,7 +98,7 @@ export default function HivTestBangalorePage() {
     },
     {
       q: "How early can this 4th generation test detect HIV after exposure?",
-      a: "The 4th generation assay detects infection between 18 and 45 days after exposure. The viral p24 antigen is typically detectable in blood before antibodies have formed. Per CDC guidelines, a negative 4th generation test from a blood draw at 45 days is >99% conclusive."
+      a: "The 4th generation assay detects infection between 18 and 45 days after exposure. The viral p24 antigen is typically detectable in blood before antibodies have formed. Per CDC guidance, the window for a laboratory antigen/antibody test on venous blood is typically 18–45 days; a negative result inside the window may need a repeat test, and PEP/PrEP use can change follow-up timing."
     },
     {
       q: "Will my test result be kept completely confidential?",

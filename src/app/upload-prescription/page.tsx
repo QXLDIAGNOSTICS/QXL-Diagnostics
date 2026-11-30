@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Upload, FileText, CheckCircle, Phone, MessageCircle, Brain, X, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../lib/useAuth';
 import { api, Prescription } from '../../lib/api';
+import { PRESCRIPTION_ACCEPT, validatePrescriptionFile } from '@/lib/uploadValidation';
 
 export default function UploadPrescriptionPage() {
   const { user, loading: authLoading } = useAuth();
@@ -29,29 +30,14 @@ export default function UploadPrescriptionPage() {
     if (file) processFile(file);
   };
 
-  const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
-  const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.pdf'];
-  const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
-
-  const processFile = (file: File) => {
+  const processFile = async (file: File) => {
     setError(null);
     setPrescription(null);
 
-    // Validate file size
-    if (file.size > MAX_FILE_SIZE_BYTES) {
-      setError(`File size exceeds the 10MB limit (selected: ${(file.size / (1024 * 1024)).toFixed(1)}MB). Please upload a smaller image or compressed PDF.`);
-      setUploadedFile(null);
-      setUploadedImage(null);
-      return;
-    }
-
-    // Validate MIME type & extension
-    const ext = '.' + (file.name.split('.').pop() || '').toLowerCase();
-    const isAllowedExt = ALLOWED_EXTENSIONS.includes(ext);
-    const isAllowedMime = ALLOWED_MIME_TYPES.includes(file.type) || (file.type === '' && isAllowedExt);
-
-    if (!isAllowedMime || !isAllowedExt) {
-      setError('Invalid file format. Please upload a clear photo (.jpg, .png, .webp) or PDF (.pdf) of your medical prescription.');
+    // Size, extension and magic-byte checks (QXL-017). The backend must repeat them.
+    const problem = await validatePrescriptionFile(file);
+    if (problem) {
+      setError(problem);
       setUploadedFile(null);
       setUploadedImage(null);
       return;
@@ -226,7 +212,7 @@ export default function UploadPrescriptionPage() {
                 <input
                   ref={inputRef}
                   type="file"
-                  accept=".pdf,.jpg,.jpeg,.png"
+                  accept={PRESCRIPTION_ACCEPT}
                   className="hidden"
                   onChange={(e) => { const f = e.target.files?.[0]; if (f) processFile(f); }}
                 />

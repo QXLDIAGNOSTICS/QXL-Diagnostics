@@ -10,6 +10,7 @@ import { api, type Doctor } from '../lib/api';
 import teamFallback from '../data/teamFallback.json';
 import dynamic from "next/dynamic";
 import { WHATSAPP_LINK } from '../lib/businessInfo';
+import { getParameterCount, getPricing, getTat, getTatDisplay, TAT_UNKNOWN_LABEL } from '../lib/packageFacts';
 import { optimizeCloudinaryUrl } from '../lib/cloudinary';
 import AiDiagnostics from "../components/AiDiagnostics";
 import HomeCollectionSection from "../components/HomeCollectionSection";
@@ -1230,23 +1231,13 @@ export default function Home() {
                   {/* Open 2-Column Responsive Grid matching Sky Blue Theme */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 flex-grow">
                     {(showAllPackages ? recommendedPackages : recommendedPackages.slice(0, 4)).map((pkg, idx) => {
-                      const oldPrice = Number(pkg.old_price || pkg.original_price || pkg.mrp || 4696);
-                      const currentPrice = Number(pkg.price || 1770);
-                      const discountPercent = oldPrice > currentPrice ? Math.round(((oldPrice - currentPrice) / oldPrice) * 100) : 62;
-                      const paramCount =
-                        pkg.parametersCount ||
-                        (typeof pkg.parameters === 'number' ? pkg.parameters : null) ||
-                        (typeof pkg.parameters === 'string' && parseInt(pkg.parameters) > 0 ? parseInt(pkg.parameters) : null) ||
-                        ((pkg.name || '').toLowerCase().includes('quick') ? 80 :
-                         (pkg.name || '').toLowerCase().includes('diabetes') ? 62 :
-                         (pkg.name || '').toLowerCase().includes('master') ? 92 :
-                         (pkg.name || '').toLowerCase().includes('senior') ? 92 :
-                         (pkg.name || '').toLowerCase().includes('essential') ? 90 :
-                         (pkg.name || '').toLowerCase().includes('complete') ? 115 :
-                         (pkg.name || '').toLowerCase().includes('ultra') ? 131 : 80);
-                      const tatDisplay = pkg.tat
-                        ? String(pkg.tat).replace(/Reports (within|in) /i, '')
-                        : ((pkg.name || '').toLowerCase().includes('ultra') ? '24 Hours' : '12 Hours (Same Day)');
+                      // One definition for count, TAT and price across surfaces (QXL-013/014). No name-based guesses.
+                      const { price: livePrice, mrp: liveMrp, discountPercent: liveDiscount } = getPricing(pkg);
+                      const currentPrice = livePrice ?? 0;
+                      const oldPrice = liveMrp ?? currentPrice;
+                      const discountPercent = liveDiscount ?? 0;
+                      const paramCount = getParameterCount(pkg);
+                      const tatDisplay = getTatDisplay(pkg);
                       const pkgName = (pkg.name || '').toLowerCase();
                       const pkgId = (pkg.id || pkg.slug || '').toLowerCase();
                       const isAdded = cartItems.some(i => i.toLowerCase() === pkgName || i.toLowerCase() === pkgId);
@@ -1276,7 +1267,7 @@ export default function Home() {
                                     INCLUDES
                                   </span>
                                   <span className="text-xs sm:text-[13px] font-extrabold text-slate-900 leading-tight mt-1">
-                                    {paramCount} Parameters
+                                    {paramCount ? `${paramCount} Parameters` : "See test list"}
                                   </span>
                                 </div>
                               </div>
@@ -1327,7 +1318,7 @@ export default function Home() {
                                   name: pkg.name,
                                   price: currentPrice,
                                   fasting: pkg.fastingHours || "10-12 Hours Fasting",
-                                  tat: pkg.tat || "12 Hours (Same Day)"
+                                  tat: getTat(pkg) || TAT_UNKNOWN_LABEL
                                 });
                               }}
                               className={

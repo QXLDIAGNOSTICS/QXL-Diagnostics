@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { X, Upload, FileText, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useAuth } from '../lib/useAuth';
 import { api, Prescription } from '../lib/api';
+import { PRESCRIPTION_ACCEPT, validatePrescriptionFile } from '../lib/uploadValidation';
 
 interface PrescriptionModalProps {
   isOpen: boolean;
@@ -29,12 +30,20 @@ export default function PrescriptionModal({ isOpen, onClose }: PrescriptionModal
 
   if (!isOpen || !mounted) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setFile(e.target.files[0]);
-      setPrescription(null);
-      setError(null);
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const picked = e.target.files?.[0];
+    if (!picked) return;
+    setPrescription(null);
+    // Size, extension and magic-byte checks (QXL-017). The backend must repeat them.
+    const problem = await validatePrescriptionFile(picked);
+    if (problem) {
+      setFile(null);
+      setError(problem);
+      e.target.value = '';
+      return;
     }
+    setFile(picked);
+    setError(null);
   };
 
   const handleUploadClick = () => {
@@ -129,7 +138,7 @@ export default function PrescriptionModal({ isOpen, onClose }: PrescriptionModal
                 type="file"
                 ref={fileInputRef}
                 onChange={handleFileChange}
-                accept=".pdf,image/*"
+                accept={PRESCRIPTION_ACCEPT}
                 className="hidden"
               />
             </div>

@@ -22,11 +22,25 @@ function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: numbe
   return R * c;
 }
 
-function isOpenNow(hoursString: string): boolean {
-  if (hoursString.includes("24x7")) return true;
-  const now = new Date();
-  const currentHour = now.getHours();
-  return currentHour >= 6 && currentHour < 20;
+/**
+ * Walk-in open/closed in IST (QXL-044). Parses the first "H:MM AM – H:MM PM" window in the hours
+ * string, i.e. walk-in hours. "Lab Operations: 24x7" is processing, not walk-in, so it never makes a
+ * centre "open now". Returns null when the hours can't be parsed (no badge is shown).
+ */
+function toMinutes(h: string, m: string | undefined, ap: string): number {
+  let hour = Number(h) % 12;
+  if (ap.toUpperCase() === "PM") hour += 12;
+  return hour * 60 + Number(m || 0);
+}
+
+function isOpenNow(hoursString: string, now: Date = new Date()): boolean | null {
+  const m = hoursString.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\s*[–-]\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+  if (!m) return null;
+  const open = toMinutes(m[1], m[2], m[3]);
+  const close = toMinutes(m[4], m[5], m[6]);
+  const ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+  const mins = ist.getHours() * 60 + ist.getMinutes();
+  return mins >= open && mins < close;
 }
 
 const DEFAULT_CENTERS = [
@@ -200,6 +214,13 @@ const DEFAULT_CENTERS = [
 export default function CentersPage() {
   const [centers, setCenters] = useState<any[]>(DEFAULT_CENTERS);
   const [searchQuery, setSearchQuery] = useState("");
+  // Open/closed is time-dependent: compute only in the browser after mount (no SSR mismatch).
+  const [clock, setClock] = useState<Date | null>(null);
+  useEffect(() => {
+    setClock(new Date());
+    const t = setInterval(() => setClock(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
   const [pincodeQuery, setPincodeQuery] = useState("");
   const [selectedLocality, setSelectedLocality] = useState("All Localities");
   const [selectedCenter, setSelectedCenter] = useState<any>(DEFAULT_CENTERS[0]);
@@ -429,7 +450,7 @@ export default function CentersPage() {
                 filteredCenters.map((center, idx) => {
                   const isSelected = selectedCenter && selectedCenter.id === center.id;
                   const isClosest = userCoords && idx === 0;
-                  const open = isOpenNow(center.hours || "");
+                  const open = clock ? isOpenNow(center.hours || "", clock) : null;
                   
                   return (
                     <div
@@ -440,11 +461,13 @@ export default function CentersPage() {
                       }`}
                     >
                       <div className="flex items-center gap-2 absolute top-3.5 right-3.5">
-                        <span className={`text-[9.5px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
-                          open ? "bg-emerald-100 text-emerald-800 border border-emerald-300" : "bg-slate-100 text-slate-600"
-                        }`}>
-                          {open ? "● OPEN NOW" : "CLOSED NOW"}
-                        </span>
+                        {open !== null && (
+                          <span className={`text-[9.5px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
+                            open ? "bg-emerald-100 text-emerald-800 border border-emerald-300" : "bg-slate-100 text-slate-600"
+                          }`}>
+                            {open ? "● OPEN NOW (walk-in)" : "WALK-IN CLOSED NOW"}
+                          </span>
+                        )}
                         {isClosest && (
                           <span className="bg-blue-600 text-white text-[9.5px] font-black px-2 py-0.5 rounded-full shadow-2xs uppercase tracking-wider">
                             NEAREST

@@ -4,6 +4,8 @@ import "./globals.css";
 import { Suspense } from "react";
 import InitializeApp from "@/components/InitializeApp";
 import ChatGPTTracker from "@/components/ChatGPTTracker";
+import ThirdPartyTags from "@/components/ThirdPartyTags";
+import ConsentBanner from "@/components/ConsentBanner";
 import WebVitalsReporter from "@/components/WebVitalsReporter";
 import AiChat from "@/components/AiChat";
 import Header from "@/components/Header";
@@ -465,84 +467,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rakshaOfferSchema) }}
         />
-        {/* Google Analytics */}
-        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
-          <Script id="google-analytics" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}');
-            `}
-          </Script>
-        )}
-        {/* Google Tag Manager (GTM-NFP66HTL) */}
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','GTM-NFP66HTL');`}
-        </Script>
-        {/* Google Tag (gtag.js) G-S8YBD78451 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-S8YBD78451"
-          strategy="afterInteractive"
-        />
-        <Script id="google-gtag-g-s8ybd78451" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-S8YBD78451');
-          `}
-        </Script>
-        {/* Google Ads Tag (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18394072893"
-          strategy="lazyOnload"
-        />
-        <Script id="google-ads-gtag" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'AW-18394072893');
-          `}
-        </Script>
-        {/* Microsoft Clarity */}
-        <Script id="microsoft-clarity" strategy="lazyOnload">
-          {`
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "y5shgsd4y7");
-          `}
-        </Script>
-        {/* OpenAI Pixel */}
-        <Script id="openai-pixel" strategy="lazyOnload">
-          {`
-            !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
-            oaiq("init",{pixelId:"4zM4txkAYrYXzAtH8bTNp7",debug:true});
-          `}
-        </Script>
+        {/* Third-party tags are consent- and route-gated: see <ThirdPartyTags /> (audit QXL-010). */}
       </head>
       <body className="min-h-full flex flex-col relative selection:bg-sky-200 selection:text-blue-900">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100000] focus:px-4 focus:py-2 focus:bg-[#2563eb] focus:text-white focus:font-extrabold focus:rounded-lg shadow-lg">
           Skip to main content
         </a>
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-NFP66HTL"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
          {/* Global Pure White Background */}
          <div className="fixed inset-0 -z-50 pointer-events-none bg-white" />
 
@@ -557,6 +487,8 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <ChatGPTTracker />
         </Suspense>
+        <ThirdPartyTags />
+        <ConsentBanner />
         <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
         <Script src="/main.js" strategy="lazyOnload" />
       </body>

@@ -7,6 +7,7 @@ import { cmsStore } from '../lib/cmsStore';
 import { useAuth } from '../lib/useAuth';
 import { SOCIAL_LINKS, ISO_STANDARD, BUSINESS_HOURS } from '../lib/businessInfo';
 import { optimizeCloudinaryUrl } from '../lib/cloudinary';
+import { ConsentSettingsLink } from './ConsentBanner';
 
 const FALLBACK_LOGO =
   "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto,w_400/v1784150021/Assets-QXL/legacy-assets/image/Logo_1.png";
@@ -334,6 +335,8 @@ export default function Footer() {
               <Link href="/privacy-policy" className="text-slate-200 hover:text-white transition-colors">Privacy Policy</Link>
               <span className="text-white/30 text-[10px]">•</span>
               <Link href="/terms" className="text-slate-200 hover:text-white transition-colors">Terms of Use</Link>
+              <span className="text-white/30 text-[10px]">•</span>
+              <ConsentSettingsLink className="text-slate-200 hover:text-white transition-colors" />
             </div>
           </div>
         </div>

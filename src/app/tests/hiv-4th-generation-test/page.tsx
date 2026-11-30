@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "HIV 4th Generation Test (p24 Antigen + Antibody) | QXL Diagnostics",
     description:
-      "Advanced 4th Gen HIV ECLIA screening in Bengaluru. Simultaneous p24 antigen and antibody detection. Conclusive from 45 days.",
+      "Advanced 4th Gen HIV ECLIA screening in Bengaluru. Simultaneous p24 antigen and antibody detection. Typical detection window 18–45 days.",
     url: `${SITE_URL}/tests/hiv-4th-generation-test`,
     siteName: "QXL Diagnostics",
     type: "website",
@@ -95,8 +95,8 @@ export default function HivFourthGenTestPage() {
       a: "Yes. In early infection, p24 antigen rises sharply. As the body mounts an immune response and produces antibodies, those antibodies bind to the p24 antigen, forming immune complexes that can lower free p24 levels. However, because the 4th generation test detects BOTH p24 antigen and antibodies, the test remains highly positive once antibody levels take over."
     },
     {
-      q: "Is a 4th generation test at 45 days 100% conclusive?",
-      a: "Per CDC guidelines, a laboratory 4th generation test conducted on blood drawn from a vein is over 99% conclusive at 45 days post-exposure. In clinical practice, guidelines recommend an optional final follow-up test at 90 days for complete definitive peace of mind or in patients with underlying autoimmune conditions."
+      q: "Can a 4th generation test at 45 days rule out HIV?",
+      a: "Per CDC guidance, the typical detection window for a laboratory antigen/antibody test on venous blood is 18–45 days after exposure, in the absence of PEP/PrEP. No test or calculator can assign an individual certainty percentage. If you took PEP or PrEP, had repeated exposures, or have symptoms, your doctor may advise repeat testing; a reactive screening result always needs confirmatory testing."
     }
   ];
 
@@ -175,7 +175,7 @@ export default function HivFourthGenTestPage() {
                 <tr className="bg-blue-50/60 font-semibold">
                   <td className="p-4 text-[#0f2d5e] font-black">4th Gen Lab Combo (QXL Standard)</td>
                   <td className="p-4">HIV-1 p24 antigen + HIV-1/2 antibodies</td>
-                  <td className="p-4 font-bold text-[#2563eb]">18–45 Days (99% at Day 45)</td>
+                  <td className="p-4 font-bold text-[#2563eb]">18–45 Days</td>
                   <td className="p-4">First-line international standard for all diagnostic screenings.</td>
                 </tr>
                 <tr>

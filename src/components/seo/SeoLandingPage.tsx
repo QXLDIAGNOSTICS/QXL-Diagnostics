@@ -138,7 +138,8 @@ function buildJsonLd(data: SeoLandingData) {
           "@id": `${SITE_URL}/#organization`,
           name: "QXL Diagnostics",
         },
-        reviewedBy: reviewerNode,
+        // reviewedBy only with a genuine sign-off record (QXL-031 / QXL-034).
+        ...(review ? { reviewedBy: reviewerNode } : {}),
       },
       {
         "@type": "Service",
@@ -261,19 +262,22 @@ export default function SeoLandingPage({ data }: { data: SeoLandingData }) {
                 </div>
               )}
 
-              {/* Medical Reviewer Attribution & E-E-A-T Block */}
-              {data.reviewerName && (
-                <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
-                  <UserCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>{review ? "Medically Reviewed by" : "Medical reviewer"}</span>
-                  <Link href={`/${data.reviewerSlug || "dr-naveen-kumar-n"}`} className="font-extrabold text-[#0B2545] hover:underline">
-                    {data.reviewerName}
-                  </Link>
-                  {data.reviewerQuals && <span className="text-slate-500">({data.reviewerQuals})</span>}
-                  <span className="text-slate-300">•</span>
-                  <span className="text-slate-500">{review ? `Last Reviewed: ${formatReviewDate(review.reviewedOn)}` : "Clinical review pending"}</span>
-                </div>
-              )}
+              {/* Medical Reviewer Attribution: a doctor is named only after a recorded sign-off (QXL-031). */}
+              <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
+                <UserCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                {review ? (
+                  <>
+                    <span>Medically reviewed by</span>
+                    <Link href={`/${review.reviewerSlug}`} className="font-extrabold text-[#0B2545] hover:underline">
+                      {review.reviewerName}
+                    </Link>
+                    <span className="text-slate-300">•</span>
+                    <span className="text-slate-500">Last reviewed: {formatReviewDate(review.reviewedOn)}</span>
+                  </>
+                ) : (
+                  <span>Doctor review in progress</span>
+                )}
+              </div>
             </div>
 
             {/* AI / Search answer box */}

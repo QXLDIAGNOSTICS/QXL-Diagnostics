@@ -16,6 +16,7 @@ export default function MedicalReviewNotice({
   path,
 }: Props) {
   const review = getMedicalReview(path);
+  void reviewedBy;
   return (
     <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 sm:p-7 space-y-4 my-8 text-xs text-slate-700">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
@@ -25,9 +26,10 @@ export default function MedicalReviewNotice({
           </div>
           <div>
             <span className="font-extrabold text-slate-900 block text-xs">
-              {review ? `Clinically Reviewed by ${review.reviewerName}` : `Assigned medical reviewer: ${reviewedBy}`}
+              {review ? `Clinically reviewed by ${review.reviewerName}` : "Doctor review in progress"}
             </span>
-            <span className="text-[11px] text-slate-500">{reviewerTitle}</span>
+            {/* Reviewer credentials only after a recorded sign-off (QXL-031). */}
+            {review && <span className="text-[11px] text-slate-500">{reviewerTitle}</span>}
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -35,7 +37,7 @@ export default function MedicalReviewNotice({
             <Award className="w-3 h-3" /> NABL Accredited ({NABL_CERTIFICATE})
           </span>
           <span className="text-[11px] text-slate-500 font-medium">
-            {review ? `Reviewed: ${formatReviewDate(review.reviewedOn)}` : "Clinical review pending"}
+            {review ? `Reviewed: ${formatReviewDate(review.reviewedOn)}` : "Not yet clinically signed off"}
           </span>
         </div>
       </div>

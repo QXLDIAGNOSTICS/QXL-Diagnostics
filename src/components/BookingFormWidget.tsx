@@ -343,10 +343,8 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
 
       setCreatedBookings(created);
       setSubmitted(true);
-      trackOpenAILeadCreated({
-        bookingIds: created.map((b) => b.id).join(","),
-        patient_name: formData.name,
-      });
+      // Privacy (QXL-010): only a count leaves the site — never names, booking IDs or tests.
+      trackOpenAILeadCreated({ items_count: created.length });
 
       try {
         localStorage.removeItem("qxl_cart");

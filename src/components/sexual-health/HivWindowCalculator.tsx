@@ -24,50 +24,48 @@ export default function HivWindowCalculator() {
     return Math.max(0, diff);
   }, [exposureDate]);
 
-  // Window assessments based on CDC & Koneman diagnostic microbiology guidelines
+  // Window assessments use the window of the SELECTED test type (CDC detection windows, in the
+  // absence of PEP/PrEP). Source: add-on QXL_Master_Bundle/docs/HIV-CORRECTION.html (P0).
+  // No online calculator can exclude infection or assign an individual certainty percentage,
+  // so no state here claims a test is "conclusive". Clinical sign-off required before release.
   const analysis = useMemo(() => {
+    const WINDOWS: Record<TestType, { label: string; from: number; to: number }> = {
+      'rna-nat': { label: 'nucleic acid test (NAT)', from: 10, to: 33 },
+      '4th-gen-lab': { label: 'laboratory antigen/antibody test on venous blood', from: 18, to: 45 },
+      'rapid-combo': { label: 'rapid fingerstick antigen/antibody test', from: 18, to: 90 },
+      '3rd-gen-ab': { label: 'antibody-only test', from: 23, to: 90 },
+    };
+    const w = WINDOWS[testType];
     const isPepActive = daysElapsed <= 3;
     let windowStatus = '';
     let statusColor = '';
     let recommendation = '';
     let conclusiveness = '';
 
-    if (daysElapsed < 10) {
-      if (isPepActive) {
-        windowStatus = 'Critical PEP Window Active (<72h)';
-        statusColor = 'bg-rose-600 text-white';
-        recommendation = 'Seek emergency medical evaluation immediately for Post-Exposure Prophylaxis (PEP). PEP can prevent HIV transmission if started within 72 hours (optimally <24 hours). Baseline HIV and kidney testing should be performed concurrently.';
-        conclusiveness = 'Too early for serological detection. Do NOT wait for lab test results to start PEP.';
-      } else {
-        windowStatus = 'Eclipse / Pre-Detection Phase (Day 4–9)';
-        statusColor = 'bg-amber-500 text-slate-900';
-        recommendation = 'Viral antigen (p24) and antibodies are not yet present in high enough concentrations in blood. Standard laboratory tests may yield false negatives. If high clinical suspicion exists, consult an infectious disease specialist regarding qualitative HIV RNA NAT.';
-        conclusiveness = 'Sub-detectable serological window. Retest scheduled for Day 18–28.';
-      }
-    } else if (daysElapsed >= 10 && daysElapsed < 18) {
-      windowStatus = 'Early Window Period (RNA NAT Detectable)';
-      statusColor = 'bg-sky-600 text-white';
-      recommendation = 'Qualitative HIV-1 RNA PCR (NAT) can detect viral genetic material from 10–33 days. 4th generation antigen/antibody combo tests begin detecting p24 antigen around day 18. Testing now can provide early answers, but follow-up is necessary.';
-      conclusiveness = 'RNA NAT is sensitive. Standard 4th Gen Ag/Ab test should be completed from Day 18 onwards.';
-    } else if (daysElapsed >= 18 && daysElapsed < 45) {
-      windowStatus = '4th Generation Ag/Ab Detection Window';
+    if (isPepActive) {
+      windowStatus = 'Possible exposure within 72 hours';
+      statusColor = 'bg-rose-600 text-white';
+      recommendation = 'Seek urgent medical assessment for post-exposure prophylaxis (PEP) now. Do not wait for a test result before seeking care. A baseline test may be done at the same visit.';
+      conclusiveness = `Too early for any HIV test to detect infection. The typical window for a ${w.label} is ${w.from}–${w.to} days after exposure.`;
+    } else if (daysElapsed < w.from) {
+      windowStatus = `Before the usual detection window (day ${daysElapsed})`;
+      statusColor = 'bg-amber-500 text-slate-900';
+      recommendation = 'A negative result now may not reflect infection that has not yet become detectable. Discuss timing with a clinician; repeat testing is usually needed.';
+      conclusiveness = `A ${w.label} typically detects HIV from ${w.from} to ${w.to} days after exposure.`;
+    } else if (daysElapsed <= w.to) {
+      windowStatus = `Within the detection window (day ${daysElapsed} of ${w.from}–${w.to})`;
       statusColor = 'bg-blue-600 text-white';
-      recommendation = 'Optimal window for 4th Generation ECLIA/CLIA Duo testing. At this stage, free p24 antigen peaks while IgM antibodies develop. A negative 4th-generation venous test at this stage provides strong reassurance, though complete window evaluation ends at Day 45.';
-      conclusiveness = 'Informative early marker window. Full venous Ag/Ab detection window extends to Day 45 (or longer if PEP/PrEP was used).';
-    } else if (daysElapsed >= 45 && daysElapsed < 90) {
-      windowStatus = 'CDC 18–45-Day Venous Ag/Ab Window Benchmark';
-      statusColor = 'bg-emerald-600 text-white';
-      recommendation = 'Per CDC laboratory testing guidance, the detection window for a 4th-generation antigen/antibody combo test performed on venous blood extends to 45 days (in the absence of antiretroviral PEP/PrEP interference).';
-      conclusiveness = 'Venous blood 4th Gen Ag/Ab window complete. If antiretroviral PEP/PrEP was used, clinician-guided follow-up is advised.';
+      recommendation = 'Testing now can be informative, but a negative result inside the window may need a repeat test after the window ends. Follow clinician guidance.';
+      conclusiveness = `The typical window for a ${w.label} ends at day ${w.to}. Some people take longer to become detectable.`;
     } else {
-      windowStatus = 'Comprehensive Testing Milestone (Day 90+)';
+      windowStatus = `Past the typical window for this test (day ${daysElapsed})`;
       statusColor = 'bg-emerald-700 text-white';
-      recommendation = 'At 90 days or more, standard laboratory window periods for antibody-based assays are complete. Follow-up timing depends on test modality, clinical scenario, and whether PEP/PrEP was taken.';
-      conclusiveness = 'Standard assay window milestone. Any reactive screening result requires supplemental differentiation testing.';
+      recommendation = 'If you took PrEP or PEP, have had repeated exposures, or have symptoms, follow clinician and current NACO guidance on testing and follow-up.';
+      conclusiveness = `The typical ${w.from}–${w.to} day window for a ${w.label} has passed. A reactive screening result always needs confirmation under the national testing algorithm.`;
     }
 
     return { isPepActive, windowStatus, statusColor, recommendation, conclusiveness };
-  }, [daysElapsed]);
+  }, [daysElapsed, testType]);
 
   const setDaysAgo = (days: number) => {
     const d = new Date();
@@ -241,7 +239,7 @@ export default function HivWindowCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             <div className="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-2">
               <span className="text-xs text-sky-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" /> Conclusiveness Rating
+                <Clock className="w-3.5 h-3.5" /> Detection window for this test
               </span>
               <p className="text-sm font-semibold text-slate-100 leading-relaxed">
                 {analysis.conclusiveness}

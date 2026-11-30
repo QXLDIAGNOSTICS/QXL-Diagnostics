@@ -27,7 +27,7 @@ export interface SymptomPageData {
   primaryKeyword: string;
   /** @deprecated Ignored. Review dates come only from the medical review registry. */
   lastReviewed?: string;
-  /** Assigned medical reviewer (shown as "review pending" until a registry record exists). */
+  /** Assigned medical reviewer. Not displayed until a registry sign-off exists (QXL-031). */
   reviewedBy: string;
   parentHub: string;
   intro: string;
@@ -145,7 +145,7 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
           <div className="flex flex-wrap items-center gap-5 pt-5 border-t border-white/15">
             <div className="flex items-center gap-2 text-xs text-slate-100 font-bold">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{review ? `Medically reviewed by ${review.reviewerName}` : `Medical reviewer: ${data.reviewedBy}`}</span>
+              <span>{review ? `Medically reviewed by ${review.reviewerName}` : "Doctor review in progress"}</span>
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-100 font-bold">
               <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
@@ -293,7 +293,7 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
                 Medical Review
               </h3>
               <p className="text-xs text-slate-600 font-semibold leading-relaxed">
-                <strong>{review ? "Medically reviewed by:" : "Assigned medical reviewer:"}</strong> {review ? review.reviewerName : data.reviewedBy}
+                <strong>Medical review:</strong> {review ? review.reviewerName : "Doctor review in progress (no sign-off recorded yet)"}
               </p>
               <p className="text-xs text-slate-600 font-semibold mt-1">
                 <strong>Last medically reviewed:</strong> {review ? formatReviewDate(review.reviewedOn) : "Pending clinician sign-off"}

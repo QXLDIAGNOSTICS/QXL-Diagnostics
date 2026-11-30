@@ -2,6 +2,7 @@
 // grid renders.
 import type { HealthPackage } from "./api";
 import type { PackageItem } from "./packagesCatalogue";
+import { getParameterCount, getParameterLabel, getTat } from "./packageFacts";
 
 function parseList(raw: string | null): string[] {
   if (!raw) return [];
@@ -30,14 +31,15 @@ export function toPackageItem(p: HealthPackage): PackageItem {
     name: p.name,
     price: priced ? p.price : undefined,
     mrp: priced && p.old_price ? p.old_price : undefined,
-    parametersCount: d.parameters_count,
-    parametersLabel: p.parameters || "",
+    // Counts come only from the structured field (QXL-014); the free-text label is ignored.
+    parametersCount: getParameterCount(p) ?? undefined,
+    parametersLabel: getParameterLabel(p),
     category: p.category || "General",
     tag: p.tag || undefined,
     includes: p.includes || "",
     highlights: parseList(p.benefits),
     fastingHours: d.fasting_hours,
-    tat: d.tat,
+    tat: getTat(p) ?? undefined,
     sampleType: d.sample_type,
     isPopular: p.most_booked,
     contactForPrice: p.contact_for_price,

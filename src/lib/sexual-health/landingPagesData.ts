@@ -1217,7 +1217,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       },
       {
         "question": "If my 4th-generation HIV test is negative at 45 days, can I believe it?",
-        "answer": "Yes. Per CDC guidelines, a 4th-generation venous laboratory test drawn from an arm vein is over 99% conclusive at 45 days in the absence of PEP/PrEP medications."
+        "answer": "Per CDC guidance, the typical window for a laboratory antigen/antibody test on venous blood is 18–45 days in the absence of PEP/PrEP. No test can assign an individual certainty; if you took PEP/PrEP or had repeated exposures, follow clinician guidance on repeat testing."
       }
     ],
     "clinicalReferences": [

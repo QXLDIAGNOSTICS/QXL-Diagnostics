@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
+import { TAT_UNKNOWN_LABEL } from '@/lib/packageFacts';
+import { getParameterCount, getPricing, getTatDisplay } from '@/lib/packageFacts';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Dna, Clock, ShieldCheck, FileText, Info, X, Search, Phone, MessageCircle, AlertCircle, UserCheck, Stethoscope, Plus, Check } from 'lucide-react';
 import { CANONICAL_PACKAGES, type PackageItem } from '@/lib/packagesCatalogue';
@@ -91,7 +93,7 @@ export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: {
       name: pkg.name,
       price: pkg.price,
       fasting: pkg.fastingHours || "8–10 Hours Fasting",
-      tat: pkg.tat || "Reports within 6 hours",
+      tat: pkg.tat || TAT_UNKNOWN_LABEL,
     });
     setAddedIds((prev) => [...prev, pkg.id]);
     setAddedToast(pkg.name);
@@ -269,22 +271,13 @@ export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {standardPackages.map((pkg: PackageItem) => {
-                    const oldPrice = Number(pkg.mrp || 4696);
-                    const currentPrice = Number(pkg.price || 1770);
-                    const discountPercent = oldPrice > currentPrice ? Math.round(((oldPrice - currentPrice) / oldPrice) * 100) : 0;
-                    const paramCount =
-                      pkg.parametersCount ||
-                      (typeof pkg.parametersLabel === 'string' && parseInt(pkg.parametersLabel) > 0 ? parseInt(pkg.parametersLabel) : null) ||
-                      ((pkg.name || '').toLowerCase().includes('quick') ? 80 :
-                       (pkg.name || '').toLowerCase().includes('diabetes') ? 62 :
-                       (pkg.name || '').toLowerCase().includes('master') ? 92 :
-                       (pkg.name || '').toLowerCase().includes('senior') ? 92 :
-                       (pkg.name || '').toLowerCase().includes('essential') ? 90 :
-                       (pkg.name || '').toLowerCase().includes('complete') ? 115 :
-                       (pkg.name || '').toLowerCase().includes('ultra') ? 131 : 80);
-                    const tatDisplay = pkg.tat
-                      ? String(pkg.tat).replace(/Reports (within|in) /i, '')
-                      : ((pkg.name || '').toLowerCase().includes('ultra') ? '12 hours' : '6 hours');
+                    // One definition for count, TAT and price across surfaces (QXL-013/014). No name-based guesses.
+                    const { price: livePrice, mrp: liveMrp, discountPercent: liveDiscount } = getPricing(pkg);
+                    const currentPrice = livePrice ?? 0;
+                    const oldPrice = liveMrp ?? currentPrice;
+                    const discountPercent = liveDiscount ?? 0;
+                    const paramCount = getParameterCount(pkg);
+                    const tatDisplay = getTatDisplay(pkg);
                     const isAdded = addedIds.includes(pkg.id);
 
                     return (
@@ -312,7 +305,7 @@ export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: {
                                   INCLUDES
                                 </span>
                                 <span className="text-sm font-extrabold text-slate-900 leading-tight mt-1">
-                                  {paramCount} Parameters
+                                  {paramCount ? `${paramCount} Parameters` : "See test list"}
                                 </span>
                               </div>
                             </div>
