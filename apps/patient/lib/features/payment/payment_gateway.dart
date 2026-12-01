@@ -63,7 +63,13 @@ class RazorpayGateway implements PaymentGateway {
           finish(const GatewayFailed(cancelled: false, message: 'The payment response was incomplete.'));
           return;
         }
-        finish(GatewaySucceeded(paymentId: paymentId, orderId: r.orderId ?? order.orderId, signature: signature));
+        // Razorpay's docs: verify against the order id *our server* issued,
+        // never the one echoed back by Checkout.
+        if (r.orderId != null && r.orderId != order.orderId) {
+          finish(const GatewayFailed(cancelled: false, message: 'The payment response did not match this order.'));
+          return;
+        }
+        finish(GatewaySucceeded(paymentId: paymentId, orderId: order.orderId, signature: signature));
       })
       ..on(Razorpay.EVENT_PAYMENT_ERROR, (PaymentFailureResponse r) {
         finish(GatewayFailed(cancelled: r.code == Razorpay.PAYMENT_CANCELLED, message: _friendly(r)));
@@ -81,16 +87,31 @@ class RazorpayGateway implements PaymentGateway {
         'name': order.name ?? 'QXL Diagnostics',
         'description': order.description ?? 'Diagnostic test booking',
         'prefill': {
-          if (prefill.name != null) 'name': prefill.name,
-          if (prefill.phone != null) 'contact': prefill.phone,
-          if (prefill.email != null) 'email': prefill.email,
+          'name': ?prefill.name,
+          'contact': ?_contact(prefill.phone),
+          'email': ?prefill.email,
         },
-        'retry': {'enabled': true, 'max_count': 2},
+        // Razorpay recommends up to 4 retries on mobile; more can loop.
+        'retry': {'enabled': true, 'max_count': 4},
+        // The slot is held for 30 minutes; close the sheet well before that.
+        'timeout': 900,
+        'send_sms_hash': true,
+        'theme': {'color': '#1F4FE0'},
+        'modal': {'confirm_close': true},
+        'notes': {'booking_ids': order.bookingIds.join(',')},
       });
     } catch (_) {
       finish(const GatewayFailed(cancelled: false, message: "Couldn't open the payment screen on this device."));
     }
     return completer.future;
+  }
+
+  /// Razorpay expects `+<country code><number>`; bare 10-digit numbers are Indian.
+  static String? _contact(String? phone) {
+    final digits = (phone ?? '').replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.length == 10) return '+91$digits';
+    if (digits.length == 12 && digits.startsWith('91')) return '+$digits';
+    return null;
   }
 
   static String? _friendly(PaymentFailureResponse r) => switch (r.code) {

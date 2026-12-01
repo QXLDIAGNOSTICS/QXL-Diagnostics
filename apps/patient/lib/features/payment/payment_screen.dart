@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,6 +61,7 @@ class PaymentScreen extends ConsumerStatefulWidget {
 class _PaymentScreenState extends ConsumerState<PaymentScreen> {
   _Phase _phase = _Phase.creatingOrder;
   PaymentOrder? _order;
+  DateTime? _orderAt;
   Object? _error;
   String? _failureMessage;
 
@@ -71,6 +74,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     final existing = _request.existingOrder;
     if (existing != null && existing.isUsable) {
       _order = existing;
+      _orderAt = DateTime.now();
       _phase = _Phase.ready;
     } else {
       _createOrder();
@@ -94,10 +98,18 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
       }
       setState(() {
         _order = order;
+        _orderAt = DateTime.now();
         _phase = _Phase.ready;
       });
     } catch (e) {
       if (!mounted) return;
+      // An earlier checkout for this booking was paid after all (the app was
+      // closed before it heard back). The server refuses to charge again.
+      if (e is ApiException && e.code == 'already_paid') {
+        _invalidateBookings();
+        _goToResult(paid: true);
+        return;
+      }
       setState(() {
         _error = e;
         _phase = _Phase.orderFailed;
@@ -105,7 +117,66 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     }
   }
 
+  @override
+  void dispose() {
+    _poll?.cancel();
+    super.dispose();
+  }
+
+  /// Asks the server to check Razorpay for this order. Null when it can't.
+  Future<PaymentRecord?> _checkStatus() async {
+    final order = _order;
+    if (order == null) return null;
+    try {
+      return await ref.read(paymentRepositoryProvider).orderStatus(order.orderId);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Timer? _poll;
+  int _polls = 0;
+  bool _checking = false;
+
+  /// While "being confirmed": ask every few seconds for about a minute; the
+  /// webhook usually lands within seconds of a UPI/wallet payment.
+  void _startPolling() {
+    _poll?.cancel();
+    _polls = 0;
+    _poll = Timer.periodic(const Duration(seconds: 4), (t) async {
+      if (++_polls > 15 || !mounted) {
+        t.cancel();
+        return;
+      }
+      await _checkNow(quiet: true);
+    });
+  }
+
+  Future<void> _checkNow({bool quiet = false}) async {
+    if (_checking) return;
+    _checking = true;
+    final record = await _checkStatus();
+    _checking = false;
+    if (!mounted) return;
+    if (record?.isPaid ?? false) {
+      _poll?.cancel();
+      _invalidateBookings();
+      _goToResult(paid: true);
+    } else if (!quiet) {
+      showSnack(context, 'Not confirmed yet. It can take a couple of minutes.');
+    }
+  }
+
+  /// A retry long after the order was made gets a fresh order, so the server
+  /// re-checks that the slot is still held (holds last 30 minutes) and that
+  /// nothing was paid on the old one meanwhile.
+  static const _orderMaxAge = Duration(minutes: 10);
+
   Future<void> _pay() async {
+    if (_order != null && _orderAt != null && DateTime.now().difference(_orderAt!) > _orderMaxAge) {
+      await _createOrder();
+      if (!mounted || _phase != _Phase.ready) return;
+    }
     final order = _order;
     if (order == null || _phase == _Phase.inCheckout || _phase == _Phase.verifying) return;
     setState(() {
@@ -118,13 +189,24 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
       case GatewaySucceeded():
         await _verify(outcome);
       case GatewayFailed(:final cancelled, :final message):
+        // A closed sheet or network error doesn't prove nothing was paid
+        // (UPI apps can finish after the sheet closes): ask Razorpay first.
+        setState(() => _phase = _Phase.verifying);
+        final record = await _checkStatus();
+        if (!mounted) return;
+        if (record?.isPaid ?? false) {
+          _invalidateBookings();
+          _goToResult(paid: true);
+          return;
+        }
         setState(() {
           _phase = _Phase.failed;
-          _failureMessage = cancelled ? 'Payment was cancelled. You have not been charged.' : message;
+          _failureMessage = cancelled ? 'Payment was cancelled. Nothing was charged for this order.' : message;
         });
       case GatewayExternalWallet():
         _invalidateBookings();
         setState(() => _phase = _Phase.pendingConfirmation);
+        _startPolling();
     }
   }
 
@@ -140,13 +222,16 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         _goToResult(paid: true);
       } else {
         setState(() => _phase = _Phase.pendingConfirmation);
+        _startPolling();
       }
     } catch (e) {
       if (!mounted) return;
       _invalidateBookings();
       // The gateway took the payment but our server couldn't confirm it yet.
       // Never claim success; the webhook will settle the final state.
-      if (e is ApiException && (e.kind == ApiErrorKind.unauthorized || e.kind == ApiErrorKind.validation)) {
+      if (e is ApiException &&
+          e.code != 'payment_pending' &&
+          const {ApiErrorKind.unauthorized, ApiErrorKind.validation, ApiErrorKind.notFound}.contains(e.kind)) {
         setState(() {
           _phase = _Phase.failed;
           _failureMessage =
@@ -155,6 +240,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         });
       } else {
         setState(() => _phase = _Phase.pendingConfirmation);
+        _startPolling();
       }
     }
   }
@@ -207,7 +293,10 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
             onLater: () => _goToResult(paid: false),
           ),
           _Phase.verifying => const _Verifying(),
-          _Phase.pendingConfirmation => _PendingConfirmation(onDone: () => _goToResult(paid: false)),
+          _Phase.pendingConfirmation => _PendingConfirmation(
+            onCheck: () => _checkNow(),
+            onDone: () => _goToResult(paid: false),
+          ),
           _ => _Summary(
             request: _request,
             order: _order!,
@@ -402,8 +491,9 @@ class _Verifying extends StatelessWidget {
 }
 
 class _PendingConfirmation extends StatelessWidget {
-  const _PendingConfirmation({required this.onDone});
+  const _PendingConfirmation({required this.onCheck, required this.onDone});
 
+  final VoidCallback onCheck;
   final VoidCallback onDone;
 
   @override
@@ -414,7 +504,18 @@ class _PendingConfirmation extends StatelessWidget {
       message:
           'We haven’t received confirmation from the payment provider yet. '
           'Your booking will update automatically once it does — please don’t pay again in the meantime.',
-      action: FilledButton(onPressed: onDone, child: const Text('Continue')),
+      action: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FilledButton.icon(
+            onPressed: onCheck,
+            icon: const Icon(LucideIcons.refreshCw),
+            label: const Text('Check again'),
+          ),
+          const SizedBox(height: 8),
+          TextButton(onPressed: onDone, child: const Text('Continue')),
+        ],
+      ),
     );
   }
 }

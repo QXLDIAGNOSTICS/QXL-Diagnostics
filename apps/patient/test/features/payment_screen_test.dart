@@ -73,15 +73,68 @@ void main() {
     expect(find.text('Payment successful'), findsOneWidget);
   });
 
-  testWidgets('a cancelled checkout never calls verify and offers a retry', (tester) async {
+  Map<String, Object?> record(String status) => {
+    'id': 'pay-1',
+    'booking_id': booking.id,
+    'razorpay_order_id': 'order_123',
+    'amount': 65000,
+    'currency': 'INR',
+    'status': status,
+  };
+
+  testWidgets('a cancelled checkout never calls verify, checks the order, and offers a retry', (tester) async {
+    api.on('POST /payments/orders/order_123/status', (_) => FakeResponse.json(record('created')));
     await openPayment(tester, const GatewayFailed(cancelled: true));
     await tester.tap(find.text('Pay ₹650'));
     await settle(tester);
 
     expect(api.count('POST /payments/verify'), 0);
-    expect(find.text('Payment was cancelled. You have not been charged.'), findsOneWidget);
+    expect(api.count('POST /payments/orders/order_123/status'), 1);
+    expect(find.text('Payment was cancelled. Nothing was charged for this order.'), findsOneWidget);
     expect(find.text('Try again · ₹650'), findsOneWidget);
     expect(find.text('Payment successful'), findsNothing);
+  });
+
+  testWidgets('a checkout that closed after the money went through still ends as paid', (tester) async {
+    // e.g. the UPI app finished after the sheet was dismissed.
+    api.on('POST /payments/orders/order_123/status', (_) => FakeResponse.json(record('paid')));
+    await openPayment(tester, const GatewayFailed(cancelled: true));
+    await tester.tap(find.text('Pay ₹650'));
+    await settle(tester);
+
+    expect(find.text('Payment successful'), findsOneWidget);
+  });
+
+  testWidgets('a pending payment is checked again until it is confirmed', (tester) async {
+    api.on('POST /payments/verify', (_) => FakeResponse.error(409, 'payment_pending', 'Not captured yet'));
+    var paid = false;
+    api.on('POST /payments/orders/order_123/status', (_) => FakeResponse.json(record(paid ? 'paid' : 'created')));
+    await openPayment(tester, const GatewaySucceeded(paymentId: 'p', orderId: 'order_123', signature: 's'));
+    await tester.tap(find.text('Pay ₹650'));
+    await settle(tester);
+
+    // A 409 "pending" is not a verification failure.
+    expect(find.text('Payment is being confirmed'), findsOneWidget);
+    expect(find.textContaining('could not verify'), findsNothing);
+    await tester.pump(const Duration(seconds: 5));
+    await settle(tester);
+    expect(find.text('Payment is being confirmed'), findsOneWidget);
+
+    paid = true;
+    await tester.pump(const Duration(seconds: 5));
+    await settle(tester);
+    expect(find.text('Payment successful'), findsOneWidget);
+  });
+
+  testWidgets('an earlier payment that went through is never charged again', (tester) async {
+    api.on(
+      'POST /payments/orders',
+      (_) => FakeResponse.error(409, 'already_paid', 'Your earlier payment for this booking went through.'),
+    );
+    final gateway = await openPayment(tester, const GatewayFailed(cancelled: true));
+
+    expect(gateway.opened, isEmpty);
+    expect(find.text('Payment successful'), findsOneWidget);
   });
 
   testWidgets('if verification cannot be reached the app does not claim success', (tester) async {

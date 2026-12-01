@@ -178,6 +178,13 @@ class PaymentRepository {
         body: {'razorpay_order_id': orderId, 'razorpay_payment_id': paymentId, 'razorpay_signature': signature},
         decode: (j) => PaymentRecord.fromJson(asJson(j)),
       );
+
+  /// Asks the server to check Razorpay for this order — after a checkout
+  /// that ended without a success callback. Never marks anything failed.
+  Future<PaymentRecord> orderStatus(String orderId) => _api.post(
+    '/payments/orders/${Uri.encodeComponent(orderId)}/status',
+    decode: (j) => PaymentRecord.fromJson(asJson(j)),
+  );
 }
 
 class PrescriptionRepository {
