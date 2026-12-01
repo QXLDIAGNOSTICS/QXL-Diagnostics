@@ -713,8 +713,80 @@ async def alerts(db: AsyncSession) -> list[dict]:
                 "note": s.decision_notes,
             }
         )
+    out.extend(await _payment_alerts(db, today))
     order = {"high": 0, "medium": 1, "low": 2}
     out.sort(key=lambda a: order.get(a["severity"], 3))
+    return out
+
+
+async def _payment_alerts(db: AsyncSession, today: date) -> list[dict]:
+    """Money that needs a person: paid after the visit/booking was cancelled
+    (refund due, until refunded) and visits confirmed over the slot limit."""
+    from app.models.booking import Booking
+
+    rows = (
+        await db.execute(
+            select(CollectEvent)
+            .where(
+                CollectEvent.event.in_(("paid_after_cancellation", "confirmed_over_capacity")),
+                CollectEvent.at >= func.now() - timedelta(days=14),
+            )
+            .order_by(CollectEvent.at.desc())
+            .limit(100)
+        )
+    ).scalars()
+    out: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for e in rows:
+        key = (e.event, e.entity_id)
+        if key in seen:
+            continue
+        seen.add(key)
+        visit = None
+        if e.visit_id:
+            try:
+                visit = await load_visit(db, e.visit_id)  # bookings loaded eagerly
+            except NotFoundError:
+                visit = None
+        base = {
+            "visit_id": e.visit_id,
+            "reference": visit.reference if visit else None,
+            "patient_name": visit.patient_name if visit else None,
+            "slot_date": visit.slot_date if visit else None,
+            "slot_label": visit.slot_label if visit else None,
+        }
+        if e.event == "paid_after_cancellation":
+            if e.entity_type == "booking":
+                booking = await db.get(Booking, uuid.UUID(e.entity_id))
+                still_paid = booking is not None and booking.payment_status == "paid"
+                base["patient_name"] = base["patient_name"] or (
+                    booking.patient_name if booking else None
+                )
+            else:
+                still_paid = visit is not None and any(
+                    b.payment_status == "paid" for b in visit.bookings
+                )
+            if still_paid:
+                out.append(
+                    {
+                        **base,
+                        "type": "refund_due",
+                        "severity": "high",
+                        "note": "Paid after it was cancelled. Refund it in Razorpay.",
+                    }
+                )
+        elif visit is not None and visit.status == "confirmed" and visit.slot_date >= today:
+            d = e.details or {}
+            out.append(
+                {
+                    **base,
+                    "type": "over_capacity",
+                    "severity": "medium",
+                    "note": (
+                        f"Paid late: {d.get('booked')} visits for a limit of {d.get('capacity')}."
+                    ),
+                }
+            )
     return out
 
 

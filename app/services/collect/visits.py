@@ -359,6 +359,26 @@ async def on_bookings_paid(db: AsyncSession, booking_ids: list[uuid.UUID]) -> No
     )
     for visit_id in set(visit_ids):
         visit = await load_visit(db, visit_id)
+        if visit.status == "cancelled":
+            # The patient cancelled while checkout was open and the payment
+            # still went through. Never re-open the visit; staff refund it.
+            await record_event(
+                db,
+                entity_type="visit",
+                entity_id=visit.id,
+                visit_id=visit.id,
+                event="paid_after_cancellation",
+                details={"total_paise": visit.total_paise},
+            )
+            await notify_user(
+                db,
+                visit.account_id,
+                kind="refund_pending",
+                title="Payment received for a cancelled visit",
+                body=f"{visit.reference} was cancelled, so QXL will refund this payment.",
+                data={"visit_id": visit.id},
+            )
+            continue
         if visit.status != "pending_payment":
             continue
         if any(b.payment_status != "paid" for b in visit.bookings if b.status != "cancelled"):
@@ -376,6 +396,23 @@ async def on_bookings_paid(db: AsyncSession, booking_ids: list[uuid.UUID]) -> No
             to_status="confirmed",
             patient_visible=True,
         )
+        # Paid after its slot hold lapsed and the slot filled up meanwhile:
+        # keep the paid visit, but tell dispatch the slot is over its limit.
+        match = next((x for x in patients.configured_slots() if x[0] == visit.slot_label), None)
+        if match is not None:
+            capacity = await patients.slot_capacity(
+                db, visit.zone, visit.slot_date, match[1], match[2], visit.slot_label
+            )
+            booked = await patients.booked_visits(db, visit.zone, visit.slot_date, visit.slot_label)
+            if booked > capacity:
+                await record_event(
+                    db,
+                    entity_type="visit",
+                    entity_id=visit.id,
+                    visit_id=visit.id,
+                    event="confirmed_over_capacity",
+                    details={"booked": booked, "capacity": capacity},
+                )
         await notify_user(
             db,
             visit.account_id,

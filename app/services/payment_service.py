@@ -15,6 +15,7 @@ Both checks MUST pass before a booking is ever marked as paid — the
 client-side callback alone is not trustworthy on its own, and is treated as
 a fast-path UX signal while the webhook is the durable source of truth.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -27,6 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.exceptions import (
+    AppError,
     NotFoundError,
     PermissionDeniedError,
     UnauthorizedError,
@@ -43,6 +45,22 @@ from app.repositories.payment_repository import PaymentRepository
 logger = get_logger(__name__)
 
 _RAZORPAY_BASE_URL = "https://api.razorpay.com/v1"
+# How far back to look for an unsettled earlier order before opening a new one.
+OPEN_ORDER_LOOKBACK_HOURS = 48
+
+
+class PaymentProviderUnavailableError(AppError):
+    """Razorpay couldn't be reached; nothing was created or charged."""
+
+    status_code = 503
+    code = "payment_provider_unavailable"
+
+
+class AlreadyPaidError(ValidationError):
+    """The bookings were paid on an earlier order; don't charge again."""
+
+    status_code = 409
+    code = "already_paid"
 
 
 async def _amount_for_booking(db: AsyncSession, booking: Booking) -> int:
@@ -76,6 +94,27 @@ def home_collection_fee_paise(bookings: list[Booking], items_total_paise: int) -
     if items_total_paise >= settings.HOME_COLLECTION_FREE_ABOVE * 100:
         return 0
     return settings.HOME_COLLECTION_FEE * 100
+
+
+async def _create_razorpay_order(body: dict) -> dict:
+    """Orders API. The amount always comes from our database, never the app."""
+    try:
+        async with httpx.AsyncClient(
+            auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET), timeout=15.0
+        ) as client:
+            resp = await client.post(f"{_RAZORPAY_BASE_URL}/orders", json=body)
+    except httpx.HTTPError as exc:
+        logger.warning("Razorpay order creation unreachable: %s", type(exc).__name__)
+        raise PaymentProviderUnavailableError(
+            "Online payment is temporarily unavailable. Please try again in a minute."
+        ) from exc
+    if resp.status_code in (401, 403):
+        logger.error("Razorpay auth failed: %s", resp.status_code)
+        raise UnauthorizedError("Razorpay authentication failed — check API keys")
+    if resp.status_code >= 400:
+        logger.error("Razorpay order creation failed: %s %s", resp.status_code, resp.text)
+        raise ValidationError("Unable to create payment order")
+    return resp.json()
 
 
 async def create_order(
@@ -117,6 +156,19 @@ async def create_order(
             raise ValidationError("This booking has been cancelled and can no longer be paid for")
         bookings.append(booking)
 
+    # An earlier checkout for these bookings may have been paid even though
+    # the app never heard back (app killed, UPI app switch, network). Ask
+    # Razorpay before opening a new order, so nobody pays twice.
+    payment_repo = PaymentRepository(db)
+    for open_order in await payment_repo.open_orders_for(
+        [b.id for b in bookings], hours=OPEN_ORDER_LOOKBACK_HOURS
+    ):
+        await refresh_order(db, open_order, record_failures=False)
+    if any(b.payment_status == "paid" for b in bookings):
+        raise AlreadyPaidError(
+            "Your earlier payment for this booking went through, so there's nothing more to pay."
+        )
+
     amounts = [await _amount_for_booking(db, booking) for booking in bookings]
     total_amount = sum(amounts)
     if collection_fee_override_paise is not None:
@@ -125,30 +177,18 @@ async def create_order(
     elif apply_home_collection_fee:
         total_amount += home_collection_fee_paise(bookings, total_amount)
 
-    async with httpx.AsyncClient(
-        auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET), timeout=15.0
-    ) as client:
-        resp = await client.post(
-            f"{_RAZORPAY_BASE_URL}/orders",
-            json={
-                "amount": total_amount,
-                "currency": "INR",
-                "receipt": str(bookings[0].id),
-                # Capture immediately on success — otherwise an "authorized"
-                # payment is auto-refunded by Razorpay if never captured.
-                "payment_capture": 1,
-                "notes": {"booking_ids": ",".join(str(b.id) for b in bookings)},
-            },
-        )
-        if resp.status_code in (401, 403):
-            logger.error("Razorpay auth failed: %s %s", resp.status_code, resp.text)
-            raise UnauthorizedError("Razorpay authentication failed — check API keys")
-        if resp.status_code >= 400:
-            logger.error("Razorpay order creation failed: %s %s", resp.status_code, resp.text)
-            raise ValidationError("Unable to create payment order")
-        order = resp.json()
+    order = await _create_razorpay_order(
+        {
+            "amount": total_amount,
+            "currency": "INR",
+            "receipt": str(bookings[0].id),
+            # Capture immediately on success — otherwise an "authorized"
+            # payment is auto-refunded by Razorpay if never captured.
+            "payment_capture": 1,
+            "notes": {"booking_ids": ",".join(str(b.id) for b in bookings)},
+        }
+    )
 
-    payment_repo = PaymentRepository(db)
     payment = await payment_repo.create(
         booking_id=bookings[0].id,
         extra_booking_ids=[str(b.id) for b in bookings[1:]] or None,
@@ -159,7 +199,9 @@ async def create_order(
         status="created",
     )
     for booking, amount in zip(bookings, amounts, strict=True):
-        await booking_repo.update_payment_status(booking, payment_status="pending", amount_paise=amount)
+        await booking_repo.update_payment_status(
+            booking, payment_status="pending", amount_paise=amount
+        )
     await db.commit()
     await db.refresh(payment)
 
@@ -196,12 +238,32 @@ async def _mark_bookings_payment_status(
             if booking.payment_status == "paid" and payment_status not in {"paid", "refunded"}:
                 continue
             await booking_repo.update_payment_status(booking, payment_status=payment_status)
+            if (
+                payment_status == "paid"
+                and booking.status == "cancelled"
+                and booking.visit_id is None
+            ):
+                await _flag_paid_after_cancellation(db, booking)
             if not notify:
                 continue
             if payment_status == "paid":
                 await _queue_payment_notification(db, booking, notification_type="payment")
             elif payment_status == "failed":
                 await _queue_payment_notification(db, booking, notification_type="payment_failed")
+
+
+async def _flag_paid_after_cancellation(db: AsyncSession, booking: Booking) -> None:
+    """Money arrived for a booking that was already cancelled; staff must refund
+    it (shown as a "Refund due" alert until the refund webhook lands)."""
+    from app.services.collect.common import record_event
+
+    await record_event(
+        db,
+        entity_type="booking",
+        entity_id=booking.id,
+        event="paid_after_cancellation",
+        details={"amount_paise": booking.amount_paise},
+    )
 
 
 async def _confirm_collect_visits(db: AsyncSession, payment: Payment) -> None:
@@ -234,11 +296,13 @@ async def _queue_payment_notification(
         )
 
 
-
 def verify_payment_signature(*, order_id: str, payment_id: str, signature: str) -> bool:
+    if not settings.RAZORPAY_KEY_SECRET:
+        # An empty HMAC key would make signatures forgeable.
+        return False
     expected = hmac.new(
-        settings.RAZORPAY_KEY_SECRET.encode("utf-8"),
-        f"{order_id}|{payment_id}".encode("utf-8"),
+        settings.RAZORPAY_KEY_SECRET.encode(),
+        f"{order_id}|{payment_id}".encode(),
         hashlib.sha256,
     ).hexdigest()
     return hmac.compare_digest(expected, signature)
@@ -278,7 +342,12 @@ def _matches_order(entity: dict, payment: Payment) -> bool:
 
 
 async def verify_payment(
-    db: AsyncSession, *, order_id: str, payment_id: str, signature: str
+    db: AsyncSession,
+    *,
+    order_id: str,
+    payment_id: str,
+    signature: str,
+    user: User | None = None,
 ) -> Payment:
     """Client callback after checkout. The signature proves Razorpay issued
     this payment for this order; we then ask Razorpay directly that it was
@@ -289,10 +358,17 @@ async def verify_payment(
         raise UnauthorizedError("Invalid payment signature")
 
     payment_repo = PaymentRepository(db)
-    payment = await payment_repo.get_by_order_id(order_id)
+    payment = await payment_repo.get_by_order_id(order_id, for_update=True)
     if payment is None:
         raise NotFoundError("Payment order not found")
-    if payment.razorpay_payment_id and payment.razorpay_payment_id != payment_id and payment.status == "paid":
+    # A signed-in caller may only confirm their own order.
+    if user is not None and payment.user_id is not None and payment.user_id != user.id:
+        raise NotFoundError("Payment order not found")
+    if (
+        payment.razorpay_payment_id
+        and payment.razorpay_payment_id != payment_id
+        and payment.status == "paid"
+    ):
         # Already paid by a different attempt on the same order: nothing to do.
         return payment
 
@@ -300,14 +376,21 @@ async def verify_payment(
     if not already_paid:
         entity = await _fetch_razorpay_payment(payment_id)
         if entity is None:
-            raise PaymentPendingError("We couldn't confirm your payment with Razorpay yet. It will update shortly.")
+            raise PaymentPendingError(
+                "We couldn't confirm your payment with Razorpay yet. It will update shortly."
+            )
         if not _matches_order(entity, payment):
             logger.error(
-                "Razorpay payment %s does not match order %s (amount/currency/order)", payment_id, order_id
+                "Razorpay payment %s does not match order %s (amount/currency/order)",
+                payment_id,
+                order_id,
             )
             raise ValidationError("This payment doesn't match the order. Contact QXL support.")
         if entity.get("status") == "authorized":
-            entity = await _capture_payment(entity, amount=payment.amount, currency=payment.currency) or entity
+            entity = (
+                await _capture_payment(entity, amount=payment.amount, currency=payment.currency)
+                or entity
+            )
         if entity.get("status") != "captured":
             raise PaymentPendingError("Your payment hasn't completed yet. It will update shortly.")
 
@@ -348,7 +431,7 @@ async def handle_webhook_event(db: AsyncSession, event: dict) -> None:
         return
 
     payment_repo = PaymentRepository(db)
-    payment = await payment_repo.get_by_order_id(order_id)
+    payment = await payment_repo.get_by_order_id(order_id, for_update=True)
     if payment is None:
         logger.warning("Webhook for unknown order_id=%s", order_id)
         return
@@ -356,10 +439,15 @@ async def handle_webhook_event(db: AsyncSession, event: dict) -> None:
     if event_type in {"payment.captured", "order.paid"}:
         if not _matches_order(payment_entity, payment):
             logger.error(
-                "Webhook %s for order=%s has a different amount/currency than the order — not marking paid",
+                "Webhook %s for order=%s doesn't match the order amount/currency; not marking paid",
                 event_type,
                 order_id,
             )
+            payment.failure_reason = (
+                f"Razorpay reported {payment_entity.get('amount')} "
+                f"{payment_entity.get('currency')} for this order; check before refunding."
+            )[:250]
+            await db.commit()
             return
         already_paid = payment.status == "paid"
         payment.razorpay_payment_id = payment_entity.get("id") or payment.razorpay_payment_id
@@ -369,7 +457,9 @@ async def handle_webhook_event(db: AsyncSession, event: dict) -> None:
         # Webhooks are retried by Razorpay and can also arrive after the
         # client-side /verify callback already confirmed the same payment —
         # only notify on the first time we record it as paid.
-        await _mark_bookings_payment_status(db, payment, payment_status="paid", notify=not already_paid)
+        await _mark_bookings_payment_status(
+            db, payment, payment_status="paid", notify=not already_paid
+        )
         await _confirm_collect_visits(db, payment)
     elif event_type == "payment.failed":
         # One order can see a failed attempt followed by a successful retry,
@@ -392,87 +482,102 @@ async def handle_webhook_event(db: AsyncSession, event: dict) -> None:
             return
         already_refunded = payment.status == "refunded"
         payment.status = "refunded"
-        await _mark_bookings_payment_status(db, payment, payment_status="refunded", notify=not already_refunded)
+        await _mark_bookings_payment_status(
+            db, payment, payment_status="refunded", notify=not already_refunded
+        )
 
     await db.commit()
     logger.info("Razorpay webhook processed: event=%s order_id=%s", event_type, order_id)
 
 
 async def _capture_payment(attempt: dict, *, amount: int, currency: str) -> dict | None:
-    async with httpx.AsyncClient(
-        auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET), timeout=15.0
-    ) as client:
-        resp = await client.post(
-            f"{_RAZORPAY_BASE_URL}/payments/{attempt['id']}/capture",
-            json={"amount": amount, "currency": currency},
-        )
+    try:
+        async with httpx.AsyncClient(
+            auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET), timeout=15.0
+        ) as client:
+            resp = await client.post(
+                f"{_RAZORPAY_BASE_URL}/payments/{attempt['id']}/capture",
+                json={"amount": amount, "currency": currency},
+            )
+    except httpx.HTTPError:
+        logger.exception("Razorpay capture unreachable for payment=%s", attempt.get("id"))
+        return None
     if resp.status_code >= 400:
         logger.error(
             "Razorpay capture failed for payment=%s: %s %s",
-            attempt.get("id"), resp.status_code, resp.text,
+            attempt.get("id"),
+            resp.status_code,
+            resp.text,
         )
         return None
     return resp.json()
 
 
-async def reconcile_payment(db: AsyncSession, *, payment_id: uuid.UUID) -> Payment:
-    """Re-verify a payment's status directly against the Razorpay API.
+async def _order_attempts(order_id: str) -> list[dict] | None:
+    """Every payment attempt Razorpay has on this order, newest first, or
+    None if Razorpay can't be reached."""
+    try:
+        async with httpx.AsyncClient(
+            auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET), timeout=15.0
+        ) as client:
+            resp = await client.get(f"{_RAZORPAY_BASE_URL}/orders/{order_id}/payments")
+    except httpx.HTTPError:
+        logger.exception("Razorpay order lookup failed for order=%s", order_id)
+        return None
+    if resp.status_code >= 400:
+        logger.error("Razorpay order lookup failed: %s %s", resp.status_code, resp.text)
+        return None
+    return resp.json().get("items", [])
 
-    Used as a manual/admin recovery path for payments stuck in "created" or
-    "pending" (e.g. the webhook never arrived or was dropped) — the webhook
-    remains the primary source of truth, but this lets an operator force a
-    reconciliation instead of the payment staying ambiguous forever.
+
+async def refresh_order(
+    db: AsyncSession, payment: Payment, *, record_failures: bool, strict: bool = False
+) -> Payment:
+    """Bring one order up to date from Razorpay's own records.
+
+    - A captured attempt for the full amount marks it paid (and confirms a
+      home visit); an authorized one is captured first.
+    - ``record_failures`` (staff reconciliation only) also records a failed
+      or never-attempted order. The patient-facing check leaves those alone,
+      because the patient may still retry on the same order.
+    - ``strict`` raises when Razorpay can't be reached; otherwise the order
+      is returned unchanged and the webhook will settle it.
     """
-    if not settings.RAZORPAY_KEY_ID or not settings.RAZORPAY_KEY_SECRET:
-        raise ValidationError("Payments are not configured")
-
-    payment_repo = PaymentRepository(db)
-    payment = await payment_repo.get_by_id(payment_id)
-    if payment is None:
-        raise NotFoundError("Payment not found")
-
-    async with httpx.AsyncClient(
-        auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET), timeout=15.0
-    ) as client:
-        resp = await client.get(
-            f"{_RAZORPAY_BASE_URL}/orders/{payment.razorpay_order_id}/payments"
-        )
-        if resp.status_code >= 400:
-            logger.error(
-                "Razorpay reconciliation lookup failed for order=%s: %s %s",
-                payment.razorpay_order_id, resp.status_code, resp.text,
-            )
+    await db.refresh(payment, with_for_update=True)
+    if payment.status in {"paid", "refunded"}:
+        return payment
+    attempts = await _order_attempts(payment.razorpay_order_id)
+    if attempts is None:
+        if strict:
             raise ValidationError("Unable to reach Razorpay to reconcile this payment")
-        attempts = resp.json().get("items", [])
+        return payment
 
-    # Prefer a captured attempt; otherwise take the most recent attempt to
-    # reflect its (failed/authorized) state instead of leaving it ambiguous.
     captured = next((a for a in attempts if a.get("status") == "captured"), None)
     authorized = next((a for a in attempts if a.get("status") == "authorized"), None)
-    if captured is None and authorized is not None:
-        # Money was authorized but never captured (e.g. auto-capture off on
-        # the account) — capture it now rather than letting it lapse.
-        captured = await _capture_payment(authorized, amount=payment.amount, currency=payment.currency)
-    latest = captured or (attempts[0] if attempts else None)
+    if captured is None and authorized is not None and _matches_order(authorized, payment):
+        # Authorized but not captured (auto-capture off): capture rather
+        # than let Razorpay auto-refund it.
+        captured = await _capture_payment(
+            authorized, amount=payment.amount, currency=payment.currency
+        )
 
-    if latest is None:
-        # No payment attempts recorded at Razorpay at all — order was never paid.
-        if payment.status not in {"paid", "refunded", "failed"}:
+    if captured is not None and not _matches_order(captured, payment):
+        logger.error(
+            "Captured payment on order=%s doesn't match amount/currency", payment.razorpay_order_id
+        )
+    elif captured is not None and captured.get("status") == "captured":
+        payment.razorpay_payment_id = captured.get("id") or payment.razorpay_payment_id
+        payment.status = "paid"
+        payment.paid_at = datetime.now(UTC)
+        await _mark_bookings_payment_status(db, payment, payment_status="paid")
+        await _confirm_collect_visits(db, payment)
+    elif record_failures:
+        latest = attempts[0] if attempts else None
+        if latest is None:
             payment.status = "failed"
             payment.failure_reason = "No payment attempts found at Razorpay during reconciliation"
             await _mark_bookings_payment_status(db, payment, payment_status="failed")
-    elif latest.get("status") == "captured" and not _matches_order(latest, payment):
-        logger.error("Reconcile: captured payment on order=%s doesn't match amount/currency", payment.razorpay_order_id)
-    elif latest.get("status") == "captured":
-        already_paid = payment.status == "paid"
-        payment.razorpay_payment_id = latest.get("id") or payment.razorpay_payment_id
-        if not already_paid:
-            payment.status = "paid"
-            payment.paid_at = datetime.now(UTC)
-        await _mark_bookings_payment_status(db, payment, payment_status="paid", notify=not already_paid)
-        await _confirm_collect_visits(db, payment)
-    elif latest.get("status") in {"failed"}:
-        if payment.status not in {"paid", "refunded", "failed"}:
+        elif latest.get("status") == "failed":
             payment.status = "failed"
             payment.failure_reason = latest.get("error_description") or "Payment failed at Razorpay"
             await _mark_bookings_payment_status(db, payment, payment_status="failed")
@@ -480,3 +585,28 @@ async def reconcile_payment(db: AsyncSession, *, payment_id: uuid.UUID) -> Payme
     await db.commit()
     await db.refresh(payment)
     return payment
+
+
+async def reconcile_payment(db: AsyncSession, *, payment_id: uuid.UUID) -> Payment:
+    """Staff recovery for a payment stuck in ``created`` (e.g. the webhook
+    never arrived): re-checks Razorpay and records success or failure."""
+    if not settings.RAZORPAY_KEY_ID or not settings.RAZORPAY_KEY_SECRET:
+        raise ValidationError("Payments are not configured")
+    payment = await PaymentRepository(db).get_by_id(payment_id)
+    if payment is None:
+        raise NotFoundError("Payment not found")
+    return await refresh_order(db, payment, record_failures=True, strict=True)
+
+
+async def check_order_for(db: AsyncSession, *, order_id: str, user: User | None) -> Payment:
+    """Patient-facing "did my payment go through?" — after a cancelled or
+    interrupted checkout, an external wallet, or reopening the app. Only the
+    account that owns the order (or anyone, for a guest booking) may ask."""
+    if not settings.RAZORPAY_KEY_ID or not settings.RAZORPAY_KEY_SECRET:
+        raise ValidationError("Payments are not configured")
+    payment = await PaymentRepository(db).get_by_order_id(order_id)
+    if payment is None or (
+        payment.user_id is not None and (user is None or user.id != payment.user_id)
+    ):
+        raise NotFoundError("Payment order not found")
+    return await refresh_order(db, payment, record_failures=False)

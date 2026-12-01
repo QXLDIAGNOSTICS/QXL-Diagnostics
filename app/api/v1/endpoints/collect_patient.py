@@ -13,6 +13,7 @@ from sqlalchemy import select, update
 from app.api.deps import CurrentUser, DbSession
 from app.core.config import settings
 from app.core.exceptions import NotFoundError, ValidationError
+from app.core.rate_limit import limiter
 from app.models.collect import CollectorProfile, InboxMessage
 from app.schemas.collect import (
     AddressIn,
@@ -208,7 +209,10 @@ async def reschedule_visit(
 
 
 @router.post("/home-visits/{visit_id}/pay", response_model=CreateOrderResponse, status_code=201)
-async def pay_visit(visit_id: uuid.UUID, user: CurrentUser, db: DbSession) -> CreateOrderResponse:
+@limiter.limit("20/minute")
+async def pay_visit(
+    request: Request, visit_id: uuid.UUID, user: CurrentUser, db: DbSession
+) -> CreateOrderResponse:
     """Razorpay order for the exact visit total shown at booking."""
     visit = await visits.get_owned_visit(db, user, visit_id)
     if visit.status == "cancelled":

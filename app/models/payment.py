@@ -4,7 +4,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String
+from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -41,3 +41,17 @@ class Payment(Base, TimestampMixin):
     paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     booking: Mapped["Booking"] = relationship(back_populates="payments")  # noqa: F821
+
+
+class RazorpayWebhookEvent(Base):
+    """Razorpay delivers webhooks at least once (and retries); each delivery
+    carries ``x-razorpay-event-id``. Recording the id makes processing
+    exactly-once even when two copies arrive together."""
+
+    __tablename__ = "razorpay_webhook_events"
+
+    event_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    event: Mapped[str] = mapped_column(String(64), nullable=False)
+    received_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
