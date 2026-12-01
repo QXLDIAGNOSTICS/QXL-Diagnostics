@@ -13,7 +13,7 @@ from sqlalchemy import select, update
 from app.api.deps import CurrentUser, DbSession
 from app.core.config import settings
 from app.core.exceptions import NotFoundError, ValidationError
-from app.models.collect import InboxMessage
+from app.models.collect import CollectorProfile, InboxMessage
 from app.schemas.collect import (
     AddressIn,
     AddressOut,
@@ -30,7 +30,7 @@ from app.schemas.collect import (
 )
 from app.schemas.payment import CreateOrderResponse
 from app.services import payment_service
-from app.services.collect import lab, notify, patients, visits
+from app.services.collect import calls, lab, notify, patients, visits
 from app.services.collect.common import now_utc
 
 router = APIRouter(tags=["collect-patient"])
@@ -169,6 +169,24 @@ async def get_visit(visit_id: uuid.UUID, user: CurrentUser, db: DbSession) -> di
 async def track_visit(visit_id: uuid.UUID, user: CurrentUser, db: DbSession) -> dict:
     visit = await visits.get_owned_visit(db, user, visit_id)
     return await visits.tracking(db, visit)
+
+
+@router.post("/home-visits/{visit_id}/call-collector")
+async def call_collector(visit_id: uuid.UUID, user: CurrentUser, db: DbSession) -> dict:
+    """Masked call to the assigned collector when Exotel is set up; otherwise
+    the collector's work number to dial. Only while the visit is in progress."""
+    visit = await visits.get_owned_visit(db, user, visit_id)
+    job = visits.active_job(visit)
+    profile = await db.get(CollectorProfile, job.collector_id) if job and job.collector_id else None
+    return await calls.connect(
+        db,
+        visit=visit,
+        job=job if profile else None,
+        actor=user,
+        caller_phone=user.phone or visit.patient_phone,
+        callee_phone=profile.contact_phone if profile else None,
+        direction="patient_to_collector",
+    )
 
 
 @router.post("/home-visits/{visit_id}/cancel")

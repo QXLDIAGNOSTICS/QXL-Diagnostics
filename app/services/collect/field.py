@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.core.config import settings
 from app.core.exceptions import NotFoundError, PermissionDeniedError, ValidationError
 from app.models.booking import Booking
 from app.models.catalog import HealthPackage, TestCatalog
@@ -23,6 +24,7 @@ from app.models.collect import (
     VisitPayment,
 )
 from app.models.user import User
+from app.services.collect import calls
 from app.services.collect.common import aware, haversine_m, now_utc, record_event, today_ist
 from app.services.collect.notify import notify_user
 from app.services.collect.visits import ConflictError, address_line
@@ -174,7 +176,8 @@ async def job_detail(db: AsyncSession, job: CollectionJob) -> dict:
             "name": v.patient_name,
             "date_of_birth": v.patient_dob,
             "gender": v.patient_gender,
-            "phone": v.patient_phone,
+            # With masked calling the collector never sees the number.
+            "phone": None if calls.bridge_enabled() else v.patient_phone,
             "age": (v.slot_date - v.patient_dob).days // 365 if v.patient_dob else None,
         },
         "address": {
@@ -213,6 +216,10 @@ async def job_detail(db: AsyncSession, job: CollectionJob) -> dict:
         "acknowledged_at": job.acknowledged_at,
         "en_route_at": job.en_route_at,
         "arrived_at": job.arrived_at,
+        "arrival_distance_m": job.arrival_distance_m,
+        "arrival_note": job.arrival_note,
+        "arrival_radius_m": settings.ARRIVAL_RADIUS_METRES,
+        "masked_calls": calls.bridge_enabled(),
         "completed_at": job.completed_at,
         "is_delayed": job.is_delayed,
         "outcome_reason": job.outcome_reason,
@@ -356,27 +363,101 @@ async def record_locations(
     return {"accepted": accepted}
 
 
+class ArrivalOutsideFence(ConflictError):
+    """Arrival marked too far from the map pin (or without GPS) and no reason given."""
+
+    code = "arrival_outside_fence"
+
+
+def _metres(m: int) -> str:
+    return f"{m / 1000:.1f} km" if m >= 1000 else f"{m} m"
+
+
 async def arrive(
-    db: AsyncSession, job: CollectionJob, actor: User, lat: float | None, lng: float | None
+    db: AsyncSession,
+    job: CollectionJob,
+    actor: User,
+    lat: float | None,
+    lng: float | None,
+    reason: str | None = None,
 ) -> CollectionJob:
+    """Mark arrival. When the address has a map pin the collector must be
+    within ARRIVAL_RADIUS_METRES of it; otherwise they must tell dispatch
+    why (GPS drift, patient met them elsewhere, pin is wrong), and dispatch
+    sees an alert."""
     if job.status == "arrived":
         return job
     _require(job, {"en_route", "acknowledged", "assigned"}, "mark arrival")
+    v = job.visit
+    radius = settings.ARRIVAL_RADIUS_METRES
+    reason = (reason or "").strip()[:300] or None
+    distance: int | None = None
+    if lat is not None and lng is not None and v.lat is not None and v.lng is not None:
+        distance = int(haversine_m(lat, lng, v.lat, v.lng))
+    outside = False
+    if v.lat is not None and v.lng is not None and radius > 0:
+        if distance is None:
+            outside = True
+            if not reason:
+                raise ArrivalOutsideFence(
+                    "We couldn't get your location. Turn on location to confirm you've "
+                    "reached the patient, or tell dispatch why.",
+                    detail={"distance_m": None, "radius_m": radius},
+                )
+        elif distance > radius:
+            outside = True
+            if not reason:
+                raise ArrivalOutsideFence(
+                    f"You're about {_metres(distance)} from the patient's map pin. Move within "
+                    f"{radius} m, or tell dispatch why you're marking arrival here.",
+                    detail={"distance_m": distance, "radius_m": radius},
+                )
     now = now_utc()
     job.arrived_at = now
     job.en_route_at = job.en_route_at or now
     job.arrival_lat, job.arrival_lng = lat, lng
-    details = None
-    if lat is not None and lng is not None and job.visit.lat is not None:
-        details = {"distance_from_pin_m": int(haversine_m(lat, lng, job.visit.lat, job.visit.lng))}
+    job.arrival_distance_m = distance
+    job.arrival_note = reason if outside else None
+    details = {
+        "distance_from_pin_m": distance,
+        "within_fence": None if v.lat is None else not outside,
+        "reason": reason if outside else None,
+    }
     await _transition(db, job, "arrived", actor, "arrived", lat=lat, lng=lng, details=details)
     await notify_user(
         db,
-        job.visit.account_id,
+        v.account_id,
         kind="collector_arrived",
         title="Your collector has arrived",
         body="Please keep your ID-matching details (name and date of birth) ready.",
         data={"visit_id": job.visit_id},
+    )
+    await db.commit()
+    return job
+
+
+async def decline(
+    db: AsyncSession, job: CollectionJob, actor: User, reason: str | None
+) -> CollectionJob:
+    """The collector can't take an assigned job; it goes back to dispatch."""
+    reason = (reason or "").strip()[:300]
+    if not reason:
+        raise ValidationError("Tell dispatch why you can't take this job.")
+    _require(job, {"assigned", "acknowledged"}, "decline")
+    previous = job.status
+    job.collector_id = None
+    job.status = "unassigned"
+    job.assigned_at = job.acknowledged_at = None
+    await record_event(
+        db,
+        entity_type="job",
+        entity_id=job.id,
+        visit_id=job.visit_id,
+        event="declined",
+        from_status=previous,
+        to_status="unassigned",
+        actor=actor,
+        details={"reason": reason},
     )
     await db.commit()
     return job

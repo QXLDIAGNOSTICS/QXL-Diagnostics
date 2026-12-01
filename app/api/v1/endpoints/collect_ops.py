@@ -105,7 +105,9 @@ async def ops_visit(visit_id: uuid.UUID, db: DbSession, user: User = Dispatcher)
 async def ops_assign(
     visit_id: uuid.UUID, body: AssignIn, db: DbSession, user: User = Dispatcher
 ) -> dict:
-    visit = await dispatch.assign(db, visit_id, body.collector_id, user, reason=body.reason)
+    visit = await dispatch.assign(
+        db, visit_id, body.collector_id, user, reason=body.reason, override=body.override
+    )
     return await visits.visit_detail(db, visit, for_patient=False)
 
 
@@ -211,17 +213,25 @@ FieldTeamAdmin = Depends(require_permission("field_team.manage"))
 
 
 @router.post("/ops/field-staff", status_code=201)
-async def ops_create_field_staff(body: FieldStaffIn, db: DbSession, user: User = FieldTeamAdmin) -> dict:
+async def ops_create_field_staff(
+    body: FieldStaffIn, db: DbSession, user: User = FieldTeamAdmin
+) -> dict:
     """Create a collector/courier login from the person's details. The
     temporary password is returned once — hand it over in person; they must
     replace it at first sign-in."""
     member, temporary = await team.create_member(db, body.model_dump(exclude_unset=False), user)
-    row = next(c for c in await dispatch.list_collectors(db, include_inactive=True) if c["user_id"] == member.id)
+    row = next(
+        c
+        for c in await dispatch.list_collectors(db, include_inactive=True)
+        if c["user_id"] == member.id
+    )
     return {"member": row, "temporary_password": temporary}
 
 
 @router.post("/ops/field-staff/{user_id}/reset-password")
-async def ops_reset_field_password(user_id: uuid.UUID, db: DbSession, user: User = FieldTeamAdmin) -> dict:
+async def ops_reset_field_password(
+    user_id: uuid.UUID, db: DbSession, user: User = FieldTeamAdmin
+) -> dict:
     """New temporary password (signs them out everywhere, clears a lockout)."""
     return {"temporary_password": await team.reset_password(db, user_id, user)}
 
@@ -231,7 +241,11 @@ async def ops_field_status(
     user_id: uuid.UUID, body: FieldStaffStatusIn, db: DbSession, user: User = FieldTeamAdmin
 ) -> dict:
     await team.set_active(db, user_id, body.active, user, body.reason)
-    return next(c for c in await dispatch.list_collectors(db, include_inactive=True) if c["user_id"] == user_id)
+    return next(
+        c
+        for c in await dispatch.list_collectors(db, include_inactive=True)
+        if c["user_id"] == user_id
+    )
 
 
 @router.put("/ops/collectors/{user_id}")
@@ -270,7 +284,9 @@ async def ops_create_zone(body: ZoneIn, db: DbSession, user: User = Dispatcher) 
 
 
 @router.patch("/ops/zones/{zone_id}")
-async def ops_update_zone(zone_id: uuid.UUID, body: ZoneIn, db: DbSession, user: User = Dispatcher) -> dict:
+async def ops_update_zone(
+    zone_id: uuid.UUID, body: ZoneIn, db: DbSession, user: User = Dispatcher
+) -> dict:
     data = body.model_dump(exclude_unset=True)
     data.pop("code", None)  # the code links PINs, collectors and rules; it doesn't change
     return await slot_rules.upsert_zone(db, data, zone_id)

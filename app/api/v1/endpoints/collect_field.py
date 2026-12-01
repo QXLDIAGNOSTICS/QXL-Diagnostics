@@ -16,6 +16,7 @@ from app.core.roles import FIELD_ROLES, ROLE_COLLECTOR
 from app.models.catalog import Center
 from app.models.user import User
 from app.schemas.collect import (
+    ArriveIn,
     CompleteIn,
     DutyIn,
     ExceptionIn,
@@ -29,7 +30,7 @@ from app.schemas.collect import (
     ReasonIn,
     SpecimenIn,
 )
-from app.services.collect import custody, field
+from app.services.collect import calls, custody, field
 from app.services.collect.common import idempotent, today_ist
 
 router = APIRouter(tags=["collect-field"])
@@ -207,16 +208,51 @@ async def location(
 @router.post("/collector/jobs/{job_id}/arrive")
 async def arrive(
     job_id: uuid.UUID,
-    body: LatLng,
+    body: ArriveIn,
     db: DbSession,
     key: str | None = IdemKey,
     user: User = Collector,
 ):
     async def run():
-        await field.arrive(db, await field.load_job(db, job_id, user), user, body.lat, body.lng)
+        await field.arrive(
+            db, await field.load_job(db, job_id, user), user, body.lat, body.lng, body.reason
+        )
         return await _detail(db, job_id, user)
 
     return await idempotent(db, actor_id=user.id, key=key, route="arrive", run=run)
+
+
+@router.post("/collector/jobs/{job_id}/decline")
+async def decline(
+    job_id: uuid.UUID,
+    body: ReasonIn,
+    db: DbSession,
+    key: str | None = IdemKey,
+    user: User = Collector,
+) -> dict:
+    """Hand an assigned job back to dispatch. The collector loses access to it."""
+
+    async def run():
+        job = await field.decline(db, await field.load_job(db, job_id, user), user, body.reason)
+        return {"id": job.id, "status": job.status}
+
+    return await idempotent(db, actor_id=user.id, key=key, route="decline", run=run)
+
+
+@router.post("/collector/jobs/{job_id}/call")
+async def call_patient(job_id: uuid.UUID, db: DbSession, user: User = Collector) -> dict:
+    """Masked call to the patient when Exotel is set up; otherwise the number to dial."""
+    job = await field.load_job(db, job_id, user)
+    profile = await field.collector_profile(db, user)
+    return await calls.connect(
+        db,
+        visit=job.visit,
+        job=job,
+        actor=user,
+        caller_phone=profile.contact_phone or user.phone,
+        callee_phone=job.visit.patient_phone,
+        direction="collector_to_patient",
+    )
 
 
 @router.post("/collector/jobs/{job_id}/verify-identity")

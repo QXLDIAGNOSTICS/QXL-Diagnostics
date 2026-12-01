@@ -14,6 +14,7 @@ from app.core.exceptions import NotFoundError, ValidationError
 from app.core.roles import FIELD_ROLES, ROLE_COLLECTOR
 from app.models.collect import (
     JOB_ACTIVE_STATUSES,
+    CollectEvent,
     CollectionJob,
     CollectorProfile,
     HomeVisit,
@@ -32,7 +33,7 @@ from app.services.collect.common import (
     today_ist,
 )
 from app.services.collect.notify import notify_user
-from app.services.collect.visits import active_job, address_line, load_visit
+from app.services.collect.visits import ConflictError, active_job, address_line, load_visit
 
 # ── Queue ───────────────────────────────────────────────────────────────────
 
@@ -263,6 +264,68 @@ def required_competencies(visit: HomeVisit) -> set[str]:
     return set()
 
 
+class AssignmentConflictError(ConflictError):
+    code = "assignment_conflict"
+
+
+async def _jobs_for(
+    db: AsyncSession,
+    collector_id: uuid.UUID,
+    day,
+    slot_label: str | None = None,
+    exclude_job: CollectionJob | None = None,
+) -> int:
+    q = (
+        select(func.count())
+        .select_from(CollectionJob)
+        .join(HomeVisit, HomeVisit.id == CollectionJob.visit_id)
+        .where(
+            CollectionJob.collector_id == collector_id,
+            HomeVisit.slot_date == day,
+            HomeVisit.status != "cancelled",
+            CollectionJob.status != "cancelled",
+        )
+    )
+    if slot_label is not None:
+        q = q.where(HomeVisit.slot_label == slot_label)
+    if exclude_job is not None:
+        q = q.where(CollectionJob.id != exclude_job.id)
+    return (await db.scalar(q)) or 0
+
+
+async def assignment_problems(
+    db: AsyncSession,
+    visit: HomeVisit,
+    collector: CollectorProfile,
+    exclude_job: CollectionJob | None = None,
+) -> list[str]:
+    """Why this collector shouldn't take this visit: off roster for the zone
+    or slot, slot already full for them (no double booking), day limit, or a
+    missing skill. Empty when the assignment is clean."""
+    problems: list[str] = []
+    match = next((s for s in patients.configured_slots() if s[0] == visit.slot_label), None)
+    if collector.zone != visit.zone:
+        problems.append(f"works zone {collector.zone}, not {visit.zone}")
+    elif match is not None:
+        rostered = await patients.collectors_on_shift(
+            db, visit.zone, visit.slot_date, match[1], match[2]
+        )
+        if collector.user_id not in {c.user_id for c in rostered}:
+            problems.append("isn't on shift for this slot")
+    in_slot = await _jobs_for(db, collector.user_id, visit.slot_date, visit.slot_label, exclude_job)
+    if in_slot >= settings.VISITS_PER_COLLECTOR_PER_SLOT:
+        problems.append(f"already has {in_slot} visit(s) in this slot")
+    that_day = await _jobs_for(db, collector.user_id, visit.slot_date, None, exclude_job)
+    if that_day >= collector.max_daily_jobs:
+        problems.append(
+            f"already has {that_day} visits that day (limit {collector.max_daily_jobs})"
+        )
+    missing = required_competencies(visit) - set(collector.competencies or [])
+    if missing:
+        problems.append(f"lacks {', '.join(sorted(missing))} competency")
+    return problems
+
+
 async def _get_job_for_dispatch(db: AsyncSession, visit: HomeVisit) -> CollectionJob:
     if visit.status not in ("confirmed",):
         raise ValidationError(
@@ -282,6 +345,7 @@ async def assign(
     *,
     mode: str = "manual",
     reason: str | None = None,
+    override: bool = False,
 ) -> HomeVisit:
     visit = await load_visit(db, visit_id)
     job = await _get_job_for_dispatch(db, visit)
@@ -295,6 +359,14 @@ async def assign(
     previous = job.collector_id
     if previous == collector_id and job.status != "unassigned":
         return visit
+    reason = (reason or "").strip()[:300] or None
+    problems = await assignment_problems(db, visit, collector, exclude_job=job)
+    if problems and not (override and reason):
+        raise AssignmentConflictError(
+            f"{collector.display_name} {'; '.join(problems)}. "
+            "Choose someone else, or override with a reason.",
+            detail={"problems": problems},
+        )
     old_status = job.status
     job.collector_id = collector_id
     job.status = "assigned"
@@ -318,6 +390,7 @@ async def assign(
             "mode": mode,
             "reason": reason,
             "competency_override": sorted(missing) or None,
+            "override": problems or None,
         },
         patient_visible=True,
     )
@@ -546,6 +619,20 @@ async def alerts(db: AsyncSession) -> list[dict]:
         .all()
     )
     slot_starts = {label: start for label, start, _ in patients.configured_slots()}
+    declined: dict[uuid.UUID, str | None] = {}
+    open_ids = [j.id for j in jobs if j.status == "unassigned"]
+    if open_ids:
+        rows = await db.execute(
+            select(CollectEvent.entity_id, CollectEvent.details)
+            .where(
+                CollectEvent.entity_type == "job",
+                CollectEvent.event == "declined",
+                CollectEvent.entity_id.in_([str(i) for i in open_ids]),
+            )
+            .order_by(CollectEvent.at)
+        )
+        for entity_id, details in rows:
+            declined[uuid.UUID(str(entity_id))] = (details or {}).get("reason")
     for job in jobs:
         v = job.visit
         base = {
@@ -559,7 +646,9 @@ async def alerts(db: AsyncSession) -> list[dict]:
         }
         start = slot_starts.get(v.slot_label)
         slot_start = datetime.combine(v.slot_date, start, tzinfo=IST) if start else None
-        if job.status == "unassigned" and v.slot_date == today:
+        if job.status == "unassigned" and job.id in declined:
+            out.append({**base, "type": "declined", "severity": "high", "note": declined[job.id]})
+        elif job.status == "unassigned" and v.slot_date == today:
             out.append({**base, "type": "unassigned_today", "severity": "high"})
         elif job.status == "unassigned":
             out.append({**base, "type": "unassigned_tomorrow", "severity": "medium"})
@@ -578,6 +667,16 @@ async def alerts(db: AsyncSession) -> list[dict]:
         if job.is_delayed and job.status in JOB_ACTIVE_STATUSES:
             out.append(
                 {**base, "type": "collector_delayed", "severity": "medium", "note": job.delay_note}
+            )
+        if job.status == "arrived" and job.arrival_note:
+            out.append(
+                {
+                    **base,
+                    "type": "arrived_away_from_pin",
+                    "severity": "medium",
+                    "note": job.arrival_note,
+                    "distance_m": job.arrival_distance_m,
+                }
             )
         if job.status == "unsuccessful":
             out.append(
@@ -696,7 +795,9 @@ async def upsert_service_area(db: AsyncSession, data: dict) -> ServiceArea:
     # Every zone a PIN points at has a zone row (for geofence and limits).
     from app.models.collect import ServiceZone
 
-    if (await db.execute(select(ServiceZone).where(ServiceZone.code == area.zone))).scalar_one_or_none() is None:
+    if (
+        await db.execute(select(ServiceZone).where(ServiceZone.code == area.zone))
+    ).scalar_one_or_none() is None:
         db.add(ServiceZone(code=area.zone, name=area.zone.replace("-", " ").title()))
     await db.commit()
     await db.refresh(area)

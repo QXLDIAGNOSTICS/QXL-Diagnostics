@@ -15,7 +15,6 @@ from app.core.exceptions import AppError, NotFoundError, ValidationError
 from app.models.booking import Booking
 from app.models.catalog import HealthPackage, TestCatalog
 from app.models.collect import (
-    JOB_ACTIVE_STATUSES,
     CollectEvent,
     CollectionJob,
     CollectorProfile,
@@ -162,12 +161,17 @@ async def ensure_slot_held(db: AsyncSession, visit: HomeVisit) -> None:
         return
     _, start, end = match
     if datetime.combine(visit.slot_date, end or start, tzinfo=IST) <= now_ist():
-        raise ConflictError("This visit's time slot has passed. Please reschedule it before paying.")
+        raise ConflictError(
+            "This visit's time slot has passed. Please reschedule it before paying."
+        )
     await patients.lock_slot(db, visit.zone, visit.slot_date, visit.slot_label)
-    capacity = await patients.slot_capacity(db, visit.zone, visit.slot_date, start, end, visit.slot_label)
+    capacity = await patients.slot_capacity(
+        db, visit.zone, visit.slot_date, start, end, visit.slot_label
+    )
     if await patients.booked_visits(db, visit.zone, visit.slot_date, visit.slot_label) >= capacity:
         raise ConflictError(
-            "Your slot was released while payment was pending and is now full. Please reschedule the visit."
+            "Your slot was released while payment was pending and is now full. "
+            "Please reschedule the visit."
         )
 
 
@@ -191,7 +195,9 @@ async def create_visit(
     profile = await patients.get_profile(db, user, data["profile_id"])
     address = data["address"]
     patients._validate_address(address)
-    area = await patients.service_area_for(db, address["pincode"], address.get("lat"), address.get("lng"))
+    area = await patients.service_area_for(
+        db, address["pincode"], address.get("lat"), address.get("lng")
+    )
     if area is None:
         raise ValidationError(
             f"Home collection isn't available at this address (PIN {address['pincode']}) yet."
@@ -497,6 +503,9 @@ async def visit_detail(db: AsyncSession, visit: HomeVisit, *, for_patient: bool 
             "arrived_at": job.arrived_at,
             "completed_at": job.completed_at,
             "outcome_reason": job.outcome_reason,
+            # Staff only: how far from the map pin arrival was marked, and why.
+            "arrival_distance_m": None if for_patient else job.arrival_distance_m,
+            "arrival_note": None if for_patient else job.arrival_note,
         },
         "collector": collector,
         "tests": [
@@ -578,13 +587,19 @@ async def collector_card(db: AsyncSession, job: CollectionJob, *, for_patient: b
     profile = await db.get(CollectorProfile, job.collector_id) if job.collector_id else None
     if profile is None:
         return None
-    share_phone = job.status in JOB_ACTIVE_STATUSES and job.status != "unassigned"
+    from app.services.collect import calls
+
+    can_call = job.status in calls.CALLABLE_JOB_STATUSES
+    # With masked calling the patient never sees the collector's number.
+    share_phone = can_call and not calls.bridge_enabled()
     return {
         "name": profile.display_name,
         "employee_code": profile.employee_code,
         "photo_url": profile.photo_url,
         "qualification": profile.qualification,
         "phone": profile.contact_phone if (share_phone or not for_patient) else None,
+        "can_call": can_call and bool(profile.contact_phone),
+        "masked_calls": calls.bridge_enabled(),
     }
 
 
@@ -763,8 +778,7 @@ async def reschedule_visit(
             kind="job_unassigned",
             title="Visit rescheduled",
             body=(
-                f"{visit.reference} moved to {day:%d %b}, {canonical}. "
-                "It's no longer on your list."
+                f"{visit.reference} moved to {day:%d %b}, {canonical}. It's no longer on your list."
             ),
             data={"job_id": job.id},
         )

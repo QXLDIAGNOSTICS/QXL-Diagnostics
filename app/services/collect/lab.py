@@ -385,6 +385,12 @@ async def create_report(
         amendment_note=(amendment_note or "").strip() or None,
     )
     db.add(report)
+    # The ITDOSE accession on the report also identifies its tests in the
+    # lab queue; fill it in where staff haven't entered one yet.
+    if report.lis_accession:
+        for b in visit.bookings:
+            if str(b.id) in set(booking_ids) and not b.lis_accession:
+                b.lis_accession = report.lis_accession[:60]
     await record_event(
         db,
         entity_type="report",

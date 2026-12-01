@@ -132,6 +132,19 @@ class Settings(BaseSettings):
     # Straight-line ETA estimate speed (no routing provider configured).
     ETA_AVERAGE_SPEED_KMH: float = 18.0
     UNACKNOWLEDGED_ALERT_MINUTES: int = 15
+    # A collector may mark arrival only within this distance of the patient's
+    # map pin (when the address has one), unless they give dispatch a reason.
+    ARRIVAL_RADIUS_METRES: int = 100
+    # Masked calling (Exotel click-to-call). When all four are set, collector
+    # and patient call each other through the QXL virtual number and neither
+    # side sees the other's phone number. Otherwise the app dials directly.
+    EXOTEL_ACCOUNT_SID: str = ""
+    EXOTEL_API_KEY: str = ""
+    EXOTEL_API_TOKEN: str = ""
+    EXOTEL_CALLER_ID: str = ""
+    EXOTEL_SUBDOMAIN: str = "api.in.exotel.com"
+    EXOTEL_RECORD_CALLS: bool = False
+    EXOTEL_TIME_LIMIT_SECONDS: int = 600
     REPORT_LINK_TTL_SECONDS: int = 300
     # Firebase Cloud Messaging (HTTP v1). Paste the service-account JSON.
     FCM_SERVICE_ACCOUNT_JSON: str = ""

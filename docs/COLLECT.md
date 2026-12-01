@@ -62,6 +62,24 @@ Admin/super-admin pass every check. Ops portal permissions: `dispatch.manage`,
 - Live location is accepted only from the assigned collector while the job is `en_route` or
   `arrived`; patients can read it only for their own visit in those states; points older than
   10 minutes are not shown.
+- **Dispatch never double-books.** A manual assignment is refused (409 `assignment_conflict`, with
+  the reasons in `detail.problems`) when the collector works another zone, isn't rostered for the
+  slot, already has `VISITS_PER_COLLECTOR_PER_SLOT` visits in it, has reached their day limit or
+  lacks a needed competency. The dispatcher can still assign with `override: true` and a reason;
+  both are kept in the visit history. Auto-assign only picks collectors with no problems.
+- **Collectors accept or decline.** An assigned job is accepted (`acknowledge`) or declined with a
+  reason (`decline`); a declined job goes back to the unassigned queue and dispatch gets a high
+  `declined` alert with the reason.
+- **Arrival is geofenced.** When the address has a map pin, `arrive` needs the collector's GPS
+  within `ARRIVAL_RADIUS_METRES` (default 100 m). Outside it, or with no GPS, the API returns 409
+  `arrival_outside_fence` with `detail.distance_m`; the app asks why and resends with `reason`.
+  The distance and reason are stored on the job and raise an `arrived_away_from_pin` alert.
+- **Calls are masked when Exotel is set up.** `POST /collector/jobs/{id}/call` and
+  `POST /home-visits/{id}/call-collector` place an Exotel click-to-call from the QXL virtual number
+  (`EXOTEL_*` settings): the caller's phone rings first, then the other side is connected, and
+  neither sees the other's number (the APIs stop returning them). Without Exotel the API returns
+  the number to dial. Calls are only possible while the job is open (assigned → arrived) and are
+  logged as `call_requested` events without numbers.
 - Patients can cancel/reschedule their own visit until the job is `en_route`; afterwards the API
   returns 409 and the app routes them to support. Refunds stay a staff action.
 - Report access: owner only, `released` only, returns a 5-minute signed URL and logs the access.
@@ -98,13 +116,14 @@ rule wins (date > weekday > every day; one slot > all slots). Capacity 0 closes 
 Patient: `GET|POST /me/profiles`, `PATCH|DELETE /me/profiles/{id}`, `GET|POST /me/addresses`,
 `PATCH|DELETE /me/addresses/{id}`, `GET /service-areas/check?pincode=`,
 `GET /home-collection/slots?date=&pincode=`, `POST|GET /home-visits`, `GET /home-visits/{id}`,
-`GET /home-visits/{id}/tracking`, `POST /home-visits/{id}/cancel`,
+`GET /home-visits/{id}/tracking`, `POST /home-visits/{id}/call-collector`,
+`POST /home-visits/{id}/cancel`,
 `POST /home-visits/{id}/reschedule`, `GET /me/reports`, `POST /me/reports/{id}/access`,
 `POST|DELETE /me/devices`, `GET /me/inbox`, `POST /me/inbox/read`.
 
 Collector / courier: `GET /collector/me`, `POST /collector/me/duty`, `GET /collector/jobs`,
-`GET /collector/jobs/{id}`, `POST /collector/jobs/{id}/{acknowledge|start|arrive|verify-identity|
-specimens|complete|exception|location}`, `GET /collector/specimens`, `POST /manifests`,
+`GET /collector/jobs/{id}`, `POST /collector/jobs/{id}/{acknowledge|decline|start|arrive|
+verify-identity|specimens|complete|exception|location|call}`, `GET /collector/specimens`, `POST /manifests`,
 `GET /courier/manifests`, `POST /manifests/{id}/{accept|transfer}`,
 `POST /specimens/{barcode}/issue`. Every job action takes an `Idempotency-Key` and returns
 the updated job (same shape as `GET /collector/jobs/{id}`); `location` returns `{accepted}`.

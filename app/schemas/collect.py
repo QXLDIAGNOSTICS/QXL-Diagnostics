@@ -150,6 +150,11 @@ class LatLng(BaseModel):
     lng: float | None = Field(default=None, ge=-180, le=180)
 
 
+class ArriveIn(LatLng):
+    # Required when arriving outside the map-pin fence or without GPS.
+    reason: str | None = Field(default=None, max_length=300)
+
+
 class LocationPoint(BaseModel):
     lat: float = Field(ge=-90, le=90)
     lng: float = Field(ge=-180, le=180)
@@ -235,6 +240,8 @@ class IssueIn(BaseModel):
 class AssignIn(BaseModel):
     collector_id: uuid.UUID
     reason: str | None = Field(default=None, max_length=300)
+    # Dispatcher overrides a roster/slot/competency conflict; needs a reason.
+    override: bool = False
 
 
 class OpsRescheduleIn(RescheduleIn):

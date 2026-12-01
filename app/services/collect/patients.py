@@ -278,7 +278,13 @@ async def collectors_on_shift(
 
 
 async def slot_capacity_detail(
-    db: AsyncSession, zone: str, day: date, label: str, start: time, end: time | None, rules: list | None = None
+    db: AsyncSession,
+    zone: str,
+    day: date,
+    label: str,
+    start: time,
+    end: time | None,
+    rules: list | None = None,
 ) -> tuple[int, str, int]:
     """(capacity, source, collectors on shift). An admin rule for the zone
     wins; otherwise collectors on shift × visits each; otherwise the
@@ -292,7 +298,11 @@ async def slot_capacity_detail(
     if rule is not None:
         return rule.capacity, "rule", len(collectors)
     if collectors:
-        return len(collectors) * max(settings.VISITS_PER_COLLECTOR_PER_SLOT, 1), "collectors", len(collectors)
+        return (
+            len(collectors) * max(settings.VISITS_PER_COLLECTOR_PER_SLOT, 1),
+            "collectors",
+            len(collectors),
+        )
     return max(settings.HOME_VISIT_DEFAULT_SLOT_CAPACITY, 0), "default", 0
 
 
@@ -350,7 +360,9 @@ async def visit_slots(
         if cutoff <= now:
             reason = "past"
         elif capacity <= 0:
-            reason = "closed" if slot_rules.pick_rule(rules, day, label) is not None else "no_collectors"
+            reason = (
+                "closed" if slot_rules.pick_rule(rules, day, label) is not None else "no_collectors"
+            )
         elif booked >= capacity:
             reason = "full"
         options.append(

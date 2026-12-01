@@ -333,6 +333,10 @@ class CollectionJob(Base, TimestampMixin):
     arrived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     arrival_lat: Mapped[float | None] = mapped_column(Float, nullable=True)
     arrival_lng: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Distance from the map pin when arrival was marked, and the collector's
+    # reason when that was outside ARRIVAL_RADIUS_METRES (or without GPS).
+    arrival_distance_m: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    arrival_note: Mapped[str | None] = mapped_column(Text, nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     identity_verified_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
