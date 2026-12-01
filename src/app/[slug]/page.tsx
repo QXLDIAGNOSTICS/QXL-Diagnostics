@@ -11,6 +11,7 @@ import MedicalReviewerBadge from "@/components/MedicalReviewerBadge";
 import ReferenceRangesTable from "@/components/ReferenceRangesTable";
 import RelatedTestsGrid from "@/components/RelatedTestsGrid";
 import RelatedHealthTools from "@/components/RelatedHealthTools";
+import RelatedTestGuide from "@/components/qxl-health/RelatedTestGuide";
 import DoctorInterpretationNote from "@/components/DoctorInterpretationNote";
 import { fitDescription } from "@/lib/seo/description";
 
@@ -587,6 +588,25 @@ export default async function DynamicSlugTestPage({ params }: Props) {
 
             {/* Companion Smart Health tools (internal links to /health-tools) */}
             <RelatedHealthTools testSlug={slug} />
+            <RelatedTestGuide
+              testId={
+                slug.includes("hba1c") ? "hba1c" :
+                slug.includes("lipid") || slug.includes("cholesterol") ? "lipid-profile" :
+                slug.includes("apob") ? "apob" :
+                slug.includes("lipoprotein-a") ? "lpa" :
+                slug.includes("albumin-creatinine") || slug.includes("urine-acr") ? "urine-acr" :
+                slug.includes("creatinine") || slug.includes("egfr") ? "creatinine" :
+                slug.includes("liver") || slug.includes("lft") ? "lft" :
+                slug.includes("tsh") || slug.includes("thyroid") ? "tsh" :
+                slug.includes("vitamin-d") ? "vitamin-d" :
+                slug.includes("vitamin-b12") ? "vitamin-b12" :
+                slug.includes("ferritin") ? "ferritin" :
+                slug.includes("cbc") ? "cbc" :
+                slug.includes("fasting-glucose") || slug.includes("fasting-blood-sugar") ? "fasting-glucose" :
+                slug.includes("insulin") ? "fasting-insulin" :
+                slug
+              }
+            />
 
           </div>
 

@@ -543,12 +543,17 @@ const nextConfig: NextConfig = {
       { source: "/tests/apob/", destination: "/apob-test", permanent: true },
       { source: "/apolipoprotein-b", destination: "/apob-test", permanent: true },
       { source: "/apolipoprotein-b/", destination: "/apob-test", permanent: true },
+      // Restore 287-food sensitivity panel URL (301/308 to canonical test page)
+      { source: "/food-sensitivity-test-bangalore", destination: "/tests/food-sensitivity-test-bangalore", permanent: true },
+      { source: "/food-sensitivity-test-bangalore/", destination: "/tests/food-sensitivity-test-bangalore", permanent: true },
     ];
   },
   async headers() {
+    const embedFrameAncestors =
+      process.env.QXL_EMBED_ALLOWED_ORIGINS?.trim() || "'self' https://qxldiagnostics.com";
     return [
       {
-        source: "/:path*",
+        source: "/:path((?!health-tools/embed).*)",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
@@ -561,8 +566,21 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Isolated embeddable calculator routes: no X-Frame-Options, explicit frame-ancestors only.
+        source: "/health-tools/embed/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors ${embedFrameAncestors}`,
+          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
         // Smart Health tools: no third-party code, no network calls with health values.
-        source: "/health-tools/:path*",
+        source: "/health-tools/:path((?!embed).*)",
         headers: [
           {
             key: "Content-Security-Policy",

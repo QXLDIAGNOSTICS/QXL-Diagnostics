@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Award, GraduationCap, FileText, CheckCircle2, Phone, Mail, ArrowRight, Building2 } from 'lucide-react';
 import { SITE_URL, NABL_CERTIFICATE, PHONE_DISPLAY, EMAIL } from '@/lib/businessInfo';
+import { reviewerSchema } from '@/lib/qxl-health/seo';
 
 export const metadata: Metadata = {
   title: "Dr. Shantakumar Muruda (MD) | Clinical Biochemist & NABL Lead Assessor",
@@ -63,9 +64,12 @@ export default function DrShantakumarMurudaPage() {
     ]
   };
 
+  const healthReviewerNode = reviewerSchema();
+
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(healthReviewerNode) }} />
 
       {/* Hero */}
       <section className="bg-gradient-to-br from-[#0d2e42] via-[#164263] to-[#0f2d5e] text-white py-14 border-b border-sky-900">
@@ -202,6 +206,22 @@ export default function DrShantakumarMurudaPage() {
                   </span>
                 ))}
               </div>
+            </div>
+
+            {/* Editorial Policy & Conflict-of-Interest Disclosure */}
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs space-y-3">
+              <h2 className="text-xl font-extrabold text-[#0f2d5e] border-b border-gray-100 pb-3">
+                Editorial Policy &amp; Disclosure
+              </h2>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Dr. Shantakumar Muruda&apos;s medical editorial responsibilities include reviewing laboratory calculation formulas, reporting units, clinical decision limits, analytical limitations, and appropriate follow-up information across QXL Smart Health educational resources.
+              </p>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                <strong>Commercial affiliation disclosure:</strong> As Founder &amp; CEO of QXL Diagnostics, Dr. Muruda has a commercial affiliation with the laboratory. Medical educational content is distinct from booking recommendations. Each published guide records its actual reviewer, content version, and review date; draft content is never labelled as reviewed, and NABL accreditation applies solely to the approved scope of the respective testing facility.
+              </p>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                <strong>Corrections:</strong> Clinical or factual corrections may be submitted through QXL&apos;s verified contact channels ({EMAIL} or {PHONE_DISPLAY}).
+              </p>
             </div>
 
           </div>

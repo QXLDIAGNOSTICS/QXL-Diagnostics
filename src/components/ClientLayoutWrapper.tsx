@@ -14,7 +14,12 @@ const AiChat = dynamic(() => import("@/components/AiChat"), { ssr: false });
 export default function ClientLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith("/admin");
+  const isEmbedRoute = pathname?.startsWith("/health-tools/embed");
   const isNoFooterRoute = pathname === "/login" || pathname === "/tests";
+
+  if (isEmbedRoute) {
+    return <>{children}</>;
+  }
 
   return (
     <AuthProvider>

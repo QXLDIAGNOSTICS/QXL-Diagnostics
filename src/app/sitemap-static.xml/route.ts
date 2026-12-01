@@ -1,6 +1,7 @@
 import { SITE_CONTENT_DATETIME } from "@/lib/dateUtils";
 import { NextResponse } from 'next/server';
 import { isSitemapEligible } from '@/lib/seo/sitemapExclusions';
+import { resultSitemapEntries } from '@/lib/qxl-health/sitemap';
 
 const BASE_URL = 'https://qxldiagnostics.com';
 
@@ -77,9 +78,20 @@ export async function GET() {
   </url>`
   ).join('\n');
 
+  const resultEntriesXml = resultSitemapEntries()
+    .map(
+      (entry) => `  <url>
+    <loc>${entry.url}</loc>
+    <lastmod>${new Date(entry.lastModified).toISOString()}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>`
+    )
+    .join('\n');
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlsXml}
+${urlsXml}${resultEntriesXml ? `\n${resultEntriesXml}` : ''}
 </urlset>`;
 
   return new NextResponse(xml, {

@@ -98,7 +98,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     category: "Gastroenterology & Allergy",
     symptoms: ["Chronic abdominal bloating & gas", "Recurrent IBS symptoms", "Unexplained skin rashes or eczema", "Post-meal fatigue & brain fog", "Irritable bowel discomfort"],
     recommendedTests: [
-      { name: "Comprehensive Food Sensitivity Test (287 Foods)", slug: "food-sensitivity-test-bangalore", price: "14500", description: "Evaluates delayed IgG antibody reactivity against 287 food antigens." },
+      { name: "Comprehensive Food Sensitivity Test (287 Foods)", slug: "tests/food-sensitivity-test-bangalore", price: "14500", description: "Evaluates delayed IgG antibody reactivity against 287 food antigens." },
       { name: "Total IgE Allergy Panel", slug: "ige-allergy-test", price: "1200", description: "Screens for immediate IgE-mediated allergic reactions." },
       { name: "Liver Function Test (LFT)", slug: "liver-function-test", price: "425", description: "Evaluates hepatic digestive enzyme production and bile excretion." }
     ],

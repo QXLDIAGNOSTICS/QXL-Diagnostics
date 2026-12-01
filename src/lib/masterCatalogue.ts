@@ -42,7 +42,7 @@ export const MASTER_CATALOGUE: MasterCatalogEntry[] = [
     fastingInstruction: "No Fasting Required",
     sampleType: "Serum",
     tat: "3–5 Days",
-    slug: "/food-sensitivity-test-bangalore",
+    slug: "/tests/food-sensitivity-test-bangalore",
     icon: "🥗",
     popular: true,
     aliases: [

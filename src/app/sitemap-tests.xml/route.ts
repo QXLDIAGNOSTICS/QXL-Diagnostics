@@ -28,6 +28,7 @@ const CORE_TEST_PAGES = [
   '/tests/hiv-4th-generation-test',
   '/tests/vdrl-rpr-test',
   '/tests/std-sti-panel',
+  '/tests/food-sensitivity-test-bangalore',
   '/tests/chlamydia-gonorrhea-pcr',
   '/tests/syphilis-test',
   '/tests/hsv-herpes-test',

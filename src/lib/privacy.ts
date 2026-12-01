@@ -28,6 +28,7 @@ const SENSITIVE_PREFIXES = [
   "/unsubscribe",
   "/sexual-health",
   "/ai-assistant",
+  "/health-tools",
 ];
 
 /** True when no third-party tag may run on this path. */

@@ -106,7 +106,7 @@ const HERO_CARDS: HeroCard[] = [
     headline: "Unexplained bloating, fatigue or food reactions?",
     badgeTitle: "Food Sensitivity Panel (287 Foods)",
     priceText: "Starts at ₹14,500",
-    link: "/food-sensitivity-test-bangalore",
+    link: "/tests/food-sensitivity-test-bangalore",
     pkgName: "Comprehensive Food-Specific IgG Panel (287 Foods)",
     pkgPrice: 14500,
   },
