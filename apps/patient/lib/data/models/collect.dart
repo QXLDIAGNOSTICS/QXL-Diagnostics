@@ -228,7 +228,15 @@ class ReportSummary {
 
 @immutable
 class CollectorCard {
-  const CollectorCard({required this.name, required this.employeeCode, this.photoUrl, this.phone, this.qualification});
+  const CollectorCard({
+    required this.name,
+    required this.employeeCode,
+    this.photoUrl,
+    this.phone,
+    this.qualification,
+    this.canCall = false,
+    this.maskedCalls = false,
+  });
 
   factory CollectorCard.fromJson(Json j) => CollectorCard(
     name: strOr(j['name'], 'QXL collector'),
@@ -236,7 +244,15 @@ class CollectorCard {
     photoUrl: str(j['photo_url']),
     phone: str(j['phone']),
     qualification: str(j['qualification']),
+    canCall: boolOr(j['can_call'], str(j['phone']) != null),
+    maskedCalls: boolOr(j['masked_calls'], false),
   );
+
+  /// Calling is open while the visit is in progress.
+  final bool canCall;
+
+  /// Calls go through the QXL number; neither side sees the other's.
+  final bool maskedCalls;
 
   final String name;
   final String employeeCode;

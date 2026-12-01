@@ -17,6 +17,7 @@ export 'src/widgets/auth_scaffold.dart';
 export 'src/widgets/backdrop.dart';
 export 'src/widgets/brand.dart';
 export 'src/widgets/common.dart';
+export 'src/widgets/frost.dart';
 export 'src/widgets/glass.dart';
 export 'src/widgets/pickers.dart';
 export 'src/widgets/states.dart';

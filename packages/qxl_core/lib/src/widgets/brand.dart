@@ -47,8 +47,13 @@ class GradientButton extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: onDark ? null : Brand.ctaGradient,
-            color: onDark ? Colors.white : null,
+            color: onDark ? Colors.white.withValues(alpha: 0.94) : null,
             borderRadius: radius,
+            // Frosted rim: a bright hairline edge like the glass panels.
+            border: Border.all(
+              color: onDark ? Colors.white : Colors.white.withValues(alpha: 0.38),
+              width: 1.1,
+            ),
             boxShadow: enabled
                 ? [
                     BoxShadow(
@@ -70,7 +75,7 @@ class GradientButton extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.center,
-                          colors: [Colors.white.withValues(alpha: 0.20), Colors.white.withValues(alpha: 0)],
+                          colors: [Colors.white.withValues(alpha: 0.30), Colors.white.withValues(alpha: 0)],
                         ),
                       ),
                     ),

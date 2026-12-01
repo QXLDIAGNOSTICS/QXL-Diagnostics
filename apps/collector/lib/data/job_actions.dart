@@ -59,8 +59,15 @@ class JobActions {
   Future<ActionOutcome> startJourney(JobDetail job, {double? lat, double? lng}) =>
       _run(job, 'start', {'lat': lat, 'lng': lng}, 'Start journey ${job.reference}', (_) => {'status': 'en_route'});
 
-  Future<ActionOutcome> arrive(JobDetail job, {double? lat, double? lng}) =>
-      _run(job, 'arrive', {'lat': lat, 'lng': lng}, 'Arrived ${job.reference}', (_) => {'status': 'arrived'});
+  /// The server refuses arrival outside the map-pin fence (or without GPS)
+  /// with `arrival_outside_fence`; resend with a [reason] for dispatch.
+  Future<ActionOutcome> arrive(JobDetail job, {double? lat, double? lng, String? reason}) => _run(
+    job,
+    'arrive',
+    {'lat': lat, 'lng': lng, 'reason': ?reason},
+    'Arrived ${job.reference}',
+    (_) => {'status': 'arrived', 'arrival_note': ?reason},
+  );
 
   /// Name confirmed by the patient + date of birth they state (+ optional
   /// visit code). Checked locally against the booking before sending.

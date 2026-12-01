@@ -168,7 +168,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
               if (v.isLive || v.lat != null) ...[const SizedBox(height: 12), _LiveMap(visit: v, tracking: _tracking)],
               if (v.collector != null) ...[
                 const SizedBox(height: 12),
-                _CollectorCard(collector: v.collector!, live: v.isLive),
+                _CollectorCard(visitId: v.id, collector: v.collector!, live: v.isLive),
               ],
               if (v.visitCode != null && !v.isClosed && v.completedAt == null) ...[
                 const SizedBox(height: 12),
@@ -427,10 +427,25 @@ class _LiveMap extends ConsumerWidget {
 }
 
 class _CollectorCard extends ConsumerWidget {
-  const _CollectorCard({required this.collector, required this.live});
+  const _CollectorCard({required this.visitId, required this.collector, required this.live});
 
+  final String visitId;
   final CollectorCard collector;
   final bool live;
+
+  Future<void> _call(BuildContext context, WidgetRef ref) async {
+    try {
+      final (mode, phone) = await ref.read(collectRepositoryProvider).callCollector(visitId);
+      if (!context.mounted) return;
+      if (mode == 'bridge') {
+        showSnack(context, 'QXL is calling your phone now. Pick up to be connected to your collector.');
+      } else if (phone != null) {
+        await Launch.phone(context, phone);
+      }
+    } catch (e) {
+      if (context.mounted) showSnack(context, describeError(e));
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -478,10 +493,10 @@ class _CollectorCard extends ConsumerWidget {
             Wrap(
               spacing: 8,
               children: [
-                if (collector.phone != null && live)
+                if (collector.canCall)
                   FilledButton.tonalIcon(
                     style: QxlButtons.tonal(context),
-                    onPressed: () => Launch.phone(context, collector.phone!),
+                    onPressed: () => _call(context, ref),
                     icon: const Icon(LucideIcons.phone),
                     label: const Text('Call collector'),
                   ),

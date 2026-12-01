@@ -60,7 +60,7 @@ class _CentersScreenState extends ConsumerState<CentersScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             persist: false,
-            content: Text(message),
+            content: Text('$message Showing all centres instead.'),
             action: canOpenSettings ? SnackBarAction(label: 'Settings', onPressed: service.openSettings) : null,
           ),
         );

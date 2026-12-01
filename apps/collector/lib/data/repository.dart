@@ -102,6 +102,18 @@ class CollectorRepository {
   Future<void> cacheJob(JobDetail job) => _cache.saveJob(job.json);
 
   // ── Custody ───────────────────────────────────────────────────────────────
+  /// Sends an assigned job back to dispatch. Online only: the job leaves
+  /// this phone as soon as the server accepts it.
+  Future<void> declineJob(String jobId, String reason) =>
+      _api.post('/collector/jobs/$jobId/decline', body: {'reason': reason}, decode: (_) {});
+
+  /// `(mode, phone)`: `bridge` means QXL is calling this phone now and will
+  /// connect the patient; `direct` gives the number to dial.
+  Future<(String, String?)> callPatient(String jobId) => _api.post(
+    '/collector/jobs/$jobId/call',
+    decode: (j) => (strOr(asJson(j)['mode'], 'direct'), str(asJson(j)['phone'])),
+  );
+
   Future<List<CollectedSpecimen>> mySpecimens() =>
       _api.get('/collector/specimens', decode: (j) => asJsonList(j).map(CollectedSpecimen.fromJson).toList());
 

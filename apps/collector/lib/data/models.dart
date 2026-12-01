@@ -232,7 +232,18 @@ class JobDetail {
   String? get outcomeReason => str(json['outcome_reason']);
   bool get hasPin => lat != null && lng != null;
 
+  /// Calls go through the QXL number; the patient's number isn't shown.
+  bool get maskedCalls => boolOr(json['masked_calls'], false);
+
+  /// Arrival must be marked within this many metres of the map pin.
+  int get arrivalRadiusM => intOrNull(json['arrival_radius_m']) ?? 100;
+  int? get arrivalDistanceM => intOrNull(json['arrival_distance_m']);
+  String? get arrivalNote => str(json['arrival_note']);
+
   bool get isOpen => const {'assigned', 'acknowledged', 'en_route', 'arrived'}.contains(status);
+
+  /// The patient can be called while the job is open.
+  bool get canCall => isOpen && (maskedCalls || patientPhone != null);
 
   /// Tests without any specimen yet.
   List<Requirement> get uncovered {

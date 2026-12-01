@@ -82,6 +82,13 @@ class CollectRepository {
   Future<Tracking> tracking(String id, {CancelToken? cancelToken}) =>
       _api.get('/home-visits/$id/tracking', cancelToken: cancelToken, decode: (j) => Tracking.fromJson(asJson(j)));
 
+  /// `(mode, phone)`: `bridge` means QXL is calling this phone now and will
+  /// connect the collector; `direct` gives the collector's work number.
+  Future<(String, String?)> callCollector(String visitId) => _api.post(
+    '/home-visits/$visitId/call-collector',
+    decode: (j) => (strOr(asJson(j)['mode'], 'direct'), str(asJson(j)['phone'])),
+  );
+
   Future<HomeVisit> cancel(String id, String? reason) =>
       _api.post('/home-visits/$id/cancel', body: {'reason': reason}, decode: (j) => HomeVisit.fromJson(asJson(j)));
 

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -32,23 +34,44 @@ class LocationService {
         permission = await Geolocator.requestPermission();
       }
       if (permission == LocationPermission.denied) {
-        return const LocationUnavailable('Location permission was not granted. You can still browse all centres.');
+        return const LocationUnavailable('Location permission was not granted.');
       }
       if (permission == LocationPermission.deniedForever) {
         return const LocationUnavailable(
-          'Location access is blocked for QXL. You can allow it in Settings, or keep browsing all centres.',
+          'Location access is blocked for QXL. You can allow it in Settings.',
           canOpenSettings: true,
         );
       }
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: LocationSettings(
-          accuracy: precise ? LocationAccuracy.high : LocationAccuracy.low,
-          timeLimit: const Duration(seconds: 15),
-        ),
-      );
+      final position = await _position(precise);
+      if (position == null) return const LocationUnavailable("Couldn't get your location right now.");
       return LocationFound(position.latitude, position.longitude);
     } catch (_) {
-      return const LocationUnavailable("Couldn't get your location right now. Showing all centres instead.");
+      return const LocationUnavailable("Couldn't get your location right now.");
+    }
+  }
+
+  /// Google's fused provider fails when the phone's "Location Accuracy" is
+  /// off or its prompt is declined; Android's own GPS/network provider still
+  /// works, so fall back to it, then to the last known fix.
+  static Future<Position?> _position(bool precise) async {
+    final accuracy = precise ? LocationAccuracy.high : LocationAccuracy.low;
+    try {
+      return await Geolocator.getCurrentPosition(
+        locationSettings: LocationSettings(accuracy: accuracy, timeLimit: const Duration(seconds: 15)),
+      );
+    } catch (_) {
+      if (!Platform.isAndroid) rethrow;
+    }
+    try {
+      return await Geolocator.getCurrentPosition(
+        locationSettings: AndroidSettings(
+          accuracy: accuracy,
+          timeLimit: const Duration(seconds: 15),
+          forceLocationManager: true,
+        ),
+      );
+    } catch (_) {
+      return Geolocator.getLastKnownPosition(forceAndroidLocationManager: true);
     }
   }
 

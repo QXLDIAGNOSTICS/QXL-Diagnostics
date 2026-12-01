@@ -298,6 +298,65 @@ void main() {
     });
   });
 
+  group('Reaching the patient', () {
+    test('arrival outside the pin fence comes back with the distance, then goes with a reason', () async {
+      var calls = 0;
+      backend.routes['POST /collector/jobs/j-1/arrive'] = (o) {
+        calls++;
+        final body = o.data as Map;
+        if (body['reason'] == null) {
+          return (
+            409,
+            {
+              'error': {
+                'code': 'arrival_outside_fence',
+                'message': 'You’re about 300 m from the patient’s map pin.',
+                'detail': {'distance_m': 300, 'radius_m': 100},
+              },
+            },
+          );
+        }
+        return (200, {...jobJson(), 'arrival_note': body['reason'], 'arrival_distance_m': 300});
+      };
+      final job = JobDetail(jobJson(status: 'en_route'));
+      await expectLater(
+        actions.arrive(job, lat: 12.973, lng: 77.53),
+        throwsA(
+          isA<ApiException>()
+              .having((e) => e.code, 'code', 'arrival_outside_fence')
+              .having((e) => asJson(e.detail)['distance_m'], 'distance', 300),
+        ),
+      );
+      expect(queue.pendingCount, 0, reason: 'a fence refusal is not queued');
+      final out = await actions.arrive(job, lat: 12.973, lng: 77.53, reason: 'GPS is inaccurate here');
+      expect(calls, 2);
+      expect(out.job.status, 'arrived');
+      expect(out.job.arrivalNote, 'GPS is inaccurate here');
+      expect(out.job.arrivalDistanceM, 300);
+    });
+
+    test('declining and calling hit the right endpoints', () async {
+      backend.routes['POST /collector/jobs/j-1/decline'] = (_) => (200, {'id': 'j-1', 'status': 'unassigned'});
+      backend.routes['POST /collector/jobs/j-1/call'] = (_) => (200, {'mode': 'bridge', 'phone': null});
+      final repo = CollectorRepository(api, JobCache(MemoryEncryptedStore()));
+      await repo.declineJob('j-1', 'Vehicle problem');
+      expect((backend.requests.last.data as Map)['reason'], 'Vehicle problem');
+      expect(await repo.callPatient('j-1'), ('bridge', null));
+    });
+
+    test('masked calling hides the number but keeps the call button', () {
+      final masked = JobDetail({
+        ...jobJson(status: 'en_route'),
+        'masked_calls': true,
+        'patient': {'name': 'Asha Rao', 'phone': null},
+      });
+      expect(masked.patientPhone, isNull);
+      expect(masked.canCall, isTrue);
+      final closed = JobDetail({...jobJson(status: 'collected'), 'masked_calls': true});
+      expect(closed.canCall, isFalse, reason: 'the call window ends with the job');
+    });
+  });
+
   group('Accounts', () {
     test('a temporary-password sign-in is flagged', () {
       final status = LoginStatus.fromJson({

@@ -31,13 +31,30 @@ class LocationSharing extends ChangeNotifier {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) return null;
-      return await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 12)),
-      );
+      try {
+        return await Geolocator.getCurrentPosition(locationSettings: _oneShot());
+      } catch (_) {
+        // Google's fused provider fails when "Location Accuracy" is off or its
+        // prompt was declined; plain GPS still works.
+        if (!Platform.isAndroid) rethrow;
+        try {
+          return await Geolocator.getCurrentPosition(locationSettings: _oneShot(plainGps: true));
+        } catch (_) {
+          return await Geolocator.getLastKnownPosition(forceAndroidLocationManager: true);
+        }
+      }
     } catch (_) {
       return null;
     }
   }
+
+  static LocationSettings _oneShot({bool plainGps = false}) => Platform.isAndroid
+      ? AndroidSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: const Duration(seconds: 12),
+          forceLocationManager: plainGps,
+        )
+      : const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 12));
 
   Future<bool> start(String jobId) async {
     if (_jobId == jobId) return true;
@@ -57,44 +74,7 @@ class LocationSharing extends ChangeNotifier {
       }
       _jobId = jobId;
       _error = null;
-      final LocationSettings settings = Platform.isAndroid
-          ? AndroidSettings(
-              accuracy: LocationAccuracy.high,
-              distanceFilter: 25,
-              intervalDuration: const Duration(seconds: 10),
-              foregroundNotificationConfig: const ForegroundNotificationConfig(
-                notificationTitle: 'Sharing your journey',
-                notificationText: 'QXL shares your location with the patient until you arrive.',
-                notificationChannelName: 'Journey sharing',
-                enableWakeLock: true,
-              ),
-            )
-          : AppleSettings(
-              accuracy: LocationAccuracy.high,
-              distanceFilter: 25,
-              activityType: ActivityType.automotiveNavigation,
-              allowBackgroundLocationUpdates: true,
-              showBackgroundLocationIndicator: true,
-              pauseLocationUpdatesAutomatically: false,
-            );
-      _sub = Geolocator.getPositionStream(locationSettings: settings).listen(
-        (p) {
-          _last = p;
-          _buffer.add({
-            'lat': p.latitude,
-            'lng': p.longitude,
-            'accuracy_m': p.accuracy,
-            'speed_mps': p.speed,
-            'recorded_at': p.timestamp.toUtc().toIso8601String(),
-          });
-          if (_buffer.length > 60) _buffer.removeRange(0, _buffer.length - 60);
-          notifyListeners();
-        },
-        onError: (Object e) {
-          _error = 'Location unavailable';
-          notifyListeners();
-        },
-      );
+      _listen();
       _flushTimer = Timer.periodic(const Duration(seconds: 15), (_) => _flush());
       notifyListeners();
       return true;
@@ -104,6 +84,82 @@ class LocationSharing extends ChangeNotifier {
       notifyListeners();
       return false;
     }
+  }
+
+  /// Subscribes to position updates. On Android the fused provider is tried
+  /// first; if it errors (Location Accuracy off / prompt declined) we fall
+  /// back to plain GPS once instead of silently sharing nothing.
+  Timer? _watchdog;
+  bool _gotFix = false;
+
+  void _listen({bool plainGps = false}) {
+    _gotFix = false;
+    // The fused provider can also wait forever for a Google settings prompt
+    // that never shows; if nothing arrives soon, switch to plain GPS.
+    _watchdog?.cancel();
+    if (Platform.isAndroid && !plainGps) {
+      _watchdog = Timer(const Duration(seconds: 20), () {
+        if (_jobId != null && !_gotFix) unawaited(_switchToGps());
+      });
+    }
+    final LocationSettings settings = Platform.isAndroid
+        ? AndroidSettings(
+            accuracy: LocationAccuracy.high,
+            distanceFilter: 25,
+            intervalDuration: const Duration(seconds: 10),
+            forceLocationManager: plainGps,
+            foregroundNotificationConfig: const ForegroundNotificationConfig(
+              notificationTitle: 'Sharing your journey',
+              notificationText: 'QXL shares your location with the patient until you arrive.',
+              notificationChannelName: 'Journey sharing',
+              enableWakeLock: true,
+            ),
+          )
+        : AppleSettings(
+            accuracy: LocationAccuracy.high,
+            distanceFilter: 25,
+            activityType: ActivityType.automotiveNavigation,
+            allowBackgroundLocationUpdates: true,
+            showBackgroundLocationIndicator: true,
+            pauseLocationUpdatesAutomatically: false,
+          );
+    _sub?.cancel();
+    _sub = Geolocator.getPositionStream(locationSettings: settings).listen(
+      (p) {
+        _watchdog?.cancel();
+        _gotFix = true;
+        _last = p;
+        _buffer.add({
+          'lat': p.latitude,
+          'lng': p.longitude,
+          'accuracy_m': p.accuracy,
+          'speed_mps': p.speed,
+          'recorded_at': p.timestamp.toUtc().toIso8601String(),
+        });
+        if (_buffer.length > 60) _buffer.removeRange(0, _buffer.length - 60);
+        if (_error != null) _error = null;
+        notifyListeners();
+      },
+      onError: (Object e) {
+        if (Platform.isAndroid && !plainGps && _jobId != null) {
+          unawaited(_switchToGps());
+          return;
+        }
+        _error = 'Location unavailable';
+        notifyListeners();
+      },
+    );
+  }
+
+  /// The plugin hands back its cached stream until the old one is fully
+  /// cancelled, so wait for that before subscribing with plain GPS.
+  Future<void> _switchToGps() async {
+    _watchdog?.cancel();
+    final old = _sub;
+    _sub = null;
+    await old?.cancel();
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    if (_jobId != null && _sub == null) _listen(plainGps: true);
   }
 
   Future<void> _flush() async {
@@ -119,6 +175,8 @@ class LocationSharing extends ChangeNotifier {
   }
 
   void stop() {
+    _watchdog?.cancel();
+    _watchdog = null;
     _sub?.cancel();
     _sub = null;
     _flushTimer?.cancel();

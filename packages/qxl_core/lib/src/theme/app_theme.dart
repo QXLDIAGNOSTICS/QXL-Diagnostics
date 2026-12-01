@@ -3,6 +3,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBui
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/backdrop.dart';
+import '../widgets/frost.dart';
 
 /// QXL brand palette — the official qxldiagnostics.com design tokens
 /// (`public/qxl-design-tokens.css`): corporate navy, primary blue, light
@@ -281,11 +282,15 @@ abstract final class QxlButtons {
   /// Soft tinted button for secondary actions (use with `FilledButton.tonal`).
   static ButtonStyle tonal(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final fg = dark ? Colors.white : scheme.primary;
     return FilledButton.styleFrom(
-      backgroundColor: scheme.secondaryContainer,
-      foregroundColor: scheme.onSecondaryContainer,
-      iconColor: scheme.onSecondaryContainer,
+      backgroundColor: Colors.transparent,
+      foregroundColor: fg,
+      iconColor: fg,
+      overlayColor: Colors.transparent,
       disabledBackgroundColor: scheme.onSurface.withValues(alpha: 0.08),
+      backgroundBuilder: Frost.tonal,
     );
   }
 }
@@ -452,18 +457,19 @@ abstract final class AppTheme {
           elevation: const WidgetStatePropertyAll(0),
           // Filled buttons keep white text on brand blue in both modes.
           // Tonal buttons pass [QxlButtons.tonal] to use their own colours.
+          // Frosted brand glass (see Frost.filled); the Material underneath
+          // stays clear so the glass, gloss and glow show.
           backgroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.10) : tokens.buttonFill,
+            (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.10) : Colors.transparent,
           ),
+          backgroundBuilder: Frost.filled,
           foregroundColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.40) : Colors.white,
           ),
           iconColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.40) : Colors.white,
           ),
-          overlayColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.pressed) ? Colors.white.withValues(alpha: 0.14) : null,
-          ),
+          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -471,9 +477,12 @@ abstract final class AppTheme {
           minimumSize: const Size(64, 52),
           padding: const EdgeInsets.symmetric(horizontal: 22),
           shape: pill,
-          side: BorderSide(color: light ? const Color(0xFFCFDCEC) : const Color(0xFF2A3F62), width: 1.2),
+          // Clear frosted glass (see Frost.outlined) draws its own rim.
+          side: BorderSide.none,
           foregroundColor: light ? Brand.navy : scheme.onSurface,
-          backgroundColor: light ? Colors.white.withValues(alpha: 0.6) : Colors.white.withValues(alpha: 0.03),
+          backgroundColor: Colors.transparent,
+          overlayColor: Colors.transparent,
+          backgroundBuilder: Frost.outlined,
           textStyle: buttonText,
         ),
       ),
@@ -489,10 +498,14 @@ abstract final class AppTheme {
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
           shape: const WidgetStatePropertyAll(pill),
-          side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
+          side: WidgetStatePropertyAll(
+            BorderSide(color: light ? const Color(0xFFC9D8EE) : Colors.white.withValues(alpha: 0.18)),
+          ),
           textStyle: WidgetStatePropertyAll(text.labelLarge),
           backgroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? scheme.primaryContainer : tokens.card,
+            (s) => s.contains(WidgetState.selected)
+                ? (light ? const Color(0x3D2A62F5) : const Color(0x662E5BFF))
+                : (light ? const Color(0xC7FFFFFF) : const Color(0x1AFFFFFF)),
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.selected) ? scheme.onPrimaryContainer : scheme.onSurfaceVariant,
@@ -560,8 +573,9 @@ abstract final class AppTheme {
         ),
         labelStyle: text.labelLarge?.copyWith(color: scheme.onSurface),
         secondaryLabelStyle: text.labelLarge?.copyWith(color: scheme.onPrimaryContainer),
-        backgroundColor: tokens.card,
-        selectedColor: scheme.primaryContainer,
+        // Frosted: a milky translucent pill; selected is a brand-tinted glass.
+        backgroundColor: light ? const Color(0xC7FFFFFF) : const Color(0x1AFFFFFF),
+        selectedColor: light ? const Color(0x3D2A62F5) : const Color(0x662E5BFF),
         checkmarkColor: scheme.onPrimaryContainer,
         showCheckmark: false,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),

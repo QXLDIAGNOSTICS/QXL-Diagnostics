@@ -35,16 +35,24 @@ class JobScreen extends ConsumerStatefulWidget {
 class _JobScreenState extends ConsumerState<JobScreen> {
   JobDetail? _job;
   bool _busy = false;
+  bool _sharingResumed = false;
 
   JobDetail? _current(AsyncValue<(JobDetail, bool)> value) => _job ?? value.value?.$1;
 
-  Future<void> _act(Future<ActionOutcome> Function() action, {String? done}) async {
+  /// Runs a field action. [onError] may claim an error (return true) to
+  /// handle it itself instead of the generic dialog.
+  Future<void> _act(
+    Future<ActionOutcome> Function() action, {
+    String? done,
+    bool Function(Object error)? onError,
+  }) async {
     setState(() => _busy = true);
     try {
       final outcome = await action();
       if (!mounted) return;
       setState(() => _job = outcome.job);
       ref.invalidate(jobsProvider('today'));
+      ref.invalidate(jobsProvider('upcoming'));
       // Keeps the "done · to go" counters in the home header current.
       unawaited(ref.read(sessionProvider.notifier).refreshProfile());
       if (outcome.queued) {
@@ -53,6 +61,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
         showSnack(context, done);
       }
     } catch (e) {
+      if (onError != null && onError(e)) return;
       if (mounted) {
         unawaited(HapticFeedback.heavyImpact());
         await showDialog<void>(
@@ -83,13 +92,85 @@ class _JobScreenState extends ConsumerState<JobScreen> {
     }
   }
 
-  Future<void> _arrive(JobDetail job) async {
-    final fix = ref.read(locationSharingProvider).lastPosition ?? await LocationSharing.currentFix();
+  Future<void> _arrive(JobDetail job, {String? reason}) async {
+    // Use the live journey fix if it is recent; otherwise take a new one.
+    final shared = ref.read(locationSharingProvider).lastPosition;
+    final recent = shared != null && DateTime.now().difference(shared.timestamp).inSeconds < 30;
+    final fix = recent ? shared : (await LocationSharing.currentFix() ?? shared);
+    ApiException? outside;
     await _act(
-      () => ref.read(jobActionsProvider).arrive(job, lat: fix?.latitude, lng: fix?.longitude),
+      () => ref.read(jobActionsProvider).arrive(job, lat: fix?.latitude, lng: fix?.longitude, reason: reason),
       done: 'Arrival recorded',
+      onError: (e) {
+        if (e is ApiException && e.code == 'arrival_outside_fence') {
+          outside = e;
+          return true;
+        }
+        return false;
+      },
     );
-    ref.read(locationSharingProvider).stop();
+    if (outside != null) {
+      if (!mounted) return;
+      final why = await _askArrivalReason(job, outside!);
+      if (why != null && mounted) await _arrive(job, reason: why);
+      return;
+    }
+    if (_job?.status == 'arrived') ref.read(locationSharingProvider).stop();
+  }
+
+  /// The server says we're outside the pin's fence (or have no GPS).
+  Future<String?> _askArrivalReason(JobDetail job, ApiException error) {
+    final detail = error.detail is Map ? asJson(error.detail) : const <String, dynamic>{};
+    final distance = intOrNull(detail['distance_m']);
+    final radius = intOrNull(detail['radius_m']) ?? job.arrivalRadiusM;
+    return showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => _ArrivalReasonSheet(distanceM: distance, radiusM: radius, message: error.message),
+    );
+  }
+
+  Future<void> _decline(JobDetail job) async {
+    final reason = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => const _DeclineSheet(),
+    );
+    if (reason == null || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(repositoryProvider).declineJob(job.id, reason);
+      ref.invalidate(jobsProvider('today'));
+      ref.invalidate(jobsProvider('upcoming'));
+      if (!mounted) return;
+      showSnack(context, 'Sent back to dispatch. They’ll reassign it.');
+      Navigator.of(context).maybePop();
+    } catch (e) {
+      if (mounted) showSnack(context, describeError(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _call(JobDetail job) async {
+    try {
+      final (mode, phone) = await ref.read(repositoryProvider).callPatient(job.id);
+      if (!mounted) return;
+      if (mode == 'bridge') {
+        showSnack(context, 'QXL is calling your phone now. Pick up to be connected to the patient.');
+      } else if (phone != null) {
+        await Launch.phone(context, phone);
+      }
+    } on ApiException catch (e) {
+      // Offline: fall back to the number we have, if any.
+      if (e.kind == ApiErrorKind.offline && job.patientPhone != null && mounted) {
+        await Launch.phone(context, job.patientPhone!);
+      } else if (mounted) {
+        showSnack(context, e.message);
+      }
+    }
   }
 
   Future<void> _verify(JobDetail job) async {
@@ -265,6 +346,13 @@ class _JobScreenState extends ConsumerState<JobScreen> {
         ),
       );
     }
+    // Reopened mid-journey (app restarted or killed): keep sharing location.
+    if (job.status == 'en_route' && !_sharingResumed) {
+      _sharingResumed = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(ref.read(locationSharingProvider).start(job.id));
+      });
+    }
     final pendingSync = ref.watch(offlineQueueProvider).hasPendingFor(job.id);
     return Scaffold(
       appBar: AppBar(
@@ -330,7 +418,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 ),
               ),
             const SizedBox(height: 12),
-            _PatientCard(job: job),
+            _PatientCard(job: job, onCall: () => _call(job)),
             const SizedBox(height: 12),
             _AddressCard(job: job, myPosition: sharing.activeJobId == job.id ? sharing.lastPosition : null),
             if (job.status == 'en_route' && sharing.activeJobId == job.id)
@@ -400,15 +488,21 @@ class _JobScreenState extends ConsumerState<JobScreen> {
       onPressed: _busy ? null : () => _unsuccessful(job),
       child: const Text('Couldn’t collect'),
     );
+    final decline = TextButton(
+      onPressed: _busy ? null : () => _decline(job),
+      child: const Text('Can’t take this job'),
+    );
     return switch (job.status) {
-      'assigned' => button(
-        'Acknowledge visit',
-        LucideIcons.check,
-        () => _act(() => ref.read(jobActionsProvider).acknowledge(job)),
+      'assigned' => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          button('Accept visit', LucideIcons.check, () => _act(() => ref.read(jobActionsProvider).acknowledge(job))),
+          decline,
+        ],
       ),
       'acknowledged' => Column(
         mainAxisSize: MainAxisSize.min,
-        children: [button('Start journey', LucideIcons.navigation, () => _start(job)), secondary],
+        children: [button('Start journey', LucideIcons.navigation, () => _start(job)), decline],
       ),
       'en_route' => Column(
         mainAxisSize: MainAxisSize.min,
@@ -501,9 +595,10 @@ Future<String?> _pickReason(BuildContext context, String title, List<String> opt
 }
 
 class _PatientCard extends StatelessWidget {
-  const _PatientCard({required this.job});
+  const _PatientCard({required this.job, required this.onCall});
 
   final JobDetail job;
+  final VoidCallback onCall;
 
   @override
   Widget build(BuildContext context) {
@@ -539,11 +634,11 @@ class _PatientCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (job.patientPhone != null)
-              IconButton.filledTonal(
-                tooltip: 'Call patient',
-                onPressed: () => Launch.phone(context, job.patientPhone!),
-                icon: const Icon(LucideIcons.phone),
+            if (job.canCall)
+              FrostIconButton(
+                icon: LucideIcons.phone,
+                tooltip: job.maskedCalls ? 'Call patient (via QXL number)' : 'Call patient',
+                onPressed: onCall,
               ),
           ],
         ),
@@ -949,3 +1044,134 @@ int _jobStep(String status) => switch (status) {
 /// Readable tint of a category accent in both themes.
 Color _accent(BuildContext context, String key) =>
     Color.lerp(Brand.accentFor(key), context.isDark ? Colors.white : Colors.black, context.isDark ? 0.3 : 0.25)!;
+
+
+/// Choice list + "something else" field. Returns the chosen reason.
+class _ReasonSheet extends StatefulWidget {
+  const _ReasonSheet({
+    required this.icon,
+    required this.title,
+    required this.message,
+    required this.options,
+    required this.action,
+  });
+
+  final IconData icon;
+  final String title;
+  final String message;
+  final List<String> options;
+  final String action;
+
+  @override
+  State<_ReasonSheet> createState() => _ReasonSheetState();
+}
+
+class _ReasonSheetState extends State<_ReasonSheet> {
+  String? _picked;
+  final _other = TextEditingController();
+
+  @override
+  void dispose() {
+    _other.dispose();
+    super.dispose();
+  }
+
+  String? get _reason {
+    if (_picked == null) return null;
+    if (_picked != 'other') return _picked;
+    final text = _other.text.trim();
+    return text.isEmpty ? null : text;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconTile(icon: widget.icon, size: 44, color: context.status.warning),
+              const SizedBox(width: 12),
+              Expanded(child: Text(widget.title, style: context.text.titleMedium)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(widget.message, style: context.text.bodyMedium),
+          const SizedBox(height: 12),
+          RadioGroup<String>(
+            groupValue: _picked,
+            onChanged: (v) => setState(() => _picked = v),
+            child: Column(
+              children: [
+                for (final o in widget.options)
+                  RadioListTile<String>(value: o, title: Text(o), contentPadding: EdgeInsets.zero),
+                const RadioListTile<String>(
+                  value: 'other',
+                  title: Text('Something else'),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ],
+            ),
+          ),
+          if (_picked == 'other')
+            TextField(
+              controller: _other,
+              autofocus: true,
+              maxLength: 300,
+              decoration: const InputDecoration(labelText: 'Tell dispatch what happened'),
+              onChanged: (_) => setState(() {}),
+            ),
+          const SizedBox(height: 8),
+          GradientButton(
+            label: widget.action,
+            onPressed: _reason == null ? null : () => Navigator.pop(context, _reason),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ArrivalReasonSheet extends StatelessWidget {
+  const _ArrivalReasonSheet({required this.distanceM, required this.radiusM, required this.message});
+
+  final int? distanceM;
+  final int radiusM;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final far = distanceM == null
+        ? 'We can’t see your location'
+        : 'You’re ${distanceM! >= 1000 ? '${(distanceM! / 1000).toStringAsFixed(1)} km' : '$distanceM m'} from the pin';
+    return _ReasonSheet(
+      icon: LucideIcons.mapPinOff,
+      title: far,
+      message: message,
+      options: const [
+        'GPS is inaccurate here',
+        'Patient met me at a different spot',
+        'The map pin is wrong; I’m at the address',
+      ],
+      action: 'Mark arrival and tell dispatch',
+    );
+  }
+}
+
+class _DeclineSheet extends StatelessWidget {
+  const _DeclineSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    return const _ReasonSheet(
+      icon: LucideIcons.undo2,
+      title: 'Can’t take this job?',
+      message: 'It goes back to dispatch to reassign. The patient isn’t told until a new collector is assigned.',
+      options: ['I’m unwell', 'Vehicle problem', 'Clash with another visit', 'Too far from my area'],
+      action: 'Send back to dispatch',
+    );
+  }
+}
