@@ -69,7 +69,15 @@ export interface VisitDetail {
   address: { line: string; lat: number | null; lng: number | null; instructions: string | null; pincode: string };
   slot_date: string;
   slot_label: string;
-  job: { id: string; reference: string; kind: string; status: string; outcome_reason: string | null } | null;
+  job: {
+    id: string;
+    reference: string;
+    kind: string;
+    status: string;
+    outcome_reason: string | null;
+    arrival_distance_m: number | null;
+    arrival_note: string | null;
+  } | null;
   collector: { name: string; employee_code: string; phone: string | null } | null;
   tests: { booking_id: string; name: string; lab_status: string; payment_status: string }[];
   specimens: { barcode: string | null; container_type: string; status: string; collected_at: string; decision_reason: string | null }[];
@@ -207,6 +215,7 @@ export interface Alert {
   barcode?: string;
   note?: string | null;
   minutes?: number;
+  distance_m?: number | null;
 }
 
 export interface LiveJob {
@@ -328,8 +337,10 @@ export const collectApi = {
   visits: (params: { date?: string; status?: string; zone?: string; job_status?: string; q?: string; limit?: number; offset?: number }) =>
     get<{ items: QueueVisit[]; count: number }>(`/ops/visits${qs(params)}`),
   visit: (id: string) => get<VisitDetail>(`/ops/visits/${id}`),
-  assign: (id: string, collectorId: string, reason?: string) =>
-    post<VisitDetail>(`/ops/visits/${id}/assign`, { collector_id: collectorId, reason }),
+  // A roster/slot/skill conflict comes back as 409 with detail.problems;
+  // resend with override + reason to assign anyway.
+  assign: (id: string, collectorId: string, reason?: string, override = false) =>
+    post<VisitDetail>(`/ops/visits/${id}/assign`, { collector_id: collectorId, reason, override }),
   autoAssign: (id: string) => post<VisitDetail>(`/ops/visits/${id}/auto-assign`),
   autoAssignDay: (date: string) =>
     post<{ assigned: string[]; failed: { reference: string; reason: string }[] }>(`/ops/visits/auto-assign-day${qs({ date })}`),

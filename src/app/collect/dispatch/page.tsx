@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { AlertTriangle, Bot, CalendarClock, Loader2, RefreshCw, Search, UserCheck, XCircle } from "lucide-react";
+import { ApiError } from "@/lib/api";
 import { collectApi, human, rupees, todayIso, when, type Alert, type Collector, type QueueVisit, type VisitDetail } from "@/lib/collectApi";
 import { btnCls, btnGhostCls, Drawer, ErrorNote, errorText, inputCls, jobTone, Panel, Pill } from "@/components/collect/ui";
 
@@ -112,7 +113,7 @@ export default function DispatchPage() {
                 <AlertTriangle className={`h-4 w-4 ${a.severity === "high" ? "text-red-600" : "text-amber-600"}`} />
                 <span className="font-semibold">{human(a.type)}</span>
                 <span className="text-slate-600 dark:text-gray-300">
-                  {[a.reference, a.patient_name, a.slot_label, a.barcode, a.minutes ? `${a.minutes} min` : null, a.note]
+                  {[a.reference, a.patient_name, a.slot_label, a.barcode, a.minutes ? `${a.minutes} min` : null, a.distance_m != null ? `${a.distance_m} m from pin` : null, a.note]
                     .filter(Boolean)
                     .join(" · ")}
                 </span>
@@ -225,6 +226,9 @@ function VisitDrawer({
   const [newDate, setNewDate] = useState("");
   const [slots, setSlots] = useState<{ label: string; available: boolean }[]>([]);
   const [newSlot, setNewSlot] = useState("");
+  // Why the chosen collector shouldn't take this visit (double booking, off
+  // roster, wrong zone, day limit, missing skill). Overriding needs a reason.
+  const [conflict, setConflict] = useState<string[] | null>(null);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -238,6 +242,7 @@ function VisitDrawer({
 
   useEffect(() => {
     setVisit(null);
+    setConflict(null);
     setCollectorId("");
     setNewDate("");
     setNewSlot("");
@@ -266,6 +271,24 @@ function VisitDrawer({
     }
   };
 
+  const assign = async () => {
+    if (!visit) return;
+    setBusy(true);
+    setError(null);
+    setConflict(null);
+    try {
+      await collectApi.assign(visit.id, collectorId, reason);
+      await load();
+      onChanged();
+    } catch (e) {
+      const problems = e instanceof ApiError && e.status === 409 ? (e.detail as { problems?: string[] } | null)?.problems : null;
+      if (problems?.length) setConflict(problems);
+      else setError(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const open = visit?.job && ["unassigned", "assigned", "acknowledged", "en_route", "arrived"].includes(visit.job.status);
 
   return (
@@ -284,6 +307,13 @@ function VisitDrawer({
             {visit.address.instructions && <Info label="Directions" value={visit.address.instructions} wide />}
             <Info label="Collector" value={visit.collector ? `${visit.collector.name} (${visit.collector.employee_code})` : "Not assigned"} />
             <Info label="Job" value={visit.job ? `${visit.job.reference} · ${human(visit.job.status)}` : "—"} />
+            {visit.job?.arrival_distance_m != null && (
+              <Info
+                label="Arrival"
+                value={`${visit.job.arrival_distance_m} m from the map pin${visit.job.arrival_note ? ` · “${visit.job.arrival_note}”` : ""}`}
+                wide
+              />
+            )}
           </div>
 
           {open && (
@@ -302,7 +332,15 @@ function VisitDrawer({
                 </p>
               )}
               <div className="flex flex-wrap gap-2">
-                <select className={inputCls} value={collectorId} onChange={(e) => setCollectorId(e.target.value)} aria-label="Collector">
+                <select
+                  className={inputCls}
+                  value={collectorId}
+                  onChange={(e) => {
+                    setCollectorId(e.target.value);
+                    setConflict(null);
+                  }}
+                  aria-label="Collector"
+                >
                   <option value="">Choose collector…</option>
                   {collectors
                     .filter((c) => c.role === "collector" && c.is_active)
@@ -313,7 +351,7 @@ function VisitDrawer({
                     ))}
                 </select>
                 <input className={inputCls} placeholder="Reason (if reassigning)" value={reason} onChange={(e) => setReason(e.target.value)} />
-                <button className={btnCls} disabled={!collectorId || busy} onClick={() => act(() => collectApi.assign(visit.id, collectorId, reason))}>
+                <button className={btnCls} disabled={!collectorId || busy} onClick={assign}>
                   <UserCheck className="h-4 w-4" /> Assign
                 </button>
                 <button className={btnGhostCls} disabled={busy} onClick={() => act(() => collectApi.autoAssign(visit.id))}>
@@ -325,6 +363,29 @@ function VisitDrawer({
                   </button>
                 )}
               </div>
+              {conflict && (
+                <div className="space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100" role="alert">
+                  <p className="font-semibold">This collector shouldn&apos;t take this visit:</p>
+                  <ul className="list-disc pl-5">
+                    {conflict.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                  <p className="text-xs">Choose someone else, or write a reason above and assign anyway. The reason is kept in the visit history.</p>
+                  <button
+                    className={btnCls}
+                    disabled={busy || !reason.trim()}
+                    onClick={() =>
+                      act(async () => {
+                        await collectApi.assign(visit.id, collectorId, reason, true);
+                        setConflict(null);
+                      })
+                    }
+                  >
+                    Assign anyway
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
