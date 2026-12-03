@@ -505,7 +505,8 @@ class JobCard extends StatelessWidget {
               children: [
                 if (j.kind == 'recollection')
                   Tag('Recollection', color: context.colors.error, icon: LucideIcons.rotateCcw),
-                if (j.paymentMode == 'pay_on_visit')
+                // Only while the visit is still to be done; after collection it's settled.
+                if (j.paymentMode == 'pay_on_visit' && j.isOpen)
                   Tag('Collect payment', color: context.colors.primary, icon: LucideIcons.wallet),
                 if (j.isDelayed) Tag('Delayed', color: context.status.warning),
                 if (j.lat == null) Tag('No map pin', color: context.colors.error, icon: LucideIcons.mapPinOff),
