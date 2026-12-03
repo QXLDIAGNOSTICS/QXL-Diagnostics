@@ -56,12 +56,17 @@ class _CentersScreenState extends ConsumerState<CentersScreen> {
     switch (result) {
       case LocationFound(:final lat, :final lng):
         setState(() => _location = (lat: lat, lng: lng));
-      case LocationUnavailable(:final message, :final canOpenSettings):
+      case LocationUnavailable(:final message, :final canOpenSettings, :final fix):
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             persist: false,
             content: Text('$message Showing all centres instead.'),
-            action: canOpenSettings ? SnackBarAction(label: 'Settings', onPressed: service.openSettings) : null,
+            action: canOpenSettings
+                ? SnackBarAction(
+                    label: fix == LocationFix.locationSettings ? 'Turn on' : 'Settings',
+                    onPressed: () => service.openSettings(fix),
+                  )
+                : null,
           ),
         );
     }

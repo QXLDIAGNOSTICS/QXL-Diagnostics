@@ -79,24 +79,60 @@ class _JobScreenState extends ConsumerState<JobScreen> {
     }
   }
 
+  /// No location: explain, and offer to fix it (or carry on without).
+  /// Returns true to carry on without a location fix.
+  Future<bool> _locationProblem(LocationProblem problem) async {
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: Icon(LucideIcons.mapPinOff, color: context.status.warning),
+        title: Text(problem.title),
+        content: Text(problem.message),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, 'skip'), child: const Text('Continue without')),
+          FilledButton(onPressed: () => Navigator.pop(context, 'fix'), child: Text(problem.action)),
+        ],
+      ),
+    );
+    if (choice == 'fix') {
+      if (problem == LocationProblem.permissionDenied) {
+        await Geolocator.requestPermission();
+      } else {
+        await LocationSharing.openSettingsFor(problem);
+      }
+      return false;
+    }
+    return choice == 'skip';
+  }
+
   Future<void> _start(JobDetail job) async {
     final sharing = ref.read(locationSharingProvider);
-    final fix = await LocationSharing.currentFix();
+    final (fix, problem) = await LocationSharing.prepare();
+    if (!mounted) return;
+    if (problem != null && !await _locationProblem(problem)) return;
     await _act(
       () => ref.read(jobActionsProvider).startJourney(job, lat: fix?.latitude, lng: fix?.longitude),
       done: 'Journey started',
     );
-    if (_job?.status == 'en_route') {
+    if (_job?.status == 'en_route' && problem == null) {
       final ok = await sharing.start(job.id);
       if (!ok && mounted) showSnack(context, sharing.error ?? 'Location sharing is off.');
     }
   }
 
-  Future<void> _arrive(JobDetail job, {String? reason}) async {
+  Future<void> _arrive(JobDetail job, {String? reason, Position? knownFix}) async {
     // Use the live journey fix if it is recent; otherwise take a new one.
     final shared = ref.read(locationSharingProvider).lastPosition;
     final recent = shared != null && DateTime.now().difference(shared.timestamp).inSeconds < 30;
-    final fix = recent ? shared : (await LocationSharing.currentFix() ?? shared);
+    Position? fix = knownFix ?? (recent ? shared : null);
+    if (fix == null && reason == null) {
+      final (fresh, problem) = await LocationSharing.prepare();
+      if (!mounted) return;
+      if (problem != null && !await _locationProblem(problem)) return;
+      fix = fresh ?? shared;
+    } else {
+      fix ??= shared;
+    }
     ApiException? outside;
     await _act(
       () => ref.read(jobActionsProvider).arrive(job, lat: fix?.latitude, lng: fix?.longitude, reason: reason),
@@ -112,7 +148,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
     if (outside != null) {
       if (!mounted) return;
       final why = await _askArrivalReason(job, outside!);
-      if (why != null && mounted) await _arrive(job, reason: why);
+      if (why != null && mounted) await _arrive(job, reason: why, knownFix: fix);
       return;
     }
     if (_job?.status == 'arrived') ref.read(locationSharingProvider).stop();

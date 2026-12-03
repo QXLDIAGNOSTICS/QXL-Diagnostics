@@ -96,7 +96,7 @@ class AddressEditorScreen extends ConsumerStatefulWidget {
   ConsumerState<AddressEditorScreen> createState() => _AddressEditorScreenState();
 }
 
-class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> {
+class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> with WidgetsBindingObserver {
   final _formKey = GlobalKey<FormState>();
   final _map = MapController();
   late final _label = TextEditingController(text: widget.existing?.label ?? 'Home');
@@ -114,15 +114,28 @@ class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> {
   ServiceCheck? _service;
   Timer? _pinDebounce;
 
+  /// Sent to Settings to switch location on: try again when the user comes back.
+  bool _retryLocationOnResume = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _pincode.addListener(_onPincode);
     if (_pincode.text.length == 6) _onPincode();
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && _retryLocationOnResume) {
+      _retryLocationOnResume = false;
+      _locate();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _pinDebounce?.cancel();
     for (final c in [_label, _house, _street, _locality, _pincode, _landmark, _instructions]) {
       c.dispose();
@@ -165,8 +178,14 @@ class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> {
       ),
     );
     if (ok != true || !mounted) return;
+    await _locate();
+  }
+
+  Future<void> _locate() async {
+    if (_locating) return;
     setState(() => _locating = true);
-    final result = await ref.read(locationServiceProvider).current(precise: true);
+    final service = ref.read(locationServiceProvider);
+    final result = await service.current(precise: true);
     if (!mounted) return;
     setState(() => _locating = false);
     switch (result) {
@@ -174,8 +193,25 @@ class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> {
         final point = LatLng(lat, lng);
         setState(() => _pin = point);
         _map.move(point, 18);
-      case LocationUnavailable(:final message):
-        showSnack(context, '$message Drag the map to place the pin instead.');
+      case LocationUnavailable(:final message, :final fix):
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              persist: false,
+              duration: const Duration(seconds: 8),
+              content: Text('$message You can also drag the map to place the pin.'),
+              action: fix == LocationFix.none
+                  ? null
+                  : SnackBarAction(
+                      label: fix == LocationFix.locationSettings ? 'Turn on' : 'Settings',
+                      onPressed: () {
+                        _retryLocationOnResume = true;
+                        service.openSettings(fix);
+                      },
+                    ),
+            ),
+          );
     }
   }
 
