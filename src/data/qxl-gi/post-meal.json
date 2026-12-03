@@ -1,0 +1,886 @@
+[
+  {
+    "id": "P01",
+    "category": "Bloating and gas",
+    "keyword": "Bloating immediately after eating",
+    "timing": "immediately",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P02",
+    "category": "Bloating and gas",
+    "keyword": "Why do I feel bloated after every meal?",
+    "timing": "every meal",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P03",
+    "category": "Bloating and gas",
+    "keyword": "Stomach expands after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P04",
+    "category": "Bloating and gas",
+    "keyword": "Gas after eating anything",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P05",
+    "category": "Bloating and gas",
+    "keyword": "Excessive gas after meals",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P06",
+    "category": "Bloating and gas",
+    "keyword": "Stomach becomes hard after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P07",
+    "category": "Bloating and gas",
+    "keyword": "Bloating even after drinking water",
+    "timing": "drinking water",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P08",
+    "category": "Bloating and gas",
+    "keyword": "Stomach bloating after breakfast",
+    "timing": "breakfast",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P09",
+    "category": "Bloating and gas",
+    "keyword": "Gas after lunch",
+    "timing": "lunch",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P10",
+    "category": "Bloating and gas",
+    "keyword": "Bloating after dinner",
+    "timing": "dinner",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P11",
+    "category": "Bloating and gas",
+    "keyword": "Painful bloating after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P12",
+    "category": "Bloating and gas",
+    "keyword": "Bloating after a small meal",
+    "timing": "small meal",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial bloating",
+      "abdominal distension",
+      "flatulence"
+    ],
+    "target": "post-meal/bloating-after-eating",
+    "aiAngle": "Explain bloating, meal size and selective evaluation"
+  },
+  {
+    "id": "P13",
+    "category": "Abdominal pain",
+    "keyword": "Stomach pain immediately after eating",
+    "timing": "immediately",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P14",
+    "category": "Abdominal pain",
+    "keyword": "Stomach pain 30 minutes after eating",
+    "timing": "30 minutes",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P15",
+    "category": "Abdominal pain",
+    "keyword": "Stomach pain 2 hours after eating",
+    "timing": "2 hours",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P16",
+    "category": "Abdominal pain",
+    "keyword": "Upper abdominal pain after meals",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P17",
+    "category": "Abdominal pain",
+    "keyword": "Lower abdominal pain after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P18",
+    "category": "Abdominal pain",
+    "keyword": "Right-side abdominal pain after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P19",
+    "category": "Abdominal pain",
+    "keyword": "Left-side abdominal pain after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P20",
+    "category": "Abdominal pain",
+    "keyword": "Stomach cramps after every meal",
+    "timing": "every meal",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P21",
+    "category": "Abdominal pain",
+    "keyword": "Pain around belly button after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P22",
+    "category": "Abdominal pain",
+    "keyword": "Stomach pain after overeating",
+    "timing": "overeating",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P23",
+    "category": "Abdominal pain",
+    "keyword": "Stomach pain relieved by eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P24",
+    "category": "Abdominal pain",
+    "keyword": "Stomach pain after eating at night",
+    "timing": "at night",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial abdominal pain",
+      "stomach cramps"
+    ],
+    "target": "post-meal/stomach-pain-after-eating",
+    "aiAngle": "Explain timing/location without diagnosing"
+  },
+  {
+    "id": "P25",
+    "category": "Reflux and burning",
+    "keyword": "Acidity after every meal",
+    "timing": "every meal",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P26",
+    "category": "Reflux and burning",
+    "keyword": "Heartburn after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P27",
+    "category": "Reflux and burning",
+    "keyword": "Burning stomach after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P28",
+    "category": "Reflux and burning",
+    "keyword": "Chest burning after food",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P29",
+    "category": "Reflux and burning",
+    "keyword": "Acid reflux after dinner",
+    "timing": "dinner",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P30",
+    "category": "Reflux and burning",
+    "keyword": "Sour burps after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P31",
+    "category": "Reflux and burning",
+    "keyword": "Food coming back after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P32",
+    "category": "Reflux and burning",
+    "keyword": "Acidity after eating spicy food",
+    "timing": "spicy food",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P33",
+    "category": "Reflux and burning",
+    "keyword": "Acid reflux when lying down",
+    "timing": "lying down",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P34",
+    "category": "Reflux and burning",
+    "keyword": "Burning throat after food",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "heartburn",
+      "reflux",
+      "epigastric burning"
+    ],
+    "target": "post-meal/acidity-after-eating",
+    "aiAngle": "Distinguish reflux and dyspepsia; chest-pain safety"
+  },
+  {
+    "id": "P35",
+    "category": "Bowel changes",
+    "keyword": "Need to pass stool immediately after eating",
+    "timing": "immediately",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P36",
+    "category": "Bowel changes",
+    "keyword": "Loose motion after every meal",
+    "timing": "every meal",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P37",
+    "category": "Bowel changes",
+    "keyword": "Diarrhoea within 30 minutes of eating",
+    "timing": "30 minutes",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P38",
+    "category": "Bowel changes",
+    "keyword": "Urgent bowel movements after meals",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P39",
+    "category": "Bowel changes",
+    "keyword": "Stomach cramps followed by diarrhoea",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P40",
+    "category": "Bowel changes",
+    "keyword": "Constipation despite eating healthy food",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P41",
+    "category": "Bowel changes",
+    "keyword": "Undigested food in stool after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P42",
+    "category": "Bowel changes",
+    "keyword": "Mucus in stool after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P43",
+    "category": "Bowel changes",
+    "keyword": "Oily stool after fatty meals",
+    "timing": "fatty meals",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P44",
+    "category": "Bowel changes",
+    "keyword": "Frequent bowel movements after food",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial diarrhoea",
+      "urgency",
+      "gastrocolic response"
+    ],
+    "target": "post-meal/loose-motion-after-eating",
+    "aiAngle": "Discuss stool history, red flags and selective testing"
+  },
+  {
+    "id": "P45",
+    "category": "Fullness and nausea",
+    "keyword": "Feeling full after eating very little",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/early-satiety",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P46",
+    "category": "Fullness and nausea",
+    "keyword": "Heavy stomach after meals",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/early-satiety",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P47",
+    "category": "Fullness and nausea",
+    "keyword": "Food feels stuck in stomach",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/early-satiety",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P48",
+    "category": "Fullness and nausea",
+    "keyword": "Nausea after every meal",
+    "timing": "every meal",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/nausea-vomiting",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P49",
+    "category": "Fullness and nausea",
+    "keyword": "Feeling sick after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/nausea-vomiting",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P50",
+    "category": "Fullness and nausea",
+    "keyword": "Vomiting after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/nausea-vomiting",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P51",
+    "category": "Fullness and nausea",
+    "keyword": "Loss of appetite with bloating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/early-satiety",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P52",
+    "category": "Fullness and nausea",
+    "keyword": "Food takes too long to digest",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/early-satiety",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P53",
+    "category": "Fullness and nausea",
+    "keyword": "Uncomfortable fullness after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/early-satiety",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P54",
+    "category": "Fullness and nausea",
+    "keyword": "Unable to finish a normal meal",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "early satiety",
+      "postprandial fullness",
+      "dyspepsia"
+    ],
+    "target": "post-meal/early-satiety",
+    "aiAngle": "Explain fullness, nausea and need for assessment"
+  },
+  {
+    "id": "P55",
+    "category": "Other post-meal symptoms",
+    "keyword": "Extreme tiredness after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P56",
+    "category": "Other post-meal symptoms",
+    "keyword": "Sleepiness after lunch",
+    "timing": "lunch",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P57",
+    "category": "Other post-meal symptoms",
+    "keyword": "Headache after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P58",
+    "category": "Other post-meal symptoms",
+    "keyword": "Dizziness after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P59",
+    "category": "Other post-meal symptoms",
+    "keyword": "Sweating after meals",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P60",
+    "category": "Other post-meal symptoms",
+    "keyword": "Palpitations after food",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P61",
+    "category": "Other post-meal symptoms",
+    "keyword": "Brain fog after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P62",
+    "category": "Other post-meal symptoms",
+    "keyword": "Weakness after meals",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P63",
+    "category": "Other post-meal symptoms",
+    "keyword": "Shaking after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Discuss non-GI and GI causes without attributing to intolerance"
+  },
+  {
+    "id": "P64",
+    "category": "Other post-meal symptoms",
+    "keyword": "Itching after eating",
+    "timing": "After meals / timing to record",
+    "intent": "Symptom / cause / care-seeking",
+    "variants": [
+      "postprandial fatigue",
+      "dizziness",
+      "systemic symptoms"
+    ],
+    "target": "post-meal/other-symptoms",
+    "aiAngle": "Distinguish allergic reaction; emergency symptoms require immediate care"
+  }
+]

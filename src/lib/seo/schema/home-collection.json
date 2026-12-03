@@ -1,0 +1,131 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalOrganization",
+      "@id": "https://qxldiagnostics.com/#organization",
+      "name": "QXL Diagnostics",
+      "url": "https://qxldiagnostics.com"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://qxldiagnostics.com/home-blood-collection-bangalore#webpage",
+      "url": "https://qxldiagnostics.com/home-blood-collection-bangalore",
+      "name": "Blood Test at Home in Bangalore: Free Collection | QXL",
+      "description": "Free home blood sample collection across Bengaluru, 7 AM–9 PM every day. Trained phlebotomists, cold-chain transport to a NABL lab, reports on WhatsApp.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://qxldiagnostics.com/#website"
+      },
+      "publisher": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://qxldiagnostics.com/home-blood-collection-bangalore#breadcrumb"
+      },
+      "about": {
+        "@id": "https://qxldiagnostics.com/home-blood-collection-bangalore#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://qxldiagnostics.com/home-blood-collection-bangalore#service",
+      "name": "Home blood sample collection in Bengaluru",
+      "serviceType": "Home sample collection",
+      "provider": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Bengaluru",
+        "sameAs": "https://www.wikidata.org/wiki/Q1355"
+      },
+      "description": "QXL Diagnostics collects blood samples at home across Bengaluru every day from 7 AM to 9 PM, free within serviceable PIN codes. A trained phlebotomist comes at your chosen slot, the sample travels in temperature-controlled boxes to our NABL-accredited lab, and your doctor-reviewed report arrives on WhatsApp, usually the same day.",
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday",
+          "https://schema.org/Saturday",
+          "https://schema.org/Sunday"
+        ],
+        "opens": "07:00",
+        "closes": "21:00"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR",
+        "description": "Free within serviceable Bengaluru PIN codes; you pay only for the tests."
+      },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "name": "Online booking",
+        "serviceUrl": "https://qxldiagnostics.com/book",
+        "servicePhone": {
+          "@type": "ContactPoint",
+          "telephone": "+919964639639"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://qxldiagnostics.com/home-blood-collection-bangalore#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://qxldiagnostics.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blood test at home",
+          "item": "https://qxldiagnostics.com/home-blood-collection-bangalore"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://qxldiagnostics.com/home-blood-collection-bangalore#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is home collection really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, within serviceable Bengaluru PIN codes. You pay only for the tests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What time can the phlebotomist come?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any slot from 7 AM to 9 PM, every day. For fasting tests, choose an early-morning slot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which areas do you cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "60+ Bengaluru localities, including JP Nagar, Kengeri, Yelahanka, HSR Layout, Indiranagar, Whitefield, RR Nagar and Koramangala. Enter your PIN code when booking to confirm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How will I get my report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On WhatsApp, and under My Reports on the website, usually the same day for routine tests."
+          }
+        }
+      ]
+    }
+  ]
+}

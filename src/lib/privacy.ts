@@ -29,6 +29,7 @@ const SENSITIVE_PREFIXES = [
   "/sexual-health",
   "/ai-assistant",
   "/health-tools",
+  "/digestive-health",
 ];
 
 /** True when no third-party tag may run on this path. */

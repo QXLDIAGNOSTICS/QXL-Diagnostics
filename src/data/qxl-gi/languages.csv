@@ -1,0 +1,18 @@
+﻿id,category,keyword,kannada,hindi,romanised,target
+L01,Regional language,Stomach pain,ಹೊಟ್ಟೆ ನೋವು,पेट दर्द,hotte novu; pet dard,symptoms/abdominal-pain
+L02,Regional language,Gas problem,ಹೊಟ್ಟೆಯಲ್ಲಿ ಗ್ಯಾಸ್ ಸಮಸ್ಯೆ,पेट में गैस,hotte gas problem; pet mein gas,symptoms/bloating-gas
+L03,Regional language,Acidity,ಅಸಿಡಿಟಿ,एसिडिटी,acidity; acidity problem,symptoms/acidity-heartburn
+L04,Regional language,Bloating,ಹೊಟ್ಟೆ ಉಬ್ಬರ,पेट फूलना,hotte ubbar; pet phoolna,symptoms/bloating-gas
+L05,Regional language,Indigestion,ಅಜೀರ್ಣ,बदहजमी,ajeerna; badhazmi,symptoms/indigestion
+L06,Regional language,Constipation,ಮಲಬದ್ಧತೆ,कब्ज,malabaddhate; kabz,symptoms/constipation
+L07,Regional language,Diarrhoea,ಭೇದಿ,दस्त,bhedi; dast,symptoms/diarrhoea
+L08,Regional language,Stomach burning,ಹೊಟ್ಟೆಯಲ್ಲಿ ಉರಿ,पेट में जलन,hotte uri; pet mein jalan,symptoms/acidity-heartburn
+L09,Regional language,Pain after eating,ಊಟ ಮಾಡಿದ ನಂತರ ಹೊಟ್ಟೆ ನೋವು,खाना खाने के बाद पेट दर्द,oota madida mele hotte novu; khana khane ke baad pet dard,post-meal/stomach-pain-after-eating
+L10,Regional language,Bloating after eating,ಊಟದ ನಂತರ ಹೊಟ್ಟೆ ಉಬ್ಬರ,खाना खाने के बाद पेट फूलना,oota madida mele hotte ubbar; khana khane ke baad pet phoolna,post-meal/bloating-after-eating
+L11,Regional language,Gas after drinking milk,ಹಾಲು ಕುಡಿದ ನಂತರ ಗ್ಯಾಸ್,दूध पीने के बाद गैस,haalu kudida mele gas; doodh peene ke baad gas,food-reactions/dairy-lactose
+L12,Regional language,Frequent burping,ಪದೇ ಪದೇ ತೇಗು ಬರುವುದು,बार-बार डकार आना,tegu; dakar,symptoms/burping
+L13,Regional language,Food not digesting,ಆಹಾರ ಸರಿಯಾಗಿ ಜೀರ್ಣವಾಗದಿರುವುದು,खाना ठीक से न पचना,ahara jeerna agalla; khana nahi pachta,symptoms/indigestion
+L14,Regional language,Loose motion after eating,ಊಟದ ನಂತರ ಭೇದಿ,खाना खाने के बाद दस्त,oota madida mele bhedi; khana khane ke baad dast,post-meal/loose-motion-after-eating
+L15,Regional language,Blood in stool,ಮಲದಲ್ಲಿ ರಕ್ತ,मल में खून,maladalli rakta; mal mein khoon,symptoms/blood-black-stool
+L16,Regional language,Loss of appetite,ಹಸಿವಾಗದಿರುವುದು,भूख न लगना,hasivu illa; bhookh nahi lagna,symptoms/weight-loss-appetite
+L17,Regional language,Feeling full quickly,ಸ್ವಲ್ಪ ತಿಂದರೂ ಹೊಟ್ಟೆ ತುಂಬಿದ ಅನುಭವ,थोड़ा खाने पर पेट भरना,swalpa tindare hotte tumbutte; jaldi pet bharna,post-meal/early-satiety

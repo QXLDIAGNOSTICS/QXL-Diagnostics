@@ -1,0 +1,317 @@
+[
+  {
+    "id": "F01",
+    "category": "Food triggers",
+    "food": "Milk",
+    "keyword": "Gas after drinking milk; stomach pain after milk",
+    "considerations": "Lactose intolerance, milk allergy",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/dairy-lactose"
+  },
+  {
+    "id": "F02",
+    "category": "Food triggers",
+    "food": "Curd",
+    "keyword": "Bloating after eating curd",
+    "considerations": "Lactose-related symptoms, other causes",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/dairy-lactose"
+  },
+  {
+    "id": "F03",
+    "category": "Food triggers",
+    "food": "Paneer",
+    "keyword": "Stomach pain after paneer",
+    "considerations": "Dairy-related intolerance",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/dairy-lactose"
+  },
+  {
+    "id": "F04",
+    "category": "Food triggers",
+    "food": "Ice cream",
+    "keyword": "Loose motion after ice cream",
+    "considerations": "Lactose malabsorption",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/dairy-lactose"
+  },
+  {
+    "id": "F05",
+    "category": "Food triggers",
+    "food": "Wheat",
+    "keyword": "Stomach pain after eating wheat",
+    "considerations": "Celiac disease, wheat allergy, fructans",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/wheat-gluten"
+  },
+  {
+    "id": "F06",
+    "category": "Food triggers",
+    "food": "Chapati",
+    "keyword": "Gas after eating chapati",
+    "considerations": "Fructan intolerance, other causes",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/wheat-gluten"
+  },
+  {
+    "id": "F07",
+    "category": "Food triggers",
+    "food": "Roti",
+    "keyword": "Bloating after eating roti",
+    "considerations": "Wheat-related symptoms",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/wheat-gluten"
+  },
+  {
+    "id": "F08",
+    "category": "Food triggers",
+    "food": "Bread",
+    "keyword": "Stomach bloating after eating bread",
+    "considerations": "Fructans, celiac disease",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/wheat-gluten"
+  },
+  {
+    "id": "F09",
+    "category": "Food triggers",
+    "food": "Rice",
+    "keyword": "Stomach pain after eating rice",
+    "considerations": "Nonspecific meal-related symptoms",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/indian-meals"
+  },
+  {
+    "id": "F10",
+    "category": "Food triggers",
+    "food": "Dosa",
+    "keyword": "Acidity after eating dosa",
+    "considerations": "Dyspepsia, ingredients or accompaniments",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/indian-meals"
+  },
+  {
+    "id": "F11",
+    "category": "Food triggers",
+    "food": "Idli",
+    "keyword": "Gas after eating idli",
+    "considerations": "Meal-related digestive symptoms",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/indian-meals"
+  },
+  {
+    "id": "F12",
+    "category": "Food triggers",
+    "food": "Dal",
+    "keyword": "Gas after eating dal",
+    "considerations": "Fermentable carbohydrates",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/fodmaps"
+  },
+  {
+    "id": "F13",
+    "category": "Food triggers",
+    "food": "Chana",
+    "keyword": "Bloating after eating chickpeas",
+    "considerations": "Galacto-oligosaccharides",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/fodmaps"
+  },
+  {
+    "id": "F14",
+    "category": "Food triggers",
+    "food": "Rajma",
+    "keyword": "Stomach cramps after rajma",
+    "considerations": "Fermentable carbohydrates",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/fodmaps"
+  },
+  {
+    "id": "F15",
+    "category": "Food triggers",
+    "food": "Onion",
+    "keyword": "Gas after eating onion",
+    "considerations": "Fructans",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/fodmaps"
+  },
+  {
+    "id": "F16",
+    "category": "Food triggers",
+    "food": "Garlic",
+    "keyword": "Bloating after eating garlic",
+    "considerations": "Fructans",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/fodmaps"
+  },
+  {
+    "id": "F17",
+    "category": "Food triggers",
+    "food": "Egg",
+    "keyword": "Stomach pain after eating eggs",
+    "considerations": "Allergy, other GI causes",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/food-allergy"
+  },
+  {
+    "id": "F18",
+    "category": "Food triggers",
+    "food": "Chicken",
+    "keyword": "Loose motion after eating chicken",
+    "considerations": "Foodborne illness, meal-related symptoms",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/outside-food"
+  },
+  {
+    "id": "F19",
+    "category": "Food triggers",
+    "food": "Fish",
+    "keyword": "Vomiting or itching after eating fish",
+    "considerations": "Allergy, foodborne illness",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/food-allergy"
+  },
+  {
+    "id": "F20",
+    "category": "Food triggers",
+    "food": "Prawns",
+    "keyword": "Stomach pain after prawns",
+    "considerations": "Shellfish allergy, foodborne illness",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/food-allergy"
+  },
+  {
+    "id": "F21",
+    "category": "Food triggers",
+    "food": "Peanuts",
+    "keyword": "Itching after eating peanuts",
+    "considerations": "IgE-mediated allergy",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/food-allergy"
+  },
+  {
+    "id": "F22",
+    "category": "Food triggers",
+    "food": "Apple",
+    "keyword": "Bloating after eating apple",
+    "considerations": "Fructose, sorbitol",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/fodmaps"
+  },
+  {
+    "id": "F23",
+    "category": "Food triggers",
+    "food": "Mango",
+    "keyword": "Loose motion after eating mango",
+    "considerations": "Fructose-related symptoms",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/fodmaps"
+  },
+  {
+    "id": "F24",
+    "category": "Food triggers",
+    "food": "Watermelon",
+    "keyword": "Gas after eating watermelon",
+    "considerations": "Carbohydrate malabsorption",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/fodmaps"
+  },
+  {
+    "id": "F25",
+    "category": "Food triggers",
+    "food": "Coffee",
+    "keyword": "Acidity after drinking coffee",
+    "considerations": "Reflux, bowel stimulation",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/drinks-sweets"
+  },
+  {
+    "id": "F26",
+    "category": "Food triggers",
+    "food": "Tea",
+    "keyword": "Stomach burning after drinking tea",
+    "considerations": "Dyspepsia, reflux symptoms",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/drinks-sweets"
+  },
+  {
+    "id": "F27",
+    "category": "Food triggers",
+    "food": "Spicy food",
+    "keyword": "Burning stomach after spicy food",
+    "considerations": "Dyspepsia, reflux",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/spicy-oily-meals"
+  },
+  {
+    "id": "F28",
+    "category": "Food triggers",
+    "food": "Oily food",
+    "keyword": "Stomach pain after oily food",
+    "considerations": "Dyspepsia, biliary disorders",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/spicy-oily-meals"
+  },
+  {
+    "id": "F29",
+    "category": "Food triggers",
+    "food": "Fried food",
+    "keyword": "Loose motion after fried food",
+    "considerations": "Meal-induced bowel symptoms",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/spicy-oily-meals"
+  },
+  {
+    "id": "F30",
+    "category": "Food triggers",
+    "food": "Sweets",
+    "keyword": "Feeling sleepy after eating sweets",
+    "considerations": "Postprandial metabolic response",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/drinks-sweets"
+  },
+  {
+    "id": "F31",
+    "category": "Food triggers",
+    "food": "Chocolate",
+    "keyword": "Acidity after eating chocolate",
+    "considerations": "Reflux symptoms",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/drinks-sweets"
+  },
+  {
+    "id": "F32",
+    "category": "Food triggers",
+    "food": "Alcohol",
+    "keyword": "Stomach pain after drinking alcohol",
+    "considerations": "Gastritis, pancreatic and other causes",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/drinks-sweets"
+  },
+  {
+    "id": "F33",
+    "category": "Food triggers",
+    "food": "Outside food",
+    "keyword": "Loose motion after eating outside",
+    "considerations": "Foodborne infection",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/outside-food"
+  },
+  {
+    "id": "F34",
+    "category": "Food triggers",
+    "food": "Restaurant food",
+    "keyword": "Stomach pain after restaurant food",
+    "considerations": "Multiple possible causes",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/outside-food"
+  },
+  {
+    "id": "F35",
+    "category": "Food triggers",
+    "food": "Carbonated drinks",
+    "keyword": "Gas after drinking soft drinks",
+    "considerations": "Belching, distension",
+    "timing": "Record onset, quantity, reproducibility and accompanying symptoms; timing alone is not diagnostic",
+    "target": "food-reactions/drinks-sweets"
+  }
+]

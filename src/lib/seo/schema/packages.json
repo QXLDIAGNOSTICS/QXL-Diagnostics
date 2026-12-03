@@ -1,0 +1,262 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalOrganization",
+      "@id": "https://qxldiagnostics.com/#organization",
+      "name": "QXL Diagnostics",
+      "url": "https://qxldiagnostics.com"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://qxldiagnostics.com/packages#webpage",
+      "url": "https://qxldiagnostics.com/packages",
+      "name": "Health Checkup Packages in Bangalore | QXL Diagnostics",
+      "description": "Full body, diabetes, heart, arthritis and cancer-marker packages in Bengaluru from ₹1,770. Free home collection, doctor-reviewed reports, NABL lab.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://qxldiagnostics.com/#website"
+      },
+      "publisher": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://qxldiagnostics.com/packages#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://qxldiagnostics.com/packages#list"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://qxldiagnostics.com/packages#list",
+      "name": "Standard health packages",
+      "numberOfItems": 7,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Service",
+            "name": "Quick Fit Package",
+            "serviceType": "Health checkup package",
+            "description": "80 parameters; report in 6 hours.",
+            "provider": {
+              "@id": "https://qxldiagnostics.com/#organization"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Bengaluru",
+              "sameAs": "https://www.wikidata.org/wiki/Q1355"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "1770",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://qxldiagnostics.com/packages"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Service",
+            "name": "Q-Screen Diabetes Package",
+            "serviceType": "Health checkup package",
+            "description": "62 parameters; report in 6 hours.",
+            "provider": {
+              "@id": "https://qxldiagnostics.com/#organization"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Bengaluru",
+              "sameAs": "https://www.wikidata.org/wiki/Q1355"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "1900",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://qxldiagnostics.com/packages"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Service",
+            "name": "Q-Master Health Pro Package",
+            "serviceType": "Health checkup package",
+            "description": "92 parameters; report in 6 hours.",
+            "provider": {
+              "@id": "https://qxldiagnostics.com/#organization"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Bengaluru",
+              "sameAs": "https://www.wikidata.org/wiki/Q1355"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "4600",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://qxldiagnostics.com/packages"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Service",
+            "name": "Ultra Full Body Checkup - Master",
+            "serviceType": "Health checkup package",
+            "description": "117 parameters; report in 6 hours.",
+            "provider": {
+              "@id": "https://qxldiagnostics.com/#organization"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Bengaluru",
+              "sameAs": "https://www.wikidata.org/wiki/Q1355"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "4999",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://qxldiagnostics.com/packages"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Service",
+            "name": "Q-Advanced Arthritis and Autoimmune Panel",
+            "serviceType": "Health checkup package",
+            "description": "22 parameters; report in 24 hours.",
+            "provider": {
+              "@id": "https://qxldiagnostics.com/#organization"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Bengaluru",
+              "sameAs": "https://www.wikidata.org/wiki/Q1355"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "6900",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://qxldiagnostics.com/packages"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Service",
+            "name": "Q-Oncoscreen Package",
+            "serviceType": "Health checkup package",
+            "description": "15 parameters; report in 24–48 hours.",
+            "provider": {
+              "@id": "https://qxldiagnostics.com/#organization"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Bengaluru",
+              "sameAs": "https://www.wikidata.org/wiki/Q1355"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "7900",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://qxldiagnostics.com/packages"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Service",
+            "name": "Q-Hypertension and Cardiovascular Risk Assessment Package",
+            "serviceType": "Health checkup package",
+            "description": "25 parameters; report in 24 hours.",
+            "provider": {
+              "@id": "https://qxldiagnostics.com/#organization"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Bengaluru",
+              "sameAs": "https://www.wikidata.org/wiki/Q1355"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "9000",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://qxldiagnostics.com/packages"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://qxldiagnostics.com/packages#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://qxldiagnostics.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Packages",
+          "item": "https://qxldiagnostics.com/packages"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://qxldiagnostics.com/packages#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which health package should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a yearly check, start with Quick Fit (80 parameters). For a broader check, choose Q-Master Health Pro (92) or Ultra Full Body Checkup – Master (117). If you have diabetes or high blood pressure, Q-Screen Diabetes or the Hypertension and Cardiovascular Risk package is more focused. Your doctor can help you choose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to fast before a health package?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most packages, yes: they include fasting blood sugar and a lipid profile, so fast for 10–12 hours overnight. Water is fine, and keep taking your regular medicines unless your doctor says otherwise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I book a package for my parents at home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Book online or on WhatsApp with their address, and a phlebotomist will collect the sample at home free of charge between 7 AM and 9 PM. Reports go to the WhatsApp number you give."
+          }
+        }
+      ]
+    }
+  ]
+}

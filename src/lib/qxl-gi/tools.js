@@ -1,0 +1,9 @@
+export const toolSpecs=[
+{id:'gi-assessment',name:'GI Symptom Assessment',fields:['Main symptom','Duration','Severity (0–10)','Location','Associated symptoms','Medication history'],help:'Describe symptoms to your clinician.'},
+{id:'food-diary',name:'Food & Symptom Diary',fields:['Date and time','Meal and ingredients','Quantity','Symptoms','Time to onset','Duration'],help:'Record repeated patterns, not proof of intolerance.'},
+{id:'post-meal-tracker',name:'Post-Meal Symptom Tracker',fields:['Meal time','Meal size','Time to symptoms','Symptoms','Severity (0–10)','Duration'],help:'Timing alone cannot diagnose a condition.'},
+{id:'stool-guide',name:'Bristol Stool Form Guide',fields:['Stool form (1–7)','Frequency per day','Urgency','Colour','Duration'],help:'Types 1–2 hard; 3–4 formed; 5 soft blobs; 6 mushy; 7 watery. This is descriptive only.'},
+{id:'lactose-assessment',name:'Lactose Symptom Assessment',fields:['Dairy product','Quantity','Symptoms','Time to onset','Repeated episodes','Symptoms without dairy'],help:'Lactose intolerance differs from milk allergy. No home challenge if allergy suspected.'},
+{id:'wheat-guide',name:'Wheat-Related Symptom Guide',fields:['Wheat-containing food','Symptoms','Time to onset','Duration','Gluten intake','Family history'],help:'Discuss celiac testing before removing gluten. Allergy requires a separate evaluation.'},
+{id:'ibs-history',name:'IBS Symptom Questionnaire',fields:['Abdominal pain frequency','Duration','Relation to bowel movement','Stool frequency change','Stool form change','Night-time symptoms'],help:'A clinician evaluates symptom criteria and alternative diagnoses; no automatic IBS score.'},
+{id:'test-guide',name:'GI Diagnostic Test Guide',fields:['Test advised by doctor','Clinical question','Prescribed sample','Preparation questions'],help:'Confirm test details with the lab; no automatic panel suggestion.'}];

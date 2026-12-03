@@ -1,0 +1,51 @@
+﻿id,category,keyword,medicalTerm,target
+S01,General symptoms,Stomach pain,Abdominal pain,symptoms/abdominal-pain
+S02,General symptoms,Acidity,Acid-related symptoms,symptoms/acidity-heartburn
+S03,General symptoms,Gas problem,Intestinal gas,symptoms/bloating-gas
+S04,General symptoms,Stomach bloating,Abdominal bloating,symptoms/bloating-gas
+S05,General symptoms,Constipation,Constipation,symptoms/constipation
+S06,General symptoms,Loose motion,Diarrhoea,symptoms/diarrhoea
+S07,General symptoms,Stomach pain after eating,Postprandial abdominal pain,post-meal/stomach-pain-after-eating
+S08,General symptoms,Indigestion,Dyspepsia,symptoms/indigestion
+S09,General symptoms,Bloating after eating,Postprandial bloating,post-meal/bloating-after-eating
+S10,General symptoms,Burning sensation in stomach,Epigastric burning,symptoms/acidity-heartburn
+S11,General symptoms,Heartburn,Pyrosis,symptoms/acidity-heartburn
+S12,General symptoms,Acid reflux,Gastroesophageal reflux,symptoms/acidity-heartburn
+S13,General symptoms,Stomach cramps,Abdominal cramps,symptoms/abdominal-pain
+S14,General symptoms,Excessive burping,Belching,symptoms/burping
+S15,General symptoms,Excessive farting,Flatulence,symptoms/bloating-gas
+S16,General symptoms,Nausea after eating,Postprandial nausea,post-meal/nausea-vomiting
+S17,General symptoms,Heavy stomach after eating,Postprandial fullness,post-meal/early-satiety
+S18,General symptoms,Stomach swelling,Abdominal distension,symptoms/bloating-gas
+S19,General symptoms,Lower abdominal pain,Lower abdominal pain,symptoms/abdominal-pain
+S20,General symptoms,Upper abdominal pain,Epigastric/upper abdominal pain,symptoms/abdominal-pain
+S21,General symptoms,Loose motion after eating,Postprandial diarrhoea,post-meal/loose-motion-after-eating
+S22,General symptoms,Food not digesting properly,Dyspeptic symptoms,symptoms/indigestion
+S23,General symptoms,Stomach discomfort,Abdominal discomfort,symptoms/abdominal-pain
+S24,General symptoms,Stomach tightness,Abdominal pressure/distension,symptoms/bloating-gas
+S25,General symptoms,Feeling full very quickly,Early satiety,post-meal/early-satiety
+S26,General symptoms,Frequent bowel movements,Increased stool frequency,symptoms/stool-changes
+S27,General symptoms,Incomplete bowel movement,Incomplete evacuation,symptoms/constipation
+S28,General symptoms,Hard stool,Constipation,symptoms/constipation
+S29,General symptoms,Blood in stool,Hematochezia,symptoms/blood-black-stool
+S30,General symptoms,Black stool,Possible melena,symptoms/blood-black-stool
+S31,General symptoms,Mucus in stool,Mucoid stool,symptoms/stool-changes
+S32,General symptoms,Loss of appetite,Anorexia,symptoms/weight-loss-appetite
+S33,General symptoms,Vomiting after eating,Postprandial emesis,post-meal/nausea-vomiting
+S34,General symptoms,Sour burps,Acid regurgitation,symptoms/burping
+S35,General symptoms,Stomach gurgling,Borborygmi,symptoms/bloating-gas
+S36,General symptoms,Excessive gas at night,Nocturnal flatulence,symptoms/bloating-gas
+S37,General symptoms,Bad-smelling gas,Malodorous flatulence,symptoms/bloating-gas
+S38,General symptoms,Food coming back into mouth,Regurgitation,symptoms/burping
+S39,General symptoms,Pain around belly button,Periumbilical pain,symptoms/abdominal-pain
+S40,General symptoms,Right-side stomach pain,Right-sided abdominal pain,symptoms/abdominal-pain
+S41,General symptoms,Left-side stomach pain,Left-sided abdominal pain,symptoms/abdominal-pain
+S42,General symptoms,Fatigue after eating,Postprandial fatigue,post-meal/other-symptoms
+S43,General symptoms,Sleepiness after eating,Postprandial somnolence,post-meal/other-symptoms
+S44,General symptoms,Sticky stool,Altered stool consistency,symptoms/stool-changes
+S45,General symptoms,Floating stool,Floating faeces,symptoms/greasy-stool
+S46,General symptoms,Oily stool,Possible steatorrhoea,symptoms/greasy-stool
+S47,General symptoms,Undigested food in stool,Visible food residue,symptoms/stool-changes
+S48,General symptoms,Alternating constipation and diarrhoea,Mixed bowel pattern,symptoms/stool-changes
+S49,General symptoms,Unexplained weight loss with stomach problems,Possible organic disease,symptoms/weight-loss-appetite
+S50,General symptoms,Difficulty swallowing food,Dysphagia,symptoms/swallowing-difficulty

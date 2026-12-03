@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sm",
+    "name": "Dr. Shantakumar Muruda",
+    "qualification": "MD (Medical Biochemistry)",
+    "designation": "Founder & CEO, Consultant Clinical Biochemist"
+  },
+  {
+    "id": "pr",
+    "name": "Dr. Pritilata Rout",
+    "qualification": "MD (Pathology), PDF (Neuropathology, NIMHANS)",
+    "designation": "Senior Consultant Histopathologist"
+  },
+  {
+    "id": "ap",
+    "name": "Dr. Ajitha Pillai",
+    "qualification": "MD (Microbiology)",
+    "designation": "Senior Consultant Microbiologist"
+  },
+  {
+    "id": "nk",
+    "name": "Dr. Naveen Kumar N",
+    "qualification": "DCP, DNB (Pathology)",
+    "designation": "Consultant Pathologist"
+  },
+  {
+    "id": "su",
+    "name": "Dr. Suhas",
+    "qualification": "MD (Pathology)",
+    "designation": "Consultant Pathologist"
+  }
+]

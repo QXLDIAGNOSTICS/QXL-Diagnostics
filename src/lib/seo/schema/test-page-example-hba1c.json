@@ -1,0 +1,163 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalOrganization",
+      "@id": "https://qxldiagnostics.com/#organization",
+      "name": "QXL Diagnostics",
+      "url": "https://qxldiagnostics.com"
+    },
+    {
+      "@type": "MedicalWebPage",
+      "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#webpage",
+      "url": "https://qxldiagnostics.com/hba1c-test-bangalore",
+      "name": "HbA1c Test in Bangalore: ₹380, Report in 6 Hours | QXL",
+      "description": "HbA1c shows your average blood sugar over 2–3 months. ₹380 in Bengaluru, no fasting, free home collection, report in 6 hours from a NABL lab.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://qxldiagnostics.com/#website"
+      },
+      "publisher": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "about": [
+        {
+          "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#test"
+        },
+        {
+          "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#service"
+        }
+      ],
+      "mainEntity": {
+        "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#test"
+      },
+      "specialty": "https://schema.org/Endocrine",
+      "dateModified": "2026-12-03",
+      "breadcrumb": {
+        "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#breadcrumb"
+      }
+    },
+    {
+      "@type": "MedicalTest",
+      "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#test",
+      "name": "HbA1c Test",
+      "alternateName": [
+        "Glycated haemoglobin",
+        "Glycosylated haemoglobin",
+        "A1C"
+      ],
+      "description": "An HbA1c test shows your average blood sugar over the past 2 to 3 months. Below 5.7% is normal, 5.7–6.4% suggests prediabetes, and 6.5% or above is in the diabetes range. At QXL Diagnostics in Bengaluru it costs ₹380, needs no fasting, and the report is ready in about 6 hours.",
+      "usedToDiagnose": [
+        {
+          "@type": "MedicalCondition",
+          "name": "Diabetes mellitus"
+        },
+        {
+          "@type": "MedicalCondition",
+          "name": "Prediabetes"
+        }
+      ],
+      "relevantSpecialty": "https://schema.org/Endocrine"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#service",
+      "name": "HbA1c Test at QXL Diagnostics, Bengaluru",
+      "serviceType": "Diagnostic laboratory test",
+      "category": {
+        "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#test"
+      },
+      "description": "Sample: EDTA whole blood (2 mL). No fasting needed. Tell us if you have anaemia, a haemoglobin variant such as thalassaemia trait, or are pregnant. Report time: 6 hours.",
+      "provider": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Bengaluru",
+        "sameAs": "https://www.wikidata.org/wiki/Q1355"
+      },
+      "availableChannel": [
+        {
+          "@type": "ServiceChannel",
+          "name": "Free home sample collection",
+          "serviceUrl": "https://qxldiagnostics.com/book"
+        },
+        {
+          "@type": "ServiceChannel",
+          "name": "Walk-in, Kengeri main lab",
+          "serviceLocation": {
+            "@id": "https://qxldiagnostics.com/locations/kengeri-main-lab#lab"
+          }
+        },
+        {
+          "@type": "ServiceChannel",
+          "name": "Walk-in, North Hub Yelahanka",
+          "serviceLocation": {
+            "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#lab"
+          }
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "380",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://qxldiagnostics.com/hba1c-test-bangalore"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://qxldiagnostics.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tests",
+          "item": "https://qxldiagnostics.com/tests"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HbA1c test in Bangalore",
+          "item": "https://qxldiagnostics.com/hba1c-test-bangalore"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to fast for HbA1c?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. HbA1c reflects the past 2–3 months, so a meal before the test doesn't change it. If your doctor has also asked for fasting blood sugar, come fasting for that test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When can HbA1c be misleading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anything that changes red-cell lifespan or haemoglobin can shift the result: iron-deficiency anaemia, haemoglobin variants such as thalassaemia trait or HbE, recent blood loss or transfusion, pregnancy and advanced kidney disease. Your doctor may then rely on glucose tests instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I test HbA1c?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The American Diabetes Association advises at least twice a year if your diabetes is stable and on target, and every 3 months if your treatment has changed or you aren't at your goal."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -451,7 +451,11 @@ const nextConfig: NextConfig = {
 
       // ── Legacy /tests/:slug → Direct Clean Top-Level URLs ─────────────────────
       { source: "/tests/complete-blood-count", destination: "/complete-blood-count", permanent: true },
-      { source: "/tests/hba1c", destination: "/hba1c", permanent: true },
+      { source: "/tests/hba1c", destination: "/hba1c-test-bangalore", permanent: true },
+      { source: "/hba1c", destination: "/hba1c-test-bangalore", permanent: true },
+      { source: "/hba1c/", destination: "/hba1c-test-bangalore", permanent: true },
+      { source: "/thyroid-test-bangalore", destination: "/thyroid-test", permanent: true },
+      { source: "/thyroid-test-bangalore/", destination: "/thyroid-test", permanent: true },
       { source: "/tests/fasting-blood-sugar", destination: "/fasting-blood-sugar", permanent: true },
       { source: "/tests/post-prandial-blood-sugar", destination: "/post-prandial-blood-sugar", permanent: true },
       { source: "/tests/random-blood-sugar", destination: "/random-blood-sugar", permanent: true },

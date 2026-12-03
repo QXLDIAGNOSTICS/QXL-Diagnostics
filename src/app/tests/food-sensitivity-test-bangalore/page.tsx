@@ -377,7 +377,7 @@ export default function FoodSensitivityTestPage() {
                 </tr>
                 <tr>
                   <td className="py-3.5 px-6 font-bold text-[#0f2d5e]">Specimen Required</td>
-                  <td className="py-3.5 px-6">3 mL Serum (EDTA / Plain Tube)</td>
+                  <td className="py-3.5 px-6">3 mL Serum (Plain / SST Tube)</td>
                 </tr>
                 <tr>
                   <td className="py-3.5 px-6 font-bold text-[#0f2d5e]">Pre-Test Preparation</td>

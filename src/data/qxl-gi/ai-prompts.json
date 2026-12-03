@@ -1,0 +1,1378 @@
+[
+  {
+    "id": "A001",
+    "category": "Patient / original",
+    "prompt": "Why does my stomach get bloated every time I eat?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A002",
+    "category": "Patient / original",
+    "prompt": "Why do I have gas throughout the day even when I eat healthy food?",
+    "target": "symptoms/bloating-gas",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A003",
+    "category": "Patient / original",
+    "prompt": "Why does my stomach hurt immediately after meals?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A004",
+    "category": "Patient / original",
+    "prompt": "Why do I feel full after eating only a few bites?",
+    "target": "post-meal/early-satiety",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A005",
+    "category": "Patient / original",
+    "prompt": "Why do I need to go to the toilet after every meal?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A006",
+    "category": "Patient / original",
+    "prompt": "Why am I constantly burping after eating?",
+    "target": "symptoms/burping",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A007",
+    "category": "Patient / original",
+    "prompt": "How can I identify which foods are causing my stomach problems?",
+    "target": "food-reactions/food-intolerance",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A008",
+    "category": "Patient / original",
+    "prompt": "Why does milk cause bloating and loose motions?",
+    "target": "food-reactions/dairy-lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A009",
+    "category": "Patient / original",
+    "prompt": "Why do I get gas after eating wheat or chapati?",
+    "target": "food-reactions/wheat-gluten",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A010",
+    "category": "Patient / original",
+    "prompt": "Can I be intolerant to food even if I am not allergic to it?",
+    "target": "food-reactions/food-intolerance",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A011",
+    "category": "Patient / original",
+    "prompt": "How do I know whether I have lactose or gluten-related problems?",
+    "target": "food-reactions/wheat-gluten",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A012",
+    "category": "Patient / original",
+    "prompt": "Which Indian foods can trigger IBS symptoms?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A013",
+    "category": "Patient / original",
+    "prompt": "How do I know if my bloating is caused by IBS or SIBO?",
+    "target": "diseases/sibo",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A014",
+    "category": "Patient / original",
+    "prompt": "Could my constant acidity be caused by H. pylori?",
+    "target": "diseases/h-pylori",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A015",
+    "category": "Patient / original",
+    "prompt": "What is the difference between gastritis and acid reflux?",
+    "target": "diseases/gastritis-ulcer",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A016",
+    "category": "Patient / original",
+    "prompt": "How can I differentiate food allergy from food intolerance?",
+    "target": "food-reactions/food-allergy",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A017",
+    "category": "Patient / original",
+    "prompt": "Could celiac disease cause bloating and fatigue?",
+    "target": "diseases/celiac",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A018",
+    "category": "Patient / original",
+    "prompt": "Why do I alternate between diarrhoea and constipation?",
+    "target": "diseases/ibs",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A019",
+    "category": "Patient / original",
+    "prompt": "What tests should I discuss with my doctor for persistent bloating?",
+    "target": "symptoms/bloating-gas",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A020",
+    "category": "Patient / original",
+    "prompt": "Which blood tests are useful for chronic digestive problems?",
+    "target": "symptoms/indigestion",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A021",
+    "category": "Patient / original",
+    "prompt": "How can I test for lactose intolerance?",
+    "target": "food-reactions/dairy-lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A022",
+    "category": "Patient / original",
+    "prompt": "Which tests can help differentiate IBS from IBD?",
+    "target": "diseases/ibd",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A023",
+    "category": "Patient / original",
+    "prompt": "Is there a reliable test to identify foods causing digestive symptoms?",
+    "target": "food-reactions/food-intolerance",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A024",
+    "category": "Patient / original",
+    "prompt": "Which stool tests are useful for chronic diarrhoea?",
+    "target": "symptoms/diarrhoea",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A025",
+    "category": "Patient / original",
+    "prompt": "Where can I get a celiac disease test in Bangalore?",
+    "target": "tests#celiac",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A026",
+    "category": "Patient / original",
+    "prompt": "Which diagnostic laboratory in Bengaluru offers H. pylori testing?",
+    "target": "tests#hp",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A027",
+    "category": "Patient / original",
+    "prompt": "Where can I get a fecal calprotectin test in Bengaluru?",
+    "target": "tests#calprotectin",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A028",
+    "category": "Patient / original",
+    "prompt": "Where is lactose intolerance breath testing available in Bangalore?",
+    "target": "tests#lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A029",
+    "category": "Patient / original",
+    "prompt": "Which NABL-accredited laboratory offers advanced gastrointestinal tests in Bengaluru?",
+    "target": "tests",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A030",
+    "category": "Patient / original",
+    "prompt": "Which gastroenterologist should I consult for persistent bloating after eating?",
+    "target": "symptoms/bloating-gas",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A031",
+    "category": "Post-meal",
+    "prompt": "What can cause bloating immediately after eating and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A032",
+    "category": "Post-meal",
+    "prompt": "Why do I feel bloated after every meal? What should I discuss with a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A033",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach expands after eating and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A034",
+    "category": "Post-meal",
+    "prompt": "What can cause gas after eating anything and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A035",
+    "category": "Post-meal",
+    "prompt": "What can cause excessive gas after meals and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A036",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach becomes hard after eating and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A037",
+    "category": "Post-meal",
+    "prompt": "What can cause bloating even after drinking water and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A038",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach bloating after breakfast and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A039",
+    "category": "Post-meal",
+    "prompt": "What can cause gas after lunch and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A040",
+    "category": "Post-meal",
+    "prompt": "What can cause bloating after dinner and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A041",
+    "category": "Post-meal",
+    "prompt": "What can cause painful bloating after eating and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A042",
+    "category": "Post-meal",
+    "prompt": "What can cause bloating after a small meal and when should I see a doctor?",
+    "target": "post-meal/bloating-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A043",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach pain immediately after eating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A044",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach pain 30 minutes after eating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A045",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach pain 2 hours after eating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A046",
+    "category": "Post-meal",
+    "prompt": "What can cause upper abdominal pain after meals and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A047",
+    "category": "Post-meal",
+    "prompt": "What can cause lower abdominal pain after eating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A048",
+    "category": "Post-meal",
+    "prompt": "What can cause right-side abdominal pain after eating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A049",
+    "category": "Post-meal",
+    "prompt": "What can cause left-side abdominal pain after eating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A050",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach cramps after every meal and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A051",
+    "category": "Post-meal",
+    "prompt": "What can cause pain around belly button after eating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A052",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach pain after overeating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A053",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach pain relieved by eating and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A054",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach pain after eating at night and when should I see a doctor?",
+    "target": "post-meal/stomach-pain-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A055",
+    "category": "Post-meal",
+    "prompt": "What can cause acidity after every meal and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A056",
+    "category": "Post-meal",
+    "prompt": "What can cause heartburn after eating and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A057",
+    "category": "Post-meal",
+    "prompt": "What can cause burning stomach after eating and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A058",
+    "category": "Post-meal",
+    "prompt": "What can cause chest burning after food and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A059",
+    "category": "Post-meal",
+    "prompt": "What can cause acid reflux after dinner and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A060",
+    "category": "Post-meal",
+    "prompt": "What can cause sour burps after eating and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A061",
+    "category": "Post-meal",
+    "prompt": "What can cause food coming back after eating and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A062",
+    "category": "Post-meal",
+    "prompt": "What can cause acidity after eating spicy food and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A063",
+    "category": "Post-meal",
+    "prompt": "What can cause acid reflux when lying down and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A064",
+    "category": "Post-meal",
+    "prompt": "What can cause burning throat after food and when should I see a doctor?",
+    "target": "post-meal/acidity-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A065",
+    "category": "Post-meal",
+    "prompt": "What can cause need to pass stool immediately after eating and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A066",
+    "category": "Post-meal",
+    "prompt": "What can cause loose motion after every meal and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A067",
+    "category": "Post-meal",
+    "prompt": "What can cause diarrhoea within 30 minutes of eating and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A068",
+    "category": "Post-meal",
+    "prompt": "What can cause urgent bowel movements after meals and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A069",
+    "category": "Post-meal",
+    "prompt": "What can cause stomach cramps followed by diarrhoea and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A070",
+    "category": "Post-meal",
+    "prompt": "What can cause constipation despite eating healthy food and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A071",
+    "category": "Post-meal",
+    "prompt": "What can cause undigested food in stool after eating and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A072",
+    "category": "Post-meal",
+    "prompt": "What can cause mucus in stool after eating and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A073",
+    "category": "Post-meal",
+    "prompt": "What can cause oily stool after fatty meals and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A074",
+    "category": "Post-meal",
+    "prompt": "What can cause frequent bowel movements after food and when should I see a doctor?",
+    "target": "post-meal/loose-motion-after-eating",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A075",
+    "category": "Post-meal",
+    "prompt": "What can cause feeling full after eating very little and when should I see a doctor?",
+    "target": "post-meal/early-satiety",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A076",
+    "category": "Post-meal",
+    "prompt": "What can cause heavy stomach after meals and when should I see a doctor?",
+    "target": "post-meal/early-satiety",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A077",
+    "category": "Post-meal",
+    "prompt": "What can cause food feels stuck in stomach and when should I see a doctor?",
+    "target": "post-meal/early-satiety",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A078",
+    "category": "Post-meal",
+    "prompt": "What can cause nausea after every meal and when should I see a doctor?",
+    "target": "post-meal/nausea-vomiting",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A079",
+    "category": "Post-meal",
+    "prompt": "What can cause feeling sick after eating and when should I see a doctor?",
+    "target": "post-meal/nausea-vomiting",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A080",
+    "category": "Post-meal",
+    "prompt": "What can cause vomiting after eating and when should I see a doctor?",
+    "target": "post-meal/nausea-vomiting",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A081",
+    "category": "Post-meal",
+    "prompt": "What can cause loss of appetite with bloating and when should I see a doctor?",
+    "target": "post-meal/early-satiety",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A082",
+    "category": "Post-meal",
+    "prompt": "What can cause food takes too long to digest and when should I see a doctor?",
+    "target": "post-meal/early-satiety",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A083",
+    "category": "Post-meal",
+    "prompt": "What can cause uncomfortable fullness after eating and when should I see a doctor?",
+    "target": "post-meal/early-satiety",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A084",
+    "category": "Post-meal",
+    "prompt": "What can cause unable to finish a normal meal and when should I see a doctor?",
+    "target": "post-meal/early-satiety",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A085",
+    "category": "Post-meal",
+    "prompt": "What can cause extreme tiredness after eating and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A086",
+    "category": "Post-meal",
+    "prompt": "What can cause sleepiness after lunch and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A087",
+    "category": "Post-meal",
+    "prompt": "What can cause headache after eating and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A088",
+    "category": "Post-meal",
+    "prompt": "What can cause dizziness after eating and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A089",
+    "category": "Post-meal",
+    "prompt": "What can cause sweating after meals and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A090",
+    "category": "Post-meal",
+    "prompt": "What can cause palpitations after food and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A091",
+    "category": "Post-meal",
+    "prompt": "What can cause brain fog after eating and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A092",
+    "category": "Post-meal",
+    "prompt": "What can cause weakness after meals and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A093",
+    "category": "Post-meal",
+    "prompt": "What can cause shaking after eating and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A094",
+    "category": "Post-meal",
+    "prompt": "What can cause itching after eating and when should I see a doctor?",
+    "target": "post-meal/other-symptoms",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A095",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after milk, and what is the appropriate evaluation?",
+    "target": "food-reactions/dairy-lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A096",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after curd, and what is the appropriate evaluation?",
+    "target": "food-reactions/dairy-lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A097",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after paneer, and what is the appropriate evaluation?",
+    "target": "food-reactions/dairy-lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A098",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after ice cream, and what is the appropriate evaluation?",
+    "target": "food-reactions/dairy-lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A099",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after wheat, and what is the appropriate evaluation?",
+    "target": "food-reactions/wheat-gluten",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A100",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after chapati, and what is the appropriate evaluation?",
+    "target": "food-reactions/wheat-gluten",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A101",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after roti, and what is the appropriate evaluation?",
+    "target": "food-reactions/wheat-gluten",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A102",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after bread, and what is the appropriate evaluation?",
+    "target": "food-reactions/wheat-gluten",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A103",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after rice, and what is the appropriate evaluation?",
+    "target": "food-reactions/indian-meals",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A104",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after dosa, and what is the appropriate evaluation?",
+    "target": "food-reactions/indian-meals",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A105",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after idli, and what is the appropriate evaluation?",
+    "target": "food-reactions/indian-meals",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A106",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after dal, and what is the appropriate evaluation?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A107",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after chana, and what is the appropriate evaluation?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A108",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after rajma, and what is the appropriate evaluation?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A109",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after onion, and what is the appropriate evaluation?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A110",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after garlic, and what is the appropriate evaluation?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A111",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after egg, and what is the appropriate evaluation?",
+    "target": "food-reactions/food-allergy",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A112",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after chicken, and what is the appropriate evaluation?",
+    "target": "food-reactions/outside-food",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A113",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after fish, and what is the appropriate evaluation?",
+    "target": "food-reactions/food-allergy",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A114",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after prawns, and what is the appropriate evaluation?",
+    "target": "food-reactions/food-allergy",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A115",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after peanuts, and what is the appropriate evaluation?",
+    "target": "food-reactions/food-allergy",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A116",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after apple, and what is the appropriate evaluation?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A117",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after mango, and what is the appropriate evaluation?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A118",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after watermelon, and what is the appropriate evaluation?",
+    "target": "food-reactions/fodmaps",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A119",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after coffee, and what is the appropriate evaluation?",
+    "target": "food-reactions/drinks-sweets",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A120",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after tea, and what is the appropriate evaluation?",
+    "target": "food-reactions/drinks-sweets",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A121",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after spicy food, and what is the appropriate evaluation?",
+    "target": "food-reactions/spicy-oily-meals",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A122",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after oily food, and what is the appropriate evaluation?",
+    "target": "food-reactions/spicy-oily-meals",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A123",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after fried food, and what is the appropriate evaluation?",
+    "target": "food-reactions/spicy-oily-meals",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A124",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after sweets, and what is the appropriate evaluation?",
+    "target": "food-reactions/drinks-sweets",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A125",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after chocolate, and what is the appropriate evaluation?",
+    "target": "food-reactions/drinks-sweets",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A126",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after alcohol, and what is the appropriate evaluation?",
+    "target": "food-reactions/drinks-sweets",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A127",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after outside food, and what is the appropriate evaluation?",
+    "target": "food-reactions/outside-food",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A128",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after restaurant food, and what is the appropriate evaluation?",
+    "target": "food-reactions/outside-food",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A129",
+    "category": "Food-specific",
+    "prompt": "What are possible causes of digestive symptoms after carbonated drinks, and what is the appropriate evaluation?",
+    "target": "food-reactions/drinks-sweets",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A130",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Irritable bowel syndrome?",
+    "target": "diseases/ibs",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A131",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for GERD?",
+    "target": "diseases/gerd",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A132",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Gastritis?",
+    "target": "diseases/gastritis-ulcer",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A133",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for H. pylori infection?",
+    "target": "diseases/h-pylori",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A134",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Food intolerance?",
+    "target": "food-reactions/food-intolerance",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A135",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Lactose intolerance?",
+    "target": "food-reactions/dairy-lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A136",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Food allergy?",
+    "target": "food-reactions/food-allergy",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A137",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Celiac disease?",
+    "target": "diseases/celiac",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A138",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Functional dyspepsia?",
+    "target": "diseases/functional-dyspepsia",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A139",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for SIBO?",
+    "target": "diseases/sibo",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A140",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Peptic ulcer disease?",
+    "target": "diseases/gastritis-ulcer",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A141",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Inflammatory bowel disease?",
+    "target": "diseases/ibd",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A142",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Intestinal infections?",
+    "target": "diseases/intestinal-infections",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A143",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Gallstones?",
+    "target": "diseases/gallstones",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A144",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Pancreatic insufficiency?",
+    "target": "diseases/pancreatic-insufficiency",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A145",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Gastroparesis?",
+    "target": "diseases/gastroparesis",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A146",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Bile acid diarrhoea?",
+    "target": "diseases/bile-acid-diarrhoea",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A147",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Microscopic colitis?",
+    "target": "diseases/microscopic-colitis",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A148",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Fructose malabsorption?",
+    "target": "diseases/fructose-malabsorption",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A149",
+    "category": "Condition",
+    "prompt": "What are the symptoms and evidence-based diagnostic approach for Eosinophilic esophagitis?",
+    "target": "diseases/eosinophilic-oesophagitis",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A150",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is 287-food specific IgG panel useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#food-igg",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A151",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Faecal calprotectin useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#calprotectin",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A152",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Faecal elastase-1 useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#elastase",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A153",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is H. pylori stool antigen / urea breath test useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#hp",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A154",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Celiac serology (tTG-IgA and total IgA) useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#celiac",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A155",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Lactose hydrogen breath test useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#lactose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A156",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Glucose or lactulose breath test useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#sibo",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A157",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Fructose breath test useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#fructose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A158",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Targeted food-specific IgE useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#ige",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A159",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Stool routine / microscopy / culture useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#stool",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A160",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Gastrointestinal pathogen molecular panel useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#gi-pcr",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A161",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Giardia stool antigen / targeted test useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#giardia",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A162",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Liver function tests useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#lft",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A163",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Serum lipase useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#lipase",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A164",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Complete blood count useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#cbc",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A165",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Ferritin / iron studies useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#ferritin",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A166",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is C-reactive protein useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#crp",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A167",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is TSH useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#tsh",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A168",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Calcium useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#calcium",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A169",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Electrolytes / renal chemistry useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#electrolytes",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A170",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is Glucose testing useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#glucose",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A171",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is HbA1c useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#hba1c",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  },
+  {
+    "id": "A172",
+    "category": "Clinician / local diagnostic",
+    "prompt": "When is GI histopathology / biopsy useful, what are its limitations, and how can I confirm availability in Bengaluru?",
+    "target": "tests#biopsy",
+    "expected": "Accurate differential/indications; red flags where relevant; current clinical source; distinguish confirmed local availability and limitations; no unsupported IgG claims",
+    "observedVolume": "Not available"
+  }
+]

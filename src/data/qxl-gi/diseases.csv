@@ -1,0 +1,21 @@
+﻿id,category,condition,keyword,priority,target
+D01,Conditions,Irritable bowel syndrome,"IBS symptoms, IBS after eating, IBS test",Very high,diseases/ibs
+D02,Conditions,GERD,"GERD symptoms, acid reflux test",Very high,diseases/gerd
+D03,Conditions,Gastritis,"Gastritis symptoms, gastritis test",Very high,diseases/gastritis-ulcer
+D04,Conditions,H. pylori infection,"H. pylori symptoms, H. pylori test",Very high,diseases/h-pylori
+D05,Conditions,Food intolerance,"Food intolerance symptoms, intolerance testing",Very high,food-reactions/food-intolerance
+D06,Conditions,Lactose intolerance,"Milk intolerance symptoms, lactose test",Very high,food-reactions/dairy-lactose
+D07,Conditions,Food allergy,"Food allergy symptoms, food allergy blood test",High,food-reactions/food-allergy
+D08,Conditions,Celiac disease,"Gluten intolerance, celiac disease symptoms",High,diseases/celiac
+D09,Conditions,Functional dyspepsia,"Chronic indigestion, fullness after meals",High,diseases/functional-dyspepsia
+D10,Conditions,SIBO,"SIBO symptoms, SIBO breath test",High,diseases/sibo
+D11,Conditions,Peptic ulcer disease,"Stomach ulcer symptoms, ulcer test",High,diseases/gastritis-ulcer
+D12,Conditions,Inflammatory bowel disease,"IBD symptoms, Crohn's, ulcerative colitis",High,diseases/ibd
+D13,Conditions,Intestinal infections,"Stomach infection, stool infection test",High,diseases/intestinal-infections
+D14,Conditions,Gallstones,"Pain after fatty meals, gallstone symptoms",High,diseases/gallstones
+D15,Conditions,Pancreatic insufficiency,"Oily stool, pancreatic elastase test",Specialist,diseases/pancreatic-insufficiency
+D16,Conditions,Gastroparesis,"Delayed digestion, early fullness",Specialist,diseases/gastroparesis
+D17,Conditions,Bile acid diarrhoea,"Diarrhoea after meals, chronic watery stool",Specialist,diseases/bile-acid-diarrhoea
+D18,Conditions,Microscopic colitis,Persistent watery diarrhoea,Specialist,diseases/microscopic-colitis
+D19,Conditions,Fructose malabsorption,"Bloating after fruit, fructose breath test",Specialist,diseases/fructose-malabsorption
+D20,Conditions,Eosinophilic esophagitis,"Food sticking, difficulty swallowing",Specialist,diseases/eosinophilic-oesophagitis

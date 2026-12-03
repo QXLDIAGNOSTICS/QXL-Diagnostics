@@ -1,0 +1,4 @@
+import './gi.css';
+import {BASE,sections,links} from '../../lib/qxl-gi/data';
+import {Actions,Draft} from '../../components/qxl-gi/Shared';
+export default function Layout({children}){return <div className="qxl-gi"><Draft/><nav className="gi-nav" aria-label="Digestive health navigation"><a className="gi-brand" href={BASE}>QXL Digestive Health</a>{Object.entries(sections).map(([key,title])=><a key={key} href={`${BASE}/${key}`}>{title}</a>)}</nav><main className="gi-wrap">{children}</main><footer className="gi-footer"><strong>QXL Diagnostics · Bengaluru</strong><p>Doctor-led laboratory services. Clinical education does not replace individual medical assessment.</p><a href={links.speciality}>Gastroenterology</a> · <a href={links.centres}>Find a centre</a> · <a href={links.rx}>Upload prescription</a><Actions/></footer></div>}

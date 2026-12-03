@@ -1,0 +1,486 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalOrganization",
+      "@id": "https://qxldiagnostics.com/#organization",
+      "name": "QXL Diagnostics",
+      "alternateName": [
+        "QXL Diagnostics Super Speciality Lab",
+        "QXL"
+      ],
+      "url": "https://qxldiagnostics.com",
+      "logo": "https://qxldiagnostics.com/REPLACE-WITH-LOGO-PATH.png",
+      "description": "Doctor-led, NABL-accredited (ISO 15189:2022) medical laboratory in Bengaluru offering routine and super-speciality tests, free home sample collection, B2B reference testing and hospital laboratory management.",
+      "telephone": "+919964639639",
+      "email": "info@qxldiagnostics.com",
+      "sameAs": [
+        "https://www.facebook.com/qxldiagnostics",
+        "https://www.instagram.com/qxldiagnostics",
+        "https://www.linkedin.com/company/qxl-diagnostics"
+      ],
+      "founder": {
+        "@id": "https://qxldiagnostics.com/team#shantakumar-muruda"
+      },
+      "parentOrganization": {
+        "@id": "https://qxldiagnostics.com/#legal-entity"
+      },
+      "subOrganization": [
+        {
+          "@id": "https://qxldiagnostics.com/locations/kengeri-main-lab#lab"
+        },
+        {
+          "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#lab"
+        }
+      ],
+      "areaServed": {
+        "@type": "City",
+        "name": "Bengaluru",
+        "sameAs": "https://www.wikidata.org/wiki/Q1355"
+      },
+      "medicalSpecialty": [
+        "https://schema.org/Pathology",
+        "https://schema.org/LaboratoryScience",
+        "https://schema.org/Hematologic",
+        "https://schema.org/Infectious"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+919964639639",
+        "email": "info@qxldiagnostics.com",
+        "contactType": "customer support",
+        "areaServed": "IN",
+        "availableLanguage": [
+          "en",
+          "kn"
+        ],
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday",
+            "https://schema.org/Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://qxldiagnostics.com/#legal-entity",
+      "name": "Qualitify Healthtech Pvt Ltd",
+      "legalName": "Qualitify Healthtech Private Limited",
+      "foundingDate": "2020",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "CIN",
+        "value": "U85320KA2020PTC140145"
+      },
+      "founder": {
+        "@id": "https://qxldiagnostics.com/team#shantakumar-muruda"
+      },
+      "brand": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://qxldiagnostics.com/#website",
+      "url": "https://qxldiagnostics.com",
+      "name": "QXL Diagnostics",
+      "alternateName": "QXL Diagnostics Super Speciality Lab",
+      "publisher": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://qxldiagnostics.com/#nabl",
+      "name": "National Accreditation Board for Testing and Calibration Laboratories (NABL)",
+      "url": "https://nabl-india.org"
+    },
+    {
+      "@type": [
+        "DiagnosticLab",
+        "MedicalBusiness"
+      ],
+      "@id": "https://qxldiagnostics.com/locations/kengeri-main-lab#lab",
+      "name": "QXL Diagnostics – Kengeri Main Lab",
+      "url": "https://qxldiagnostics.com/locations/kengeri-main-lab",
+      "parentOrganization": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "description": "QXL Diagnostics' main laboratory on Mysore Road, opposite Kengeri Bus Terminal. Walk-in sample collection 6:30 AM–8:00 PM daily; laboratory processing and emergency testing 24×7.",
+      "telephone": "+919964639639",
+      "email": "info@qxldiagnostics.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3rd Floor, SLN Complex, Mysore Road, Kengeri",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560060",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=QXL+Diagnostics+Kengeri+Bengaluru",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday",
+            "https://schema.org/Sunday"
+          ],
+          "opens": "06:30",
+          "closes": "20:00"
+        }
+      ],
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "Accreditation",
+        "name": "NABL accreditation to ISO 15189:2022 (medical laboratories)",
+        "identifier": "NABLM1126KA10694",
+        "recognizedBy": {
+          "@id": "https://qxldiagnostics.com/#nabl"
+        },
+        "dateCreated": "2026-11-23",
+        "expires": "2030-11-22"
+      },
+      "medicalSpecialty": [
+        "https://schema.org/Pathology",
+        "https://schema.org/LaboratoryScience",
+        "https://schema.org/Hematologic",
+        "https://schema.org/Infectious"
+      ],
+      "availableTest": [
+        {
+          "@type": "MedicalTest",
+          "name": "Complete blood count (CBC)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "HbA1c"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Thyroid profile (T3, T4, TSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Lipid profile"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Liver function test"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Kidney function test"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamin D (25-OH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamin B12"
+        }
+      ],
+      "areaServed": {
+        "@type": "City",
+        "name": "Bengaluru",
+        "sameAs": "https://www.wikidata.org/wiki/Q1355"
+      },
+      "amenityFeature": {
+        "@type": "LocationFeatureSpecification",
+        "name": "24×7 laboratory processing and emergency testing",
+        "value": true
+      }
+    },
+    {
+      "@type": [
+        "DiagnosticLab",
+        "MedicalBusiness"
+      ],
+      "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#lab",
+      "name": "QXL Diagnostics – North Hub, Yelahanka",
+      "url": "https://qxldiagnostics.com/locations/yelahanka-north-hub",
+      "parentOrganization": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "description": "QXL Diagnostics' North Hub in Yelahanka New Town. Walk-in sample collection 7:00 AM–8:00 PM daily.",
+      "telephone": "+919964639639",
+      "email": "info@qxldiagnostics.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1st Floor, North City Specialities, Yelahanka New Town",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560064",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=QXL+Diagnostics+Yelahanka+Bengaluru",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday",
+            "https://schema.org/Sunday"
+          ],
+          "opens": "07:00",
+          "closes": "20:00"
+        }
+      ],
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "Accreditation",
+        "name": "NABL accreditation to ISO 15189:2022 (medical laboratories)",
+        "identifier": "MC-10025",
+        "recognizedBy": {
+          "@id": "https://qxldiagnostics.com/#nabl"
+        },
+        "dateCreated": "2026-04-02",
+        "expires": "2030-04-01"
+      },
+      "medicalSpecialty": [
+        "https://schema.org/Pathology",
+        "https://schema.org/LaboratoryScience",
+        "https://schema.org/Hematologic",
+        "https://schema.org/Infectious"
+      ],
+      "availableTest": [
+        {
+          "@type": "MedicalTest",
+          "name": "Complete blood count (CBC)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "HbA1c"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Thyroid profile (T3, T4, TSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Lipid profile"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Liver function test"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Kidney function test"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamin D (25-OH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamin B12"
+        }
+      ],
+      "areaServed": {
+        "@type": "City",
+        "name": "Bengaluru",
+        "sameAs": "https://www.wikidata.org/wiki/Q1355"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://qxldiagnostics.com/team#shantakumar-muruda",
+      "name": "Shantakumar Muruda",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Founder & Chief Executive Officer; Clinical Biochemist",
+      "description": "NABL Lead Assessor with 150+ accreditation assessments and a PHFI-certified diabetologist, with over 20 years in laboratory medicine.",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "MD (Medical Biochemistry)"
+        }
+      ],
+      "knowsAbout": [
+        "Clinical biochemistry",
+        "Laboratory quality management",
+        "ISO 15189 accreditation",
+        "Diabetology"
+      ],
+      "worksFor": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "url": "https://qxldiagnostics.com/team"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://qxldiagnostics.com/team#pritilata-rout",
+      "name": "Pritilata Rout",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Senior Consultant Histopathologist",
+      "description": "Pathologist since 1996, with a post-doctoral fellowship in neuropathology from NIMHANS (2001).",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "MD (Pathology)"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Post-doctoral fellowship in Neuropathology (NIMHANS)"
+        }
+      ],
+      "knowsAbout": [
+        "Histopathology",
+        "Neuropathology",
+        "Cytopathology",
+        "Onco-pathology"
+      ],
+      "worksFor": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "url": "https://qxldiagnostics.com/team"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://qxldiagnostics.com/team#ajitha-pillai",
+      "name": "Ajitha Pillai",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Senior Consultant Microbiologist",
+      "description": "Leads QXL's microbiology department, with over 25 years in clinical microbiology.",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "MD (Microbiology)"
+        }
+      ],
+      "knowsAbout": [
+        "Clinical microbiology",
+        "Infectious diseases",
+        "Infection control",
+        "Serology"
+      ],
+      "worksFor": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "url": "https://qxldiagnostics.com/team"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://qxldiagnostics.com/team#naveen-kumar-n",
+      "name": "Naveen Kumar N",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Consultant Pathologist",
+      "description": "Pathologist with over 10 years' experience who works on QXL's NABL quality system.",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "DCP"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "DNB (Pathology)"
+        }
+      ],
+      "knowsAbout": [
+        "Pathology",
+        "Histopathology",
+        "Haematology",
+        "Laboratory quality management"
+      ],
+      "worksFor": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "url": "https://qxldiagnostics.com/team"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://qxldiagnostics.com/#webpage",
+      "url": "https://qxldiagnostics.com/",
+      "name": "QXL Diagnostics | NABL Diagnostic Lab in Bengaluru",
+      "description": "Doctor-led NABL lab in Kengeri and Yelahanka. Free home blood collection across Bengaluru, 7 AM–9 PM. Most routine reports the same day.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://qxldiagnostics.com/#website"
+      },
+      "publisher": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://qxldiagnostics.com/#breadcrumb"
+      },
+      "about": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://qxldiagnostics.com/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://qxldiagnostics.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://qxldiagnostics.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is QXL Diagnostics NABL accredited?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Kengeri main lab holds NABL certificate NABLM1126KA10694 (valid until 22 November 2030) and the Yelahanka North Hub holds MC-10025 (valid until 1 April 2030), both to ISO 15189:2022. Accreditation covers the tests in each certificate's scope."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is home sample collection free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Home collection is free within serviceable Bengaluru PIN codes, every day from 7 AM to 9 PM. Book online, call or WhatsApp +91 9964 639 639."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How quickly will I get my report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most routine tests, such as CBC, HbA1c, thyroid and lipid profiles, are reported the same day. Specialised tests take longer, and each test page shows its own report time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who checks my report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "QXL's doctors: Dr. Shantakumar Muruda, MD (Biochemistry); Dr. Pritilata Rout, MD (Pathology); Dr. Ajitha Pillai, MD (Microbiology); and Dr. Naveen Kumar N, DCP, DNB (Pathology)."
+          }
+        }
+      ]
+    }
+  ]
+}

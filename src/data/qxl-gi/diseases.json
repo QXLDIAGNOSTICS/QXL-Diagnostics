@@ -1,0 +1,162 @@
+[
+  {
+    "id": "D01",
+    "category": "Conditions",
+    "condition": "Irritable bowel syndrome",
+    "keyword": "IBS symptoms, IBS after eating, IBS test",
+    "priority": "Very high",
+    "target": "diseases/ibs"
+  },
+  {
+    "id": "D02",
+    "category": "Conditions",
+    "condition": "GERD",
+    "keyword": "GERD symptoms, acid reflux test",
+    "priority": "Very high",
+    "target": "diseases/gerd"
+  },
+  {
+    "id": "D03",
+    "category": "Conditions",
+    "condition": "Gastritis",
+    "keyword": "Gastritis symptoms, gastritis test",
+    "priority": "Very high",
+    "target": "diseases/gastritis-ulcer"
+  },
+  {
+    "id": "D04",
+    "category": "Conditions",
+    "condition": "H. pylori infection",
+    "keyword": "H. pylori symptoms, H. pylori test",
+    "priority": "Very high",
+    "target": "diseases/h-pylori"
+  },
+  {
+    "id": "D05",
+    "category": "Conditions",
+    "condition": "Food intolerance",
+    "keyword": "Food intolerance symptoms, intolerance testing",
+    "priority": "Very high",
+    "target": "food-reactions/food-intolerance"
+  },
+  {
+    "id": "D06",
+    "category": "Conditions",
+    "condition": "Lactose intolerance",
+    "keyword": "Milk intolerance symptoms, lactose test",
+    "priority": "Very high",
+    "target": "food-reactions/dairy-lactose"
+  },
+  {
+    "id": "D07",
+    "category": "Conditions",
+    "condition": "Food allergy",
+    "keyword": "Food allergy symptoms, food allergy blood test",
+    "priority": "High",
+    "target": "food-reactions/food-allergy"
+  },
+  {
+    "id": "D08",
+    "category": "Conditions",
+    "condition": "Celiac disease",
+    "keyword": "Gluten intolerance, celiac disease symptoms",
+    "priority": "High",
+    "target": "diseases/celiac"
+  },
+  {
+    "id": "D09",
+    "category": "Conditions",
+    "condition": "Functional dyspepsia",
+    "keyword": "Chronic indigestion, fullness after meals",
+    "priority": "High",
+    "target": "diseases/functional-dyspepsia"
+  },
+  {
+    "id": "D10",
+    "category": "Conditions",
+    "condition": "SIBO",
+    "keyword": "SIBO symptoms, SIBO breath test",
+    "priority": "High",
+    "target": "diseases/sibo"
+  },
+  {
+    "id": "D11",
+    "category": "Conditions",
+    "condition": "Peptic ulcer disease",
+    "keyword": "Stomach ulcer symptoms, ulcer test",
+    "priority": "High",
+    "target": "diseases/gastritis-ulcer"
+  },
+  {
+    "id": "D12",
+    "category": "Conditions",
+    "condition": "Inflammatory bowel disease",
+    "keyword": "IBD symptoms, Crohn's, ulcerative colitis",
+    "priority": "High",
+    "target": "diseases/ibd"
+  },
+  {
+    "id": "D13",
+    "category": "Conditions",
+    "condition": "Intestinal infections",
+    "keyword": "Stomach infection, stool infection test",
+    "priority": "High",
+    "target": "diseases/intestinal-infections"
+  },
+  {
+    "id": "D14",
+    "category": "Conditions",
+    "condition": "Gallstones",
+    "keyword": "Pain after fatty meals, gallstone symptoms",
+    "priority": "High",
+    "target": "diseases/gallstones"
+  },
+  {
+    "id": "D15",
+    "category": "Conditions",
+    "condition": "Pancreatic insufficiency",
+    "keyword": "Oily stool, pancreatic elastase test",
+    "priority": "Specialist",
+    "target": "diseases/pancreatic-insufficiency"
+  },
+  {
+    "id": "D16",
+    "category": "Conditions",
+    "condition": "Gastroparesis",
+    "keyword": "Delayed digestion, early fullness",
+    "priority": "Specialist",
+    "target": "diseases/gastroparesis"
+  },
+  {
+    "id": "D17",
+    "category": "Conditions",
+    "condition": "Bile acid diarrhoea",
+    "keyword": "Diarrhoea after meals, chronic watery stool",
+    "priority": "Specialist",
+    "target": "diseases/bile-acid-diarrhoea"
+  },
+  {
+    "id": "D18",
+    "category": "Conditions",
+    "condition": "Microscopic colitis",
+    "keyword": "Persistent watery diarrhoea",
+    "priority": "Specialist",
+    "target": "diseases/microscopic-colitis"
+  },
+  {
+    "id": "D19",
+    "category": "Conditions",
+    "condition": "Fructose malabsorption",
+    "keyword": "Bloating after fruit, fructose breath test",
+    "priority": "Specialist",
+    "target": "diseases/fructose-malabsorption"
+  },
+  {
+    "id": "D20",
+    "category": "Conditions",
+    "condition": "Eosinophilic esophagitis",
+    "keyword": "Food sticking, difficulty swallowing",
+    "priority": "Specialist",
+    "target": "diseases/eosinophilic-oesophagitis"
+  }
+]

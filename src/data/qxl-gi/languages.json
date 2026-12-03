@@ -1,0 +1,155 @@
+[
+  {
+    "id": "L01",
+    "category": "Regional language",
+    "keyword": "Stomach pain",
+    "kannada": "ಹೊಟ್ಟೆ ನೋವು",
+    "hindi": "पेट दर्द",
+    "romanised": "hotte novu; pet dard",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "L02",
+    "category": "Regional language",
+    "keyword": "Gas problem",
+    "kannada": "ಹೊಟ್ಟೆಯಲ್ಲಿ ಗ್ಯಾಸ್ ಸಮಸ್ಯೆ",
+    "hindi": "पेट में गैस",
+    "romanised": "hotte gas problem; pet mein gas",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "L03",
+    "category": "Regional language",
+    "keyword": "Acidity",
+    "kannada": "ಅಸಿಡಿಟಿ",
+    "hindi": "एसिडिटी",
+    "romanised": "acidity; acidity problem",
+    "target": "symptoms/acidity-heartburn"
+  },
+  {
+    "id": "L04",
+    "category": "Regional language",
+    "keyword": "Bloating",
+    "kannada": "ಹೊಟ್ಟೆ ಉಬ್ಬರ",
+    "hindi": "पेट फूलना",
+    "romanised": "hotte ubbar; pet phoolna",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "L05",
+    "category": "Regional language",
+    "keyword": "Indigestion",
+    "kannada": "ಅಜೀರ್ಣ",
+    "hindi": "बदहजमी",
+    "romanised": "ajeerna; badhazmi",
+    "target": "symptoms/indigestion"
+  },
+  {
+    "id": "L06",
+    "category": "Regional language",
+    "keyword": "Constipation",
+    "kannada": "ಮಲಬದ್ಧತೆ",
+    "hindi": "कब्ज",
+    "romanised": "malabaddhate; kabz",
+    "target": "symptoms/constipation"
+  },
+  {
+    "id": "L07",
+    "category": "Regional language",
+    "keyword": "Diarrhoea",
+    "kannada": "ಭೇದಿ",
+    "hindi": "दस्त",
+    "romanised": "bhedi; dast",
+    "target": "symptoms/diarrhoea"
+  },
+  {
+    "id": "L08",
+    "category": "Regional language",
+    "keyword": "Stomach burning",
+    "kannada": "ಹೊಟ್ಟೆಯಲ್ಲಿ ಉರಿ",
+    "hindi": "पेट में जलन",
+    "romanised": "hotte uri; pet mein jalan",
+    "target": "symptoms/acidity-heartburn"
+  },
+  {
+    "id": "L09",
+    "category": "Regional language",
+    "keyword": "Pain after eating",
+    "kannada": "ಊಟ ಮಾಡಿದ ನಂತರ ಹೊಟ್ಟೆ ನೋವು",
+    "hindi": "खाना खाने के बाद पेट दर्द",
+    "romanised": "oota madida mele hotte novu; khana khane ke baad pet dard",
+    "target": "post-meal/stomach-pain-after-eating"
+  },
+  {
+    "id": "L10",
+    "category": "Regional language",
+    "keyword": "Bloating after eating",
+    "kannada": "ಊಟದ ನಂತರ ಹೊಟ್ಟೆ ಉಬ್ಬರ",
+    "hindi": "खाना खाने के बाद पेट फूलना",
+    "romanised": "oota madida mele hotte ubbar; khana khane ke baad pet phoolna",
+    "target": "post-meal/bloating-after-eating"
+  },
+  {
+    "id": "L11",
+    "category": "Regional language",
+    "keyword": "Gas after drinking milk",
+    "kannada": "ಹಾಲು ಕುಡಿದ ನಂತರ ಗ್ಯಾಸ್",
+    "hindi": "दूध पीने के बाद गैस",
+    "romanised": "haalu kudida mele gas; doodh peene ke baad gas",
+    "target": "food-reactions/dairy-lactose"
+  },
+  {
+    "id": "L12",
+    "category": "Regional language",
+    "keyword": "Frequent burping",
+    "kannada": "ಪದೇ ಪದೇ ತೇಗು ಬರುವುದು",
+    "hindi": "बार-बार डकार आना",
+    "romanised": "tegu; dakar",
+    "target": "symptoms/burping"
+  },
+  {
+    "id": "L13",
+    "category": "Regional language",
+    "keyword": "Food not digesting",
+    "kannada": "ಆಹಾರ ಸರಿಯಾಗಿ ಜೀರ್ಣವಾಗದಿರುವುದು",
+    "hindi": "खाना ठीक से न पचना",
+    "romanised": "ahara jeerna agalla; khana nahi pachta",
+    "target": "symptoms/indigestion"
+  },
+  {
+    "id": "L14",
+    "category": "Regional language",
+    "keyword": "Loose motion after eating",
+    "kannada": "ಊಟದ ನಂತರ ಭೇದಿ",
+    "hindi": "खाना खाने के बाद दस्त",
+    "romanised": "oota madida mele bhedi; khana khane ke baad dast",
+    "target": "post-meal/loose-motion-after-eating"
+  },
+  {
+    "id": "L15",
+    "category": "Regional language",
+    "keyword": "Blood in stool",
+    "kannada": "ಮಲದಲ್ಲಿ ರಕ್ತ",
+    "hindi": "मल में खून",
+    "romanised": "maladalli rakta; mal mein khoon",
+    "target": "symptoms/blood-black-stool"
+  },
+  {
+    "id": "L16",
+    "category": "Regional language",
+    "keyword": "Loss of appetite",
+    "kannada": "ಹಸಿವಾಗದಿರುವುದು",
+    "hindi": "भूख न लगना",
+    "romanised": "hasivu illa; bhookh nahi lagna",
+    "target": "symptoms/weight-loss-appetite"
+  },
+  {
+    "id": "L17",
+    "category": "Regional language",
+    "keyword": "Feeling full quickly",
+    "kannada": "ಸ್ವಲ್ಪ ತಿಂದರೂ ಹೊಟ್ಟೆ ತುಂಬಿದ ಅನುಭವ",
+    "hindi": "थोड़ा खाने पर पेट भरना",
+    "romanised": "swalpa tindare hotte tumbutte; jaldi pet bharna",
+    "target": "post-meal/early-satiety"
+  }
+]

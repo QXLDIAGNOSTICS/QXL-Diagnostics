@@ -1,0 +1,352 @@
+[
+  {
+    "id": "S01",
+    "category": "General symptoms",
+    "keyword": "Stomach pain",
+    "medicalTerm": "Abdominal pain",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "S02",
+    "category": "General symptoms",
+    "keyword": "Acidity",
+    "medicalTerm": "Acid-related symptoms",
+    "target": "symptoms/acidity-heartburn"
+  },
+  {
+    "id": "S03",
+    "category": "General symptoms",
+    "keyword": "Gas problem",
+    "medicalTerm": "Intestinal gas",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "S04",
+    "category": "General symptoms",
+    "keyword": "Stomach bloating",
+    "medicalTerm": "Abdominal bloating",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "S05",
+    "category": "General symptoms",
+    "keyword": "Constipation",
+    "medicalTerm": "Constipation",
+    "target": "symptoms/constipation"
+  },
+  {
+    "id": "S06",
+    "category": "General symptoms",
+    "keyword": "Loose motion",
+    "medicalTerm": "Diarrhoea",
+    "target": "symptoms/diarrhoea"
+  },
+  {
+    "id": "S07",
+    "category": "General symptoms",
+    "keyword": "Stomach pain after eating",
+    "medicalTerm": "Postprandial abdominal pain",
+    "target": "post-meal/stomach-pain-after-eating"
+  },
+  {
+    "id": "S08",
+    "category": "General symptoms",
+    "keyword": "Indigestion",
+    "medicalTerm": "Dyspepsia",
+    "target": "symptoms/indigestion"
+  },
+  {
+    "id": "S09",
+    "category": "General symptoms",
+    "keyword": "Bloating after eating",
+    "medicalTerm": "Postprandial bloating",
+    "target": "post-meal/bloating-after-eating"
+  },
+  {
+    "id": "S10",
+    "category": "General symptoms",
+    "keyword": "Burning sensation in stomach",
+    "medicalTerm": "Epigastric burning",
+    "target": "symptoms/acidity-heartburn"
+  },
+  {
+    "id": "S11",
+    "category": "General symptoms",
+    "keyword": "Heartburn",
+    "medicalTerm": "Pyrosis",
+    "target": "symptoms/acidity-heartburn"
+  },
+  {
+    "id": "S12",
+    "category": "General symptoms",
+    "keyword": "Acid reflux",
+    "medicalTerm": "Gastroesophageal reflux",
+    "target": "symptoms/acidity-heartburn"
+  },
+  {
+    "id": "S13",
+    "category": "General symptoms",
+    "keyword": "Stomach cramps",
+    "medicalTerm": "Abdominal cramps",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "S14",
+    "category": "General symptoms",
+    "keyword": "Excessive burping",
+    "medicalTerm": "Belching",
+    "target": "symptoms/burping"
+  },
+  {
+    "id": "S15",
+    "category": "General symptoms",
+    "keyword": "Excessive farting",
+    "medicalTerm": "Flatulence",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "S16",
+    "category": "General symptoms",
+    "keyword": "Nausea after eating",
+    "medicalTerm": "Postprandial nausea",
+    "target": "post-meal/nausea-vomiting"
+  },
+  {
+    "id": "S17",
+    "category": "General symptoms",
+    "keyword": "Heavy stomach after eating",
+    "medicalTerm": "Postprandial fullness",
+    "target": "post-meal/early-satiety"
+  },
+  {
+    "id": "S18",
+    "category": "General symptoms",
+    "keyword": "Stomach swelling",
+    "medicalTerm": "Abdominal distension",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "S19",
+    "category": "General symptoms",
+    "keyword": "Lower abdominal pain",
+    "medicalTerm": "Lower abdominal pain",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "S20",
+    "category": "General symptoms",
+    "keyword": "Upper abdominal pain",
+    "medicalTerm": "Epigastric/upper abdominal pain",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "S21",
+    "category": "General symptoms",
+    "keyword": "Loose motion after eating",
+    "medicalTerm": "Postprandial diarrhoea",
+    "target": "post-meal/loose-motion-after-eating"
+  },
+  {
+    "id": "S22",
+    "category": "General symptoms",
+    "keyword": "Food not digesting properly",
+    "medicalTerm": "Dyspeptic symptoms",
+    "target": "symptoms/indigestion"
+  },
+  {
+    "id": "S23",
+    "category": "General symptoms",
+    "keyword": "Stomach discomfort",
+    "medicalTerm": "Abdominal discomfort",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "S24",
+    "category": "General symptoms",
+    "keyword": "Stomach tightness",
+    "medicalTerm": "Abdominal pressure/distension",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "S25",
+    "category": "General symptoms",
+    "keyword": "Feeling full very quickly",
+    "medicalTerm": "Early satiety",
+    "target": "post-meal/early-satiety"
+  },
+  {
+    "id": "S26",
+    "category": "General symptoms",
+    "keyword": "Frequent bowel movements",
+    "medicalTerm": "Increased stool frequency",
+    "target": "symptoms/stool-changes"
+  },
+  {
+    "id": "S27",
+    "category": "General symptoms",
+    "keyword": "Incomplete bowel movement",
+    "medicalTerm": "Incomplete evacuation",
+    "target": "symptoms/constipation"
+  },
+  {
+    "id": "S28",
+    "category": "General symptoms",
+    "keyword": "Hard stool",
+    "medicalTerm": "Constipation",
+    "target": "symptoms/constipation"
+  },
+  {
+    "id": "S29",
+    "category": "General symptoms",
+    "keyword": "Blood in stool",
+    "medicalTerm": "Hematochezia",
+    "target": "symptoms/blood-black-stool"
+  },
+  {
+    "id": "S30",
+    "category": "General symptoms",
+    "keyword": "Black stool",
+    "medicalTerm": "Possible melena",
+    "target": "symptoms/blood-black-stool"
+  },
+  {
+    "id": "S31",
+    "category": "General symptoms",
+    "keyword": "Mucus in stool",
+    "medicalTerm": "Mucoid stool",
+    "target": "symptoms/stool-changes"
+  },
+  {
+    "id": "S32",
+    "category": "General symptoms",
+    "keyword": "Loss of appetite",
+    "medicalTerm": "Anorexia",
+    "target": "symptoms/weight-loss-appetite"
+  },
+  {
+    "id": "S33",
+    "category": "General symptoms",
+    "keyword": "Vomiting after eating",
+    "medicalTerm": "Postprandial emesis",
+    "target": "post-meal/nausea-vomiting"
+  },
+  {
+    "id": "S34",
+    "category": "General symptoms",
+    "keyword": "Sour burps",
+    "medicalTerm": "Acid regurgitation",
+    "target": "symptoms/burping"
+  },
+  {
+    "id": "S35",
+    "category": "General symptoms",
+    "keyword": "Stomach gurgling",
+    "medicalTerm": "Borborygmi",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "S36",
+    "category": "General symptoms",
+    "keyword": "Excessive gas at night",
+    "medicalTerm": "Nocturnal flatulence",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "S37",
+    "category": "General symptoms",
+    "keyword": "Bad-smelling gas",
+    "medicalTerm": "Malodorous flatulence",
+    "target": "symptoms/bloating-gas"
+  },
+  {
+    "id": "S38",
+    "category": "General symptoms",
+    "keyword": "Food coming back into mouth",
+    "medicalTerm": "Regurgitation",
+    "target": "symptoms/burping"
+  },
+  {
+    "id": "S39",
+    "category": "General symptoms",
+    "keyword": "Pain around belly button",
+    "medicalTerm": "Periumbilical pain",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "S40",
+    "category": "General symptoms",
+    "keyword": "Right-side stomach pain",
+    "medicalTerm": "Right-sided abdominal pain",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "S41",
+    "category": "General symptoms",
+    "keyword": "Left-side stomach pain",
+    "medicalTerm": "Left-sided abdominal pain",
+    "target": "symptoms/abdominal-pain"
+  },
+  {
+    "id": "S42",
+    "category": "General symptoms",
+    "keyword": "Fatigue after eating",
+    "medicalTerm": "Postprandial fatigue",
+    "target": "post-meal/other-symptoms"
+  },
+  {
+    "id": "S43",
+    "category": "General symptoms",
+    "keyword": "Sleepiness after eating",
+    "medicalTerm": "Postprandial somnolence",
+    "target": "post-meal/other-symptoms"
+  },
+  {
+    "id": "S44",
+    "category": "General symptoms",
+    "keyword": "Sticky stool",
+    "medicalTerm": "Altered stool consistency",
+    "target": "symptoms/stool-changes"
+  },
+  {
+    "id": "S45",
+    "category": "General symptoms",
+    "keyword": "Floating stool",
+    "medicalTerm": "Floating faeces",
+    "target": "symptoms/greasy-stool"
+  },
+  {
+    "id": "S46",
+    "category": "General symptoms",
+    "keyword": "Oily stool",
+    "medicalTerm": "Possible steatorrhoea",
+    "target": "symptoms/greasy-stool"
+  },
+  {
+    "id": "S47",
+    "category": "General symptoms",
+    "keyword": "Undigested food in stool",
+    "medicalTerm": "Visible food residue",
+    "target": "symptoms/stool-changes"
+  },
+  {
+    "id": "S48",
+    "category": "General symptoms",
+    "keyword": "Alternating constipation and diarrhoea",
+    "medicalTerm": "Mixed bowel pattern",
+    "target": "symptoms/stool-changes"
+  },
+  {
+    "id": "S49",
+    "category": "General symptoms",
+    "keyword": "Unexplained weight loss with stomach problems",
+    "medicalTerm": "Possible organic disease",
+    "target": "symptoms/weight-loss-appetite"
+  },
+  {
+    "id": "S50",
+    "category": "General symptoms",
+    "keyword": "Difficulty swallowing food",
+    "medicalTerm": "Dysphagia",
+    "target": "symptoms/swallowing-difficulty"
+  }
+]

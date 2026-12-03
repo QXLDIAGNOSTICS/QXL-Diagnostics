@@ -1,0 +1,2977 @@
+[
+  {
+    "section": "symptoms",
+    "slug": "abdominal-pain",
+    "title": "Stomach pain and abdominal pain",
+    "answer": "Abdominal pain has many causes. Location, timing, severity and associated symptoms guide evaluation.",
+    "causes": [
+      "Indigestion",
+      "constipation",
+      "infection",
+      "gallbladder or pancreatic disease",
+      "urinary or gynaecological causes"
+    ],
+    "assessment": "A clinician examines the abdomen and selects tests or imaging according to the findings.",
+    "selfCare": "Record location, duration, meals and stool changes. Avoid delaying care for severe pain.",
+    "reviewer": "sm",
+    "chapters": [
+      16,
+      332
+    ],
+    "testIds": [
+      "lft",
+      "cbc",
+      "lipase"
+    ],
+    "faqs": [
+      {
+        "q": "Does the location identify the cause?",
+        "a": "No. It helps narrow possibilities but examination and sometimes imaging are needed."
+      },
+      {
+        "q": "What should I tell my doctor about stomach pain and abdominal pain?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Stomach pain",
+      "Stomach cramps",
+      "Lower abdominal pain",
+      "Upper abdominal pain",
+      "Stomach discomfort",
+      "Pain around belly button",
+      "Right-side stomach pain",
+      "Left-side stomach pain",
+      "ಹೊಟ್ಟೆ ನೋವು",
+      "पेट दर्द",
+      "hotte novu; pet dard"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea",
+      "symptoms/indigestion"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "bloating-gas",
+    "title": "Stomach bloating, excessive gas and flatulence",
+    "answer": "Bloating is a feeling of fullness or pressure; visible distension may or may not occur. Gas and bloating do not by themselves diagnose a food intolerance.",
+    "causes": [
+      "Fermentable carbohydrates",
+      "constipation",
+      "IBS",
+      "dyspepsia",
+      "lactose malabsorption",
+      "selected cases of SIBO or celiac disease"
+    ],
+    "assessment": "A food and stool history comes first; targeted celiac serology or breath testing may be appropriate.",
+    "selfCare": "Keep a diary and eat slowly. Avoid broad food exclusions without professional advice.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332,
+      336,
+      338
+    ],
+    "testIds": [
+      "celiac",
+      "lactose",
+      "sibo"
+    ],
+    "faqs": [
+      {
+        "q": "Does bloating always mean SIBO?",
+        "a": "No. Many functional and organic disorders cause bloating; breath testing is selective."
+      },
+      {
+        "q": "What should I tell my doctor about stomach bloating, excessive gas and flatulence?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Gas problem",
+      "Stomach bloating",
+      "Excessive farting",
+      "Stomach swelling",
+      "Stomach tightness",
+      "Stomach gurgling",
+      "Excessive gas at night",
+      "Bad-smelling gas",
+      "Bloating",
+      "ಹೊಟ್ಟೆಯಲ್ಲಿ ಗ್ಯಾಸ್ ಸಮಸ್ಯೆ",
+      "पेट में गैस",
+      "hotte gas problem; pet mein gas",
+      "ಹೊಟ್ಟೆ ಉಬ್ಬರ",
+      "पेट फूलना",
+      "hotte ubbar; pet phoolna"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea",
+      "symptoms/indigestion"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "acidity-heartburn",
+    "title": "Acidity, heartburn and acid reflux",
+    "answer": "Heartburn is a burning sensation behind the breastbone, while upper abdominal burning may reflect dyspepsia. They can overlap.",
+    "causes": [
+      "Reflux",
+      "functional dyspepsia",
+      "peptic ulcer",
+      "medication effects"
+    ],
+    "assessment": "A history differentiates reflux from dyspepsia. Selected dyspepsia patients may need active H. pylori testing; swallowing problems require assessment.",
+    "selfCare": "Try smaller meals and avoid lying down immediately after eating. Seek emergency care for concerning chest pain.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      334,
+      335
+    ],
+    "testIds": [
+      "hp"
+    ],
+    "faqs": [
+      {
+        "q": "Is acidity always H. pylori?",
+        "a": "No. Reflux and other causes are common; infection testing depends on the clinical setting."
+      },
+      {
+        "q": "What should I tell my doctor about acidity, heartburn and acid reflux?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Acidity",
+      "Burning sensation in stomach",
+      "Heartburn",
+      "Acid reflux",
+      "Stomach burning",
+      "ಅಸಿಡಿಟಿ",
+      "एसिडिटी",
+      "acidity; acidity problem",
+      "ಹೊಟ್ಟೆಯಲ್ಲಿ ಉರಿ",
+      "पेट में जलन",
+      "hotte uri; pet mein jalan"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/constipation",
+      "symptoms/diarrhoea",
+      "symptoms/indigestion"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "constipation",
+    "title": "Constipation and incomplete bowel movements",
+    "answer": "Constipation includes hard or infrequent stool, straining or a sense of incomplete evacuation.",
+    "causes": [
+      "Low fibre intake",
+      "medication effects",
+      "functional constipation",
+      "pelvic floor dysfunction",
+      "selected metabolic disease"
+    ],
+    "assessment": "Clinical history and examination guide evaluation. TSH or calcium may be appropriate when indicated, not routinely for everyone.",
+    "selfCare": "Track stool form and fluid intake; increase fibre gradually if suitable.",
+    "reviewer": "nk",
+    "chapters": [
+      49,
+      338
+    ],
+    "testIds": [
+      "tsh",
+      "calcium"
+    ],
+    "faqs": [
+      {
+        "q": "Do I need a blood panel?",
+        "a": "Not necessarily. Tests are chosen for suspected secondary causes or alarm features."
+      },
+      {
+        "q": "What should I tell my doctor about constipation and incomplete bowel movements?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Constipation",
+      "Incomplete bowel movement",
+      "Hard stool",
+      "ಮಲಬದ್ಧತೆ",
+      "कब्ज",
+      "malabaddhate; kabz"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/diarrhoea",
+      "symptoms/indigestion"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "diarrhoea",
+    "title": "Loose motion and diarrhoea",
+    "answer": "Loose or watery stool can result from infection, medicines, intolerance or inflammatory disease. Duration matters.",
+    "causes": [
+      "Acute infection",
+      "medication effects",
+      "IBS-D",
+      "celiac disease",
+      "IBD",
+      "bile acid diarrhoea"
+    ],
+    "assessment": "Acute uncomplicated episodes often need hydration rather than extensive testing. Persistent or severe symptoms need evaluation.",
+    "selfCare": "Use oral rehydration when appropriate; seek care for dehydration, fever or bleeding.",
+    "reviewer": "ap",
+    "chapters": [
+      49,
+      138,
+      336,
+      337
+    ],
+    "testIds": [
+      "stool",
+      "gi-pcr",
+      "giardia",
+      "calprotectin",
+      "celiac"
+    ],
+    "faqs": [
+      {
+        "q": "When is a stool test useful?",
+        "a": "Persistent, severe or high-risk illness may warrant targeted testing after assessment."
+      },
+      {
+        "q": "What should I tell my doctor about loose motion and diarrhoea?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Loose motion",
+      "Diarrhoea",
+      "ಭೇದಿ",
+      "दस्त",
+      "bhedi; dast"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/indigestion"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "indigestion",
+    "title": "Indigestion and dyspepsia",
+    "answer": "Dyspepsia describes upper abdominal discomfort, burning, fullness or early satiety.",
+    "causes": [
+      "Functional dyspepsia",
+      "reflux",
+      "H. pylori",
+      "ulcer disease",
+      "medication effects"
+    ],
+    "assessment": "Clinical assessment determines whether active H. pylori testing or endoscopy is needed.",
+    "selfCare": "Record meal size, symptoms and medicines. Persistent symptoms need assessment.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332,
+      335
+    ],
+    "testIds": [
+      "hp",
+      "cbc"
+    ],
+    "faqs": [
+      {
+        "q": "Is indigestion the same as reflux?",
+        "a": "Not exactly. Dyspepsia primarily involves upper abdominal symptoms; reflux typically causes heartburn or regurgitation."
+      },
+      {
+        "q": "What should I tell my doctor about indigestion and dyspepsia?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Indigestion",
+      "Food not digesting properly",
+      "Food not digesting",
+      "ಅಜೀರ್ಣ",
+      "बदहजमी",
+      "ajeerna; badhazmi",
+      "ಆಹಾರ ಸರಿಯಾಗಿ ಜೀರ್ಣವಾಗದಿರುವುದು",
+      "खाना ठीक से न पचना",
+      "ahara jeerna agalla; khana nahi pachta"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "burping",
+    "title": "Excessive burping and sour burps",
+    "answer": "Belching can reflect swallowed air, reflux or other upper digestive symptoms.",
+    "causes": [
+      "Air swallowing",
+      "carbonated drinks",
+      "reflux",
+      "dyspepsia"
+    ],
+    "assessment": "Persistent symptoms with swallowing difficulty or weight loss require clinical review.",
+    "selfCare": "Eat slowly, reduce fizzy drinks and note whether symptoms accompany heartburn.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      334
+    ],
+    "testIds": [
+      "hp"
+    ],
+    "faqs": [
+      {
+        "q": "Do burps mean poor digestion?",
+        "a": "Not necessarily; belching alone is not a reliable marker of malabsorption."
+      },
+      {
+        "q": "What should I tell my doctor about excessive burping and sour burps?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Excessive burping",
+      "Sour burps",
+      "Food coming back into mouth",
+      "Frequent burping",
+      "ಪದೇ ಪದೇ ತೇಗು ಬರುವುದು",
+      "बार-बार डकार आना",
+      "tegu; dakar"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "stool-changes",
+    "title": "Mucus, sticky stool and changes in bowel habits",
+    "answer": "Stool appearance and frequency can vary with diet, transit and illness. Persistent change needs evaluation.",
+    "causes": [
+      "Functional bowel disorders",
+      "infection",
+      "inflammation",
+      "altered fat absorption"
+    ],
+    "assessment": "Discuss stool frequency, consistency, blood, nocturnal symptoms and weight change.",
+    "selfCare": "Use the stool-form diary and seek care if blood or black tarry stool appears.",
+    "reviewer": "su",
+    "chapters": [
+      49,
+      51,
+      332,
+      338
+    ],
+    "testIds": [
+      "stool",
+      "calprotectin",
+      "cbc"
+    ],
+    "faqs": [
+      {
+        "q": "Does mucus prove IBS?",
+        "a": "No. Mucus can occur in several disorders and does not establish IBS."
+      },
+      {
+        "q": "What should I tell my doctor about mucus, sticky stool and changes in bowel habits?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Frequent bowel movements",
+      "Mucus in stool",
+      "Sticky stool",
+      "Undigested food in stool",
+      "Alternating constipation and diarrhoea"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "greasy-stool",
+    "title": "Greasy, floating or oily stool",
+    "answer": "Persistent greasy stool can suggest fat maldigestion or malabsorption. Floating stool alone is nonspecific.",
+    "causes": [
+      "Pancreatic exocrine insufficiency",
+      "celiac disease",
+      "other malabsorptive disorders"
+    ],
+    "assessment": "A clinician may request faecal elastase on formed stool or targeted nutritional tests.",
+    "selfCare": "Record stool appearance and any weight change; do not self-start pancreatic enzymes.",
+    "reviewer": "sm",
+    "chapters": [
+      49,
+      332,
+      336
+    ],
+    "testIds": [
+      "elastase",
+      "celiac",
+      "ferritin"
+    ],
+    "faqs": [
+      {
+        "q": "Can low elastase diagnose pancreatic cancer?",
+        "a": "No. Low results may indicate exocrine dysfunction or dilution and do not establish its cause."
+      },
+      {
+        "q": "What should I tell my doctor about greasy, floating or oily stool?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Floating stool",
+      "Oily stool"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "blood-black-stool",
+    "title": "Blood in stool or black tarry stool",
+    "answer": "Visible blood or black tarry stool may signal gastrointestinal bleeding and needs medical assessment.",
+    "causes": [
+      "Haemorrhoids",
+      "fissures",
+      "ulcers",
+      "inflammation",
+      "other bleeding sources"
+    ],
+    "assessment": "Heavy bleeding, fainting or black tarry stool warrants emergency evaluation. Do not wait for a routine stool test.",
+    "selfCare": "Seek medical care; do not use home testing to rule out bleeding.",
+    "reviewer": "nk",
+    "chapters": [
+      51,
+      332,
+      339
+    ],
+    "testIds": [
+      "cbc",
+      "ferritin"
+    ],
+    "faqs": [
+      {
+        "q": "Can occult blood testing replace assessment of visible blood?",
+        "a": "No. Visible bleeding needs a clinical pathway, not a screening test."
+      },
+      {
+        "q": "What should I tell my doctor about blood in stool or black tarry stool?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Blood in stool",
+      "Black stool",
+      "ಮಲದಲ್ಲಿ ರಕ್ತ",
+      "मल में खून",
+      "maladalli rakta; mal mein khoon"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "swallowing-difficulty",
+    "title": "Difficulty swallowing food",
+    "answer": "Dysphagia means difficulty moving food or liquid from mouth to stomach. New or progressive symptoms require prompt assessment.",
+    "causes": [
+      "Oesophageal inflammation",
+      "narrowing",
+      "motility disorders",
+      "other causes"
+    ],
+    "assessment": "Endoscopy or other specialist assessment may be needed. Inability to swallow saliva is an emergency.",
+    "selfCare": "Do not force food through an obstruction or attempt home food challenges.",
+    "reviewer": "pr",
+    "chapters": [
+      47,
+      334
+    ],
+    "testIds": [
+      "biopsy"
+    ],
+    "faqs": [
+      {
+        "q": "Can a blood test rule out the cause?",
+        "a": "No. Structural or motility assessment is often essential."
+      },
+      {
+        "q": "What should I tell my doctor about difficulty swallowing food?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Difficulty swallowing food"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea"
+    ]
+  },
+  {
+    "section": "symptoms",
+    "slug": "weight-loss-appetite",
+    "title": "Unexplained weight loss and reduced appetite",
+    "answer": "Unintentional weight loss with digestive symptoms is an alarm feature, not evidence of a specific intolerance.",
+    "causes": [
+      "Malabsorption",
+      "inflammation",
+      "systemic disease",
+      "malignancy",
+      "nutritional or medication factors"
+    ],
+    "assessment": "Prompt medical assessment may require selected blood tests, imaging or endoscopy.",
+    "selfCare": "Record weight trajectory and oral intake; avoid restrictive diets until assessed.",
+    "reviewer": "sm",
+    "chapters": [
+      50,
+      332,
+      336
+    ],
+    "testIds": [
+      "cbc",
+      "ferritin",
+      "celiac",
+      "lft"
+    ],
+    "faqs": [
+      {
+        "q": "Should I order a food panel first?",
+        "a": "No. Unexplained weight loss warrants medical evaluation of underlying causes."
+      },
+      {
+        "q": "What should I tell my doctor about unexplained weight loss and reduced appetite?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Loss of appetite",
+      "Unexplained weight loss with stomach problems",
+      "ಹಸಿವಾಗದಿರುವುದು",
+      "भूख न लगना",
+      "hasivu illa; bhookh nahi lagna"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/constipation",
+      "symptoms/diarrhoea"
+    ]
+  },
+  {
+    "section": "post-meal",
+    "slug": "bloating-after-eating",
+    "title": "Bloating after eating",
+    "answer": "Post-meal bloating can occur due to gut sensitivity, gas production, constipation or altered upper digestive function.",
+    "causes": [
+      "Meal size",
+      "fermentable carbohydrates",
+      "IBS",
+      "dyspepsia",
+      "lactose malabsorption",
+      "selected celiac disease"
+    ],
+    "assessment": "Symptom timing, specific foods, stool changes and clinical findings guide targeted evaluation.",
+    "selfCare": "Record meals and onset; avoid indiscriminate restrictions.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332,
+      336,
+      338
+    ],
+    "testIds": [
+      "celiac",
+      "lactose",
+      "sibo"
+    ],
+    "faqs": [
+      {
+        "q": "Why do I bloat even after a small meal?",
+        "a": "Early fullness and gut sensitivity may contribute; persistent or progressive symptoms need assessment."
+      },
+      {
+        "q": "What should I tell my doctor about bloating after eating?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Bloating after eating",
+      "Bloating immediately after eating",
+      "Why do I feel bloated after every meal?",
+      "Stomach expands after eating",
+      "Gas after eating anything",
+      "Excessive gas after meals",
+      "Stomach becomes hard after eating",
+      "Bloating even after drinking water",
+      "Stomach bloating after breakfast",
+      "Gas after lunch",
+      "Bloating after dinner",
+      "Painful bloating after eating",
+      "Bloating after a small meal",
+      "ಊಟದ ನಂತರ ಹೊಟ್ಟೆ ಉಬ್ಬರ",
+      "खाना खाने के बाद पेट फूलना",
+      "oota madida mele hotte ubbar; khana khane ke baad pet phoolna"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/diarrhoea",
+      "symptoms/greasy-stool",
+      "symptoms/weight-loss-appetite",
+      "post-meal/stomach-pain-after-eating"
+    ]
+  },
+  {
+    "section": "post-meal",
+    "slug": "stomach-pain-after-eating",
+    "title": "Stomach pain after eating",
+    "answer": "Meal-associated abdominal pain is nonspecific; the location, timing and accompanying symptoms matter.",
+    "causes": [
+      "Dyspepsia",
+      "IBS",
+      "biliary disease",
+      "selected pancreatic or other structural disorders"
+    ],
+    "assessment": "A medical examination guides selective laboratory investigations and imaging. Timing alone cannot diagnose the cause.",
+    "selfCare": "Record meals, location and severity. Severe or sudden pain requires urgent evaluation.",
+    "reviewer": "sm",
+    "chapters": [
+      16,
+      48,
+      332
+    ],
+    "testIds": [
+      "hp",
+      "lft",
+      "lipase"
+    ],
+    "faqs": [
+      {
+        "q": "Does pain 30 minutes after eating identify a disease?",
+        "a": "No. Timing is helpful history but does not establish a diagnosis."
+      },
+      {
+        "q": "What should I tell my doctor about stomach pain after eating?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Stomach pain after eating",
+      "Stomach pain immediately after eating",
+      "Stomach pain 30 minutes after eating",
+      "Stomach pain 2 hours after eating",
+      "Upper abdominal pain after meals",
+      "Lower abdominal pain after eating",
+      "Right-side abdominal pain after eating",
+      "Left-side abdominal pain after eating",
+      "Stomach cramps after every meal",
+      "Pain around belly button after eating",
+      "Stomach pain after overeating",
+      "Stomach pain relieved by eating",
+      "Stomach pain after eating at night",
+      "Pain after eating",
+      "ಊಟ ಮಾಡಿದ ನಂತರ ಹೊಟ್ಟೆ ನೋವು",
+      "खाना खाने के बाद पेट दर्द",
+      "oota madida mele hotte novu; khana khane ke baad pet dard"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/acidity-heartburn",
+      "symptoms/indigestion",
+      "symptoms/burping",
+      "symptoms/weight-loss-appetite"
+    ]
+  },
+  {
+    "section": "post-meal",
+    "slug": "acidity-after-eating",
+    "title": "Acidity and heartburn after eating",
+    "answer": "Meals may provoke reflux or upper abdominal burning, but symptoms do not establish a single underlying condition.",
+    "causes": [
+      "Reflux",
+      "dyspepsia",
+      "medication-related irritation",
+      "selected ulcer disease"
+    ],
+    "assessment": "Discuss persistent symptoms and alarm features; active H. pylori testing may be appropriate for selected dyspepsia.",
+    "selfCare": "Avoid lying down soon after meals and note personal triggers.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      334,
+      335
+    ],
+    "testIds": [
+      "hp"
+    ],
+    "faqs": [
+      {
+        "q": "Is every burning sensation gastric acidity?",
+        "a": "No. Chest discomfort can have cardiac causes and should not automatically be attributed to reflux."
+      },
+      {
+        "q": "What should I tell my doctor about acidity and heartburn after eating?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Acidity after every meal",
+      "Heartburn after eating",
+      "Burning stomach after eating",
+      "Chest burning after food",
+      "Acid reflux after dinner",
+      "Sour burps after eating",
+      "Food coming back after eating",
+      "Acidity after eating spicy food",
+      "Acid reflux when lying down",
+      "Burning throat after food"
+    ],
+    "related": [
+      "symptoms/acidity-heartburn",
+      "symptoms/indigestion",
+      "symptoms/burping",
+      "post-meal/bloating-after-eating",
+      "post-meal/stomach-pain-after-eating"
+    ]
+  },
+  {
+    "section": "post-meal",
+    "slug": "loose-motion-after-eating",
+    "title": "Loose motion and urgency after eating",
+    "answer": "Eating stimulates bowel activity; excessive urgency or repeated diarrhoea may require evaluation.",
+    "causes": [
+      "Gastrocolic response",
+      "IBS-D",
+      "carbohydrate malabsorption",
+      "infection",
+      "bile acid diarrhoea"
+    ],
+    "assessment": "Assess duration, hydration, bleeding, nocturnal symptoms and weight loss. Testing is targeted.",
+    "selfCare": "Maintain hydration and record stool form, meals and timing.",
+    "reviewer": "ap",
+    "chapters": [
+      49,
+      138,
+      336,
+      338
+    ],
+    "testIds": [
+      "stool",
+      "giardia",
+      "calprotectin",
+      "celiac"
+    ],
+    "faqs": [
+      {
+        "q": "Is food passing through immediately?",
+        "a": "Often the meal stimulates movement of contents already in the colon, rather than the meal itself passing instantly."
+      },
+      {
+        "q": "What should I tell my doctor about loose motion and urgency after eating?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Loose motion after eating",
+      "Need to pass stool immediately after eating",
+      "Loose motion after every meal",
+      "Diarrhoea within 30 minutes of eating",
+      "Urgent bowel movements after meals",
+      "Stomach cramps followed by diarrhoea",
+      "Constipation despite eating healthy food",
+      "Undigested food in stool after eating",
+      "Mucus in stool after eating",
+      "Oily stool after fatty meals",
+      "Frequent bowel movements after food",
+      "ಊಟದ ನಂತರ ಭೇದಿ",
+      "खाना खाने के बाद दस्त",
+      "oota madida mele bhedi; khana khane ke baad dast"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/diarrhoea",
+      "symptoms/stool-changes",
+      "symptoms/greasy-stool",
+      "symptoms/weight-loss-appetite"
+    ]
+  },
+  {
+    "section": "post-meal",
+    "slug": "early-satiety",
+    "title": "Feeling full after eating very little",
+    "answer": "Early satiety is becoming full before finishing an ordinary meal. Persistent symptoms warrant evaluation.",
+    "causes": [
+      "Functional dyspepsia",
+      "delayed gastric emptying",
+      "obstruction or other structural conditions"
+    ],
+    "assessment": "History, medication review and examination determine whether endoscopy or gastric emptying studies are needed.",
+    "selfCare": "Keep a record of meal size and intake; seek assessment if weight is falling.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332
+    ],
+    "testIds": [
+      "cbc",
+      "hp"
+    ],
+    "faqs": [
+      {
+        "q": "Is early satiety the same as bloating?",
+        "a": "No. They can coexist, but early satiety describes inability to complete a normal meal."
+      },
+      {
+        "q": "What should I tell my doctor about feeling full after eating very little?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Heavy stomach after eating",
+      "Feeling full very quickly",
+      "Feeling full after eating very little",
+      "Heavy stomach after meals",
+      "Food feels stuck in stomach",
+      "Loss of appetite with bloating",
+      "Food takes too long to digest",
+      "Uncomfortable fullness after eating",
+      "Unable to finish a normal meal",
+      "Feeling full quickly",
+      "ಸ್ವಲ್ಪ ತಿಂದರೂ ಹೊಟ್ಟೆ ತುಂಬಿದ ಅನುಭವ",
+      "थोड़ा खाने पर पेट भरना",
+      "swalpa tindare hotte tumbutte; jaldi pet bharna"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/acidity-heartburn",
+      "symptoms/indigestion",
+      "symptoms/burping",
+      "symptoms/stool-changes"
+    ]
+  },
+  {
+    "section": "post-meal",
+    "slug": "nausea-vomiting",
+    "title": "Nausea or vomiting after eating",
+    "answer": "Nausea and vomiting can have gastrointestinal, medication-related or systemic causes.",
+    "causes": [
+      "Dyspepsia",
+      "infection",
+      "medication effects",
+      "delayed emptying",
+      "obstruction",
+      "pregnancy where relevant"
+    ],
+    "assessment": "Persistent vomiting needs prompt assessment; dehydration or inability to keep fluids down may need urgent treatment.",
+    "selfCare": "Sip fluids if tolerated; do not delay care if vomiting persists or blood is present.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332
+    ],
+    "testIds": [
+      "electrolytes",
+      "cbc",
+      "lft",
+      "lipase"
+    ],
+    "faqs": [
+      {
+        "q": "When is vomiting urgent?",
+        "a": "Blood, severe pain, fainting or inability to retain fluids warrants urgent assessment."
+      },
+      {
+        "q": "What should I tell my doctor about nausea or vomiting after eating?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Nausea after eating",
+      "Vomiting after eating",
+      "Nausea after every meal",
+      "Feeling sick after eating"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/indigestion",
+      "symptoms/stool-changes",
+      "symptoms/blood-black-stool",
+      "symptoms/weight-loss-appetite"
+    ]
+  },
+  {
+    "section": "post-meal",
+    "slug": "other-symptoms",
+    "title": "Fatigue, dizziness, headache and other symptoms after meals",
+    "answer": "Symptoms outside the gut after eating are nonspecific and may have metabolic, cardiovascular, allergic or unrelated causes.",
+    "causes": [
+      "Post-meal physiological response",
+      "medications",
+      "glucose or blood pressure disturbances",
+      "allergy in selected cases"
+    ],
+    "assessment": "Record timing and associated symptoms. Clinician-directed glucose or blood pressure assessment may be appropriate.",
+    "selfCare": "Do not infer a food sensitivity from fatigue or brain fog alone.",
+    "reviewer": "sm",
+    "chapters": [
+      24,
+      25,
+      45,
+      332
+    ],
+    "testIds": [
+      "glucose",
+      "hba1c"
+    ],
+    "faqs": [
+      {
+        "q": "Does sleepiness after meals indicate diabetes?",
+        "a": "Not by itself. Assessment depends on the overall pattern and metabolic risk."
+      },
+      {
+        "q": "What should I tell my doctor about fatigue, dizziness, headache and other symptoms after meals?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Fatigue after eating",
+      "Sleepiness after eating",
+      "Extreme tiredness after eating",
+      "Sleepiness after lunch",
+      "Headache after eating",
+      "Dizziness after eating",
+      "Sweating after meals",
+      "Palpitations after food",
+      "Brain fog after eating",
+      "Weakness after meals",
+      "Shaking after eating",
+      "Itching after eating"
+    ],
+    "related": [
+      "post-meal/bloating-after-eating",
+      "post-meal/stomach-pain-after-eating",
+      "post-meal/acidity-after-eating",
+      "post-meal/loose-motion-after-eating",
+      "post-meal/early-satiety"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "dairy-lactose",
+    "title": "Milk, curd, paneer and lactose intolerance",
+    "answer": "Lactose malabsorption can cause gas, bloating or diarrhoea after dairy. Milk-protein allergy is a different condition.",
+    "causes": [
+      "Lactase deficiency",
+      "milk allergy",
+      "other meal-related symptoms"
+    ],
+    "assessment": "A careful history, dietary assessment and selected lactose breath testing may be useful.",
+    "selfCare": "Discuss a structured trial with a clinician or dietitian; do not challenge suspected allergy at home.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      336
+    ],
+    "testIds": [
+      "lactose",
+      "ige"
+    ],
+    "faqs": [
+      {
+        "q": "Does A2 milk contain lactose?",
+        "a": "Yes. A2 milk is not inherently lactose-free."
+      },
+      {
+        "q": "What should I tell my doctor about milk, curd, paneer and lactose intolerance?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Gas after drinking milk; stomach pain after milk",
+      "Bloating after eating curd",
+      "Stomach pain after paneer",
+      "Loose motion after ice cream",
+      "Milk intolerance symptoms, lactose test",
+      "Gas after drinking milk",
+      "ಹಾಲು ಕುಡಿದ ನಂತರ ಗ್ಯಾಸ್",
+      "दूध पीने के बाद गैस",
+      "haalu kudida mele gas; doodh peene ke baad gas"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "post-meal/bloating-after-eating",
+      "food-reactions/wheat-gluten",
+      "food-reactions/fodmaps",
+      "food-reactions/food-allergy"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "wheat-gluten",
+    "title": "Wheat, chapati, roti and gluten-related symptoms",
+    "answer": "Wheat-related symptoms may reflect celiac disease, wheat allergy, fructan fermentation or other causes.",
+    "causes": [
+      "Celiac disease",
+      "IgE-mediated wheat allergy",
+      "fructans",
+      "non-celiac wheat sensitivity"
+    ],
+    "assessment": "Celiac serology should generally be performed while consuming gluten; allergy evaluation depends on history.",
+    "selfCare": "Do not start a gluten-free diet before celiac testing without medical advice.",
+    "reviewer": "sm",
+    "chapters": [
+      336
+    ],
+    "testIds": [
+      "celiac",
+      "ige",
+      "biopsy"
+    ],
+    "faqs": [
+      {
+        "q": "Does wheat-related bloating prove gluten intolerance?",
+        "a": "No. Several mechanisms can produce similar symptoms."
+      },
+      {
+        "q": "What should I tell my doctor about wheat, chapati, roti and gluten-related symptoms?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Stomach pain after eating wheat",
+      "Gas after eating chapati",
+      "Bloating after eating roti",
+      "Stomach bloating after eating bread"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/diarrhoea",
+      "symptoms/greasy-stool",
+      "symptoms/swallowing-difficulty",
+      "symptoms/weight-loss-appetite"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "fodmaps",
+    "title": "Dal, beans, onion, garlic, fruit and FODMAPs",
+    "answer": "Some fermentable carbohydrates increase intestinal gas or draw water into the bowel, especially in susceptible individuals.",
+    "causes": [
+      "Fructans",
+      "galacto-oligosaccharides",
+      "fructose",
+      "polyols",
+      "IBS-related sensitivity"
+    ],
+    "assessment": "Dietary history is key; selected breath testing may help when clinically appropriate.",
+    "selfCare": "A supervised, time-limited dietary approach with reintroduction is preferable to permanent broad avoidance.",
+    "reviewer": "sm",
+    "chapters": [
+      336,
+      338
+    ],
+    "testIds": [
+      "lactose",
+      "sibo"
+    ],
+    "faqs": [
+      {
+        "q": "Are FODMAPs food allergens?",
+        "a": "No. They are fermentable carbohydrates, not equivalent to IgE allergens."
+      },
+      {
+        "q": "What should I tell my doctor about dal, beans, onion, garlic, fruit and fodmaps?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Gas after eating dal",
+      "Bloating after eating chickpeas",
+      "Stomach cramps after rajma",
+      "Gas after eating onion",
+      "Bloating after eating garlic",
+      "Bloating after eating apple",
+      "Loose motion after eating mango",
+      "Gas after eating watermelon"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "post-meal/bloating-after-eating",
+      "food-reactions/dairy-lactose",
+      "food-reactions/wheat-gluten",
+      "food-reactions/food-allergy"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "food-allergy",
+    "title": "Egg, fish, shellfish, peanut and food allergy",
+    "answer": "Food allergy is an immune-mediated reaction. Rapid hives, swelling, breathing difficulty or collapse may indicate anaphylaxis.",
+    "causes": [
+      "IgE-mediated allergy",
+      "non-IgE reactions",
+      "nonallergic digestive symptoms",
+      "foodborne illness"
+    ],
+    "assessment": "History-directed specific IgE or skin testing and specialist evaluation may be needed. A positive IgE alone is not proof of clinical allergy.",
+    "selfCare": "Avoid suspected allergens pending advice; never conduct a home challenge after a serious reaction.",
+    "reviewer": "sm",
+    "chapters": [
+      332
+    ],
+    "testIds": [
+      "ige"
+    ],
+    "faqs": [
+      {
+        "q": "Can an IgG panel diagnose food allergy?",
+        "a": "No. Major allergy societies advise against using food IgG to diagnose allergy or intolerance."
+      },
+      {
+        "q": "What should I tell my doctor about egg, fish, shellfish, peanut and food allergy?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Stomach pain after eating eggs",
+      "Vomiting or itching after eating fish",
+      "Stomach pain after prawns",
+      "Itching after eating peanuts",
+      "Food allergy symptoms, food allergy blood test"
+    ],
+    "related": [
+      "food-reactions/dairy-lactose",
+      "food-reactions/wheat-gluten",
+      "food-reactions/fodmaps",
+      "food-reactions/food-intolerance",
+      "food-reactions/spicy-oily-meals"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "food-intolerance",
+    "title": "Food intolerance versus food sensitivity",
+    "answer": "Food intolerance describes nonallergic adverse reactions such as lactose malabsorption. Food sensitivity is a broad consumer term, not one established diagnosis.",
+    "causes": [
+      "Lactose malabsorption",
+      "fermentable carbohydrates",
+      "functional GI disorders",
+      "celiac disease or allergy requiring distinct evaluation"
+    ],
+    "assessment": "Use symptom history and targeted testing. Food-specific IgG reflects exposure and is not validated to diagnose allergy or intolerance.",
+    "selfCare": "Keep a diary and discuss structured evaluation. Do not eliminate foods solely on IgG results.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      336,
+      338
+    ],
+    "testIds": [
+      "lactose",
+      "celiac",
+      "ige",
+      "food-igg"
+    ],
+    "faqs": [
+      {
+        "q": "Is there one blood test for every food trigger?",
+        "a": "No. Diagnostic methods depend on the suspected mechanism; food-specific IgG is not a validated intolerance test."
+      },
+      {
+        "q": "What should I tell my doctor about food intolerance versus food sensitivity?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Food intolerance symptoms, intolerance testing"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/diarrhoea",
+      "symptoms/greasy-stool",
+      "symptoms/weight-loss-appetite",
+      "post-meal/bloating-after-eating"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "spicy-oily-meals",
+    "title": "Spicy, fried and oily food symptoms",
+    "answer": "Spicy or high-fat meals may aggravate digestive symptoms in some people; persistent pain deserves assessment.",
+    "causes": [
+      "Reflux",
+      "dyspepsia",
+      "biliary conditions",
+      "meal-induced bowel symptoms"
+    ],
+    "assessment": "A clinician may select liver tests or imaging for suspected biliary disease.",
+    "selfCare": "Record specific ingredients and portion size; seek care for severe right-upper abdominal pain or jaundice.",
+    "reviewer": "sm",
+    "chapters": [
+      16,
+      48,
+      332
+    ],
+    "testIds": [
+      "lft",
+      "lipase"
+    ],
+    "faqs": [
+      {
+        "q": "Does oily food pain prove gallstones?",
+        "a": "No. Ultrasound and clinical assessment are commonly used when gallstones are suspected."
+      },
+      {
+        "q": "What should I tell my doctor about spicy, fried and oily food symptoms?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Burning stomach after spicy food",
+      "Stomach pain after oily food",
+      "Loose motion after fried food"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/weight-loss-appetite",
+      "post-meal/stomach-pain-after-eating",
+      "post-meal/nausea-vomiting",
+      "food-reactions/dairy-lactose"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "indian-meals",
+    "title": "Digestive symptoms after rice, dosa, idli and Indian meals",
+    "answer": "Symptoms after a mixed meal can relate to portion size, ingredients, accompaniments, gut sensitivity or unrelated illness.",
+    "causes": [
+      "Meal size",
+      "spices",
+      "fermentation",
+      "accompanying dairy, legumes or other ingredients"
+    ],
+    "assessment": "Track the complete meal and reproducibility rather than assuming one ingredient is responsible.",
+    "selfCare": "Use a meal diary; discuss persistent symptoms with a clinician.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332,
+      338
+    ],
+    "testIds": [
+      "hp",
+      "celiac"
+    ],
+    "faqs": [
+      {
+        "q": "Does gas after idli prove intolerance to rice?",
+        "a": "No. The complete meal and individual digestive response matter."
+      },
+      {
+        "q": "What should I tell my doctor about digestive symptoms after rice, dosa, idli and indian meals?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Stomach pain after eating rice",
+      "Acidity after eating dosa",
+      "Gas after eating idli"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/acidity-heartburn",
+      "symptoms/diarrhoea",
+      "symptoms/indigestion",
+      "symptoms/burping"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "drinks-sweets",
+    "title": "Coffee, tea, chocolate, sweets and carbonated drinks",
+    "answer": "Drinks and sweets can influence reflux, belching, bowel activity or post-meal symptoms.",
+    "causes": [
+      "Caffeine",
+      "carbonation",
+      "meal composition",
+      "alcohol-related irritation",
+      "metabolic factors"
+    ],
+    "assessment": "Evaluate persistent or concerning symptoms according to their pattern; glucose testing may be indicated in selected cases.",
+    "selfCare": "Note quantity and timing; avoid excessive alcohol and discuss recurrent symptoms.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332
+    ],
+    "testIds": [
+      "glucose",
+      "hba1c",
+      "hp"
+    ],
+    "faqs": [
+      {
+        "q": "Does coffee-related burning require a food panel?",
+        "a": "No. A dietary history and clinical assessment are more appropriate first steps."
+      },
+      {
+        "q": "What should I tell my doctor about coffee, tea, chocolate, sweets and carbonated drinks?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Acidity after drinking coffee",
+      "Stomach burning after drinking tea",
+      "Feeling sleepy after eating sweets",
+      "Acidity after eating chocolate",
+      "Stomach pain after drinking alcohol",
+      "Gas after drinking soft drinks"
+    ],
+    "related": [
+      "symptoms/acidity-heartburn",
+      "symptoms/indigestion",
+      "symptoms/burping",
+      "post-meal/stomach-pain-after-eating",
+      "post-meal/acidity-after-eating"
+    ]
+  },
+  {
+    "section": "food-reactions",
+    "slug": "outside-food",
+    "title": "Symptoms after outside or restaurant food",
+    "answer": "Acute gastrointestinal symptoms after eating out may reflect infection, toxins or other meal-related effects.",
+    "causes": [
+      "Foodborne infection",
+      "toxin-mediated illness",
+      "allergy",
+      "other digestive causes"
+    ],
+    "assessment": "Hydration and clinical severity guide testing; stool pathogen tests are selected based on the presentation.",
+    "selfCare": "Seek care for severe symptoms, bloody diarrhoea, dehydration or persistent fever.",
+    "reviewer": "ap",
+    "chapters": [
+      138,
+      209
+    ],
+    "testIds": [
+      "stool",
+      "gi-pcr"
+    ],
+    "faqs": [
+      {
+        "q": "Do all food poisoning cases need PCR?",
+        "a": "No. Testing depends on severity, risk factors and public-health considerations."
+      },
+      {
+        "q": "What should I tell my doctor about symptoms after outside or restaurant food?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Loose motion after eating chicken",
+      "Loose motion after eating outside",
+      "Stomach pain after restaurant food"
+    ],
+    "related": [
+      "symptoms/diarrhoea",
+      "symptoms/stool-changes",
+      "post-meal/loose-motion-after-eating",
+      "food-reactions/dairy-lactose",
+      "food-reactions/wheat-gluten"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "ibs",
+    "title": "Irritable bowel syndrome (IBS)",
+    "answer": "IBS is a disorder of gut-brain interaction involving recurrent abdominal pain and altered bowel habits.",
+    "causes": [
+      "Gut sensitivity",
+      "altered motility",
+      "dietary or stress-related symptom modulation"
+    ],
+    "assessment": "A positive clinical diagnosis uses symptom criteria and selective exclusion of other disease. No single diagnostic blood test exists.",
+    "selfCare": "Record bowel patterns and discuss individualized dietary and symptom management.",
+    "reviewer": "sm",
+    "chapters": [
+      338
+    ],
+    "testIds": [
+      "celiac",
+      "calprotectin"
+    ],
+    "faqs": [
+      {
+        "q": "Can calprotectin diagnose IBS?",
+        "a": "No. It helps evaluate intestinal inflammation in appropriate patients."
+      },
+      {
+        "q": "What should I tell my doctor about irritable bowel syndrome (ibs)?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "IBS symptoms, IBS after eating, IBS test"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/diarrhoea",
+      "symptoms/stool-changes",
+      "symptoms/greasy-stool",
+      "symptoms/weight-loss-appetite"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "gerd",
+    "title": "Gastroesophageal reflux disease (GERD)",
+    "answer": "GERD involves troublesome reflux symptoms or complications from gastric contents entering the oesophagus.",
+    "causes": [
+      "Reflux physiology",
+      "meal timing",
+      "obesity",
+      "anatomical factors"
+    ],
+    "assessment": "Typical symptoms may be assessed clinically; alarm or refractory symptoms need further evaluation.",
+    "selfCare": "Discuss persistent symptoms and avoid lying down soon after meals.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      334
+    ],
+    "testIds": [],
+    "faqs": [
+      {
+        "q": "Can a blood test diagnose GERD?",
+        "a": "No. Diagnosis relies on clinical assessment and selected oesophageal investigations."
+      },
+      {
+        "q": "What should I tell my doctor about gastroesophageal reflux disease (gerd)?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "GERD symptoms, acid reflux test"
+    ],
+    "related": [
+      "diseases/ibs",
+      "diseases/gastritis-ulcer",
+      "diseases/h-pylori",
+      "diseases/celiac",
+      "diseases/functional-dyspepsia"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "gastritis-ulcer",
+    "title": "Gastritis and peptic ulcer disease",
+    "answer": "Gastritis is gastric mucosal inflammation; peptic ulcers are mucosal defects. Symptoms alone cannot distinguish them reliably.",
+    "causes": [
+      "H. pylori",
+      "NSAIDs",
+      "other causes of mucosal injury"
+    ],
+    "assessment": "Selected active H. pylori tests or endoscopy may be appropriate. Bleeding requires urgent care.",
+    "selfCare": "Discuss NSAID use and persistent upper abdominal symptoms with a clinician.",
+    "reviewer": "ap",
+    "chapters": [
+      48,
+      168,
+      335
+    ],
+    "testIds": [
+      "hp",
+      "cbc",
+      "biopsy"
+    ],
+    "faqs": [
+      {
+        "q": "Can antibody testing confirm active H. pylori?",
+        "a": "No. Stool antigen or urea breath testing is generally preferred for active infection in suitable settings."
+      },
+      {
+        "q": "What should I tell my doctor about gastritis and peptic ulcer disease?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Gastritis symptoms, gastritis test",
+      "Stomach ulcer symptoms, ulcer test"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/acidity-heartburn",
+      "symptoms/indigestion",
+      "symptoms/burping",
+      "symptoms/stool-changes"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "h-pylori",
+    "title": "Helicobacter pylori infection",
+    "answer": "H. pylori is a bacterium associated with gastritis, peptic ulcers and other gastric disease.",
+    "causes": [
+      "Infection may be asymptomatic or present with dyspepsia or ulcer complications"
+    ],
+    "assessment": "Active infection can be assessed with stool antigen or urea breath testing in appropriate patients. Treatment and confirmation are clinician-directed.",
+    "selfCare": "Ask your clinician about medications affecting test accuracy; do not stop prescribed treatment independently.",
+    "reviewer": "ap",
+    "chapters": [
+      168,
+      335
+    ],
+    "testIds": [
+      "hp"
+    ],
+    "faqs": [
+      {
+        "q": "Can a positive antibody prove ongoing infection?",
+        "a": "No. Antibodies can persist after infection clears."
+      },
+      {
+        "q": "What should I tell my doctor about helicobacter pylori infection?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "H. pylori symptoms, H. pylori test"
+    ],
+    "related": [
+      "symptoms/acidity-heartburn",
+      "symptoms/indigestion",
+      "symptoms/burping",
+      "post-meal/stomach-pain-after-eating",
+      "post-meal/acidity-after-eating"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "celiac",
+    "title": "Celiac disease",
+    "answer": "Celiac disease is an immune-mediated disorder triggered by gluten in susceptible individuals.",
+    "causes": [
+      "Gluten-related immune injury",
+      "symptoms may be digestive or extraintestinal"
+    ],
+    "assessment": "tTG-IgA with total IgA is commonly used initially while consuming gluten; specialist confirmation may be needed.",
+    "selfCare": "Avoid starting a gluten-free diet before diagnostic evaluation without medical advice.",
+    "reviewer": "sm",
+    "chapters": [
+      336
+    ],
+    "testIds": [
+      "celiac",
+      "biopsy",
+      "ferritin"
+    ],
+    "faqs": [
+      {
+        "q": "Can celiac disease occur without diarrhoea?",
+        "a": "Yes. Anaemia, fatigue and other presentations are possible."
+      },
+      {
+        "q": "What should I tell my doctor about celiac disease?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Gluten intolerance, celiac disease symptoms"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/diarrhoea",
+      "symptoms/greasy-stool",
+      "symptoms/blood-black-stool",
+      "symptoms/swallowing-difficulty"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "functional-dyspepsia",
+    "title": "Functional dyspepsia",
+    "answer": "Functional dyspepsia involves persistent upper digestive symptoms without another explanatory structural disease after appropriate evaluation.",
+    "causes": [
+      "Gut-brain interaction",
+      "altered gastric accommodation",
+      "sensitivity"
+    ],
+    "assessment": "Clinical assessment, selective H. pylori testing and further investigation when indicated.",
+    "selfCare": "Keep meal and symptom records; discuss persistent or progressive symptoms.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332
+    ],
+    "testIds": [
+      "hp"
+    ],
+    "faqs": [
+      {
+        "q": "Is a normal blood panel sufficient for diagnosis?",
+        "a": "No. Clinical criteria and appropriate exclusion of alternative disease are needed."
+      },
+      {
+        "q": "What should I tell my doctor about functional dyspepsia?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Chronic indigestion, fullness after meals"
+    ],
+    "related": [
+      "symptoms/acidity-heartburn",
+      "symptoms/indigestion",
+      "symptoms/burping",
+      "post-meal/stomach-pain-after-eating",
+      "post-meal/acidity-after-eating"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "sibo",
+    "title": "Small intestinal bacterial overgrowth (SIBO)",
+    "answer": "SIBO refers to excess small-intestinal bacteria in a clinically appropriate setting. Bloating alone is nonspecific.",
+    "causes": [
+      "Altered motility",
+      "anatomical changes",
+      "selected predisposing conditions"
+    ],
+    "assessment": "Breath testing may be considered selectively; interpretation has limitations and depends on preparation and clinical context.",
+    "selfCare": "Discuss risk factors and avoid self-prescribed antibiotics.",
+    "reviewer": "sm",
+    "chapters": [
+      336,
+      338
+    ],
+    "testIds": [
+      "sibo"
+    ],
+    "faqs": [
+      {
+        "q": "Can a stool microbiome test diagnose SIBO?",
+        "a": "No. Stool profiling is not a validated substitute for appropriate SIBO evaluation."
+      },
+      {
+        "q": "What should I tell my doctor about small intestinal bacterial overgrowth (sibo)?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "SIBO symptoms, SIBO breath test"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "post-meal/bloating-after-eating",
+      "food-reactions/fodmaps",
+      "diseases/ibs",
+      "diseases/gerd"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "ibd",
+    "title": "Inflammatory bowel disease (IBD)",
+    "answer": "Crohn disease and ulcerative colitis involve chronic gastrointestinal inflammation.",
+    "causes": [
+      "Immune-mediated disease",
+      "symptoms vary by location and activity"
+    ],
+    "assessment": "Faecal calprotectin and other markers can support evaluation; endoscopy, imaging and histology may be required.",
+    "selfCare": "Seek assessment for bloody stool, weight loss or persistent diarrhoea.",
+    "reviewer": "pr",
+    "chapters": [
+      337
+    ],
+    "testIds": [
+      "calprotectin",
+      "cbc",
+      "crp",
+      "biopsy"
+    ],
+    "faqs": [
+      {
+        "q": "Does high calprotectin prove IBD?",
+        "a": "No. Other inflammatory conditions and infections can raise it."
+      },
+      {
+        "q": "What should I tell my doctor about inflammatory bowel disease (ibd)?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "IBD symptoms, Crohn's, ulcerative colitis"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/diarrhoea",
+      "symptoms/indigestion",
+      "symptoms/stool-changes",
+      "symptoms/blood-black-stool"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "intestinal-infections",
+    "title": "Intestinal infections and foodborne illness",
+    "answer": "Infections can cause diarrhoea, abdominal pain, vomiting or fever.",
+    "causes": [
+      "Bacterial, viral or parasitic pathogens",
+      "foodborne toxins"
+    ],
+    "assessment": "Stool culture, microscopy, antigen or molecular testing may be chosen according to clinical and exposure history.",
+    "selfCare": "Maintain hydration; seek care for blood, severe pain, fever or dehydration.",
+    "reviewer": "ap",
+    "chapters": [
+      138,
+      139,
+      209,
+      236
+    ],
+    "testIds": [
+      "stool",
+      "gi-pcr",
+      "giardia"
+    ],
+    "faqs": [
+      {
+        "q": "Can a PCR result always establish the cause?",
+        "a": "No. Detection must be interpreted alongside symptoms and possible colonisation."
+      },
+      {
+        "q": "What should I tell my doctor about intestinal infections and foodborne illness?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Stomach infection, stool infection test"
+    ],
+    "related": [
+      "symptoms/diarrhoea",
+      "symptoms/stool-changes",
+      "post-meal/loose-motion-after-eating",
+      "food-reactions/outside-food",
+      "diseases/ibs"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "gallstones",
+    "title": "Gallstones and biliary pain",
+    "answer": "Gallstones can be asymptomatic or cause episodic upper abdominal pain and complications.",
+    "causes": [
+      "Biliary obstruction",
+      "inflammation",
+      "other causes of upper abdominal pain"
+    ],
+    "assessment": "Ultrasound and clinical assessment are key; liver chemistry or lipase may support evaluation when indicated.",
+    "selfCare": "Urgent assessment is needed for severe pain with fever or jaundice.",
+    "reviewer": "sm",
+    "chapters": [
+      16,
+      332
+    ],
+    "testIds": [
+      "lft",
+      "lipase"
+    ],
+    "faqs": [
+      {
+        "q": "Can liver blood tests exclude gallstones?",
+        "a": "No. Imaging may be necessary even with normal chemistry."
+      },
+      {
+        "q": "What should I tell my doctor about gallstones and biliary pain?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Pain after fatty meals, gallstone symptoms"
+    ],
+    "related": [
+      "symptoms/abdominal-pain",
+      "symptoms/weight-loss-appetite",
+      "post-meal/stomach-pain-after-eating",
+      "post-meal/nausea-vomiting",
+      "food-reactions/spicy-oily-meals"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "pancreatic-insufficiency",
+    "title": "Exocrine pancreatic insufficiency",
+    "answer": "Reduced pancreatic enzyme delivery can impair digestion, particularly of fat.",
+    "causes": [
+      "Chronic pancreatitis",
+      "pancreatic surgery",
+      "other pancreatic conditions"
+    ],
+    "assessment": "Faecal elastase on formed stool can support evaluation; watery samples can give falsely low results.",
+    "selfCare": "Discuss weight loss, greasy stool and nutritional concerns with a clinician.",
+    "reviewer": "sm",
+    "chapters": [
+      336
+    ],
+    "testIds": [
+      "elastase",
+      "ferritin"
+    ],
+    "faqs": [
+      {
+        "q": "Does low elastase identify the cause?",
+        "a": "No. It needs clinical interpretation and sometimes imaging."
+      },
+      {
+        "q": "What should I tell my doctor about exocrine pancreatic insufficiency?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Oily stool, pancreatic elastase test"
+    ],
+    "related": [
+      "symptoms/greasy-stool",
+      "symptoms/blood-black-stool",
+      "symptoms/weight-loss-appetite",
+      "diseases/ibs",
+      "diseases/gerd"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "gastroparesis",
+    "title": "Gastroparesis and delayed gastric emptying",
+    "answer": "Gastroparesis means delayed gastric emptying without mechanical obstruction.",
+    "causes": [
+      "Diabetes",
+      "medication effects",
+      "postsurgical or idiopathic causes"
+    ],
+    "assessment": "Specialist evaluation may require exclusion of obstruction and a gastric emptying test.",
+    "selfCare": "Discuss medicines and persistent vomiting; do not alter medicines independently.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      332
+    ],
+    "testIds": [
+      "glucose",
+      "hba1c"
+    ],
+    "faqs": [
+      {
+        "q": "Does early satiety alone diagnose gastroparesis?",
+        "a": "No. Objective assessment is required in suitable patients."
+      },
+      {
+        "q": "What should I tell my doctor about gastroparesis and delayed gastric emptying?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Delayed digestion, early fullness"
+    ],
+    "related": [
+      "post-meal/other-symptoms",
+      "food-reactions/drinks-sweets",
+      "diseases/ibs",
+      "diseases/gerd",
+      "diseases/gastritis-ulcer"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "bile-acid-diarrhoea",
+    "title": "Bile acid diarrhoea",
+    "answer": "Excess bile acids reaching the colon can contribute to chronic watery diarrhoea.",
+    "causes": [
+      "Ileal disease or surgery",
+      "idiopathic bile acid diarrhoea"
+    ],
+    "assessment": "Specialist evaluation selects available tests or other appropriate clinical strategies.",
+    "selfCare": "Record stool frequency and urgency; persistent diarrhoea requires assessment.",
+    "reviewer": "sm",
+    "chapters": [
+      49,
+      336,
+      338
+    ],
+    "testIds": [
+      "calprotectin",
+      "celiac"
+    ],
+    "faqs": [
+      {
+        "q": "Does calprotectin establish bile acid diarrhoea?",
+        "a": "No. It is an inflammatory marker, not a bile acid test."
+      },
+      {
+        "q": "What should I tell my doctor about bile acid diarrhoea?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Diarrhoea after meals, chronic watery stool"
+    ],
+    "related": [
+      "symptoms/bloating-gas",
+      "symptoms/diarrhoea",
+      "symptoms/stool-changes",
+      "symptoms/greasy-stool",
+      "symptoms/weight-loss-appetite"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "microscopic-colitis",
+    "title": "Microscopic colitis",
+    "answer": "Microscopic colitis can cause chronic watery diarrhoea despite a visually normal colon.",
+    "causes": [
+      "Immune-mediated inflammation",
+      "associations with some medications"
+    ],
+    "assessment": "Diagnosis usually requires colonic biopsies interpreted by pathology.",
+    "selfCare": "Discuss persistent watery diarrhoea and medications with a clinician.",
+    "reviewer": "pr",
+    "chapters": [
+      49,
+      337,
+      338
+    ],
+    "testIds": [
+      "biopsy"
+    ],
+    "faqs": [
+      {
+        "q": "Can a normal-looking colonoscopy exclude it?",
+        "a": "No. Biopsies may be needed."
+      },
+      {
+        "q": "What should I tell my doctor about microscopic colitis?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Persistent watery diarrhoea"
+    ],
+    "related": [
+      "symptoms/swallowing-difficulty",
+      "food-reactions/wheat-gluten",
+      "diseases/ibs",
+      "diseases/gerd",
+      "diseases/gastritis-ulcer"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "fructose-malabsorption",
+    "title": "Fructose malabsorption",
+    "answer": "Incomplete absorption of fructose can contribute to gas, bloating or diarrhoea.",
+    "causes": [
+      "Dose-related carbohydrate malabsorption",
+      "gut sensitivity"
+    ],
+    "assessment": "History and selected breath testing may help; symptoms overlap with other disorders.",
+    "selfCare": "A dietitian-guided approach can avoid unnecessary permanent restriction.",
+    "reviewer": "sm",
+    "chapters": [
+      48,
+      336
+    ],
+    "testIds": [
+      "fructose"
+    ],
+    "faqs": [
+      {
+        "q": "Do all fruits need to be avoided?",
+        "a": "No. Tolerance varies and broad restrictions may compromise nutrition."
+      },
+      {
+        "q": "What should I tell my doctor about fructose malabsorption?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Bloating after fruit, fructose breath test"
+    ],
+    "related": [
+      "diseases/ibs",
+      "diseases/gerd",
+      "diseases/gastritis-ulcer",
+      "diseases/h-pylori",
+      "diseases/celiac"
+    ]
+  },
+  {
+    "section": "diseases",
+    "slug": "eosinophilic-oesophagitis",
+    "title": "Eosinophilic oesophagitis",
+    "answer": "Eosinophilic oesophagitis is an inflammatory oesophageal disorder that can cause dysphagia or food impaction.",
+    "causes": [
+      "Immune-mediated inflammation",
+      "associated atopic conditions"
+    ],
+    "assessment": "Endoscopy and oesophageal biopsies are central to diagnosis.",
+    "selfCare": "Food impaction or inability to swallow saliva needs emergency care.",
+    "reviewer": "pr",
+    "chapters": [
+      47,
+      334
+    ],
+    "testIds": [
+      "biopsy"
+    ],
+    "faqs": [
+      {
+        "q": "Can food IgG diagnose eosinophilic oesophagitis?",
+        "a": "No. Diagnosis requires appropriate clinical and histological evaluation."
+      },
+      {
+        "q": "What should I tell my doctor about eosinophilic oesophagitis?",
+        "a": "Describe when symptoms began, their frequency and severity, meals, medicines, stool changes, weight change and any warning signs."
+      },
+      {
+        "q": "Can I choose a diagnostic test from symptoms alone?",
+        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+      },
+      {
+        "q": "When should I seek urgent medical attention?",
+        "a": "Seek emergency care for severe sudden pain, heavy bleeding, black tarry stool, chest pain with breathlessness, collapse or suspected anaphylaxis. Persistent vomiting, progressive swallowing difficulty or unexplained weight loss need prompt assessment."
+      },
+      {
+        "q": "How can I arrange a test advised by my doctor in Bengaluru?",
+        "a": "Use the QXL test catalogue or call the booking team to confirm specimen, preparation, price, turnaround and collection availability. A laboratory enquiry is not a substitute for medical care."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "version": "1.0",
+      "approvedVersion": null,
+      "approvedBy": null,
+      "approvedAt": null,
+      "referenceVerified": false
+    },
+    "aliases": [
+      "Food sticking, difficulty swallowing"
+    ],
+    "related": [
+      "symptoms/swallowing-difficulty",
+      "food-reactions/wheat-gluten",
+      "diseases/ibs",
+      "diseases/gerd",
+      "diseases/gastritis-ulcer"
+    ]
+  }
+]

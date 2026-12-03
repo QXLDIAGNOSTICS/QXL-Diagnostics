@@ -1,0 +1,109 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalOrganization",
+      "@id": "https://qxldiagnostics.com/#organization",
+      "name": "QXL Diagnostics",
+      "url": "https://qxldiagnostics.com"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://qxldiagnostics.com/hospital-laboratory-management#webpage",
+      "url": "https://qxldiagnostics.com/hospital-laboratory-management",
+      "name": "Hospital Lab Management in Bangalore & Karnataka | QXL",
+      "description": "QXL runs onsite hospital laboratories in Bengaluru and Karnataka: test menu, staff, quality control, NABL readiness and reference testing. 190+ clients.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://qxldiagnostics.com/#website"
+      },
+      "publisher": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://qxldiagnostics.com/hospital-laboratory-management#breadcrumb"
+      },
+      "about": {
+        "@id": "https://qxldiagnostics.com/hospital-laboratory-management#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://qxldiagnostics.com/hospital-laboratory-management#service",
+      "name": "Hospital laboratory management (HLM)",
+      "serviceType": "Hospital laboratory management",
+      "provider": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bengaluru",
+          "sameAs": "https://www.wikidata.org/wiki/Q1355"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka",
+          "sameAs": "https://www.wikidata.org/wiki/Q1185"
+        }
+      ],
+      "description": "QXL Diagnostics runs onsite hospital laboratories in Bengaluru and Karnataka under a hospital laboratory management (HLM) model. It designs the test menu, staffs and supervises the lab, runs quality control towards NABL accreditation, and sends specialised tests to its NABL-accredited reference lab in Kengeri. QXL serves 190+ hospital and lab clients.",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Hospitals, nursing homes and hospital chains"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "HLM partnership models",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Full Hospital Laboratory Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Hybrid HLM"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Laboratory Management Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Reference Laboratory Partnership"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://qxldiagnostics.com/hospital-laboratory-management#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://qxldiagnostics.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hospital laboratory management",
+          "item": "https://qxldiagnostics.com/hospital-laboratory-management"
+        }
+      ]
+    }
+  ]
+}

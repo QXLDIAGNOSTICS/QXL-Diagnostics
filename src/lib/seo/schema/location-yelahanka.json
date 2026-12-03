@@ -1,0 +1,187 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalOrganization",
+      "@id": "https://qxldiagnostics.com/#organization",
+      "name": "QXL Diagnostics",
+      "url": "https://qxldiagnostics.com"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://qxldiagnostics.com/#nabl",
+      "name": "National Accreditation Board for Testing and Calibration Laboratories (NABL)",
+      "url": "https://nabl-india.org"
+    },
+    {
+      "@type": [
+        "DiagnosticLab",
+        "MedicalBusiness"
+      ],
+      "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#lab",
+      "name": "QXL Diagnostics – North Hub, Yelahanka",
+      "url": "https://qxldiagnostics.com/locations/yelahanka-north-hub",
+      "parentOrganization": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "description": "QXL Diagnostics' North Hub in Yelahanka New Town. Walk-in sample collection 7:00 AM–8:00 PM daily.",
+      "telephone": "+919964639639",
+      "email": "info@qxldiagnostics.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1st Floor, North City Specialities, Yelahanka New Town",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560064",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=QXL+Diagnostics+Yelahanka+Bengaluru",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday",
+            "https://schema.org/Sunday"
+          ],
+          "opens": "07:00",
+          "closes": "20:00"
+        }
+      ],
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "Accreditation",
+        "name": "NABL accreditation to ISO 15189:2022 (medical laboratories)",
+        "identifier": "MC-10025",
+        "recognizedBy": {
+          "@id": "https://qxldiagnostics.com/#nabl"
+        },
+        "dateCreated": "2026-04-02",
+        "expires": "2030-04-01"
+      },
+      "medicalSpecialty": [
+        "https://schema.org/Pathology",
+        "https://schema.org/LaboratoryScience",
+        "https://schema.org/Hematologic",
+        "https://schema.org/Infectious"
+      ],
+      "availableTest": [
+        {
+          "@type": "MedicalTest",
+          "name": "Complete blood count (CBC)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "HbA1c"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Thyroid profile (T3, T4, TSH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Lipid profile"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Liver function test"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Kidney function test"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamin D (25-OH)"
+        },
+        {
+          "@type": "MedicalTest",
+          "name": "Vitamin B12"
+        }
+      ],
+      "areaServed": {
+        "@type": "City",
+        "name": "Bengaluru",
+        "sameAs": "https://www.wikidata.org/wiki/Q1355"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#webpage",
+      "url": "https://qxldiagnostics.com/locations/yelahanka-north-hub",
+      "name": "Diagnostic Lab in Yelahanka New Town | QXL North Hub",
+      "description": "QXL North Hub, 1st Floor, North City Specialities, Yelahanka New Town. NABL MC-10025. Walk in 7 AM–8 PM daily, or book free home collection.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://qxldiagnostics.com/#website"
+      },
+      "publisher": {
+        "@id": "https://qxldiagnostics.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#breadcrumb"
+      },
+      "about": {
+        "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#lab"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://qxldiagnostics.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Centres",
+          "item": "https://qxldiagnostics.com/centers"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "North Hub, Yelahanka",
+          "item": "https://qxldiagnostics.com/locations/yelahanka-north-hub"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where is QXL's Yelahanka lab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the 1st floor of North City Specialities, Yelahanka New Town, Bengaluru 560064."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Yelahanka lab NABL accredited?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It holds certificate MC-10025 to ISO 15189:2022, valid until 1 April 2030. Accreditation covers the tests in the certificate's scope."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the timings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Walk-in 7 AM to 8 PM, Monday to Sunday. Home collection runs from 7 AM to 9 PM."
+          }
+        }
+      ]
+    }
+  ]
+}
