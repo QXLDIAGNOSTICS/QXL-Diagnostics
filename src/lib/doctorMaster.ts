@@ -36,7 +36,7 @@ export const DOCTOR_MASTER: Record<string, MedicalSpecialist> = {
     id: "DOC-QXL-001",
     name: "Dr. Shantakumar Muruda",
     salutation: "Dr.",
-    role: "Founder & Chief Executive Officer / Clinical Biochemist",
+    role: "Founder & CEO, Consultant Clinical Biochemist",
     qualification: "MD (Medical Biochemistry)",
     discipline: "CLINICAL_BIOCHEMISTRY",
     isFounder: true,
@@ -160,7 +160,67 @@ export const DOCTOR_MASTER: Record<string, MedicalSpecialist> = {
     academicBackground: "DCP, DNB in Pathology with specialization in laboratory quality control and hematological morphology.",
     nablCredentials: "Internal Auditor for ISO 15189:2022 laboratory quality management.",
   },
+
+  DR_SUHAS_B_N: {
+    id: "DOC-QXL-005",
+    name: "Dr. Suhas B N",
+    salutation: "Dr.",
+    role: "Consultant Pathologist",
+    qualification: "MD (Pathology)",
+    discipline: "PATHOLOGY_HAEMATOLOGY",
+    isFounder: false,
+    slug: "/team",
+    image: "/images/logo_qxl.png",
+    experienceYears: "8+ years",
+    areasOfExpertise: [
+      "Clinical Pathology (Urine, Stool, Semen, Body Fluids)",
+      "Faecal Calprotectin & GI Stool Diagnostics",
+      "Cytopathology (Pap Smear / LBC, FNAC, Fluid Cytology)",
+    ],
+    authorisationRole: {
+      signatoryAuthority: [
+        "Clinical Pathology (Urine, Stool, Semen, Faecal Calprotectin, Body Fluids)",
+        "Cytology (Pap Smear / LBC, FNAC, Fluid Cytology)",
+      ],
+      criticalValueEscalation: true,
+      clinicalConsultationAvailable: true,
+      governanceSummary: "Oversees clinical pathology, stool and body fluid examinations, and cytopathology evaluations including LBC and FNAC.",
+    },
+    academicBackground: "MD in Pathology.",
+  },
 };
+
+export interface CategoryApprovalMapping {
+  category: string;
+  covers: string;
+  doctorKey: keyof typeof DOCTOR_MASTER;
+  approvingDoctor: string;
+  qualifications: string;
+  designation: string;
+  dateApproved: string | null;
+  signatureInitials: string | null;
+  notes: string;
+}
+
+export const CATEGORY_APPROVAL_MAP: CategoryApprovalMapping[] = [
+  { category: "Biochemistry", covers: "LFT, KFT, electrolytes, vitamins, iron studies", doctorKey: "DR_SHANTAKUMAR_MURUDA", approvingDoctor: "Dr. Shantakumar Muruda", qualifications: "MD (Medical Biochemistry)", designation: "Founder & CEO, Consultant Clinical Biochemist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Diabetes", covers: "Glucose, HbA1c, insulin, C-peptide, HOMA-IR", doctorKey: "DR_SHANTAKUMAR_MURUDA", approvingDoctor: "Dr. Shantakumar Muruda", qualifications: "MD (Medical Biochemistry)", designation: "Founder & CEO, Consultant Clinical Biochemist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Endocrinology", covers: "Thyroid, cortisol, PTH, AMH, testosterone, 17-OHP, DHEA-S", doctorKey: "DR_SHANTAKUMAR_MURUDA", approvingDoctor: "Dr. Shantakumar Muruda", qualifications: "MD (Medical Biochemistry)", designation: "Founder & CEO, Consultant Clinical Biochemist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Cardiac", covers: "Lipid profile, ApoB, Lp(a), hs-CRP, troponin, NT-proBNP", doctorKey: "DR_SHANTAKUMAR_MURUDA", approvingDoctor: "Dr. Shantakumar Muruda", qualifications: "MD (Medical Biochemistry)", designation: "Founder & CEO, Consultant Clinical Biochemist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Tumour markers", covers: "PSA, CA-125, CA 19-9, CEA, AFP", doctorKey: "DR_SHANTAKUMAR_MURUDA", approvingDoctor: "Dr. Shantakumar Muruda", qualifications: "MD (Medical Biochemistry)", designation: "Founder & CEO, Consultant Clinical Biochemist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Health packages", covers: "All health checkup packages", doctorKey: "DR_SHANTAKUMAR_MURUDA", approvingDoctor: "Dr. Shantakumar Muruda", qualifications: "MD (Medical Biochemistry)", designation: "Founder & CEO, Consultant Clinical Biochemist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Haematology", covers: "CBC, ESR, peripheral smear, HPLC, G6PD", doctorKey: "DR_NAVEEN_KUMAR_N", approvingDoctor: "Dr. Naveen Kumar N", qualifications: "DCP, DNB (Pathology)", designation: "Consultant Pathologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Coagulation", covers: "PT/INR, aPTT, D-dimer, fibrinogen", doctorKey: "DR_NAVEEN_KUMAR_N", approvingDoctor: "Dr. Naveen Kumar N", qualifications: "DCP, DNB (Pathology)", designation: "Consultant Pathologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Clinical pathology", covers: "Urine, stool, semen, faecal calprotectin, body fluids", doctorKey: "DR_SUHAS_B_N", approvingDoctor: "Dr. Suhas B N", qualifications: "MD (Pathology)", designation: "Consultant Pathologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Cytology", covers: "Pap smear / LBC, FNAC, fluid cytology", doctorKey: "DR_SUHAS_B_N", approvingDoctor: "Dr. Suhas B N", qualifications: "MD (Pathology)", designation: "Consultant Pathologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Histopathology", covers: "Biopsy, IHC", doctorKey: "DR_PRITILATA_ROUT", approvingDoctor: "Dr. Pritilata Rout", qualifications: "MD (Pathology), PDF (Neuropathology, NIMHANS)", designation: "Senior Consultant Histopathologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Neuropathology", covers: "CSF, autoimmune encephalitis panels, nerve/muscle", doctorKey: "DR_PRITILATA_ROUT", approvingDoctor: "Dr. Pritilata Rout", qualifications: "MD (Pathology), PDF (Neuropathology, NIMHANS)", designation: "Senior Consultant Histopathologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Microbiology", covers: "Cultures, AFB, fungal", doctorKey: "DR_AJITHA_PILLAI", approvingDoctor: "Dr. Ajitha Pillai", qualifications: "MD (Microbiology)", designation: "Senior Consultant Microbiologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Infectious serology", covers: "Dengue, typhoid, malaria, hepatitis, HIV, STI", doctorKey: "DR_AJITHA_PILLAI", approvingDoctor: "Dr. Ajitha Pillai", qualifications: "MD (Microbiology)", designation: "Senior Consultant Microbiologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Molecular", covers: "PCR panels, CBNAAT, HPV, viral loads", doctorKey: "DR_AJITHA_PILLAI", approvingDoctor: "Dr. Ajitha Pillai", qualifications: "MD (Microbiology)", designation: "Senior Consultant Microbiologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Autoimmune", covers: "ANA, ENA, anti-dsDNA, ANCA, complement, tTG-IgA", doctorKey: "DR_AJITHA_PILLAI", approvingDoctor: "Dr. Ajitha Pillai", qualifications: "MD (Microbiology)", designation: "Senior Consultant Microbiologist", dateApproved: null, signatureInitials: null, notes: "" },
+  { category: "Allergy", covers: "Specific IgE panels", doctorKey: "DR_AJITHA_PILLAI", approvingDoctor: "Dr. Ajitha Pillai", qualifications: "MD (Microbiology)", designation: "Senior Consultant Microbiologist", dateApproved: null, signatureInitials: null, notes: "" },
+];
 
 /**
  * Standard legal and medical governance statement across all QXL pages

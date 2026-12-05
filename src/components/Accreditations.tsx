@@ -51,9 +51,19 @@ export default function Accreditations({ decorativeHeading = false }: Props) {
           
           <div className="md:w-1/2 flex items-center justify-center md:justify-end gap-6">
             {/* NABL Badge */}
-            <div className="bg-white p-4 rounded-3xl shadow-xl flex flex-col items-center justify-center w-40 h-40 transform hover:-translate-y-2 transition-transform relative">
-              <img src="https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150212/Assets-QXL/legacy-assets/image/nabl.png" alt="NABL Accredited Lab" className="w-full h-auto object-contain" />
-              <span className="text-black font-extrabold text-[11px] mt-2 text-center absolute bottom-2">{NABL_CERTIFICATE.replace('-', ' - ')}</span>
+            <div className="bg-white p-4 rounded-3xl shadow-xl flex flex-col items-center justify-center w-44 h-40 transform hover:-translate-y-2 transition-transform text-center border border-slate-100">
+              <span className="text-[11px] font-black uppercase tracking-widest text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full mb-2">
+                NABL Accredited
+              </span>
+              <span className="text-[#0f2d5e] font-black text-xs tracking-tight leading-snug">
+                {NABL_CERTIFICATE}
+              </span>
+              <span className="text-slate-500 font-bold text-[10px] mt-1">
+                Kengeri Main Lab
+              </span>
+              <span className="text-slate-500 font-semibold text-[10px]">
+                {ISO_STANDARD}
+              </span>
             </div>
             
             {/* ISO Badge */}

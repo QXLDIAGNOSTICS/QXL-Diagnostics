@@ -179,15 +179,18 @@ export default function Footer() {
                 />
               </div>
               <div
-                className="flex-1 h-13 sm:h-15 px-2 py-1 rounded-xl bg-white shadow-2xs flex items-center justify-center"
+                className="flex-1 h-13 sm:h-15 px-2.5 py-1.5 rounded-xl bg-white shadow-2xs flex flex-col items-center justify-center text-center"
                 style={{ border: GLASS_BORDER }}
               >
-                <img
-                  src="https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150212/Assets-QXL/legacy-assets/image/nabl.png"
-                  alt="NABL Accredited ISO 15189"
-                  width={120} height={60}
-                  className="h-10 sm:h-12 max-w-full w-auto object-contain"
-                />
+                <span className="text-[11px] sm:text-xs font-black tracking-tight text-[#0f2d5e] leading-none">
+                  NABL ACCREDITED
+                </span>
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-[#1d4ed8] leading-tight mt-0.5">
+                  NABLM1126KA10694
+                </span>
+                <span className="text-[9px] font-bold text-slate-600 leading-none">
+                  Kengeri · {ISO_STANDARD}
+                </span>
               </div>
             </div>
             <span className="logo-text-footer font-black text-xl text-white block hidden">{settings.logoText || "QXL"}</span>
