@@ -1,0 +1,12 @@
+﻿id,name,testIds,indication,limitations,status,price,catalogueId
+gi-anaemia,GI anaemia and iron status,"[""cbc"", ""ferritin""]",Anaemia or suspected iron deficiency; evaluate cause including bleeding.,Do not delay bleeding assessment; ferritin rises in inflammation.,proposal,,
+celiac-initial,Celiac initial serology,"[""celiac""]",Clinician suspects celiac disease; tTG-IgA and total IgA.,Gluten-containing diet; additional IgG tests only if indicated.,proposal,,
+chronic-diarrhoea,Chronic diarrhoea targeted pathway,"[""celiac"", ""calprotectin""]",Clinician-led evaluation of persistent diarrhoea.,Add pathogen testing only when indicated; not a universal bundle.,proposal,,
+pancreatic-malabsorption,Pancreatic malabsorption pathway,"[""elastase""]",Suspected exocrine pancreatic insufficiency.,Formed/semi-formed stool; nutritional tests separately if indicated.,proposal,,
+active-hp,Active H. pylori assessment,"[""hp""]",Dyspepsia or ulcer pathway where active infection testing is advised.,Choose stool antigen OR breath testing; no routine antibody substitution.,proposal,,
+hepatobiliary,Hepatobiliary assessment,"[""lft""]",Selected patients with suspected biliary or liver disease.,Imaging often required; lipase only for pancreatic question.,proposal,,
+fluid-electrolyte,Fluid and electrolyte assessment,"[""electrolytes""]",Clinician-assessed vomiting or diarrhoea with fluid loss.,"Urgent dehydration requires care, not home collection.",proposal,,
+inflammatory-bowel,IBD assessment/monitoring,"[""calprotectin"", ""cbc"", ""crp""]",Selected patients with suspected or established inflammatory bowel disease.,Specialist chooses tests; no single marker establishes diagnosis.,proposal,,
+metabolic,Metabolic assessment,"[""glucose"", ""hba1c""]",Clinical indication for diabetes or glucose evaluation.,Not a test for post-meal hypoglycaemia; timed glucose separately when indicated.,proposal,,
+thyroid-bowel,Selected thyroid assessment,"[""tsh""]",Clinical suspicion of thyroid dysfunction contributing to bowel symptoms.,Free T4 and other tests only as indicated.,proposal,,
+infectious,Targeted stool infection assessment,"[""stool"", ""giardia"", ""gi-pcr""]","Clinician selects assay based on severity, exposure and duration.","These are alternatives, not a mandatory combined panel.",proposal,,

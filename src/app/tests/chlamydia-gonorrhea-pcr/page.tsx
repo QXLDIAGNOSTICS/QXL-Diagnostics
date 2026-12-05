@@ -18,11 +18,11 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "Chlamydia & Gonorrhea PCR Test in Bangalore | Urine NAAT | QXL Diagnostics",
-  description:
-    "Real-time PCR (NAAT) urine testing for Chlamydia trachomatis & Neisseria gonorrhoeae in Bengaluru. Accurate diagnosis for burning urination and discharge. Confidential home collection.",
+  title: META_OVERRIDES["/tests/chlamydia-gonorrhea-pcr"].title,
+  description: META_OVERRIDES["/tests/chlamydia-gonorrhea-pcr"].description,
   alternates: {
     canonical: `${SITE_URL}/tests/chlamydia-gonorrhea-pcr`,
   },

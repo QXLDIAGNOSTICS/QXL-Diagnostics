@@ -18,11 +18,11 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "Full STD/STI Testing Panels in Bangalore | Complete Screening | QXL Diagnostics",
-  description:
-    "Comprehensive STD & STI panels in Bengaluru. Blood & urine multiplex PCR screening for HIV, Syphilis, Chlamydia, Gonorrhea, Trichomonas, Hepatitis B/C & Herpes. Confidential testing with privacy-conscious sample collection and report delivery.",
+  title: META_OVERRIDES["/tests/std-sti-panel"].title,
+  description: META_OVERRIDES["/tests/std-sti-panel"].description,
   alternates: {
     canonical: `${SITE_URL}/tests/std-sti-panel`,
   },

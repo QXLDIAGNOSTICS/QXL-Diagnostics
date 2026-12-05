@@ -33,6 +33,7 @@ import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator'
 import { SITE_CONTENT_DATE } from '@/lib/dateUtils';
 import { getMedicalReview } from '@/lib/medicalReviews';
 import { fitDescription } from "@/lib/seo/description";
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -56,8 +57,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `${SITE_URL}/sexual-health/${slug}`;
 
   return {
-    title: page.seoTitle || page.title,
-    description: fitDescription(page.description),
+    title: META_OVERRIDES[`/sexual-health/${slug}`]?.title ?? (page.seoTitle || page.title),
+    description: META_OVERRIDES[`/sexual-health/${slug}`]?.description ?? fitDescription(page.description),
     alternates: {
       canonical: canonicalUrl,
     },

@@ -18,11 +18,11 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "Genital Herpes Test in Bangalore | HSV-1 & HSV-2 PCR & IgG | QXL Diagnostics",
-  description:
-    "Confidential genital herpes testing in Bengaluru. Real-time PCR lesion swab testing and type-specific IgG serology for HSV-1 & HSV-2. NABL Accredited laboratory with discrete reporting.",
+  title: META_OVERRIDES["/tests/hsv-herpes-test"].title,
+  description: META_OVERRIDES["/tests/hsv-herpes-test"].description,
   alternates: {
     canonical: `${SITE_URL}/tests/hsv-herpes-test`,
   },

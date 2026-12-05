@@ -94,5 +94,29 @@
   "short_title": null,
   "is_active": true,
   "sort_order": 3
+ },
+ {
+  "id": "dr-suhas-b-n",
+  "name": "Dr. Suhas B N",
+  "slug": "dr-suhas-b-n",
+  "qualification": "MD (Pathology)",
+  "specialization": null,
+  "bio": "Consultant Pathologist at QXL Diagnostics, reviewing clinical pathology and cytology content.",
+  "image_url": "/qxl/logo.jpg",
+  "image_position": "center",
+  "title": "Consultant Pathologist",
+  "is_founder": false,
+  "experience": "8+ years",
+  "expertise": "Clinical Pathology, Cytopathology, GI Stool Diagnostics",
+  "achievements": null,
+  "contribution": "Reviews clinical pathology and cytology reports and patient-facing content on the QXL medical review panel.",
+  "department": "Clinical Pathology & Cytology",
+  "registration_number": null,
+  "profile_path": "/dr-suhas-b-n",
+  "card_qualification": "MD (PATHOLOGY)",
+  "card_image_url": null,
+  "short_title": null,
+  "is_active": true,
+  "sort_order": 4
  }
 ]

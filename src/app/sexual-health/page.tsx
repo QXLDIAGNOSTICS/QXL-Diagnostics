@@ -27,11 +27,11 @@ import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
 import SexualHealthGuidesDirectory from '@/components/sexual-health/SexualHealthGuidesDirectory';
 import { VerifiedSexualHealthLinks } from '@/components/qxl-seo/VerifiedSexualHealthLinks';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "Confidential STD & HIV Testing in Bengaluru | Doctor-Led STI Clinic | QXL Diagnostics",
-  description:
-    "Confidential, doctor-led STD & STI testing in Bengaluru. NABL Accredited 4th Gen HIV Duo, Syphilis RPR/TPHA, Chlamydia & Gonorrhea PCR, and complete STI screening packages with discrete home collection.",
+  title: META_OVERRIDES["/sexual-health"].title,
+  description: META_OVERRIDES["/sexual-health"].description,
   alternates: enAlternates("/sexual-health"),
   openGraph: {
     title: "Confidential STD & HIV Testing in Bengaluru | QXL Diagnostics",
@@ -146,7 +146,7 @@ export default function SexualHealthHubPage() {
                 href="#sexual-health-guide"
                 className="bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 font-bold border border-sky-400/40 px-6 py-3.5 rounded-full text-xs uppercase tracking-wider transition-all"
               >
-                38 STI Knowledge Guides
+                42 STI Knowledge Guides
               </a>
               <a
                 href="#calculator"
@@ -319,7 +319,7 @@ export default function SexualHealthHubPage() {
           </div>
         </section>
 
-        {/* 6. Comprehensive 38-Topic Sexual Health & STI Knowledge Directory */}
+        {/* 6. Comprehensive 42-Topic Sexual Health & STI Knowledge Directory */}
         <SexualHealthGuidesDirectory />
 
         {/* 7. FAQs */}
@@ -350,6 +350,12 @@ export default function SexualHealthHubPage() {
 
         {/* 7. Medical Review Notice */}
         <MedicalReviewNotice path="/sexual-health" />
+        <p className="text-center text-xs text-slate-600">
+          Who reviews this content and how:{' '}
+          <Link href="/sexual-health/medical-review-panel" className="font-semibold text-[#2563eb] hover:underline">
+            Medical Review Panel
+          </Link>
+        </p>
 
         {/* 8. Comprehensive Cross-Navigation */}
         <SexualHealthNav currentPath="/sexual-health" />

@@ -3,6 +3,7 @@ import { guides } from '@/lib/qxl-health/content';
 import { visible } from '@/lib/qxl-health/config';
 import { guideMetadata } from '@/lib/qxl-health/seo';
 import GuideContent from '@/components/qxl-health/GuideContent';
+import HealthResultUpgrade from '@/components/qxl-gi/HealthResultUpgrade';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,6 +28,7 @@ export default async function Page({ params }: Props) {
   return (
     <main className="px-4">
       <GuideContent slug={g.slug} emitSchema />
+      <HealthResultUpgrade slug={slug} />
     </main>
   );
 }

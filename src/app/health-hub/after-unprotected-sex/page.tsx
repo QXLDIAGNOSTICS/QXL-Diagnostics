@@ -20,11 +20,11 @@ import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "What to Do After Unprotected Sex: PEP Window & STI Testing Timeline | QXL Diagnostics",
-  description:
-    "Emergency clinical action plan after unprotected sex or a broken condom. Understand the 72-hour PEP window, baseline blood testing, and the exact testing schedule for HIV, Syphilis, Chlamydia & Gonorrhea.",
+  title: META_OVERRIDES["/health-hub/after-unprotected-sex"].title,
+  description: META_OVERRIDES["/health-hub/after-unprotected-sex"].description,
   alternates: {
     canonical: `${SITE_URL}/health-hub/after-unprotected-sex`,
   },

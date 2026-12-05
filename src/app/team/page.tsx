@@ -11,6 +11,13 @@ export default async function TeamPage() {
   // Only people with a team-page role are shown here; the bundled snapshot is
   // used when the API is unreachable.
   const team = live.filter((d) => d.title);
-  const doctors = team.length > 0 ? team : (fallbackTeam as unknown as Doctor[]);
+  const fallback = fallbackTeam as unknown as Doctor[];
+  const doctors = team.length > 0 ? [...team] : [...fallback];
+  // Dr. Suhas B N sits on the medical review panel; keep his card even if the
+  // admin panel has not added him yet.
+  const suhas = fallback.find((d) => d.profile_path === "/dr-suhas-b-n");
+  if (suhas && !doctors.some((d) => d.profile_path === "/dr-suhas-b-n" || /suhas/i.test(d.name ?? ""))) {
+    doctors.push(suhas);
+  }
   return <TeamView doctors={doctors} />;
 }

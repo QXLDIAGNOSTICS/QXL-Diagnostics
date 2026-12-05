@@ -72,7 +72,8 @@ const CATEGORIES: GuideCategory[] = [
       { title: "HPV DNA Testing, Genital Warts and Cervical Screening", href: "/sexual-health/hpv-dna-testing" },
       { title: "Trichomonas vaginalis Testing – Urine or Vaginal Swab NAAT", href: "/sexual-health/trichomonas-testing" },
       { title: "Persistent Urethritis and Mycoplasma genitalium Testing", href: "/sexual-health/persistent-urethritis-testing" },
-      { title: "Other Genital Infections – Candida, BV, Dermatitis and Less Common Causes", href: "/sexual-health/other-genital-infections" }
+      { title: "Other Genital Infections – Candida, BV, Dermatitis and Less Common Causes", href: "/sexual-health/other-genital-infections" },
+      { title: "Chancroid, LGV and Donovanosis – Less Common Genital Ulcer Causes", href: "/sexual-health/chancroid-lgv-donovanosis" }
     ]
   },
   {
@@ -83,7 +84,10 @@ const CATEGORIES: GuideCategory[] = [
       { title: "STI Specimen Collection – Blood, First-Catch Urine, Throat and Genital Swabs", href: "/sexual-health/sti-sample-collection" },
       { title: "STI Testing After Antibiotics, PEP or Previous Treatment", href: "/sexual-health/sti-testing-after-antibiotics" },
       { title: "Negative STI Tests But Symptoms Persist – Next Steps", href: "/sexual-health/negative-sti-test-persistent-symptoms" },
-      { title: "Understanding STI Reports – Reactive, Non-Reactive, Detected and Not Detected", href: "/sexual-health/understanding-sti-test-results" }
+      { title: "Understanding STI Reports – Reactive, Non-Reactive, Detected and Not Detected", href: "/sexual-health/understanding-sti-test-results" },
+      { title: "HIV Reactive Result: What It Means", href: "/sexual-health/hiv-reactive-result-meaning" },
+      { title: "VDRL / RPR Reactive & Titre Explained", href: "/sexual-health/vdrl-rpr-reactive-result-meaning" },
+      { title: "HBsAg Positive: Hepatitis B Result Explained", href: "/sexual-health/hbsag-positive-result-meaning" }
     ]
   },
   {
@@ -129,7 +133,7 @@ export default function SexualHealthGuidesDirectory() {
       <div className="bg-gradient-to-br from-slate-900 via-[#0c4a6e] to-[#082142] text-white p-8 sm:p-10 rounded-3xl shadow-lg space-y-4">
         <div className="inline-flex items-center gap-2 bg-sky-500/20 border border-sky-400/30 text-sky-200 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-widest">
           <Sparkles className="w-4 h-4 text-amber-400" />
-          Complete 38-Topic Clinical Index
+          Complete 42-Topic Clinical Index
         </div>
         <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
           Sexual Health Knowledge and Diagnostic Centre

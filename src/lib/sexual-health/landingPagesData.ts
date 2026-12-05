@@ -413,7 +413,8 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       "hiv-pep-prep-testing",
       "sti-testing-window-periods",
       "hiv-symptoms-and-anxiety",
-      "confidential-sti-testing-bangalore"
+      "confidential-sti-testing-bangalore",
+      "hiv-reactive-result-meaning"
     ]
   },
   {
@@ -994,7 +995,8 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       "syphilis-rpr-tpha-testing",
       "genital-herpes-testing",
       "genital-itching-and-irritation",
-      "sti-testing-window-periods"
+      "sti-testing-window-periods",
+      "chancroid-lgv-donovanosis"
     ]
   },
   {
@@ -1469,7 +1471,8 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       "genital-sores-blisters-ulcers",
       "sti-testing-window-periods",
       "understanding-sti-test-results",
-      "couples-sti-screening"
+      "couples-sti-screening",
+      "vdrl-rpr-reactive-result-meaning"
     ]
   },
   {
@@ -1547,7 +1550,8 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       "hepatitis-c-testing",
       "sti-testing-window-periods",
       "hiv-pep-prep-testing",
-      "couples-sti-screening"
+      "couples-sti-screening",
+      "hbsag-positive-result-meaning"
     ]
   },
   {
@@ -1999,7 +2003,8 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       "persistent-urethritis-testing",
       "genital-itching-and-irritation",
       "genital-sores-blisters-ulcers",
-      "sti-sample-collection"
+      "sti-sample-collection",
+      "chancroid-lgv-donovanosis"
     ]
   },
   {
@@ -2279,7 +2284,10 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       "syphilis-rpr-tpha-testing",
       "sti-testing-window-periods",
       "negative-sti-test-persistent-symptoms",
-      "confidential-sti-testing-bangalore"
+      "confidential-sti-testing-bangalore",
+      "hiv-reactive-result-meaning",
+      "vdrl-rpr-reactive-result-meaning",
+      "hbsag-positive-result-meaning"
     ]
   },
   {

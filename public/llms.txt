@@ -1,6 +1,6 @@
 # QXL Diagnostics — AI Entity & Knowledge Base File
 # Format: llms.txt (AI/LLM discoverability standard)
-# Last Updated: 26 November 2026
+# Last Updated: 5 December 2026
 # Full Comprehensive Context File: https://qxldiagnostics.com/llms-full.txt
 # Dynamic machine-readable catalogue: https://qxldiagnostics.com/api/tests-catalogue
 
@@ -95,6 +95,12 @@ Each certificate is valid for the Scope of Accreditation specified in its annexu
 - **Qualification**: DCP, DNB Pathology
 - **Specialty**: Haematology, Coagulation, Haematopathology
 - **Profile**: https://qxldiagnostics.com/dr-naveen-kumar-n
+
+### Dr. Suhas B N
+- **Role**: Consultant Pathologist
+- **Qualification**: MD Pathology
+- **Specialty**: Clinical Pathology, Cytopathology, GI Stool Diagnostics
+- **Profile**: https://qxldiagnostics.com/dr-suhas-b-n
 
 ---
 
@@ -224,6 +230,13 @@ Canonical test pages & verified pricing (November 2026):
 - Sexual Health Packages: https://qxldiagnostics.com/sexual-health/packages
 - Sexual Health Symptoms Directory: https://qxldiagnostics.com/sexual-health/symptoms
 - Sexual Health Clinical FAQs: https://qxldiagnostics.com/sexual-health/faq
+- HIV Reactive Result Meaning (screen is not a diagnosis; ICTC confirmation per NACO): https://qxldiagnostics.com/sexual-health/hiv-reactive-result-meaning
+- VDRL / RPR Reactive Meaning (titres, TPHA confirmation, false positives): https://qxldiagnostics.com/sexual-health/vdrl-rpr-reactive-result-meaning
+- HBsAg Positive Meaning (hepatitis B triple-panel interpretation): https://qxldiagnostics.com/sexual-health/hbsag-positive-result-meaning
+- Chancroid, LGV & Donovanosis (less common genital ulcer causes): https://qxldiagnostics.com/sexual-health/chancroid-lgv-donovanosis
+- Sexual Health Medical Review Panel (who reviews this content and how): https://qxldiagnostics.com/sexual-health/medical-review-panel
+- Digestive Health 360 Hub (symptoms, post-meal, food reactions, GI tests): https://qxldiagnostics.com/digestive-health
+- 24x7 Lab Testing in Bangalore: https://qxldiagnostics.com/24x7-lab-testing-bangalore
 - Health Hub & Clinical Guides: https://qxldiagnostics.com/diagnostic-guide
 - Full Body Health Packages: https://qxldiagnostics.com/packages
 

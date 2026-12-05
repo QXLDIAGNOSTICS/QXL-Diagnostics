@@ -1,0 +1,612 @@
+[
+  {
+    "slug": "homa-ir",
+    "title": "HOMA-IR calculator",
+    "answer": "HOMA-IR estimates insulin resistance from fasting insulin and fasting glucose. It is a surrogate, not a stand-alone diagnostic test.",
+    "interpretation": "Use paired fasting values: glucose mg/dL × insulin µIU/mL ÷ 405, or glucose mmol/L × insulin µIU/mL ÷ 22.5. Example: 100 × 12 ÷ 405 = 2.96.",
+    "limitations": "No universal diagnostic cutoff; insulin assay, fasting status and clinical context matter. Do not apply to people receiving exogenous insulin without specialist input.",
+    "tests": "Fasting glucose; fasting insulin",
+    "infoUrl": "/book",
+    "reference": "Tietz 9e ch. 22, 33; formula reference: Matthews et al., Diabetologia 1985, doi:10.1007/BF00280883",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Do both samples need fasting?",
+        "a": "Yes, use paired fasting values from the same assessment."
+      },
+      {
+        "q": "Can HOMA-IR diagnose diabetes?",
+        "a": "No, diabetes uses validated glucose or HbA1c criteria."
+      },
+      {
+        "q": "Can I compare results from different labs?",
+        "a": "Insulin assays differ; compare cautiously."
+      },
+      {
+        "q": "Does a high value dictate medicine?",
+        "a": "No, treatment requires clinical assessment."
+      },
+      {
+        "q": "Is a nonfasting value valid?",
+        "a": "No, this conventional calculation requires fasting inputs."
+      },
+      {
+        "q": "How do I prepare for HOMA-IR testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Can HOMA-IR be calculated with glucose in mmol/L?",
+        "a": "Yes; divide the product by 22.5 rather than 405."
+      },
+      {
+        "q": "Does a normal HOMA-IR rule out metabolic disease?",
+        "a": "No; assess metabolic risk using validated clinical criteria."
+      },
+      {
+        "q": "What if fasting insulin is reported in pmol/L?",
+        "a": "Confirm assay units and conversion with the laboratory before using the formula."
+      }
+    ]
+  },
+  {
+    "slug": "hba1c",
+    "title": "HbA1c result explained",
+    "answer": "HbA1c estimates integrated glucose exposure over roughly 8–12 weeks.",
+    "interpretation": "A result of 6.5% or above may meet a diabetes diagnostic criterion using a validated assay; confirmation is needed in the absence of unequivocal hyperglycaemia. 5.7–6.4% is an increased-risk range under ADA criteria.",
+    "limitations": "Red-cell lifespan, transfusion and haemoglobin variants may distort the result. Individual monitoring targets differ.",
+    "tests": "HbA1c; fasting plasma glucose when indicated",
+    "infoUrl": "/hba1c-test-bangalore",
+    "reference": "Tietz 9e ch. 33, PDF pp. 1770–1774",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Is fasting necessary?",
+        "a": "HbA1c alone does not require fasting."
+      },
+      {
+        "q": "What does HbA1c measure?",
+        "a": "Glucose exposure over the preceding weeks, not a single meal."
+      },
+      {
+        "q": "Can anaemia change the result?",
+        "a": "Yes, altered red-cell lifespan or assay interference can affect it."
+      },
+      {
+        "q": "Is HbA1c the same as fasting sugar?",
+        "a": "No, fasting glucose measures a particular time."
+      },
+      {
+        "q": "When should I repeat?",
+        "a": "Follow the clinician's plan, commonly about three months after treatment changes."
+      },
+      {
+        "q": "How do I prepare for HbA1c testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Can HbA1c reflect a recent glucose spike?",
+        "a": "Not reliably; it reflects integrated exposure over weeks."
+      },
+      {
+        "q": "Can pregnancy affect interpretation?",
+        "a": "Yes; use pregnancy-specific clinical guidance."
+      },
+      {
+        "q": "What if HbA1c and glucose disagree?",
+        "a": "Review assay interference and red-cell turnover; confirm with an appropriate test."
+      }
+    ]
+  },
+  {
+    "slug": "tsh",
+    "title": "TSH result explained",
+    "answer": "TSH reflects pituitary regulation of thyroid hormone production.",
+    "interpretation": "Interpret TSH with the laboratory interval and free T4 when indicated; pregnancy and pituitary disease require special interpretation.",
+    "limitations": "Biotin and other assay interferences, acute illness and medicines may affect results.",
+    "tests": "TSH; free T4 when indicated",
+    "infoUrl": "/tsh-test",
+    "reference": "Tietz 9e ch. 42, PDF pp. 2309–2310 and following",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Does high TSH always mean hypothyroidism?",
+        "a": "No; free T4, persistence and clinical context matter."
+      },
+      {
+        "q": "Does low TSH always mean hyperthyroidism?",
+        "a": "No; medicines, illness and pituitary conditions may contribute."
+      },
+      {
+        "q": "Can biotin affect results?",
+        "a": "Yes, some immunoassays are susceptible; tell the laboratory."
+      },
+      {
+        "q": "Is a universal normal range appropriate?",
+        "a": "No, use the assay and population-specific interval."
+      },
+      {
+        "q": "Can constipation relate to thyroid disease?",
+        "a": "It can, but constipation alone does not establish it."
+      },
+      {
+        "q": "How do I prepare for TSH testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Why pair TSH with free T4?",
+        "a": "Together they help distinguish patterns of thyroid dysfunction."
+      },
+      {
+        "q": "Is TSH reliable during severe illness?",
+        "a": "Acute illness may distort results; follow clinical guidance on retesting."
+      },
+      {
+        "q": "Does a normal TSH exclude pituitary disease?",
+        "a": "No; free T4 and clinical assessment are important if central disease is suspected."
+      }
+    ]
+  },
+  {
+    "slug": "vitamin-d",
+    "title": "Vitamin D result explained",
+    "answer": "Serum 25-hydroxyvitamin D is the usual marker of vitamin D status.",
+    "interpretation": "Interpret in the context of bone health, risk factors, units and assay; 1,25-dihydroxyvitamin D is not the usual status test.",
+    "limitations": "Thresholds vary by guideline and clinical context; avoid universal screening or automatic high-dose supplements.",
+    "tests": "25-hydroxyvitamin D; calcium if clinically indicated",
+    "infoUrl": "/book",
+    "reference": "Tietz 9e ch. 27, 39",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Which vitamin D test is usually used?",
+        "a": "25-hydroxyvitamin D."
+      },
+      {
+        "q": "Are ng/mL and nmol/L interchangeable?",
+        "a": "No; 1 ng/mL equals 2.5 nmol/L for 25-hydroxyvitamin D."
+      },
+      {
+        "q": "Does low vitamin D explain every fatigue symptom?",
+        "a": "No, fatigue has many causes."
+      },
+      {
+        "q": "Do I need routine repeat testing?",
+        "a": "Depends on indication and treatment; discuss with your clinician."
+      },
+      {
+        "q": "Should I take high doses based on this page?",
+        "a": "No, excessive vitamin D may cause harm."
+      },
+      {
+        "q": "How do I prepare for Vitamin D testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Can vitamin D excess be harmful?",
+        "a": "Yes, excessive supplementation can cause hypercalcaemia and other complications."
+      },
+      {
+        "q": "Can malabsorption affect vitamin D?",
+        "a": "Yes, fat malabsorption may contribute to deficiency."
+      },
+      {
+        "q": "Is a high result a reason to take more supplements?",
+        "a": "No; discuss current supplement doses and the result with your clinician."
+      }
+    ]
+  },
+  {
+    "slug": "vitamin-b12",
+    "title": "Vitamin B12 result explained",
+    "answer": "Vitamin B12 testing helps assess suspected deficiency, including neurological or blood-cell abnormalities.",
+    "interpretation": "Consider CBC, clinical history and, when indicated, methylmalonic acid or homocysteine for equivocal cases.",
+    "limitations": "Serum B12 is imperfect; renal disease affects methylmalonic acid and supplements affect measured values.",
+    "tests": "Vitamin B12; CBC",
+    "infoUrl": "/vitamin-b12-test",
+    "reference": "Tietz 9e ch. 27; Harrison 22e ch. 103",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Can B12 deficiency occur without anaemia?",
+        "a": "Yes, neurological manifestations may occur independently."
+      },
+      {
+        "q": "Can gut disease cause low B12?",
+        "a": "Yes, impaired absorption or gastric conditions may contribute."
+      },
+      {
+        "q": "Does a normal B12 exclude all deficiency?",
+        "a": "Not invariably; clinical context matters."
+      },
+      {
+        "q": "Can supplements affect the result?",
+        "a": "Yes; disclose recent supplementation."
+      },
+      {
+        "q": "Should I stop prescribed B12 for testing?",
+        "a": "Do not stop without medical advice."
+      },
+      {
+        "q": "How do I prepare for Vitamin B12 testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Does a high B12 result prove good absorption?",
+        "a": "No; supplements and other clinical conditions may raise measured B12."
+      },
+      {
+        "q": "What is methylmalonic acid used for?",
+        "a": "It may help clarify uncertain B12 status, with renal function considered."
+      },
+      {
+        "q": "Can neurological symptoms need timely care?",
+        "a": "Yes; new or progressive neurological symptoms warrant assessment."
+      }
+    ]
+  },
+  {
+    "slug": "ferritin",
+    "title": "Ferritin result explained",
+    "answer": "Ferritin is a useful marker of iron stores, interpreted with inflammation and other findings.",
+    "interpretation": "Low ferritin supports iron deficiency; CBC and transferrin saturation can add context. Investigate the cause rather than treating the number alone.",
+    "limitations": "Inflammation, liver disease and other conditions can raise ferritin; a normal or high value may not exclude iron deficiency.",
+    "tests": "Ferritin; CBC; iron studies when indicated",
+    "infoUrl": "/ferritin-test",
+    "reference": "Tietz 9e ch. 28, PDF pp. 1496 onward; Dacie 12e iron deficiency chapter",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Can I have iron deficiency with normal ferritin?",
+        "a": "Yes, especially with inflammation."
+      },
+      {
+        "q": "Does high ferritin prove iron overload?",
+        "a": "No, other causes are common."
+      },
+      {
+        "q": "Why check CBC?",
+        "a": "It assesses anaemia and red-cell indices."
+      },
+      {
+        "q": "Can gastrointestinal bleeding cause iron deficiency?",
+        "a": "Yes; investigate possible blood loss with a clinician."
+      },
+      {
+        "q": "Do I need iron supplements?",
+        "a": "Treatment depends on cause and clinical findings."
+      },
+      {
+        "q": "How do I prepare for Ferritin testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Does ferritin measure haemoglobin?",
+        "a": "No, ferritin and haemoglobin measure different aspects of iron status and blood cells."
+      },
+      {
+        "q": "Can inflammation alter ferritin?",
+        "a": "Yes, ferritin is an acute-phase reactant."
+      },
+      {
+        "q": "What is transferrin saturation?",
+        "a": "A measure of circulating iron relative to binding capacity; interpretation depends on context."
+      }
+    ]
+  },
+  {
+    "slug": "lipid-profile",
+    "title": "Lipid profile result explained",
+    "answer": "A lipid profile measures cholesterol fractions and triglycerides to support cardiovascular risk assessment.",
+    "interpretation": "Interpret LDL-C, HDL-C, triglycerides and non-HDL-C alongside overall risk, medicines and family history.",
+    "limitations": "Fasting may be required in selected situations, and calculated LDL-C may be unreliable with high triglycerides.",
+    "tests": "Lipid profile",
+    "infoUrl": "/book",
+    "reference": "Tietz 9e ch. 23, PDF pp. 1248–1249",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Do I always need fasting?",
+        "a": "Not always; confirm if fasting is needed for your clinical question."
+      },
+      {
+        "q": "Does HDL alone determine risk?",
+        "a": "No, overall cardiovascular risk matters."
+      },
+      {
+        "q": "What is non-HDL cholesterol?",
+        "a": "Total cholesterol minus HDL cholesterol."
+      },
+      {
+        "q": "Does high triglyceride change LDL calculation?",
+        "a": "It can; the method matters."
+      },
+      {
+        "q": "Can a single number decide treatment?",
+        "a": "No, treatment depends on cardiovascular risk and clinical context."
+      },
+      {
+        "q": "How do I prepare for Lipid profile testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Can recent illness affect lipids?",
+        "a": "Yes; review unexpected results in context and discuss retesting."
+      },
+      {
+        "q": "Does low HDL mean I need a particular medicine?",
+        "a": "No; treatment decisions consider overall risk."
+      },
+      {
+        "q": "Why are triglycerides reported?",
+        "a": "They help assess lipid metabolism and, at very high levels, pancreatitis risk."
+      }
+    ]
+  },
+  {
+    "slug": "cbc",
+    "title": "CBC result explained",
+    "answer": "CBC measures red cells, white cells and platelets, helping assess anaemia and other haematological changes.",
+    "interpretation": "Review haemoglobin, MCV, WBC differential and platelets against the report-specific intervals.",
+    "limitations": "CBC patterns are not disease-specific; sample artefacts, age and pregnancy influence results.",
+    "tests": "Complete blood count; ferritin when indicated",
+    "infoUrl": "/cbc-test-bangalore",
+    "reference": "Tietz 9e ch. 28; Dacie and Lewis 12e; Harrison 22e ch. 66",
+    "reviewer": "nk",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Does low haemoglobin prove iron deficiency?",
+        "a": "No, there are multiple causes of anaemia."
+      },
+      {
+        "q": "What does MCV mean?",
+        "a": "Average red-cell volume; helps classify anaemia."
+      },
+      {
+        "q": "Does a high WBC prove bacterial infection?",
+        "a": "No, multiple conditions and medicines affect WBC."
+      },
+      {
+        "q": "Can platelet clumping cause a low count?",
+        "a": "Yes, the lab may need to confirm artefact."
+      },
+      {
+        "q": "Can a normal CBC rule out GI disease?",
+        "a": "No, many digestive conditions have a normal CBC."
+      },
+      {
+        "q": "How do I prepare for CBC testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "What does a differential count show?",
+        "a": "It reports different white-cell populations."
+      },
+      {
+        "q": "What does RDW describe?",
+        "a": "Variation in red-cell size."
+      },
+      {
+        "q": "Can bleeding occur with a normal initial haemoglobin?",
+        "a": "Yes; acute blood loss may not immediately lower haemoglobin."
+      }
+    ]
+  },
+  {
+    "slug": "liver-function",
+    "title": "Liver function test result explained",
+    "answer": "Liver chemistry includes markers of injury, bile flow and aspects of synthetic function.",
+    "interpretation": "ALT and AST often reflect injury; ALP and GGT can suggest cholestasis; bilirubin and albumin have additional causes.",
+    "limitations": "Enzyme elevations are not direct measures of liver function, and normal enzymes do not rule out liver disease.",
+    "tests": "Liver function tests; other tests as clinically indicated",
+    "infoUrl": "/liver-function-test",
+    "reference": "Tietz 9e ch. 19 (PDF pp. 1005–1007), ch. 37",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Does high ALT prove fatty liver?",
+        "a": "No, many causes are possible."
+      },
+      {
+        "q": "What is the role of GGT?",
+        "a": "It can help interpret ALP of possible hepatic origin."
+      },
+      {
+        "q": "Does low albumin always indicate liver disease?",
+        "a": "No; inflammation, loss and nutrition can contribute."
+      },
+      {
+        "q": "Can jaundice require urgent assessment?",
+        "a": "Yes, especially with fever or severe pain."
+      },
+      {
+        "q": "Is ultrasound sometimes necessary?",
+        "a": "Yes, blood chemistry cannot directly show biliary stones."
+      },
+      {
+        "q": "How do I prepare for Liver function test testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Does AST come only from liver?",
+        "a": "No; muscle and other tissues also contribute."
+      },
+      {
+        "q": "What is bilirubin?",
+        "a": "A product of haem breakdown; its fractions can help clarify jaundice."
+      },
+      {
+        "q": "Can a normal LFT exclude gallstones?",
+        "a": "No; imaging may be needed."
+      }
+    ]
+  },
+  {
+    "slug": "creatinine-egfr",
+    "title": "Creatinine and eGFR result explained",
+    "answer": "Creatinine and estimated GFR help assess kidney filtration.",
+    "interpretation": "Interpret eGFR together with urine albumin, trends and clinical context; chronic kidney disease requires persistent abnormalities or other markers over at least three months.",
+    "limitations": "Creatinine depends on muscle mass, diet and acute changes; eGFR is less reliable when creatinine is changing rapidly.",
+    "tests": "Creatinine/eGFR; urine albumin-creatinine ratio when indicated",
+    "infoUrl": "/book",
+    "reference": "Tietz 9e ch. 21 (PDF pp. 1157–1160), ch. 35",
+    "reviewer": "sm",
+    "review": {
+      "status": "pending",
+      "version": "2.0",
+      "approvedBy": null,
+      "approvedAt": null,
+      "approvedVersion": null,
+      "referenceVerified": false
+    },
+    "faqs": [
+      {
+        "q": "Does normal creatinine exclude kidney disease?",
+        "a": "No; albuminuria and other markers may be abnormal."
+      },
+      {
+        "q": "What units are used for eGFR?",
+        "a": "Usually mL/min/1.73 m² for indexed estimates."
+      },
+      {
+        "q": "Does dehydration alter creatinine?",
+        "a": "It can; clinical context matters."
+      },
+      {
+        "q": "Does one low eGFR establish CKD?",
+        "a": "Not necessarily; chronicity and other findings must be assessed."
+      },
+      {
+        "q": "Can eGFR guide medicine dosing?",
+        "a": "It may inform dosing; clinicians choose the appropriate estimate and units."
+      },
+      {
+        "q": "How do I prepare for Creatinine and eGFR testing?",
+        "a": "Follow the collection instructions for the specific test and disclose medications and supplements. Confirm exact specimen, availability and preparation with QXL."
+      },
+      {
+        "q": "How do I book a prescribed test in Bengaluru?",
+        "a": "Open QXL online booking or contact the team to confirm the test, collection, current price and turnaround."
+      },
+      {
+        "q": "Can muscle mass affect creatinine?",
+        "a": "Yes; low or high muscle mass can change creatinine independently of filtration."
+      },
+      {
+        "q": "Can urine albumin add information?",
+        "a": "Yes, albuminuria may indicate kidney damage even with preserved eGFR."
+      },
+      {
+        "q": "Is eGFR reliable in acute kidney injury?",
+        "a": "Estimates based on creatinine are less reliable when renal function changes rapidly."
+      }
+    ]
+  }
+]

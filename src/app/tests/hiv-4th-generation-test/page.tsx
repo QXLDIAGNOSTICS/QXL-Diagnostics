@@ -19,11 +19,11 @@ import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator'
 import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "HIV 4th Generation Test (p24 Antigen + Antibody) | QXL Diagnostics",
-  description:
-    "Learn about the 4th Generation HIV test (p24 antigen + HIV 1/2 antibodies). Understand the 18–45 day window period, ECLIA technology, NABL Accredited testing, and same-day reporting in Bengaluru.",
+  title: META_OVERRIDES["/tests/hiv-4th-generation-test"].title,
+  description: META_OVERRIDES["/tests/hiv-4th-generation-test"].description,
   alternates: {
     canonical: `${SITE_URL}/tests/hiv-4th-generation-test`,
   },

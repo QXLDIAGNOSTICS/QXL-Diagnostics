@@ -17,11 +17,11 @@ import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator'
 import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "HIV Test Window Period Guide: 14, 28, 45 & 90 Days Explained | QXL Diagnostics",
-  description:
-    "Complete clinical guide to HIV test window periods. Understand testing accuracy after 14, 28, 45, and 90 days. Interactive calculator, CDC guidelines, 4th Gen Duo accuracy, and emergency PEP advice.",
+  title: META_OVERRIDES["/health-hub/hiv-test-window-period"].title,
+  description: META_OVERRIDES["/health-hub/hiv-test-window-period"].description,
   alternates: {
     canonical: `${SITE_URL}/health-hub/hiv-test-window-period`,
   },

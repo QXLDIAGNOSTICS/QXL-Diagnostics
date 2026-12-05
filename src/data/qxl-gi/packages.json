@@ -1,0 +1,141 @@
+[
+  {
+    "id": "gi-anaemia",
+    "name": "GI anaemia and iron status",
+    "testIds": [
+      "cbc",
+      "ferritin"
+    ],
+    "indication": "Anaemia or suspected iron deficiency; evaluate cause including bleeding.",
+    "limitations": "Do not delay bleeding assessment; ferritin rises in inflammation.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "celiac-initial",
+    "name": "Celiac initial serology",
+    "testIds": [
+      "celiac"
+    ],
+    "indication": "Clinician suspects celiac disease; tTG-IgA and total IgA.",
+    "limitations": "Gluten-containing diet; additional IgG tests only if indicated.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "chronic-diarrhoea",
+    "name": "Chronic diarrhoea targeted pathway",
+    "testIds": [
+      "celiac",
+      "calprotectin"
+    ],
+    "indication": "Clinician-led evaluation of persistent diarrhoea.",
+    "limitations": "Add pathogen testing only when indicated; not a universal bundle.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "pancreatic-malabsorption",
+    "name": "Pancreatic malabsorption pathway",
+    "testIds": [
+      "elastase"
+    ],
+    "indication": "Suspected exocrine pancreatic insufficiency.",
+    "limitations": "Formed/semi-formed stool; nutritional tests separately if indicated.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "active-hp",
+    "name": "Active H. pylori assessment",
+    "testIds": [
+      "hp"
+    ],
+    "indication": "Dyspepsia or ulcer pathway where active infection testing is advised.",
+    "limitations": "Choose stool antigen OR breath testing; no routine antibody substitution.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "hepatobiliary",
+    "name": "Hepatobiliary assessment",
+    "testIds": [
+      "lft"
+    ],
+    "indication": "Selected patients with suspected biliary or liver disease.",
+    "limitations": "Imaging often required; lipase only for pancreatic question.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "fluid-electrolyte",
+    "name": "Fluid and electrolyte assessment",
+    "testIds": [
+      "electrolytes"
+    ],
+    "indication": "Clinician-assessed vomiting or diarrhoea with fluid loss.",
+    "limitations": "Urgent dehydration requires care, not home collection.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "inflammatory-bowel",
+    "name": "IBD assessment/monitoring",
+    "testIds": [
+      "calprotectin",
+      "cbc",
+      "crp"
+    ],
+    "indication": "Selected patients with suspected or established inflammatory bowel disease.",
+    "limitations": "Specialist chooses tests; no single marker establishes diagnosis.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "metabolic",
+    "name": "Metabolic assessment",
+    "testIds": [
+      "glucose",
+      "hba1c"
+    ],
+    "indication": "Clinical indication for diabetes or glucose evaluation.",
+    "limitations": "Not a test for post-meal hypoglycaemia; timed glucose separately when indicated.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "thyroid-bowel",
+    "name": "Selected thyroid assessment",
+    "testIds": [
+      "tsh"
+    ],
+    "indication": "Clinical suspicion of thyroid dysfunction contributing to bowel symptoms.",
+    "limitations": "Free T4 and other tests only as indicated.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  },
+  {
+    "id": "infectious",
+    "name": "Targeted stool infection assessment",
+    "testIds": [
+      "stool",
+      "giardia",
+      "gi-pcr"
+    ],
+    "indication": "Clinician selects assay based on severity, exposure and duration.",
+    "limitations": "These are alternatives, not a mandatory combined panel.",
+    "status": "proposal",
+    "price": null,
+    "catalogueId": null
+  }
+]

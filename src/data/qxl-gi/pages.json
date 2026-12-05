@@ -34,7 +34,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "CBC, liver chemistry or lipase are selected according to examination; ultrasound or other imaging may be more informative."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -72,6 +72,57 @@
       "symptoms/constipation",
       "symptoms/diarrhoea",
       "symptoms/indigestion"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Pain location and course matter",
+      "detail": "Pain may arise from bowel, biliary, pancreatic, urinary or reproductive organs; location alone is insufficient.",
+      "nextSteps": "Record whether pain is sudden, persistent, colicky, associated with meals or altered stool.",
+      "investigations": "CBC, liver chemistry or lipase are selected according to examination; ultrasound or other imaging may be more informative.",
+      "warning": "Sudden severe pain, guarding, collapse or pregnancy-associated pain requires urgent assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about stomach pain and abdominal pain?",
+          "a": "Pain location and course matter. Pain may arise from bowel, biliary, pancreatic, urinary or reproductive organs; location alone is insufficient."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record whether pain is sudden, persistent, colicky, associated with meals or altered stool."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "CBC, liver chemistry or lipase are selected according to examination; ultrasound or other imaging may be more informative."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Sudden severe pain, guarding, collapse or pregnancy-associated pain requires urgent assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "hepatobiliary"
     ]
   },
   {
@@ -112,7 +163,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Celiac serology and breath tests are selective, not routine for every person with gas."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -154,6 +205,57 @@
       "symptoms/constipation",
       "symptoms/diarrhoea",
       "symptoms/indigestion"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Bloating is not always excess gas",
+      "detail": "Distension can reflect constipation, visceral sensitivity or impaired handling of intestinal contents.",
+      "nextSteps": "Record bowel frequency, meal portions and fermentable foods; review persistent or progressive symptoms.",
+      "investigations": "Celiac serology and breath tests are selective, not routine for every person with gas.",
+      "warning": "Progressive swelling, vomiting, weight loss or inability to pass stool/gas needs prompt care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about stomach bloating, excessive gas and flatulence?",
+          "a": "Bloating is not always excess gas. Distension can reflect constipation, visceral sensitivity or impaired handling of intestinal contents."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record bowel frequency, meal portions and fermentable foods; review persistent or progressive symptoms."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Celiac serology and breath tests are selective, not routine for every person with gas."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Progressive swelling, vomiting, weight loss or inability to pass stool/gas needs prompt care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial"
     ]
   },
   {
@@ -175,9 +277,7 @@
       334,
       335
     ],
-    "testIds": [
-      "hp"
-    ],
+    "testIds": [],
     "faqs": [
       {
         "q": "Is acidity always H. pylori?",
@@ -189,7 +289,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "H. pylori tests address suspected gastric infection, not GERD itself."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -227,7 +327,56 @@
       "symptoms/constipation",
       "symptoms/diarrhoea",
       "symptoms/indigestion"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Reflux and epigastric burning differ",
+      "detail": "Heartburn is usually behind the breastbone; upper abdominal burning may have a gastric or other cause.",
+      "nextSteps": "Record regurgitation, positional triggers and medication use; avoid lying down immediately after meals.",
+      "investigations": "H. pylori tests address suspected gastric infection, not GERD itself.",
+      "warning": "New chest pressure with sweating, breathlessness or faintness needs emergency assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about acidity, heartburn and acid reflux?",
+          "a": "Reflux and epigastric burning differ. Heartburn is usually behind the breastbone; upper abdominal burning may have a gastric or other cause."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record regurgitation, positional triggers and medication use; avoid lying down immediately after meals."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "H. pylori tests address suspected gastric infection, not GERD itself."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "New chest pressure with sweating, breathlessness or faintness needs emergency assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "symptoms",
@@ -263,7 +412,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "TSH or calcium is useful only if a metabolic cause is suspected; routine broad panels are unnecessary."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -296,6 +445,57 @@
       "symptoms/acidity-heartburn",
       "symptoms/diarrhoea",
       "symptoms/indigestion"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "nk",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Frequency alone does not define constipation",
+      "detail": "Hard stools, straining and incomplete evacuation are also relevant; medicines and pelvic floor problems can contribute.",
+      "nextSteps": "Record stool form, fluid intake, medicines and symptom duration; discuss gradual fibre changes if suitable.",
+      "investigations": "TSH or calcium is useful only if a metabolic cause is suspected; routine broad panels are unnecessary.",
+      "warning": "Distension with vomiting or inability to pass stool/gas, bleeding or unexplained weight loss warrants evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about constipation and incomplete bowel movements?",
+          "a": "Frequency alone does not define constipation. Hard stools, straining and incomplete evacuation are also relevant; medicines and pelvic floor problems can contribute."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record stool form, fluid intake, medicines and symptom duration; discuss gradual fibre changes if suitable."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "TSH or calcium is useful only if a metabolic cause is suspected; routine broad panels are unnecessary."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Distension with vomiting or inability to pass stool/gas, bleeding or unexplained weight loss warrants evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "thyroid-bowel"
     ]
   },
   {
@@ -338,7 +538,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Stool pathogen testing is selective; celiac serology and calprotectin can support evaluation of chronic diarrhoea."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -370,6 +570,59 @@
       "symptoms/acidity-heartburn",
       "symptoms/constipation",
       "symptoms/indigestion"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "ap",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Acute and chronic diarrhoea have different pathways",
+      "detail": "Short-lived infections are common; persistent diarrhoea can reflect inflammation, malabsorption or medication effects.",
+      "nextSteps": "Record duration, blood, fever, travel, antibiotics and hydration; seek clinician guidance for persistent symptoms.",
+      "investigations": "Stool pathogen testing is selective; celiac serology and calprotectin can support evaluation of chronic diarrhoea.",
+      "warning": "Severe dehydration, heavy bleeding, high fever or severe pain requires urgent assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about loose motion and diarrhoea?",
+          "a": "Acute and chronic diarrhoea have different pathways. Short-lived infections are common; persistent diarrhoea can reflect inflammation, malabsorption or medication effects."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record duration, blood, fever, travel, antibiotics and hydration; seek clinician guidance for persistent symptoms."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Stool pathogen testing is selective; celiac serology and calprotectin can support evaluation of chronic diarrhoea."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Severe dehydration, heavy bleeding, high fever or severe pain requires urgent assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial",
+      "chronic-diarrhoea",
+      "infectious"
     ]
   },
   {
@@ -407,7 +660,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Active H. pylori testing may be indicated; endoscopy depends on age, risk and alarm features."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -443,6 +696,57 @@
       "symptoms/acidity-heartburn",
       "symptoms/constipation",
       "symptoms/diarrhoea"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Dyspepsia includes fullness and epigastric discomfort",
+      "detail": "Functional dyspepsia, ulcers and H. pylori are possible; symptoms alone cannot establish cause.",
+      "nextSteps": "Discuss NSAIDs, meal timing, early fullness and previous treatment.",
+      "investigations": "Active H. pylori testing may be indicated; endoscopy depends on age, risk and alarm features.",
+      "warning": "Progressive swallowing trouble, persistent vomiting or weight loss requires prompt review.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about indigestion and dyspepsia?",
+          "a": "Dyspepsia includes fullness and epigastric discomfort. Functional dyspepsia, ulcers and H. pylori are possible; symptoms alone cannot establish cause."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss NSAIDs, meal timing, early fullness and previous treatment."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Active H. pylori testing may be indicated; endoscopy depends on age, risk and alarm features."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Progressive swallowing trouble, persistent vomiting or weight loss requires prompt review."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "active-hp"
     ]
   },
   {
@@ -463,9 +767,7 @@
       48,
       334
     ],
-    "testIds": [
-      "hp"
-    ],
+    "testIds": [],
     "faqs": [
       {
         "q": "Do burps mean poor digestion?",
@@ -477,7 +779,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "There is no routine blood test for excessive belching; H. pylori testing is appropriate only for a separate indication."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -511,7 +813,56 @@
       "symptoms/acidity-heartburn",
       "symptoms/constipation",
       "symptoms/diarrhoea"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Belching may be gastric or supragastric",
+      "detail": "Swallowed air, carbonated drinks and behavioural patterns can contribute; reflux may coexist.",
+      "nextSteps": "Record relation to meals, talking, carbonated drinks and regurgitation.",
+      "investigations": "There is no routine blood test for excessive belching; H. pylori testing is appropriate only for a separate indication.",
+      "warning": "Chest pain, difficulty swallowing or vomiting should not be attributed to gas without evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about excessive burping and sour burps?",
+          "a": "Belching may be gastric or supragastric. Swallowed air, carbonated drinks and behavioural patterns can contribute; reflux may coexist."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record relation to meals, talking, carbonated drinks and regurgitation."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "There is no routine blood test for excessive belching; H. pylori testing is appropriate only for a separate indication."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Chest pain, difficulty swallowing or vomiting should not be attributed to gas without evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "symptoms",
@@ -549,7 +900,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Microscopy or pathogen assays address infection; calprotectin addresses intestinal inflammation, not stool colour alone."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -581,7 +932,56 @@
       "symptoms/acidity-heartburn",
       "symptoms/constipation",
       "symptoms/diarrhoea"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "su",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Stool form, colour and duration all matter",
+      "detail": "Diet, medications, infection, inflammation and transit can alter stool; appearance alone is not diagnostic.",
+      "nextSteps": "Use the stool guide and note mucus, blood, frequency and duration.",
+      "investigations": "Microscopy or pathogen assays address infection; calprotectin addresses intestinal inflammation, not stool colour alone.",
+      "warning": "Black tarry stools, visible blood or dehydration need assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about mucus, sticky stool and changes in bowel habits?",
+          "a": "Stool form, colour and duration all matter. Diet, medications, infection, inflammation and transit can alter stool; appearance alone is not diagnostic."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Use the stool guide and note mucus, blood, frequency and duration."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Microscopy or pathogen assays address infection; calprotectin addresses intestinal inflammation, not stool colour alone."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Black tarry stools, visible blood or dehydration need assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "symptoms",
@@ -617,7 +1017,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Faecal elastase assesses exocrine pancreatic function; watery specimens may give falsely low results."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -646,6 +1046,58 @@
       "symptoms/acidity-heartburn",
       "symptoms/constipation",
       "symptoms/diarrhoea"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Persistent oily stool can suggest fat malabsorption",
+      "detail": "Pancreatic enzyme deficiency, celiac disease and other intestinal or biliary conditions may cause steatorrhoea.",
+      "nextSteps": "Record oily residue, weight change and nutritional symptoms; seek medical evaluation if persistent.",
+      "investigations": "Faecal elastase assesses exocrine pancreatic function; watery specimens may give falsely low results.",
+      "warning": "Weight loss, jaundice or severe abdominal pain needs prompt care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about greasy, floating or oily stool?",
+          "a": "Persistent oily stool can suggest fat malabsorption. Pancreatic enzyme deficiency, celiac disease and other intestinal or biliary conditions may cause steatorrhoea."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record oily residue, weight change and nutritional symptoms; seek medical evaluation if persistent."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Faecal elastase assesses exocrine pancreatic function; watery specimens may give falsely low results."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Weight loss, jaundice or severe abdominal pain needs prompt care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial",
+      "pancreatic-malabsorption"
     ]
   },
   {
@@ -683,7 +1135,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "CBC and ferritin assess consequences of bleeding but cannot locate or rule out a bleeding source."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -715,6 +1167,57 @@
       "symptoms/acidity-heartburn",
       "symptoms/constipation",
       "symptoms/diarrhoea"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "nk",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Visible bleeding is not a screening problem",
+      "detail": "Red blood and black tarry stool can reflect different bleeding sources; iron or bismuth may darken stool without bleeding.",
+      "nextSteps": "Seek medical evaluation rather than relying on stool appearance; mention medicines and anticoagulants.",
+      "investigations": "CBC and ferritin assess consequences of bleeding but cannot locate or rule out a bleeding source.",
+      "warning": "Heavy bleeding, black tarry stool, faintness or collapse require emergency care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about blood in stool or black tarry stool?",
+          "a": "Visible bleeding is not a screening problem. Red blood and black tarry stool can reflect different bleeding sources; iron or bismuth may darken stool without bleeding."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Seek medical evaluation rather than relying on stool appearance; mention medicines and anticoagulants."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "CBC and ferritin assess consequences of bleeding but cannot locate or rule out a bleeding source."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Heavy bleeding, black tarry stool, faintness or collapse require emergency care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "gi-anaemia"
     ]
   },
   {
@@ -749,7 +1252,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Endoscopy, biopsy or swallowing studies may be needed; routine blood tests cannot diagnose dysphagia."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -777,7 +1280,56 @@
       "symptoms/acidity-heartburn",
       "symptoms/constipation",
       "symptoms/diarrhoea"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "pr",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Distinguish difficulty initiating a swallow from food sticking",
+      "detail": "Oropharyngeal or oesophageal disorders can cause dysphagia; reflux injury, strictures and eosinophilic disease are possibilities.",
+      "nextSteps": "Describe solids versus liquids, progression and choking; obtain clinical evaluation.",
+      "investigations": "Endoscopy, biopsy or swallowing studies may be needed; routine blood tests cannot diagnose dysphagia.",
+      "warning": "Inability to swallow saliva, choking or breathing difficulty is an emergency.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about difficulty swallowing food?",
+          "a": "Distinguish difficulty initiating a swallow from food sticking. Oropharyngeal or oesophageal disorders can cause dysphagia; reflux injury, strictures and eosinophilic disease are possibilities."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Describe solids versus liquids, progression and choking; obtain clinical evaluation."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Endoscopy, biopsy or swallowing studies may be needed; routine blood tests cannot diagnose dysphagia."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Inability to swallow saliva, choking or breathing difficulty is an emergency."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "symptoms",
@@ -816,7 +1368,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "CBC, ferritin, metabolic tests or celiac serology may be chosen; normal tests do not exclude serious disease."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -848,6 +1400,59 @@
       "symptoms/acidity-heartburn",
       "symptoms/constipation",
       "symptoms/diarrhoea"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Unintentional weight loss deserves assessment",
+      "detail": "Poor intake, malabsorption, endocrine disease, infection and other conditions can contribute.",
+      "nextSteps": "Document measured weight trend, appetite, medication changes and stool symptoms.",
+      "investigations": "CBC, ferritin, metabolic tests or celiac serology may be chosen; normal tests do not exclude serious disease.",
+      "warning": "Progressive weight loss, bleeding, persistent vomiting or dysphagia needs prompt review.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about unexplained weight loss and reduced appetite?",
+          "a": "Unintentional weight loss deserves assessment. Poor intake, malabsorption, endocrine disease, infection and other conditions can contribute."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Document measured weight trend, appetite, medication changes and stool symptoms."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "CBC, ferritin, metabolic tests or celiac serology may be chosen; normal tests do not exclude serious disease."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Progressive weight loss, bleeding, persistent vomiting or dysphagia needs prompt review."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "gi-anaemia",
+      "celiac-initial",
+      "hepatobiliary"
     ]
   },
   {
@@ -888,7 +1493,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Selective celiac serology or lactose breath testing may help; food-specific IgG cannot diagnose intolerance."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -931,6 +1536,57 @@
       "symptoms/greasy-stool",
       "symptoms/weight-loss-appetite",
       "post-meal/stomach-pain-after-eating"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Meal-related bloating is not proof of food intolerance",
+      "detail": "Meal volume, constipation, fermentable carbohydrates and visceral sensitivity may contribute.",
+      "nextSteps": "Keep a short food and symptom diary and record whether symptoms also occur without a particular food.",
+      "investigations": "Selective celiac serology or lactose breath testing may help; food-specific IgG cannot diagnose intolerance.",
+      "warning": "Progressive swelling, weight loss or vomiting requires medical evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about bloating after eating?",
+          "a": "Meal-related bloating is not proof of food intolerance. Meal volume, constipation, fermentable carbohydrates and visceral sensitivity may contribute."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Keep a short food and symptom diary and record whether symptoms also occur without a particular food."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Selective celiac serology or lactose breath testing may help; food-specific IgG cannot diagnose intolerance."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Progressive swelling, weight loss or vomiting requires medical evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial"
     ]
   },
   {
@@ -968,7 +1624,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Active H. pylori testing or liver chemistry may be indicated, but imaging may be necessary."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1012,6 +1668,58 @@
       "symptoms/indigestion",
       "symptoms/burping",
       "symptoms/weight-loss-appetite"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Timing and location narrow the clinical differential",
+      "detail": "Upper discomfort may be dyspepsia, gallbladder disease or ulcer; bowel symptoms may suggest a different pathway.",
+      "nextSteps": "Note minutes or hours to onset, meal fat content, pain site and associated vomiting or bowel changes.",
+      "investigations": "Active H. pylori testing or liver chemistry may be indicated, but imaging may be necessary.",
+      "warning": "Severe persistent pain, fever, jaundice or blood in stool requires urgent evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about stomach pain after eating?",
+          "a": "Timing and location narrow the clinical differential. Upper discomfort may be dyspepsia, gallbladder disease or ulcer; bowel symptoms may suggest a different pathway."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Note minutes or hours to onset, meal fat content, pain site and associated vomiting or bowel changes."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Active H. pylori testing or liver chemistry may be indicated, but imaging may be necessary."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Severe persistent pain, fever, jaundice or blood in stool requires urgent evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "active-hp",
+      "hepatobiliary"
     ]
   },
   {
@@ -1033,9 +1741,7 @@
       334,
       335
     ],
-    "testIds": [
-      "hp"
-    ],
+    "testIds": [],
     "faqs": [
       {
         "q": "Is every burning sensation gastric acidity?",
@@ -1047,7 +1753,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "H. pylori testing is not a general reflux test and antibody positivity does not establish active infection."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1084,7 +1790,56 @@
       "symptoms/burping",
       "post-meal/bloating-after-eating",
       "post-meal/stomach-pain-after-eating"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Meal-related reflux is often positional",
+      "detail": "Large meals and recumbency may worsen reflux, but symptoms do not establish an infection.",
+      "nextSteps": "Record heartburn, regurgitation, meal size and bedtime; discuss medicines with a clinician.",
+      "investigations": "H. pylori testing is not a general reflux test and antibody positivity does not establish active infection.",
+      "warning": "New severe chest discomfort, breathlessness or faintness requires emergency assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about acidity and heartburn after eating?",
+          "a": "Meal-related reflux is often positional. Large meals and recumbency may worsen reflux, but symptoms do not establish an infection."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record heartburn, regurgitation, meal size and bedtime; discuss medicines with a clinician."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "H. pylori testing is not a general reflux test and antibody positivity does not establish active infection."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "New severe chest discomfort, breathlessness or faintness requires emergency assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "post-meal",
@@ -1124,7 +1879,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Persistent symptoms may justify celiac testing, calprotectin or targeted stool pathogen assays."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1165,6 +1920,58 @@
       "symptoms/stool-changes",
       "symptoms/greasy-stool",
       "symptoms/weight-loss-appetite"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "ap",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "A meal can trigger the gastrocolic reflex",
+      "detail": "Bowel urgency shortly after eating does not mean the newly eaten food has already passed through the bowel.",
+      "nextSteps": "Record stool form, duration, dairy or fat triggers, fever and recent antibiotics.",
+      "investigations": "Persistent symptoms may justify celiac testing, calprotectin or targeted stool pathogen assays.",
+      "warning": "Blood, dehydration, nocturnal diarrhoea or weight loss needs medical evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about loose motion and urgency after eating?",
+          "a": "A meal can trigger the gastrocolic reflex. Bowel urgency shortly after eating does not mean the newly eaten food has already passed through the bowel."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record stool form, duration, dairy or fat triggers, fever and recent antibiotics."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Persistent symptoms may justify celiac testing, calprotectin or targeted stool pathogen assays."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Blood, dehydration, nocturnal diarrhoea or weight loss needs medical evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial",
+      "chronic-diarrhoea"
     ]
   },
   {
@@ -1199,7 +2006,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "CBC or active H. pylori testing can be selective; blood tests do not measure gastric emptying."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1239,6 +2046,57 @@
       "symptoms/indigestion",
       "symptoms/burping",
       "symptoms/stool-changes"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Early fullness is distinct from bloating",
+      "detail": "Functional dyspepsia, delayed gastric emptying and structural disease may cause early satiety.",
+      "nextSteps": "Describe how much food can be eaten, weight changes, vomiting and medication use.",
+      "investigations": "CBC or active H. pylori testing can be selective; blood tests do not measure gastric emptying.",
+      "warning": "Persistent early satiety with weight loss or vomiting requires prompt evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about feeling full after eating very little?",
+          "a": "Early fullness is distinct from bloating. Functional dyspepsia, delayed gastric emptying and structural disease may cause early satiety."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Describe how much food can be eaten, weight changes, vomiting and medication use."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "CBC or active H. pylori testing can be selective; blood tests do not measure gastric emptying."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Persistent early satiety with weight loss or vomiting requires prompt evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "active-hp"
     ]
   },
   {
@@ -1278,7 +2136,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Electrolytes and renal chemistry can evaluate dehydration; lipase is selective for suspected pancreatic disease."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1309,6 +2167,58 @@
       "symptoms/stool-changes",
       "symptoms/blood-black-stool",
       "symptoms/weight-loss-appetite"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Nausea and vomiting are not identical to reflux",
+      "detail": "Medicines, infection, pregnancy, obstruction and gastric motility disorders can cause symptoms.",
+      "nextSteps": "Record fluid tolerance, vomiting frequency, pain and medicines; seek assessment if ongoing.",
+      "investigations": "Electrolytes and renal chemistry can evaluate dehydration; lipase is selective for suspected pancreatic disease.",
+      "warning": "Inability to retain fluids, bloody vomit, severe pain or fainting warrants urgent care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about nausea or vomiting after eating?",
+          "a": "Nausea and vomiting are not identical to reflux. Medicines, infection, pregnancy, obstruction and gastric motility disorders can cause symptoms."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record fluid tolerance, vomiting frequency, pain and medicines; seek assessment if ongoing."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Electrolytes and renal chemistry can evaluate dehydration; lipase is selective for suspected pancreatic disease."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Inability to retain fluids, bloody vomit, severe pain or fainting warrants urgent care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "hepatobiliary",
+      "fluid-electrolyte"
     ]
   },
   {
@@ -1346,7 +2256,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "HbA1c reflects average glucose, not acute post-meal events; hypoglycaemia requires documented low glucose with symptoms and resolution."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1385,6 +2295,57 @@
       "post-meal/acidity-after-eating",
       "post-meal/loose-motion-after-eating",
       "post-meal/early-satiety"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Post-meal fatigue, dizziness and palpitations have diverse causes",
+      "detail": "Symptoms can reflect glucose changes, blood pressure, medicines or other conditions, not necessarily intolerance.",
+      "nextSteps": "Record timing, posture, medicines and symptoms; discuss clinically timed glucose or blood pressure measurement.",
+      "investigations": "HbA1c reflects average glucose, not acute post-meal events; hypoglycaemia requires documented low glucose with symptoms and resolution.",
+      "warning": "Fainting, chest pain or breathing difficulty requires emergency care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about fatigue, dizziness, headache and other symptoms after meals?",
+          "a": "Post-meal fatigue, dizziness and palpitations have diverse causes. Symptoms can reflect glucose changes, blood pressure, medicines or other conditions, not necessarily intolerance."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record timing, posture, medicines and symptoms; discuss clinically timed glucose or blood pressure measurement."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "HbA1c reflects average glucose, not acute post-meal events; hypoglycaemia requires documented low glucose with symptoms and resolution."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Fainting, chest pain or breathing difficulty requires emergency care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "metabolic"
     ]
   },
   {
@@ -1419,7 +2380,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Lactose breath testing assesses malabsorption; targeted IgE supports allergy evaluation only with compatible history."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1455,7 +2416,56 @@
       "food-reactions/wheat-gluten",
       "food-reactions/fodmaps",
       "food-reactions/food-allergy"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Lactose malabsorption differs from milk allergy",
+      "detail": "Lactase deficiency may cause gas, pain and loose stools; milk allergy involves immune reactions to proteins.",
+      "nextSteps": "Record quantity and type of dairy and repeated symptoms; discuss dietary or breath-test assessment.",
+      "investigations": "Lactose breath testing assesses malabsorption; targeted IgE supports allergy evaluation only with compatible history.",
+      "warning": "Hives with breathing difficulty, throat swelling or collapse requires emergency care; no unsupervised challenge.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about milk, curd, paneer and lactose intolerance?",
+          "a": "Lactose malabsorption differs from milk allergy. Lactase deficiency may cause gas, pain and loose stools; milk allergy involves immune reactions to proteins."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record quantity and type of dairy and repeated symptoms; discuss dietary or breath-test assessment."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Lactose breath testing assesses malabsorption; targeted IgE supports allergy evaluation only with compatible history."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Hives with breathing difficulty, throat swelling or collapse requires emergency care; no unsupervised challenge."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "food-reactions",
@@ -1490,7 +2500,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "tTG-IgA with total IgA is usual first-line serology; IgA deficiency may require IgG-based testing."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1521,6 +2531,57 @@
       "symptoms/greasy-stool",
       "symptoms/swallowing-difficulty",
       "symptoms/weight-loss-appetite"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Wheat symptoms do not prove celiac disease",
+      "detail": "Celiac disease, wheat allergy and fermentable fructans are distinct possibilities.",
+      "nextSteps": "Discuss celiac evaluation while still eating gluten, unless medically advised otherwise.",
+      "investigations": "tTG-IgA with total IgA is usual first-line serology; IgA deficiency may require IgG-based testing.",
+      "warning": "Swelling, wheeze or collapse after wheat needs emergency assessment; weight loss or anaemia needs review.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about wheat, chapati, roti and gluten-related symptoms?",
+          "a": "Wheat symptoms do not prove celiac disease. Celiac disease, wheat allergy and fermentable fructans are distinct possibilities."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss celiac evaluation while still eating gluten, unless medically advised otherwise."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "tTG-IgA with total IgA is usual first-line serology; IgA deficiency may require IgG-based testing."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Swelling, wheeze or collapse after wheat needs emergency assessment; weight loss or anaemia needs review."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial"
     ]
   },
   {
@@ -1557,7 +2618,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "No universal FODMAP blood test exists; breath testing is selective and has limitations."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1592,7 +2653,56 @@
       "food-reactions/dairy-lactose",
       "food-reactions/wheat-gluten",
       "food-reactions/food-allergy"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "FODMAPs are fermentable carbohydrates",
+      "detail": "Some carbohydrates draw water and are fermented, which may aggravate IBS symptoms.",
+      "nextSteps": "Discuss a structured dietitian-guided approach with reintroduction rather than indefinite restriction.",
+      "investigations": "No universal FODMAP blood test exists; breath testing is selective and has limitations.",
+      "warning": "Do not attribute bleeding, weight loss or progressive symptoms to FODMAPs.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about dal, beans, onion, garlic, fruit and fodmaps?",
+          "a": "FODMAPs are fermentable carbohydrates. Some carbohydrates draw water and are fermented, which may aggravate IBS symptoms."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss a structured dietitian-guided approach with reintroduction rather than indefinite restriction."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "No universal FODMAP blood test exists; breath testing is selective and has limitations."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Do not attribute bleeding, weight loss or progressive symptoms to FODMAPs."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "food-reactions",
@@ -1625,7 +2735,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Targeted specific IgE measures sensitisation, not definitive clinical allergy; food IgG is not recommended."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1657,7 +2767,56 @@
       "food-reactions/fodmaps",
       "food-reactions/food-intolerance",
       "food-reactions/spicy-oily-meals"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Food allergy is distinct from intolerance",
+      "detail": "Immediate hives, swelling, wheeze or vomiting can reflect IgE-mediated allergy, but other mechanisms exist.",
+      "nextSteps": "Document food, amount and reaction timing; consult an allergist and avoid unsupervised food challenges.",
+      "investigations": "Targeted specific IgE measures sensitisation, not definitive clinical allergy; food IgG is not recommended.",
+      "warning": "Breathing difficulty, throat swelling or collapse after food is an emergency.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about egg, fish, shellfish, peanut and food allergy?",
+          "a": "Food allergy is distinct from intolerance. Immediate hives, swelling, wheeze or vomiting can reflect IgE-mediated allergy, but other mechanisms exist."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Document food, amount and reaction timing; consult an allergist and avoid unsupervised food challenges."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Targeted specific IgE measures sensitisation, not definitive clinical allergy; food IgG is not recommended."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Breathing difficulty, throat swelling or collapse after food is an emergency."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "food-reactions",
@@ -1680,9 +2839,7 @@
     ],
     "testIds": [
       "lactose",
-      "celiac",
-      "ige",
-      "food-igg"
+      "celiac"
     ],
     "faqs": [
       {
@@ -1695,7 +2852,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Celiac serology or selected breath tests may be appropriate; IgG panels do not diagnose food intolerance."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1723,6 +2880,57 @@
       "symptoms/greasy-stool",
       "symptoms/weight-loss-appetite",
       "post-meal/bloating-after-eating"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Intolerance has multiple mechanisms",
+      "detail": "Lactose malabsorption, fructans and other non-allergic mechanisms may cause food-related symptoms.",
+      "nextSteps": "Keep a diary and discuss targeted assessment; avoid broad long-term elimination diets.",
+      "investigations": "Celiac serology or selected breath tests may be appropriate; IgG panels do not diagnose food intolerance.",
+      "warning": "Weight loss, blood in stool or suspected anaphylaxis requires medical assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about food intolerance versus food sensitivity?",
+          "a": "Intolerance has multiple mechanisms. Lactose malabsorption, fructans and other non-allergic mechanisms may cause food-related symptoms."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Keep a diary and discuss targeted assessment; avoid broad long-term elimination diets."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Celiac serology or selected breath tests may be appropriate; IgG panels do not diagnose food intolerance."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Weight loss, blood in stool or suspected anaphylaxis requires medical assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial"
     ]
   },
   {
@@ -1759,7 +2967,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Liver chemistry and lipase may support selected evaluation; ultrasound assesses gallstones."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1789,6 +2997,57 @@
       "post-meal/stomach-pain-after-eating",
       "post-meal/nausea-vomiting",
       "food-reactions/dairy-lactose"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Fatty meals can trigger symptoms without proving a disease",
+      "detail": "Reflux, dyspepsia and biliary disorders may produce meal-associated discomfort.",
+      "nextSteps": "Record pain location, fat content, fever and jaundice; discuss repeated episodes.",
+      "investigations": "Liver chemistry and lipase may support selected evaluation; ultrasound assesses gallstones.",
+      "warning": "Severe right upper abdominal pain with fever or jaundice needs urgent evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about spicy, fried and oily food symptoms?",
+          "a": "Fatty meals can trigger symptoms without proving a disease. Reflux, dyspepsia and biliary disorders may produce meal-associated discomfort."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record pain location, fat content, fever and jaundice; discuss repeated episodes."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Liver chemistry and lipase may support selected evaluation; ultrasound assesses gallstones."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Severe right upper abdominal pain with fever or jaundice needs urgent evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "hepatobiliary"
     ]
   },
   {
@@ -1811,7 +3070,6 @@
       338
     ],
     "testIds": [
-      "hp",
       "celiac"
     ],
     "faqs": [
@@ -1825,7 +3083,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Test according to the clinical question; celiac or H. pylori tests do not identify all meal triggers."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1855,6 +3113,57 @@
       "symptoms/diarrhoea",
       "symptoms/indigestion",
       "symptoms/burping"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Mixed meals contain multiple possible triggers",
+      "detail": "Wheat, pulses, dairy, oils and spices may affect symptoms in different ways.",
+      "nextSteps": "Record ingredients and portions rather than assuming one entire cuisine is the cause.",
+      "investigations": "Test according to the clinical question; celiac or H. pylori tests do not identify all meal triggers.",
+      "warning": "Persistent vomiting, bleeding or weight loss should not be managed by diet alone.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about digestive symptoms after rice, dosa, idli and indian meals?",
+          "a": "Mixed meals contain multiple possible triggers. Wheat, pulses, dairy, oils and spices may affect symptoms in different ways."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record ingredients and portions rather than assuming one entire cuisine is the cause."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Test according to the clinical question; celiac or H. pylori tests do not identify all meal triggers."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Persistent vomiting, bleeding or weight loss should not be managed by diet alone."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial"
     ]
   },
   {
@@ -1878,8 +3187,7 @@
     ],
     "testIds": [
       "glucose",
-      "hba1c",
-      "hp"
+      "hba1c"
     ],
     "faqs": [
       {
@@ -1892,7 +3200,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Glucose or HbA1c may be indicated for metabolic assessment, not as a generic food intolerance test."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1925,6 +3233,57 @@
       "symptoms/burping",
       "post-meal/stomach-pain-after-eating",
       "post-meal/acidity-after-eating"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Drinks can affect reflux, bowel motility or glucose",
+      "detail": "Caffeine, carbonation and some sugars may trigger symptoms; dizziness may have non-GI causes.",
+      "nextSteps": "Note the drink, quantity, timing and accompanying foods; discuss recurring systemic symptoms.",
+      "investigations": "Glucose or HbA1c may be indicated for metabolic assessment, not as a generic food intolerance test.",
+      "warning": "Chest pain, fainting or severe dehydration requires urgent care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about coffee, tea, chocolate, sweets and carbonated drinks?",
+          "a": "Drinks can affect reflux, bowel motility or glucose. Caffeine, carbonation and some sugars may trigger symptoms; dizziness may have non-GI causes."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Note the drink, quantity, timing and accompanying foods; discuss recurring systemic symptoms."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Glucose or HbA1c may be indicated for metabolic assessment, not as a generic food intolerance test."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Chest pain, fainting or severe dehydration requires urgent care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "metabolic"
     ]
   },
   {
@@ -1960,7 +3319,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Stool culture or targeted molecular assays are reserved for appropriate severity and epidemiological indications."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -1990,7 +3349,56 @@
       "post-meal/loose-motion-after-eating",
       "food-reactions/dairy-lactose",
       "food-reactions/wheat-gluten"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "ap",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Foodborne illness is one possibility",
+      "detail": "Infection or toxins may follow contaminated food; meal composition can also trigger symptoms.",
+      "nextSteps": "Record shared exposures, fever, blood, vomiting and duration; maintain hydration if able.",
+      "investigations": "Stool culture or targeted molecular assays are reserved for appropriate severity and epidemiological indications.",
+      "warning": "Severe dehydration, bloody diarrhoea, high fever or inability to drink requires urgent care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about symptoms after outside or restaurant food?",
+          "a": "Foodborne illness is one possibility. Infection or toxins may follow contaminated food; meal composition can also trigger symptoms."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record shared exposures, fever, blood, vomiting and duration; maintain hydration if able."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Stool culture or targeted molecular assays are reserved for appropriate severity and epidemiological indications."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Severe dehydration, bloody diarrhoea, high fever or inability to drink requires urgent care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "diseases",
@@ -2023,7 +3431,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Celiac serology and calprotectin may help exclude alternative diagnoses in selected diarrhoea-predominant cases."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2051,6 +3459,58 @@
       "symptoms/stool-changes",
       "symptoms/greasy-stool",
       "symptoms/weight-loss-appetite"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "IBS is a disorder of gut-brain interaction",
+      "detail": "Recurrent abdominal pain with bowel habit changes supports clinical assessment; there is no single diagnostic biomarker.",
+      "nextSteps": "Discuss duration, stool changes, pain relation to defecation and alarm features.",
+      "investigations": "Celiac serology and calprotectin may help exclude alternative diagnoses in selected diarrhoea-predominant cases.",
+      "warning": "Blood, progressive weight loss, fever or new severe symptoms need reassessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about irritable bowel syndrome (ibs)?",
+          "a": "IBS is a disorder of gut-brain interaction. Recurrent abdominal pain with bowel habit changes supports clinical assessment; there is no single diagnostic biomarker."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss duration, stool changes, pain relation to defecation and alarm features."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Celiac serology and calprotectin may help exclude alternative diagnoses in selected diarrhoea-predominant cases."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Blood, progressive weight loss, fever or new severe symptoms need reassessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial",
+      "chronic-diarrhoea"
     ]
   },
   {
@@ -2083,7 +3543,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "No blood test confirms GERD; endoscopy or reflux monitoring may be appropriate in selected cases."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2111,7 +3571,56 @@
       "diseases/h-pylori",
       "diseases/celiac",
       "diseases/functional-dyspepsia"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "GERD involves troublesome reflux or complications",
+      "detail": "Heartburn and regurgitation are typical but other conditions can mimic them.",
+      "nextSteps": "Discuss meal size, positional symptoms, medicines and persistence.",
+      "investigations": "No blood test confirms GERD; endoscopy or reflux monitoring may be appropriate in selected cases.",
+      "warning": "Chest pain with breathlessness or sweating requires emergency assessment; dysphagia needs review.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about gastroesophageal reflux disease (gerd)?",
+          "a": "GERD involves troublesome reflux or complications. Heartburn and regurgitation are typical but other conditions can mimic them."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss meal size, positional symptoms, medicines and persistence."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "No blood test confirms GERD; endoscopy or reflux monitoring may be appropriate in selected cases."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Chest pain with breathlessness or sweating requires emergency assessment; dysphagia needs review."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "diseases",
@@ -2147,7 +3656,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Active infection testing is useful in selected cases; endoscopy and biopsy may be required."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2176,6 +3685,57 @@
       "symptoms/indigestion",
       "symptoms/burping",
       "symptoms/stool-changes"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "ap",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Gastritis and peptic ulcers are different findings",
+      "detail": "H. pylori and NSAIDs are important contributors; symptoms overlap with functional dyspepsia.",
+      "nextSteps": "Report anti-inflammatory medicines, bleeding, previous infection treatment and pain pattern.",
+      "investigations": "Active infection testing is useful in selected cases; endoscopy and biopsy may be required.",
+      "warning": "Bloody vomit, black tarry stool or sudden severe abdominal pain is an emergency.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about gastritis and peptic ulcer disease?",
+          "a": "Gastritis and peptic ulcers are different findings. H. pylori and NSAIDs are important contributors; symptoms overlap with functional dyspepsia."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Report anti-inflammatory medicines, bleeding, previous infection treatment and pain pattern."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Active infection testing is useful in selected cases; endoscopy and biopsy may be required."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Bloody vomit, black tarry stool or sudden severe abdominal pain is an emergency."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "active-hp"
     ]
   },
   {
@@ -2207,7 +3767,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Stool antigen and urea breath testing can assess active infection; antibody tests may stay positive after eradication."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2235,6 +3795,57 @@
       "symptoms/burping",
       "post-meal/stomach-pain-after-eating",
       "post-meal/acidity-after-eating"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "ap",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Active infection testing differs from antibody testing",
+      "detail": "H. pylori is associated with gastritis and peptic ulcers; many infected people have no symptoms.",
+      "nextSteps": "Discuss previous antibiotics, bismuth and acid suppressants before sampling; follow clinician-directed preparation.",
+      "investigations": "Stool antigen and urea breath testing can assess active infection; antibody tests may stay positive after eradication.",
+      "warning": "GI bleeding, unexplained weight loss or persistent vomiting requires prompt care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about helicobacter pylori infection?",
+          "a": "Active infection testing differs from antibody testing. H. pylori is associated with gastritis and peptic ulcers; many infected people have no symptoms."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss previous antibiotics, bismuth and acid suppressants before sampling; follow clinician-directed preparation."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Stool antigen and urea breath testing can assess active infection; antibody tests may stay positive after eradication."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "GI bleeding, unexplained weight loss or persistent vomiting requires prompt care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "active-hp"
     ]
   },
   {
@@ -2268,7 +3879,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "tTG-IgA plus total IgA is usual first-line testing; specialist confirmation depends on age and findings."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2296,6 +3907,57 @@
       "symptoms/greasy-stool",
       "symptoms/blood-black-stool",
       "symptoms/swallowing-difficulty"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Celiac disease is immune-mediated enteropathy",
+      "detail": "It may present with diarrhoea, bloating, iron deficiency or few digestive symptoms.",
+      "nextSteps": "Discuss testing while consuming gluten and family history; avoid starting a gluten-free diet before assessment.",
+      "investigations": "tTG-IgA plus total IgA is usual first-line testing; specialist confirmation depends on age and findings.",
+      "warning": "Weight loss, anaemia or poor growth in children warrants clinical evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about celiac disease?",
+          "a": "Celiac disease is immune-mediated enteropathy. It may present with diarrhoea, bloating, iron deficiency or few digestive symptoms."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss testing while consuming gluten and family history; avoid starting a gluten-free diet before assessment."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "tTG-IgA plus total IgA is usual first-line testing; specialist confirmation depends on age and findings."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Weight loss, anaemia or poor growth in children warrants clinical evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial"
     ]
   },
   {
@@ -2329,7 +3991,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "H. pylori evaluation or endoscopy may be indicated based on clinical risk."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2357,6 +4019,57 @@
       "symptoms/burping",
       "post-meal/stomach-pain-after-eating",
       "post-meal/acidity-after-eating"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Functional dyspepsia can cause early satiety and epigastric symptoms",
+      "detail": "It is diagnosed after appropriate assessment, not simply after a normal blood test.",
+      "nextSteps": "Record post-meal fullness, pain, vomiting and medicines; discuss symptom persistence.",
+      "investigations": "H. pylori evaluation or endoscopy may be indicated based on clinical risk.",
+      "warning": "Progressive symptoms, bleeding, weight loss or dysphagia require assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about functional dyspepsia?",
+          "a": "Functional dyspepsia can cause early satiety and epigastric symptoms. It is diagnosed after appropriate assessment, not simply after a normal blood test."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record post-meal fullness, pain, vomiting and medicines; discuss symptom persistence."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "H. pylori evaluation or endoscopy may be indicated based on clinical risk."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Progressive symptoms, bleeding, weight loss or dysphagia require assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "active-hp"
     ]
   },
   {
@@ -2390,7 +4103,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Breath tests are selective and can be affected by transit and preparation; QXL availability must be confirmed."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2418,7 +4131,56 @@
       "food-reactions/fodmaps",
       "diseases/ibs",
       "diseases/gerd"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "SIBO is not synonymous with ordinary bloating",
+      "detail": "Altered intestinal anatomy or motility can increase risk; symptoms are nonspecific.",
+      "nextSteps": "Discuss previous bowel surgery, motility disorders and malabsorption symptoms.",
+      "investigations": "Breath tests are selective and can be affected by transit and preparation; QXL availability must be confirmed.",
+      "warning": "Weight loss, dehydration or progressive symptoms needs evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about small intestinal bacterial overgrowth (sibo)?",
+          "a": "SIBO is not synonymous with ordinary bloating. Altered intestinal anatomy or motility can increase risk; symptoms are nonspecific."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss previous bowel surgery, motility disorders and malabsorption symptoms."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Breath tests are selective and can be affected by transit and preparation; QXL availability must be confirmed."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Weight loss, dehydration or progressive symptoms needs evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "diseases",
@@ -2452,7 +4214,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Calprotectin supports assessment and monitoring but cannot independently diagnose IBD; endoscopy and biopsy may be needed."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2480,6 +4242,57 @@
       "symptoms/indigestion",
       "symptoms/stool-changes",
       "symptoms/blood-black-stool"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "pr",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "IBD is inflammatory disease, not IBS",
+      "detail": "Crohn disease and ulcerative colitis can cause chronic diarrhoea, bleeding and systemic symptoms.",
+      "nextSteps": "Record blood, stool frequency, pain, fever and weight; consult a gastroenterologist.",
+      "investigations": "Calprotectin supports assessment and monitoring but cannot independently diagnose IBD; endoscopy and biopsy may be needed.",
+      "warning": "Heavy bleeding, severe pain or fever with deterioration requires urgent care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about inflammatory bowel disease (ibd)?",
+          "a": "IBD is inflammatory disease, not IBS. Crohn disease and ulcerative colitis can cause chronic diarrhoea, bleeding and systemic symptoms."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record blood, stool frequency, pain, fever and weight; consult a gastroenterologist."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Calprotectin supports assessment and monitoring but cannot independently diagnose IBD; endoscopy and biopsy may be needed."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Heavy bleeding, severe pain or fever with deterioration requires urgent care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "inflammatory-bowel"
     ]
   },
   {
@@ -2516,7 +4329,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Use targeted stool microscopy, culture, antigen or PCR according to clinical indication; positive PCR can need contextual interpretation."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2544,6 +4357,57 @@
       "post-meal/loose-motion-after-eating",
       "food-reactions/outside-food",
       "diseases/ibs"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "ap",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Infectious diarrhoea has multiple pathogens",
+      "detail": "Bacteria, viruses and parasites can cause overlapping symptoms.",
+      "nextSteps": "Report travel, antibiotics, shared food exposures, fever, blood and immune status.",
+      "investigations": "Use targeted stool microscopy, culture, antigen or PCR according to clinical indication; positive PCR can need contextual interpretation.",
+      "warning": "Severe dehydration, blood, high fever or immunosuppression with illness requires assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about intestinal infections and foodborne illness?",
+          "a": "Infectious diarrhoea has multiple pathogens. Bacteria, viruses and parasites can cause overlapping symptoms."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Report travel, antibiotics, shared food exposures, fever, blood and immune status."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Use targeted stool microscopy, culture, antigen or PCR according to clinical indication; positive PCR can need contextual interpretation."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Severe dehydration, blood, high fever or immunosuppression with illness requires assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "infectious"
     ]
   },
   {
@@ -2578,7 +4442,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Ultrasound is central; liver chemistry assesses possible obstruction and lipase is selected if pancreatitis is suspected."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2606,6 +4470,57 @@
       "post-meal/stomach-pain-after-eating",
       "post-meal/nausea-vomiting",
       "food-reactions/spicy-oily-meals"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Gallstones may be silent or cause biliary pain",
+      "detail": "Typical episodes can occur in the upper right abdomen or epigastrium, often after meals.",
+      "nextSteps": "Record pain duration, fever, jaundice and vomiting; discuss imaging.",
+      "investigations": "Ultrasound is central; liver chemistry assesses possible obstruction and lipase is selected if pancreatitis is suspected.",
+      "warning": "Fever with jaundice, severe prolonged pain or repeated vomiting requires urgent care.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about gallstones and biliary pain?",
+          "a": "Gallstones may be silent or cause biliary pain. Typical episodes can occur in the upper right abdomen or epigastrium, often after meals."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record pain duration, fever, jaundice and vomiting; discuss imaging."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Ultrasound is central; liver chemistry assesses possible obstruction and lipase is selected if pancreatitis is suspected."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Fever with jaundice, severe prolonged pain or repeated vomiting requires urgent care."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "hepatobiliary"
     ]
   },
   {
@@ -2639,7 +4554,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Faecal elastase is useful on formed/semi-formed stool; watery stool can dilute and lower the result."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2667,6 +4582,57 @@
       "symptoms/weight-loss-appetite",
       "diseases/ibs",
       "diseases/gerd"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Exocrine insufficiency impairs digestion",
+      "detail": "Reduced pancreatic enzymes may cause greasy stools, weight loss and deficiencies.",
+      "nextSteps": "Discuss pancreatic disease, surgery, stool changes and weight trend.",
+      "investigations": "Faecal elastase is useful on formed/semi-formed stool; watery stool can dilute and lower the result.",
+      "warning": "Progressive weight loss, jaundice or severe pain warrants assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about exocrine pancreatic insufficiency?",
+          "a": "Exocrine insufficiency impairs digestion. Reduced pancreatic enzymes may cause greasy stools, weight loss and deficiencies."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss pancreatic disease, surgery, stool changes and weight trend."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Faecal elastase is useful on formed/semi-formed stool; watery stool can dilute and lower the result."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Progressive weight loss, jaundice or severe pain warrants assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "pancreatic-malabsorption"
     ]
   },
   {
@@ -2701,7 +4667,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Gastric-emptying testing is specialist-led; HbA1c does not establish gastroparesis."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2729,6 +4695,57 @@
       "diseases/ibs",
       "diseases/gerd",
       "diseases/gastritis-ulcer"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Gastroparesis involves delayed gastric emptying without obstruction",
+      "detail": "Diabetes, medicines or other causes may contribute to nausea, vomiting and early fullness.",
+      "nextSteps": "Discuss glucose control, medications and weight; evaluation excludes mechanical obstruction.",
+      "investigations": "Gastric-emptying testing is specialist-led; HbA1c does not establish gastroparesis.",
+      "warning": "Persistent vomiting, dehydration or severe pain requires urgent assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about gastroparesis and delayed gastric emptying?",
+          "a": "Gastroparesis involves delayed gastric emptying without obstruction. Diabetes, medicines or other causes may contribute to nausea, vomiting and early fullness."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss glucose control, medications and weight; evaluation excludes mechanical obstruction."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Gastric-emptying testing is specialist-led; HbA1c does not establish gastroparesis."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Persistent vomiting, dehydration or severe pain requires urgent assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "metabolic"
     ]
   },
   {
@@ -2763,7 +4780,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Specialist tests vary by availability; calprotectin or celiac serology may investigate alternative causes, not diagnose bile acid diarrhoea."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2791,6 +4808,58 @@
       "symptoms/stool-changes",
       "symptoms/greasy-stool",
       "symptoms/weight-loss-appetite"
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Excess bile acids reaching the colon may cause watery stool",
+      "detail": "This can occur after ileal disease or surgery and sometimes without an obvious cause.",
+      "nextSteps": "Describe chronic watery urgency, surgery and medication history to a gastroenterologist.",
+      "investigations": "Specialist tests vary by availability; calprotectin or celiac serology may investigate alternative causes, not diagnose bile acid diarrhoea.",
+      "warning": "Bleeding, dehydration or weight loss needs assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about bile acid diarrhoea?",
+          "a": "Excess bile acids reaching the colon may cause watery stool. This can occur after ileal disease or surgery and sometimes without an obvious cause."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Describe chronic watery urgency, surgery and medication history to a gastroenterologist."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Specialist tests vary by availability; calprotectin or celiac serology may investigate alternative causes, not diagnose bile acid diarrhoea."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Bleeding, dehydration or weight loss needs assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": [
+      "celiac-initial",
+      "chronic-diarrhoea"
     ]
   },
   {
@@ -2824,7 +4893,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Diagnosis requires appropriate colonic biopsies; calprotectin alone cannot exclude it."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2852,7 +4921,56 @@
       "diseases/ibs",
       "diseases/gerd",
       "diseases/gastritis-ulcer"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "pr",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Microscopic colitis can occur despite normal-looking colonoscopy",
+      "detail": "Persistent watery non-bloody diarrhoea is characteristic but not diagnostic.",
+      "nextSteps": "Discuss medicines, stool frequency and nocturnal symptoms with a specialist.",
+      "investigations": "Diagnosis requires appropriate colonic biopsies; calprotectin alone cannot exclude it.",
+      "warning": "Dehydration, bleeding or weight loss warrants prompt evaluation.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about microscopic colitis?",
+          "a": "Microscopic colitis can occur despite normal-looking colonoscopy. Persistent watery non-bloody diarrhoea is characteristic but not diagnostic."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Discuss medicines, stool frequency and nocturnal symptoms with a specialist."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Diagnosis requires appropriate colonic biopsies; calprotectin alone cannot exclude it."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Dehydration, bleeding or weight loss warrants prompt evaluation."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "diseases",
@@ -2884,7 +5002,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Fructose breath testing is selective, protocol-dependent and not confirmed available at QXL."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2912,7 +5030,56 @@
       "diseases/gastritis-ulcer",
       "diseases/h-pylori",
       "diseases/celiac"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "sm",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Fructose malabsorption can cause fermentative symptoms",
+      "detail": "Absorption depends on dose and food composition; symptoms overlap with other carbohydrate reactions.",
+      "nextSteps": "Record specific fruits, juices, sweeteners and portions; discuss dietary assessment.",
+      "investigations": "Fructose breath testing is selective, protocol-dependent and not confirmed available at QXL.",
+      "warning": "Weight loss, persistent diarrhoea or bleeding needs clinical assessment.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about fructose malabsorption?",
+          "a": "Fructose malabsorption can cause fermentative symptoms. Absorption depends on dose and food composition; symptoms overlap with other carbohydrate reactions."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Record specific fruits, juices, sweeteners and portions; discuss dietary assessment."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Fructose breath testing is selective, protocol-dependent and not confirmed available at QXL."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Weight loss, persistent diarrhoea or bleeding needs clinical assessment."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   },
   {
     "section": "diseases",
@@ -2944,7 +5111,7 @@
       },
       {
         "q": "Can I choose a diagnostic test from symptoms alone?",
-        "a": "No. A clinician should determine whether testing is needed and select investigations based on the history and examination."
+        "a": "Endoscopy with adequate oesophageal biopsies is central; specific IgE does not diagnose this disease."
       },
       {
         "q": "When should I seek urgent medical attention?",
@@ -2972,6 +5139,55 @@
       "diseases/ibs",
       "diseases/gerd",
       "diseases/gastritis-ulcer"
-    ]
+    ],
+    "ownerAttestation": {
+      "status": "reported-approved",
+      "recordedOn": "2026-12-03",
+      "reviewer": "pr",
+      "scope": "previously deployed article version only; owner reports medical and technical approval by a listed doctor; confirm designated reviewer before display",
+      "actualReviewDate": null
+    },
+    "upgrade": {
+      "version": "2.0",
+      "focus": "Eosinophilic oesophagitis can cause dysphagia and food impaction",
+      "detail": "It is an immune-mediated oesophageal disorder; blood allergy panels cannot establish diagnosis.",
+      "nextSteps": "Report food sticking, slow eating, previous impactions and allergic history.",
+      "investigations": "Endoscopy with adequate oesophageal biopsies is central; specific IgE does not diagnose this disease.",
+      "warning": "Food stuck with inability to swallow saliva or breathing trouble is an emergency.",
+      "references": [
+        "Harrison 22e: existing chapter list",
+        "Tietz Fundamentals 9e, ch. 38 (PDF pp. 2047–2103), where relevant; ch. 3, 5, 6 for assay/preanalytical limitations"
+      ],
+      "faqs": [
+        {
+          "q": "What should I know about eosinophilic oesophagitis?",
+          "a": "Eosinophilic oesophagitis can cause dysphagia and food impaction. It is an immune-mediated oesophageal disorder; blood allergy panels cannot establish diagnosis."
+        },
+        {
+          "q": "What details should I record before my consultation?",
+          "a": "Report food sticking, slow eating, previous impactions and allergic history."
+        },
+        {
+          "q": "Which investigations are useful, and what are their limitations?",
+          "a": "Endoscopy with adequate oesophageal biopsies is central; specific IgE does not diagnose this disease."
+        },
+        {
+          "q": "Which warning signs change the urgency of care?",
+          "a": "Food stuck with inability to swallow saliva or breathing trouble is an emergency."
+        },
+        {
+          "q": "Can I book the investigations my clinician selects?",
+          "a": "Yes. Use the QXL online catalogue for confirmed tests, or contact QXL to confirm the exact assay, specimen, preparation, tariff and collection option. Do not delay medical care for a laboratory booking."
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approvedBy": null,
+        "approvedVersion": null,
+        "approvedAt": null,
+        "referenceVerified": false
+      }
+    },
+    "packageIds": []
   }
 ]

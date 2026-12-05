@@ -11,7 +11,10 @@
     "limitation": "Not recommended to diagnose food allergy, intolerance or sensitivity; informational enquiry only.",
     "availability": "Published service; reconfirm",
     "collection": "Confirm with QXL",
-    "bookingMode": "information-only"
+    "bookingMode": "information-only",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "calprotectin",
@@ -25,7 +28,10 @@
     "limitation": "Marker of intestinal inflammation; not disease-specific.",
     "availability": "Published service; reconfirm",
     "collection": "Confirm with QXL",
-    "bookingMode": "catalogue"
+    "bookingMode": "catalogue",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Tietz Fundamentals 9e ch. 38"
   },
   {
     "id": "elastase",
@@ -35,11 +41,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/blog/greasy-stool-faecal-elastase-test",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "For suspected exocrine pancreatic insufficiency; watery stool can dilute.",
     "availability": "Published service; reconfirm",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Tietz Fundamentals 9e ch. 38"
   },
   {
     "id": "hp",
@@ -48,12 +57,15 @@
     "preparation": "Ask clinician about medicines and preparation; breath service on request",
     "tat": "Confirm",
     "price": null,
-    "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "infoUrl": "/blog/h-pylori-stool-antigen-bengaluru",
+    "bookingUrl": null,
     "limitation": "Active infection assessment; antibodies cannot confirm active infection.",
     "availability": "Published service; reconfirm",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Tietz Fundamentals 9e ch. 38"
   },
   {
     "id": "celiac",
@@ -63,11 +75,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Initial evaluation when indicated; specialist confirmation may be needed.",
     "availability": "Published service; reconfirm",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Tietz Fundamentals 9e ch. 38"
   },
   {
     "id": "lactose",
@@ -77,11 +92,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Availability at QXL not verified; discuss provider and preparation.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Tietz Fundamentals 9e ch. 38"
   },
   {
     "id": "sibo",
@@ -91,11 +109,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Availability at QXL not verified; selective specialist assessment.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Tietz Fundamentals 9e ch. 38"
   },
   {
     "id": "fructose",
@@ -105,11 +126,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Availability at QXL not verified; discuss with specialist.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Tietz Fundamentals 9e ch. 38"
   },
   {
     "id": "ige",
@@ -119,11 +143,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Sensitization does not equal clinical allergy; confirm available allergens.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "stool",
@@ -133,11 +160,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Select investigation based on history and symptoms.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "gi-pcr",
@@ -147,11 +177,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Selected infectious diarrhoea; interpret in clinical context.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "giardia",
@@ -161,11 +194,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Selected persistent diarrhoea.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "lft",
@@ -179,7 +215,10 @@
     "limitation": "Liver chemistry supports evaluation; does not replace imaging.",
     "availability": "Published test information; confirm current booking availability",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "lipase",
@@ -189,11 +228,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Selected pancreatic symptoms; clinical interpretation required.",
     "availability": "Published service; reconfirm",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "cbc",
@@ -202,12 +244,15 @@
     "preparation": "Confirm preparation",
     "tat": "Confirm",
     "price": null,
-    "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "infoUrl": "/cbc-test-bangalore",
+    "bookingUrl": "/book",
     "limitation": "Selected anaemia or inflammation assessment.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "ferritin",
@@ -221,7 +266,10 @@
     "limitation": "Selected nutritional or iron deficiency assessment.",
     "availability": "Published test information; confirm current booking availability",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "crp",
@@ -235,7 +283,10 @@
     "limitation": "Nonspecific inflammatory marker.",
     "availability": "Published test information; confirm current booking availability",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "tsh",
@@ -249,7 +300,10 @@
     "limitation": "Selected suspected thyroid disease.",
     "availability": "Published test information; confirm current booking availability",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "calcium",
@@ -259,11 +313,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Selected metabolic evaluation.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "electrolytes",
@@ -273,11 +330,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Selected fluid and electrolyte disturbances.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "glucose",
@@ -287,11 +347,14 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Select timing based on clinical question.",
     "availability": "Confirm with QXL",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "hba1c",
@@ -305,7 +368,10 @@
     "limitation": "Assess chronic glycaemic exposure where indicated.",
     "availability": "Published test information; confirm current booking availability",
     "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   },
   {
     "id": "biopsy",
@@ -315,10 +381,13 @@
     "tat": "Confirm",
     "price": null,
     "infoUrl": "/specialities/gastroenterology",
-    "bookingUrl": "/specialities/gastroenterology",
+    "bookingUrl": null,
     "limitation": "Specialist-procured tissue, not home collection.",
     "availability": "Confirm with QXL",
-    "collection": "Confirm with QXL",
-    "bookingMode": "enquiry"
+    "collection": "Specialist tissue procurement; not home collection",
+    "bookingMode": "enquiry",
+    "catalogueId": null,
+    "catalogueVerified": false,
+    "reference": "Validated QXL SOP and assay-specific reference required"
   }
 ]

@@ -18,11 +18,11 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "VDRL & RPR Syphilis Test in Bangalore | Quantitative Titer | QXL Diagnostics",
-  description:
-    "Confidential VDRL and RPR syphilis testing in Bengaluru. Quantitative titer reporting, treponemal TPHA reflex confirmation, NABL Accredited laboratory, doorstep blood collection.",
+  title: META_OVERRIDES["/tests/vdrl-rpr-test"].title,
+  description: META_OVERRIDES["/tests/vdrl-rpr-test"].description,
   alternates: {
     canonical: `${SITE_URL}/tests/vdrl-rpr-test`,
   },

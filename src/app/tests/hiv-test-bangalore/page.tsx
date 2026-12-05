@@ -23,11 +23,11 @@ import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator'
 import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
-  title: "HIV Test in Bangalore | 4th Gen Duo ₹945 | Same Day Report | QXL Diagnostics",
-  description:
-    "Confidential 4th Generation HIV test in Bengaluru at ₹945. NABL Accredited laboratory testing for HIV-1/2 antibodies and p24 antigen. Doorstep blood collection, same-day report within 6 hours, confidential testing with privacy-conscious collection.",
+  title: META_OVERRIDES["/tests/hiv-test-bangalore"].title,
+  description: META_OVERRIDES["/tests/hiv-test-bangalore"].description,
   alternates: {
     canonical: `${SITE_URL}/tests/hiv-test-bangalore`,
   },
