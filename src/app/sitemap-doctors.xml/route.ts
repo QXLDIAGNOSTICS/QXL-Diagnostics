@@ -10,6 +10,7 @@ const DOCTOR_PAGES = [
   '/dr-pritilata-rout',
   '/dr-ajitha-pillai',
   '/dr-naveen-kumar-n',
+  '/dr-suhas-b-n',
 ];
 
 export async function GET() {

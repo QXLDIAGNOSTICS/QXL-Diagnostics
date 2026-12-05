@@ -169,7 +169,7 @@ export const DOCTOR_MASTER: Record<string, MedicalSpecialist> = {
     qualification: "MD (Pathology)",
     discipline: "PATHOLOGY_HAEMATOLOGY",
     isFounder: false,
-    slug: "/team",
+    slug: "/dr-suhas-b-n",
     image: "/images/logo_qxl.png",
     experienceYears: "8+ years",
     areasOfExpertise: [

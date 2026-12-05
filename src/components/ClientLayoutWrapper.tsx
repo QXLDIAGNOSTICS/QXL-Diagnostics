@@ -8,6 +8,7 @@ import { AuthProvider } from "@/lib/useAuth";
 import { SiteSettingsProvider } from "@/lib/useSiteSettings";
 
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { AiReferralTracker } from "@/components/AiReferralTracker";
 
 const AiChat = dynamic(() => import("@/components/AiChat"), { ssr: false });
 
@@ -29,6 +30,7 @@ export default function ClientLayoutWrapper({ children }: { children: React.Reac
         {!isAdminRoute && !isNoFooterRoute && <Footer />}
         {!isAdminRoute && !isNoFooterRoute && <AiChat />}
         {!isAdminRoute && <WhatsAppButton />}
+        <AiReferralTracker />
       </SiteSettingsProvider>
     </AuthProvider>
   );

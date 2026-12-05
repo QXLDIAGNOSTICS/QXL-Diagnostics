@@ -54,6 +54,11 @@ const GENERAL_HEALTH_PAGES = [
   '/sexual-health/symptoms/urine-frequency-after-sex',
   '/sexual-health/symptoms/genital-warts-skin-tags',
   '/sexual-health/symptoms/no-symptoms-after-unprotected-sex',
+  '/sexual-health/hiv-reactive-result-meaning',
+  '/sexual-health/vdrl-rpr-reactive-result-meaning',
+  '/sexual-health/hbsag-positive-result-meaning',
+  '/sexual-health/chancroid-lgv-donovanosis',
+  '/sexual-health/medical-review-panel',
 ];
 
 export async function GET() {

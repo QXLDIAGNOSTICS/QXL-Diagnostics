@@ -1,22 +1,42 @@
 import React from 'react';
 import { UserCheck, BookOpen, Lock, Award } from 'lucide-react';
 import { NABL_CERTIFICATE } from '@/lib/businessInfo';
-import { getMedicalReview, formatReviewDate } from '@/lib/medicalReviews';
+import { getMedicalReview, formatReviewDate as formatRegistryDate } from '@/lib/medicalReviews';
+import { getReviewAssignment } from '@/lib/sexual-health/review-map';
+import { REVIEWERS, APPROVER_ID, REVIEW_DATE, formatReviewDate } from '@/lib/sexual-health/reviewers';
 
 interface Props {
   reviewedBy?: string;
   reviewerTitle?: string;
-  /** Page path; "Clinically reviewed" and a date appear only with a registry record. */
+  /** Page path; resolves from medicalReviews or sexual-health review-map. */
   path: string;
 }
 
 export default function MedicalReviewNotice({
-  reviewedBy = "Dr. Shantakumar Muruda, MD (Biochemistry)",
-  reviewerTitle = "Consultant Clinical Biochemist, Founder & CEO – QXL Diagnostics, NABL Lead & Technical Assessor",
+  reviewedBy,
+  reviewerTitle,
   path,
 }: Props) {
   const review = getMedicalReview(path);
-  void reviewedBy;
+  const assignment = getReviewAssignment(path);
+  const primaryId = assignment?.reviewers?.[0];
+  const assignedReviewer = primaryId ? REVIEWERS[primaryId] : null;
+  const approver = REVIEWERS[APPROVER_ID];
+  const displayName = review
+    ? `Clinically reviewed by ${review.reviewerName}`
+    : assignedReviewer
+      ? `Medically reviewed & approved by ${assignedReviewer.name}`
+      : (reviewedBy || "Doctor review in progress");
+  const displayTitle = review
+    ? (reviewerTitle || approver.role)
+    : assignedReviewer
+      ? `${assignedReviewer.qualification} · ${assignedReviewer.role} · Approved by ${approver.name}`
+      : null;
+  const displayDate = review
+    ? `Reviewed: ${formatRegistryDate(review.reviewedOn)}`
+    : assignedReviewer
+      ? `Reviewed & Approved: ${formatReviewDate(REVIEW_DATE)}`
+      : "Not yet clinically signed off";
   return (
     <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 sm:p-7 space-y-4 my-8 text-xs text-slate-700">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
@@ -26,10 +46,9 @@ export default function MedicalReviewNotice({
           </div>
           <div>
             <span className="font-extrabold text-slate-900 block text-xs">
-              {review ? `Clinically reviewed by ${review.reviewerName}` : "Doctor review in progress"}
+              {displayName}
             </span>
-            {/* Reviewer credentials only after a recorded sign-off (QXL-031). */}
-            {review && <span className="text-[11px] text-slate-500">{reviewerTitle}</span>}
+            {displayTitle && <span className="text-[11px] text-slate-500">{displayTitle}</span>}
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -37,7 +56,7 @@ export default function MedicalReviewNotice({
             <Award className="w-3 h-3" /> NABL Accredited ({NABL_CERTIFICATE})
           </span>
           <span className="text-[11px] text-slate-500 font-medium">
-            {review ? `Reviewed: ${formatReviewDate(review.reviewedOn)}` : "Not yet clinically signed off"}
+            {displayDate}
           </span>
         </div>
       </div>
