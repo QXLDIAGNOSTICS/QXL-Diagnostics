@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import UTC, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -32,6 +33,7 @@ from app.repositories.user_repository import UserRepository
 from app.services import notification_service
 
 logger = get_logger(__name__)
+_IST = ZoneInfo("Asia/Kolkata")
 
 RESETS_PER_HOUR = 5
 MAX_CODE_ATTEMPTS = 5
@@ -148,13 +150,19 @@ async def start_reset(
             "QUALITIFY - QXL Diagnostics.",
         )
         if user.email and email_code:
+            asked_at = now.astimezone(_IST).strftime("%d %b %Y, %I:%M %p IST")
             await notification_service.send_email(
                 user.email,
-                "Your QXL password reset code",
-                f"Your password reset code is {email_code}. It expires in "
-                f"{settings.OTP_TTL_SECONDS // 60} minutes. This is a different code from the "
-                "one sent by SMS — you need both. If you didn't ask to reset your password, "
-                "ignore this email and tell your administrator.",
+                "Reset your QXL password",
+                f"Hello {user.name or 'there'},\n\n"
+                f"Someone asked to reset the password for your QXL account on {asked_at}"
+                f"{f' from IP address {ip_address}' if ip_address else ''}.\n\n"
+                f"Your email code: {email_code}\n\n"
+                f"It expires in {settings.OTP_TTL_SECONDS // 60} minutes and works only "
+                "together with the separate code sent by SMS to your phone: you need both to "
+                "set a new password. QXL staff will never ask you for these codes.\n\n"
+                "If this wasn't you, ignore this email: your password stays the same. If it "
+                "keeps happening, tell your administrator.",
             )
     return reset
 

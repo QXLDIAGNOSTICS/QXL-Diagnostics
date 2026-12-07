@@ -72,7 +72,9 @@ async def _job_for(w, reference: str) -> str:  # noqa: ANN001
 
 async def _assigned_job(w) -> tuple[dict, str]:  # noqa: ANN001
     visit = await _book(w, key=str(uuid.uuid4()), items=["cbc"])
-    r = await w["dispatcher"].post(f"{API}/ops/visits/{visit['id']}/auto-assign")
+    r = await w["dispatcher"].post(
+        f"{API}/ops/visits/{visit['id']}/assign", json={"collector_id": await _collector_id(w)}
+    )
     assert r.status_code == 200, r.text
     return visit, await _job_for(w, visit["reference"])
 
@@ -203,8 +205,12 @@ async def test_decline_returns_the_job_to_dispatch(world):
     hit = next(a for a in alerts if a.get("reference") == visit["reference"])
     assert hit["type"] == "declined" and hit["note"] == "Bike broke down"
 
-    # And it can be assigned again.
+    # And it can be assigned again (by hand: auto-assignment is switched off).
     r = await d.post(f"{API}/ops/visits/{visit['id']}/auto-assign")
+    assert r.status_code in (404, 405)
+    r = await d.post(
+        f"{API}/ops/visits/{visit['id']}/assign", json={"collector_id": await _collector_id(w)}
+    )
     assert r.status_code == 200, r.text
 
 

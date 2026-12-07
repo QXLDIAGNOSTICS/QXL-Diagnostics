@@ -33,7 +33,7 @@ from app.schemas.collect import (
     ZoneIn,
 )
 from app.services import slot_rules
-from app.services.collect import custody, dispatch, lab, lis, metrics, team, visits
+from app.services.collect import custody, dispatch, lab, lis, metrics, team, trips, visits
 from app.services.collect.common import now_utc, today_ist
 
 router = APIRouter(tags=["collect-ops"])
@@ -79,8 +79,13 @@ async def ops_visits(
 async def ops_visit(visit_id: uuid.UUID, db: DbSession, user: User = Dispatcher) -> dict:
     visit = await visits.load_visit(db, visit_id)
     detail = await visits.visit_detail(db, visit, for_patient=False)
-    detail["suggestions"] = (
-        await dispatch.suggest_collectors(db, visit) if visit.status == "confirmed" else []
+    # Manual assignment: every active collector with their load that day.
+    detail["candidates"] = (
+        await dispatch.candidates(db, visit) if visit.status == "confirmed" else []
+    )
+    job = visits.active_job(visit) or (visit.jobs[-1] if visit.jobs else None)
+    detail["trip"] = (
+        (await trips.trips_for(db, [job]))[job.id] if job is not None and job.collector_id else None
     )
     payments = (
         (await db.execute(select(VisitPayment).where(VisitPayment.visit_id == visit.id)))
@@ -111,27 +116,38 @@ async def ops_assign(
     return await visits.visit_detail(db, visit, for_patient=False)
 
 
-@router.post("/ops/visits/{visit_id}/auto-assign")
-async def ops_auto_assign(visit_id: uuid.UUID, db: DbSession, user: User = Dispatcher) -> dict:
-    visit = await dispatch.auto_assign(db, visit_id, user)
-    return await visits.visit_detail(db, visit, for_patient=False)
-
-
-@router.post("/ops/visits/auto-assign-day")
-async def ops_auto_assign_day(
-    db: DbSession, day: date = Query(alias="date"), user: User = Dispatcher
+@router.get("/ops/workload")
+async def ops_workload(
+    db: DbSession, day: date | None = Query(default=None, alias="date"), user: User = Dispatcher
 ) -> dict:
-    rows, _ = await dispatch.list_visits(
-        db, day=day, status="confirmed", job_status="unassigned", limit=200
-    )
-    assigned, failed = [], []
-    for v in rows:
-        try:
-            await dispatch.auto_assign(db, v.id, user)
-            assigned.append(v.reference)
-        except ValidationError as exc:
-            failed.append({"reference": v.reference, "reason": exc.message})
-    return {"assigned": assigned, "failed": failed}
+    """Jobs per collector for a day (default today), to balance assignments."""
+    return await dispatch.workload(db, day or today_ist())
+
+
+# Auto-assignment is switched off: dispatchers assign each visit by hand.
+# The endpoints are kept, commented out, to switch it back on later.
+#
+# @router.post("/ops/visits/{visit_id}/auto-assign")
+# async def ops_auto_assign(visit_id: uuid.UUID, db: DbSession, user: User = Dispatcher) -> dict:
+#     visit = await dispatch.auto_assign(db, visit_id, user)
+#     return await visits.visit_detail(db, visit, for_patient=False)
+#
+#
+# @router.post("/ops/visits/auto-assign-day")
+# async def ops_auto_assign_day(
+#     db: DbSession, day: date = Query(alias="date"), user: User = Dispatcher
+# ) -> dict:
+#     rows, _ = await dispatch.list_visits(
+#         db, day=day, status="confirmed", job_status="unassigned", limit=200
+#     )
+#     assigned, failed = [], []
+#     for v in rows:
+#         try:
+#             await dispatch.auto_assign(db, v.id, user)
+#             assigned.append(v.reference)
+#         except ValidationError as exc:
+#             failed.append({"reference": v.reference, "reason": exc.message})
+#     return {"assigned": assigned, "failed": failed}
 
 
 @router.post("/ops/visits/{visit_id}/unassign")

@@ -131,7 +131,10 @@ async def _book(w, *, key: str, items: list[str], payment_mode: str = "pay_on_vi
 
 
 async def _assign_and_arrive(w, visit_id: str) -> str:  # noqa: ANN001
-    r = await w["dispatcher"].post(f"/api/v1/ops/visits/{visit_id}/auto-assign")
+    me = (await w["collector"].get("/api/v1/collector/me")).json()
+    r = await w["dispatcher"].post(
+        f"/api/v1/ops/visits/{visit_id}/assign", json={"collector_id": me["user_id"]}
+    )
     assert r.status_code == 200, r.text
     jobs = (await w["collector"].get("/api/v1/collector/jobs", params={"scope": "upcoming"})).json()
     job_id = next(j["id"] for j in jobs if j["visit_reference"] == r.json()["reference"])
@@ -167,7 +170,9 @@ async def test_full_home_collection_flow(world):
 
     # Another account can't see it; patients can't dispatch.
     assert (await w["stranger"].get(f"/api/v1/home-visits/{visit['id']}")).status_code == 404
-    assert (await p.post(f"/api/v1/ops/visits/{visit['id']}/auto-assign")).status_code == 403
+    me = (await w["collector"].get("/api/v1/collector/me")).json()
+    r = await p.post(f"/api/v1/ops/visits/{visit['id']}/assign", json={"collector_id": me["user_id"]})
+    assert r.status_code == 403
 
     job_id = await _assign_and_arrive(w, visit["id"])
     track = (await p.get(f"/api/v1/home-visits/{visit['id']}/tracking")).json()

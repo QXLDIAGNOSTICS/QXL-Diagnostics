@@ -24,7 +24,7 @@ from app.models.collect import (
     VisitPayment,
 )
 from app.models.user import User
-from app.services.collect import calls
+from app.services.collect import calls, trips
 from app.services.collect.common import aware, haversine_m, now_utc, record_event, today_ist
 from app.services.collect.notify import notify_user
 from app.services.collect.visits import ConflictError, address_line
@@ -135,6 +135,36 @@ async def amount_due_paise(db: AsyncSession, visit: HomeVisit) -> int:
     return max(visit.total_paise - paid_offline, 0)
 
 
+async def job_sharing_location(db: AsyncSession, collector: User) -> uuid.UUID | None:
+    """The job the collector should be sharing location for right now: one
+    they're travelling to or at, else one whose samples they still carry."""
+    rows = (
+        (
+            await db.execute(
+                select(CollectionJob)
+                .where(
+                    CollectionJob.collector_id == collector.id,
+                    CollectionJob.status.in_(
+                        ("en_route", "arrived", "collected", "partially_collected")
+                    ),
+                    CollectionJob.updated_at
+                    >= now_utc() - timedelta(hours=trips.HANDOVER_TRACKING_HOURS + 6),
+                )
+                .order_by(CollectionJob.updated_at.desc())
+            )
+        )
+        .scalars()
+        .all()
+    )
+    for job in rows:
+        if job.status in ("en_route", "arrived"):
+            return job.id
+    for job in rows:
+        if trips.handover_open(job) and await trips.samples_with_collector(db, job):
+            return job.id
+    return None
+
+
 async def job_detail(db: AsyncSession, job: CollectionJob) -> dict:
     v = job.visit
     specimens = list(
@@ -223,6 +253,10 @@ async def job_detail(db: AsyncSession, job: CollectionJob) -> dict:
         "completed_at": job.completed_at,
         "is_delayed": job.is_delayed,
         "outcome_reason": job.outcome_reason,
+        "trip": (await trips.trips_for(db, [job]))[job.id],
+        # Keep sharing location after collection until the samples are bagged.
+        "share_location": job.status in ("en_route", "arrived")
+        or (trips.handover_open(job) and await trips.samples_with_collector(db, job)),
     }
 
 
@@ -298,9 +332,11 @@ async def start_journey(
 async def record_locations(
     db: AsyncSession, job: CollectionJob, actor: User, points: list[dict]
 ) -> dict:
-    if job.status not in ("en_route", "arrived"):
-        # Tracking is limited to the active trip — drop silently so a queued
-        # batch from after arrival/complete doesn't fail the offline queue.
+    handover_leg = trips.handover_open(job) and await trips.samples_with_collector(db, job)
+    if job.status not in ("en_route", "arrived") and not handover_leg:
+        # Tracking covers the trip only: travelling, at the door, and carrying
+        # the samples until they're handed over. Anything else is dropped
+        # silently so a queued batch doesn't fail the offline queue.
         return {"accepted": 0}
     accepted = 0
     latest: tuple[datetime, float, float] | None = None

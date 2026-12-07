@@ -1,4 +1,4 @@
-"""Dispatch: queue, manual/automatic allocation, collectors, alerts, live map."""
+"""Dispatch: queue, manual allocation, collector workload, alerts, live map."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from app.models.collect import (
     Specimen,
 )
 from app.models.user import User
-from app.services.collect import patients
+from app.services.collect import patients, trips
 from app.services.collect.common import (
     IST,
     aware,
@@ -426,97 +426,264 @@ async def assign(
     return await load_visit(db, visit.id)
 
 
-async def suggest_collectors(db: AsyncSession, visit: HomeVisit) -> list[dict]:
-    """Ranks eligible collectors: zone + shift + working day + competency,
-    then fewest jobs that day, then nearest last-known/home location."""
-    match = next((s for s in patients.configured_slots() if s[0] == visit.slot_label), None)
-    start, end = (match[1], match[2]) if match else (None, None)
-    pool = (
-        await patients.collectors_on_shift(db, visit.zone, visit.slot_date, start, end)
-        if start is not None
-        else []
-    )
-    needed = required_competencies(visit)
-    ranked = []
-    for c in pool:
-        if not needed.issubset(set(c.competencies or [])):
-            continue
-        load = (
-            await db.scalar(
-                select(func.count())
-                .select_from(CollectionJob)
-                .join(HomeVisit, HomeVisit.id == CollectionJob.visit_id)
-                .where(
-                    CollectionJob.collector_id == c.user_id,
-                    HomeVisit.slot_date == visit.slot_date,
-                    CollectionJob.status != "cancelled",
-                )
-            )
-        ) or 0
-        if load >= c.max_daily_jobs:
-            continue
-        same_slot = (
-            await db.scalar(
-                select(func.count())
-                .select_from(CollectionJob)
-                .join(HomeVisit, HomeVisit.id == CollectionJob.visit_id)
-                .where(
-                    CollectionJob.collector_id == c.user_id,
-                    HomeVisit.slot_date == visit.slot_date,
-                    HomeVisit.slot_label == visit.slot_label,
-                    CollectionJob.status != "cancelled",
-                )
-            )
-        ) or 0
-        if same_slot >= settings.VISITS_PER_COLLECTOR_PER_SLOT:
-            continue
-        origin = (c.home_lat, c.home_lng)
-        last = (
+# ── Auto-assignment: switched off ───────────────────────────────────────────
+# Dispatchers assign every visit by hand (see ``candidates`` and ``workload``).
+# The ranking and auto-assign code is kept below, commented out, so it can be
+# switched back on later together with its two endpoints in collect_ops.py.
+#
+# async def suggest_collectors(db: AsyncSession, visit: HomeVisit) -> list[dict]:
+#     """Ranks eligible collectors: zone + shift + working day + competency,
+#     then fewest jobs that day, then nearest last-known/home location."""
+#     match = next((s for s in patients.configured_slots() if s[0] == visit.slot_label), None)
+#     start, end = (match[1], match[2]) if match else (None, None)
+#     pool = (
+#         await patients.collectors_on_shift(db, visit.zone, visit.slot_date, start, end)
+#         if start is not None
+#         else []
+#     )
+#     needed = required_competencies(visit)
+#     ranked = []
+#     for c in pool:
+#         if not needed.issubset(set(c.competencies or [])):
+#             continue
+#         load = (
+#             await db.scalar(
+#                 select(func.count())
+#                 .select_from(CollectionJob)
+#                 .join(HomeVisit, HomeVisit.id == CollectionJob.visit_id)
+#                 .where(
+#                     CollectionJob.collector_id == c.user_id,
+#                     HomeVisit.slot_date == visit.slot_date,
+#                     CollectionJob.status != "cancelled",
+#                 )
+#             )
+#         ) or 0
+#         if load >= c.max_daily_jobs:
+#             continue
+#         same_slot = (
+#             await db.scalar(
+#                 select(func.count())
+#                 .select_from(CollectionJob)
+#                 .join(HomeVisit, HomeVisit.id == CollectionJob.visit_id)
+#                 .where(
+#                     CollectionJob.collector_id == c.user_id,
+#                     HomeVisit.slot_date == visit.slot_date,
+#                     HomeVisit.slot_label == visit.slot_label,
+#                     CollectionJob.status != "cancelled",
+#                 )
+#             )
+#         ) or 0
+#         if same_slot >= settings.VISITS_PER_COLLECTOR_PER_SLOT:
+#             continue
+#         origin = (c.home_lat, c.home_lng)
+#         last = (
+#             await db.execute(
+#                 select(CollectionJob.last_lat, CollectionJob.last_lng)
+#                 .where(
+#                     CollectionJob.collector_id == c.user_id,
+#                     CollectionJob.last_location_at.isnot(None),
+#                 )
+#                 .order_by(CollectionJob.last_location_at.desc())
+#                 .limit(1)
+#             )
+#         ).first()
+#         if last is not None:
+#             origin = (last[0], last[1])
+#         distance = None
+#         if visit.lat is not None and origin[0] is not None:
+#             distance = haversine_m(origin[0], origin[1], visit.lat, visit.lng)
+#         ranked.append(
+#             {
+#                 "user_id": c.user_id,
+#                 "display_name": c.display_name,
+#                 "employee_code": c.employee_code,
+#                 "jobs_that_day": load,
+#                 "jobs_in_slot": same_slot,
+#                 "distance_m": int(distance) if distance is not None else None,
+#                 "on_duty": c.on_duty,
+#             }
+#         )
+#     ranked.sort(
+#         key=lambda r: (
+#             r["jobs_in_slot"],
+#             r["jobs_that_day"],
+#             r["distance_m"] if r["distance_m"] is not None else 10**9,
+#         )
+#     )
+#     return ranked
+#
+#
+# async def auto_assign(db: AsyncSession, visit_id: uuid.UUID, actor: User) -> HomeVisit:
+#     visit = await load_visit(db, visit_id)
+#     await _get_job_for_dispatch(db, visit)
+#     ranked = await suggest_collectors(db, visit)
+#     if not ranked:
+#         raise ValidationError(
+#             "No eligible collector is free for this zone and slot. Assign manually."
+#         )
+#     return await assign(db, visit_id, ranked[0]["user_id"], actor, mode="auto")
+
+
+async def candidates(db: AsyncSession, visit: HomeVisit) -> list[dict]:
+    """Every active collector with what a dispatcher needs to choose by hand:
+    jobs already that day and in this slot, day limit, distance to the pin,
+    duty status and any reason they shouldn't take this visit. Clean
+    candidates first, then the least loaded."""
+    job = active_job(visit)
+    profiles = (
+        (
             await db.execute(
-                select(CollectionJob.last_lat, CollectionJob.last_lng)
-                .where(
-                    CollectionJob.collector_id == c.user_id,
-                    CollectionJob.last_location_at.isnot(None),
-                )
-                .order_by(CollectionJob.last_location_at.desc())
-                .limit(1)
+                select(CollectorProfile)
+                .join(User, User.id == CollectorProfile.user_id)
+                .where(CollectorProfile.is_active.is_(True), User.role == ROLE_COLLECTOR)
+                .order_by(CollectorProfile.display_name)
             )
-        ).first()
-        if last is not None:
-            origin = (last[0], last[1])
-        distance = None
-        if visit.lat is not None and origin[0] is not None:
-            distance = haversine_m(origin[0], origin[1], visit.lat, visit.lng)
-        ranked.append(
+        )
+        .scalars()
+        .all()
+    )
+    base = (
+        select(CollectionJob.collector_id, func.count())
+        .join(HomeVisit, HomeVisit.id == CollectionJob.visit_id)
+        .where(
+            HomeVisit.slot_date == visit.slot_date,
+            HomeVisit.status != "cancelled",
+            CollectionJob.status != "cancelled",
+            CollectionJob.collector_id.isnot(None),
+        )
+        .group_by(CollectionJob.collector_id)
+    )
+    if job is not None:
+        base = base.where(CollectionJob.id != job.id)
+    day_load = dict((await db.execute(base)).all())
+    slot_load = dict((await db.execute(base.where(HomeVisit.slot_label == visit.slot_label))).all())
+    result = []
+    for c in profiles:
+        origin = await _last_known(db, c)
+        distance = (
+            int(haversine_m(origin[0], origin[1], visit.lat, visit.lng))
+            if origin is not None and visit.lat is not None
+            else None
+        )
+        result.append(
             {
                 "user_id": c.user_id,
                 "display_name": c.display_name,
                 "employee_code": c.employee_code,
-                "jobs_that_day": load,
-                "jobs_in_slot": same_slot,
-                "distance_m": int(distance) if distance is not None else None,
+                "zone": c.zone,
                 "on_duty": c.on_duty,
+                "jobs_that_day": day_load.get(c.user_id, 0),
+                "jobs_in_slot": slot_load.get(c.user_id, 0),
+                "max_daily_jobs": c.max_daily_jobs,
+                "distance_m": distance,
+                "is_current": job is not None and job.collector_id == c.user_id,
+                "problems": await assignment_problems(db, visit, c, exclude_job=job),
             }
         )
-    ranked.sort(
+    result.sort(
         key=lambda r: (
+            bool(r["problems"]),
+            not r["on_duty"],
             r["jobs_in_slot"],
             r["jobs_that_day"],
             r["distance_m"] if r["distance_m"] is not None else 10**9,
         )
     )
-    return ranked
+    return result
 
 
-async def auto_assign(db: AsyncSession, visit_id: uuid.UUID, actor: User) -> HomeVisit:
-    visit = await load_visit(db, visit_id)
-    await _get_job_for_dispatch(db, visit)
-    ranked = await suggest_collectors(db, visit)
-    if not ranked:
-        raise ValidationError(
-            "No eligible collector is free for this zone and slot. Assign manually."
+async def _last_known(db: AsyncSession, c: CollectorProfile) -> tuple[float, float] | None:
+    last = (
+        await db.execute(
+            select(CollectionJob.last_lat, CollectionJob.last_lng)
+            .where(
+                CollectionJob.collector_id == c.user_id,
+                CollectionJob.last_location_at.isnot(None),
+                CollectionJob.last_location_at >= now_utc() - timedelta(hours=12),
+            )
+            .order_by(CollectionJob.last_location_at.desc())
+            .limit(1)
         )
-    return await assign(db, visit_id, ranked[0]["user_id"], actor, mode="auto")
+    ).first()
+    if last is not None:
+        return (last[0], last[1])
+    if c.home_lat is not None and c.home_lng is not None:
+        return (c.home_lat, c.home_lng)
+    return None
+
+
+_TODO = ("assigned", "acknowledged")
+_ACTIVE = ("en_route", "arrived")
+_COLLECTED = ("collected", "partially_collected")
+
+
+async def workload(db: AsyncSession, day: date) -> dict:
+    """Jobs per collector for a day, side by side, with distance and time on
+    their trips against a normal day's traffic."""
+    profiles = (
+        (
+            await db.execute(
+                select(CollectorProfile)
+                .join(User, User.id == CollectorProfile.user_id)
+                .where(CollectorProfile.is_active.is_(True), User.role == ROLE_COLLECTOR)
+                .order_by(CollectorProfile.display_name)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    jobs = (
+        (
+            await db.execute(
+                select(CollectionJob)
+                .join(HomeVisit, HomeVisit.id == CollectionJob.visit_id)
+                .where(
+                    HomeVisit.slot_date == day,
+                    HomeVisit.status != "cancelled",
+                    CollectionJob.status != "cancelled",
+                )
+                .options(selectinload(CollectionJob.visit).selectinload(HomeVisit.bookings))
+            )
+        )
+        .scalars()
+        .all()
+    )
+    trip_by_job = await trips.trips_for(db, [j for j in jobs if j.collector_id])
+    by_collector: dict[uuid.UUID, list[CollectionJob]] = {}
+    for j in jobs:
+        if j.collector_id:
+            by_collector.setdefault(j.collector_id, []).append(j)
+    rows = []
+    for c in profiles:
+        mine = by_collector.get(c.user_id, [])
+        slots: dict[str, int] = {}
+        for j in mine:
+            slots[j.visit.slot_label] = slots.get(j.visit.slot_label, 0) + 1
+        rows.append(
+            {
+                "user_id": c.user_id,
+                "display_name": c.display_name,
+                "employee_code": c.employee_code,
+                "zone": c.zone,
+                "on_duty": c.on_duty,
+                "max_daily_jobs": c.max_daily_jobs,
+                "assigned": len(mine),
+                "to_do": sum(1 for j in mine if j.status in _TODO),
+                "active": sum(1 for j in mine if j.status in _ACTIVE),
+                "collected": sum(1 for j in mine if j.status in _COLLECTED),
+                "unsuccessful": sum(1 for j in mine if j.status == "unsuccessful"),
+                "slots": slots,
+                "trips": trips.summarize([trip_by_job[j.id] for j in mine if j.id in trip_by_job]),
+            }
+        )
+    rows.sort(key=lambda r: (-r["assigned"], r["display_name"]))
+    return {
+        "date": day,
+        "unassigned": sum(
+            1 for j in jobs if j.status == "unassigned" and j.visit.status == "confirmed"
+        ),
+        "collectors": rows,
+    }
 
 
 async def unassign(
@@ -791,21 +958,73 @@ async def _payment_alerts(db: AsyncSession, today: date) -> list[dict]:
 
 
 async def live(db: AsyncSession) -> dict:
+    """Jobs on the road now (assigned, travelling, at the door, or carrying
+    samples to the lab), each with its trip so far, and every collector with
+    today's distance and time against a normal day's traffic."""
+    now = now_utc()
     jobs = (
         (
             await db.execute(
                 select(CollectionJob)
                 .where(
-                    CollectionJob.status.in_(("assigned", "acknowledged", "en_route", "arrived"))
+                    (CollectionJob.status.in_(("assigned", "acknowledged", "en_route", "arrived")))
+                    | (
+                        CollectionJob.status.in_(_COLLECTED)
+                        & (
+                            CollectionJob.completed_at
+                            >= now - timedelta(hours=trips.HANDOVER_TRACKING_HOURS)
+                        )
+                    )
                 )
-                .options(selectinload(CollectionJob.visit))
+                .options(selectinload(CollectionJob.visit).selectinload(HomeVisit.bookings))
             )
         )
         .scalars()
         .all()
     )
+    carrying = set()
+    collected = [j for j in jobs if j.status in _COLLECTED]
+    if collected:
+        carrying = set(
+            (
+                await db.execute(
+                    select(Specimen.job_id)
+                    .join(CollectionJob, CollectionJob.id == Specimen.job_id)
+                    .where(
+                        Specimen.job_id.in_([j.id for j in collected]),
+                        Specimen.custodian_id == CollectionJob.collector_id,
+                        Specimen.manifest_id.is_(None),
+                        Specimen.status == "collected",
+                    )
+                )
+            ).scalars()
+        )
+    jobs = [j for j in jobs if j.status not in _COLLECTED or j.id in carrying]
+    today = today_ist()
+    todays = (
+        (
+            await db.execute(
+                select(CollectionJob)
+                .join(HomeVisit, HomeVisit.id == CollectionJob.visit_id)
+                .where(
+                    HomeVisit.slot_date == today,
+                    CollectionJob.collector_id.isnot(None),
+                    CollectionJob.status != "cancelled",
+                )
+                .options(selectinload(CollectionJob.visit).selectinload(HomeVisit.bookings))
+            )
+        )
+        .scalars()
+        .all()
+    )
+    everything = {j.id: j for j in (*jobs, *todays)}
+    trip_by_job = await trips.trips_for(db, list(everything.values()))
     names = await collector_names(db, {j.collector_id for j in jobs if j.collector_id})
-    fresh_after = now_utc() - timedelta(seconds=settings.LOCATION_FRESHNESS_SECONDS)
+    fresh_after = now - timedelta(seconds=settings.LOCATION_FRESHNESS_SECONDS)
+    collectors = await list_collectors(db)
+    for c in collectors:
+        mine = [trip_by_job[j.id] for j in todays if j.collector_id == c["user_id"]]
+        c["today"] = trips.summarize(mine)
     return {
         "jobs": [
             {
@@ -814,6 +1033,7 @@ async def live(db: AsyncSession) -> dict:
                 "visit_id": j.visit_id,
                 "visit_reference": j.visit.reference,
                 "status": j.status,
+                "stage": "handover" if j.status in _COLLECTED else j.status,
                 "collector_id": j.collector_id,
                 "collector_name": names[j.collector_id].display_name
                 if j.collector_id in names
@@ -830,11 +1050,14 @@ async def live(db: AsyncSession) -> dict:
                 and aware(j.last_location_at)
                 and aware(j.last_location_at) >= fresh_after
                 else None,
+                "last_seen_at": j.last_location_at,
                 "is_delayed": j.is_delayed,
+                "trip": trip_by_job.get(j.id),
             }
             for j in jobs
         ],
-        "collectors": await list_collectors(db),
+        "collectors": collectors,
+        "generated_at": now,
     }
 
 

@@ -30,7 +30,7 @@ from app.schemas.collect import (
     ReasonIn,
     SpecimenIn,
 )
-from app.services.collect import calls, custody, field
+from app.services.collect import calls, custody, field, trips
 from app.services.collect.common import idempotent, today_ist
 
 router = APIRouter(tags=["collect-field"])
@@ -75,6 +75,12 @@ async def me(db: DbSession, user: User = FieldUser) -> dict:
             ),
             "unsuccessful_today": sum(1 for j in jobs if j.status == "unsuccessful"),
         }
+        # Distance and time on today's trips, against a normal day's traffic.
+        day_trips = await trips.trips_for(db, jobs)
+        stats["trips"] = trips.summarize(list(day_trips.values()))
+    share_job = None
+    if user.role == ROLE_COLLECTOR:
+        share_job = await field.job_sharing_location(db, user)
     return {
         "user_id": user.id,
         "role": user.role,
@@ -91,6 +97,8 @@ async def me(db: DbSession, user: User = FieldUser) -> dict:
         "on_duty": profile.on_duty,
         "today": today_ist(),
         "stats": stats,
+        # The app resumes location sharing for this job after a restart.
+        "share_location_job_id": share_job,
     }
 
 
