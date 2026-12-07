@@ -27,9 +27,12 @@ extension LocationProblemText on LocationProblem {
   String get action => this == LocationProblem.permissionDenied ? 'Allow location' : 'Turn on location';
 }
 
-/// Shares the collector's location with the patient and dispatch only while
-/// travelling to an assigned visit. Runs as an Android foreground service
-/// with a visible notification; stops on arrival, completion or sign-out.
+/// Shares the collector's location for the length of a trip: travelling to
+/// the visit, at the door, and carrying the samples until they're handed
+/// over (the patient sees it only until arrival; dispatch sees the whole
+/// trip, which is how distance and time are measured). Runs as an Android
+/// foreground service with a visible notification; stops when the server
+/// says the trip is over, or on sign-out.
 class LocationSharing extends ChangeNotifier {
   LocationSharing(this._api);
 
@@ -40,6 +43,7 @@ class LocationSharing extends ChangeNotifier {
   final List<Map<String, Object?>> _buffer = [];
   Position? _last;
   String? _error;
+  DateTime? _lastSentAt;
 
   String? get activeJobId => _jobId;
   bool get active => _jobId != null;
@@ -86,9 +90,8 @@ class LocationSharing extends ChangeNotifier {
     }
   }
 
-  static Future<void> openSettingsFor(LocationProblem problem) => problem == LocationProblem.serviceOff
-      ? Geolocator.openLocationSettings()
-      : Geolocator.openAppSettings();
+  static Future<void> openSettingsFor(LocationProblem problem) =>
+      problem == LocationProblem.serviceOff ? Geolocator.openLocationSettings() : Geolocator.openAppSettings();
 
   static LocationSettings _oneShot({bool plainGps = false}) => Platform.isAndroid
       ? AndroidSettings(
@@ -98,26 +101,47 @@ class LocationSharing extends ChangeNotifier {
         )
       : const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 20));
 
+  /// Matches sharing to what the server says should be shared right now
+  /// (after an app restart, or when a trip ends on another screen).
+  Future<void> ensure(String? jobId) async {
+    if (jobId == null) {
+      if (active) stop();
+      return;
+    }
+    if (_jobId == jobId) return;
+    // Don't prompt here: only resume if location is already allowed.
+    final permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
+      await start(jobId);
+    }
+  }
+
   Future<bool> start(String jobId) async {
     if (_jobId == jobId) return true;
-    stop();
     try {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
+        stop();
         _error = 'Location permission is needed to share your journey.';
         notifyListeners();
         return false;
       }
-      if (!await Geolocator.isLocationServiceEnabled()) {
-        _error = 'Turn on location to share your journey with the patient.';
-        notifyListeners();
-        return false;
-      }
+      // Another caller (the profile refresh) may have started it meanwhile.
+      if (_jobId == jobId) return true;
+      stop();
       _jobId = jobId;
-      _error = null;
+      _error = await Geolocator.isLocationServiceEnabled()
+          ? null
+          : 'Location is turned off. Turn it on to share your journey.';
       _listen();
-      _flushTimer = Timer.periodic(const Duration(seconds: 15), (_) => _flush());
+      // Every 15 s: send what's buffered (or a "still here" ping), and
+      // restart the stream if it died, e.g. after location was turned off
+      // and on again.
+      _flushTimer = Timer.periodic(const Duration(seconds: 15), (_) {
+        unawaited(_flush());
+        unawaited(_heal());
+      });
       notifyListeners();
       return true;
     } catch (e) {
@@ -133,9 +157,11 @@ class LocationSharing extends ChangeNotifier {
   /// back to plain GPS once instead of silently sharing nothing.
   Timer? _watchdog;
   bool _gotFix = false;
+  DateTime? _streamStartedAt;
 
   void _listen({bool plainGps = false}) {
     _gotFix = false;
+    _streamStartedAt = DateTime.now();
     // The fused provider can also wait forever for a Google settings prompt
     // that never shows; if nothing arrives soon, switch to plain GPS.
     _watchdog?.cancel();
@@ -151,8 +177,9 @@ class LocationSharing extends ChangeNotifier {
             intervalDuration: const Duration(seconds: 10),
             forceLocationManager: plainGps,
             foregroundNotificationConfig: const ForegroundNotificationConfig(
-              notificationTitle: 'Sharing your journey',
-              notificationText: 'QXL shares your location with the patient until you arrive.',
+              notificationTitle: 'Sharing your trip',
+              notificationText:
+                  'With QXL dispatch until the samples are handed over, and with the patient until you arrive.',
               notificationChannelName: 'Journey sharing',
               enableWakeLock: true,
             ),
@@ -206,14 +233,54 @@ class LocationSharing extends ChangeNotifier {
 
   Future<void> _flush() async {
     final job = _jobId;
-    if (job == null || _buffer.isEmpty) return;
+    if (job == null) return;
+    final now = DateTime.now();
+    // Standing still sends nothing (distance filter), so the live map would
+    // call the location stale: repeat the last fix as a "still here" ping.
+    if (_buffer.isEmpty &&
+        _last != null &&
+        (_lastSentAt == null || now.difference(_lastSentAt!) > const Duration(seconds: 45))) {
+      final p = _last!;
+      _buffer.add({
+        'lat': p.latitude,
+        'lng': p.longitude,
+        'accuracy_m': p.accuracy,
+        'recorded_at': now.toUtc().toIso8601String(),
+      });
+    }
+    if (_buffer.isEmpty) return;
     final batch = List.of(_buffer);
     try {
       await _api.post('/collector/jobs/$job/location', body: {'points': batch}, decode: (_) {});
       _buffer.removeRange(0, batch.length.clamp(0, _buffer.length));
+      _lastSentAt = now;
     } catch (_) {
       // Keep the newest points and try again on the next tick.
     }
+  }
+
+  /// Restarts a stream that failed or never delivered a fix (e.g. location
+  /// was off and has been turned back on). Standing still is not a failure:
+  /// the distance filter just sends nothing, and [_flush] covers that.
+  Future<void> _heal() async {
+    if (_jobId == null) return;
+    final started = _streamStartedAt;
+    final silent = !_gotFix && started != null && DateTime.now().difference(started) > const Duration(seconds: 60);
+    if (_error == null && _sub != null && !silent) return;
+    if (!await Geolocator.isLocationServiceEnabled()) {
+      if (_error == null) {
+        _error = 'Location is turned off. Turn it on to share your journey.';
+        notifyListeners();
+      }
+      return;
+    }
+    final old = _sub;
+    _sub = null;
+    await old?.cancel();
+    if (_jobId == null || _sub != null) return;
+    _error = null;
+    _listen();
+    notifyListeners();
   }
 
   void stop() {
@@ -226,6 +293,9 @@ class LocationSharing extends ChangeNotifier {
     if (_jobId != null) unawaited(_flush());
     _jobId = null;
     _buffer.clear();
+    _lastSentAt = null;
+    _streamStartedAt = null;
+    _error = null;
     notifyListeners();
   }
 }

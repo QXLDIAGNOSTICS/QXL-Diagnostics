@@ -23,31 +23,37 @@ class VisitsList extends ConsumerWidget {
       value: visits,
       loading: const SkeletonList(itemHeight: 110),
       onRetry: () => ref.invalidate(myVisitsProvider),
-      data: (list) => RefreshIndicator(
-        onRefresh: () => ref.refresh(myVisitsProvider.future),
-        child: list.isEmpty
-            ? ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  const SizedBox(height: 48),
-                  EmptyState(
-                    icon: LucideIcons.housePlus,
-                    title: 'No home collections yet',
-                    message: 'Add tests to your cart and choose home sample collection.',
-                    action: FilledButton(
-                      onPressed: () => context.go(Routes.exploreTab(ExploreTab.tests)),
-                      child: const Text('Browse tests'),
+      // Stages change as the collector moves; keep open visits current.
+      data: (list) => Poller(
+        interval: const Duration(seconds: 20),
+        enabled: list.any((v) => !v.isClosed),
+        onTick: () => ref.invalidate(myVisitsProvider),
+        child: RefreshIndicator(
+          onRefresh: () => ref.refresh(myVisitsProvider.future),
+          child: list.isEmpty
+              ? ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  children: [
+                    const SizedBox(height: 48),
+                    EmptyState(
+                      icon: LucideIcons.housePlus,
+                      title: 'No home collections yet',
+                      message: 'Add tests to your cart and choose home sample collection.',
+                      action: FilledButton(
+                        onPressed: () => context.go(Routes.exploreTab(ExploreTab.tests)),
+                        child: const Text('Browse tests'),
+                      ),
                     ),
-                  ),
-                ],
-              )
-            : ListView.separated(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(16, 8, 16, context.bottomClearance),
-                itemCount: list.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 12),
-                itemBuilder: (_, i) => VisitCard(visit: list[i]),
-              ),
+                  ],
+                )
+              : ListView.separated(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, context.bottomClearance),
+                  itemCount: list.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (_, i) => VisitCard(visit: list[i]),
+                ),
+        ),
       ),
     );
   }

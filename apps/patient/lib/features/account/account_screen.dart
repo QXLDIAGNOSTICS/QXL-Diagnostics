@@ -233,6 +233,14 @@ class AccountScreen extends ConsumerWidget {
                     label: const Text('Sign out'),
                   ),
                 ),
+              if (user != null)
+                Center(
+                  child: TextButton(
+                    style: TextButton.styleFrom(foregroundColor: context.colors.onSurfaceVariant),
+                    onPressed: () => context.push(Routes.deleteAccount),
+                    child: const Text('Delete account'),
+                  ),
+                ),
               SizedBox(height: context.bottomClearance),
             ],
           ),

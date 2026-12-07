@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,7 +28,10 @@ class AsyncValueView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A failed background refresh keeps the last data on screen (screens
+    // that poll say when it's stale) instead of swapping in an error page.
     return value.when(
+      skipError: true,
       data: data,
       loading: () => loading ?? const LoadingState(),
       error: (error, _) => ErrorState(error: error, onRetry: onRetry, compact: compact),
@@ -372,10 +377,116 @@ class SkeletonList extends StatelessWidget {
   }
 }
 
-void showSnack(BuildContext context, String message) {
-  ScaffoldMessenger.of(context)
+enum SnackTone { info, success, error }
+
+/// One short message at the bottom of the screen as a frosted-glass toast
+/// (replacing any toast already showing). [tone] picks the icon and tint;
+/// [actionLabel] + [onAction] add one action button inside the toast.
+void showSnack(
+  BuildContext context,
+  String message, {
+  SnackTone tone = SnackTone.info,
+  String? actionLabel,
+  VoidCallback? onAction,
+  Duration? duration,
+}) {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  if (messenger == null) return;
+  messenger
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(message)));
+    ..showSnackBar(
+      SnackBar(
+        persist: false,
+        duration: duration ?? Duration(seconds: actionLabel != null || tone == SnackTone.error ? 6 : 3),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        padding: EdgeInsets.zero,
+        content: _GlassToast(
+          message: message,
+          tone: tone,
+          actionLabel: actionLabel,
+          onAction: onAction == null
+              ? null
+              : () {
+                  messenger.hideCurrentSnackBar();
+                  onAction();
+                },
+        ),
+      ),
+    );
+}
+
+class _GlassToast extends StatelessWidget {
+  const _GlassToast({required this.message, required this.tone, this.actionLabel, this.onAction});
+
+  final String message;
+  final SnackTone tone;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = context.isDark;
+    final (icon, accent) = switch (tone) {
+      SnackTone.success => (LucideIcons.circleCheck, dark ? const Color(0xFF7FE0A8) : const Color(0xFF0E8A4F)),
+      SnackTone.error => (LucideIcons.circleAlert, dark ? const Color(0xFFFF9A8F) : const Color(0xFFC62828)),
+      SnackTone.info => (LucideIcons.info, dark ? const Color(0xFF8AB4FF) : const Color(0xFF1F5FD6)),
+    };
+    final ink = dark ? Colors.white : const Color(0xFF0B1B33);
+    final radius = BorderRadius.circular(18);
+    return Semantics(
+      liveRegion: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: dark ? 0.35 : 0.16), blurRadius: 24, offset: const Offset(0, 8))],
+        ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: dark
+                      ? [const Color(0xCC1B2B4A), const Color(0xB3101A30)]
+                      : [const Color(0xF2FFFFFF), const Color(0xE0EEF3FF)],
+                ),
+                border: Border.all(color: (dark ? Colors.white : accent).withValues(alpha: dark ? 0.16 : 0.22)),
+              ),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(14, 10, onAction == null ? 16 : 6, 10),
+                child: Row(
+                  children: [
+                    Icon(icon, size: 20, color: accent),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        message,
+                        style: context.text.bodyMedium?.copyWith(color: ink, fontWeight: FontWeight.w600, height: 1.3),
+                      ),
+                    ),
+                    if (onAction != null && actionLabel != null)
+                      TextButton(
+                        onPressed: onAction,
+                        style: TextButton.styleFrom(
+                          foregroundColor: accent,
+                          textStyle: context.text.labelLarge?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                        child: Text(actionLabel!),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Large outcome badge (success, pending, failure) with a soft halo that

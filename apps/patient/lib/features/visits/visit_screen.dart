@@ -26,11 +26,22 @@ class VisitScreen extends ConsumerStatefulWidget {
 }
 
 class _VisitScreenState extends ConsumerState<VisitScreen> {
+  // Status every 15 s (60 s once the visit is closed); the collector's
+  // position every 6 s while they're on the way or at the door. Both pause in
+  // the background and catch up as soon as the app is back.
+  static const _statusEvery = Duration(seconds: 15);
+  static const _closedEvery = Duration(seconds: 60);
+  static const _trackEvery = Duration(seconds: 6);
+
   Timer? _visitTimer;
   Timer? _trackTimer;
   Tracking? _tracking;
   late final AppLifecycleListener _lifecycle;
   bool _foreground = true;
+  bool _refreshing = false;
+  bool _lastRefreshFailed = false;
+  DateTime? _updatedAt;
+  DateTime _lastStatusPoll = DateTime.now();
 
   @override
   void initState() {
@@ -38,15 +49,17 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
     _lifecycle = AppLifecycleListener(
       onResume: () {
         _foreground = true;
-        ref.invalidate(visitProvider(widget.id));
-        _pollTracking();
+        unawaited(_refresh(quiet: true));
       },
       onPause: () => _foreground = false,
     );
-    // Status changes are pushed when FCM is configured; this keeps the
-    // screen current without it.
-    _visitTimer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (_foreground && mounted) ref.invalidate(visitProvider(widget.id));
+    // Status changes are also pushed when FCM is configured; polling keeps
+    // the screen current without it.
+    _visitTimer = Timer.periodic(_statusEvery, (_) {
+      if (!_foreground || !mounted) return;
+      final closed = ref.read(visitProvider(widget.id)).value?.isClosed ?? false;
+      if (closed && DateTime.now().difference(_lastStatusPoll) < _closedEvery) return;
+      unawaited(_refresh(quiet: true));
     });
   }
 
@@ -59,9 +72,10 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
   }
 
   void _syncTracking(HomeVisit visit) {
+    _updatedAt ??= DateTime.now();
     if (visit.isLive && _trackTimer == null) {
-      _pollTracking();
-      _trackTimer = Timer.periodic(const Duration(seconds: 10), (_) => _pollTracking());
+      unawaited(_pollTracking());
+      _trackTimer = Timer.periodic(_trackEvery, (_) => _pollTracking());
     } else if (!visit.isLive && _trackTimer != null) {
       _trackTimer?.cancel();
       _trackTimer = null;
@@ -75,6 +89,31 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
       if (mounted) setState(() => _tracking = t);
     } catch (_) {
       // Keep the last known position; the visit card still shows status.
+    }
+  }
+
+  /// Reloads the visit (and the collector's position while live). [quiet]
+  /// polls don't announce themselves; a tap on Refresh shows progress and
+  /// says so if it fails, while the last known status stays on screen.
+  Future<void> _refresh({bool quiet = false}) async {
+    if (_refreshing) return;
+    _lastStatusPoll = DateTime.now();
+    if (!quiet) setState(() => _refreshing = true);
+    try {
+      final visit = await ref.refresh(visitProvider(widget.id).future);
+      if (visit.isLive || _tracking != null) await _pollTracking();
+      ref.invalidate(myVisitsProvider);
+      if (!mounted) return;
+      setState(() {
+        _updatedAt = DateTime.now();
+        _lastRefreshFailed = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _lastRefreshFailed = true);
+      if (!quiet) showSnack(context, "Couldn't refresh. ${describeError(e)}", tone: SnackTone.error);
+    } finally {
+      if (mounted && !quiet) setState(() => _refreshing = false);
     }
   }
 
@@ -145,27 +184,24 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
         actions: [
           IconButton(
             tooltip: 'Refresh',
-            icon: const Icon(LucideIcons.refreshCw),
-            onPressed: () {
-              ref.invalidate(visitProvider(widget.id));
-              _pollTracking();
-            },
+            onPressed: _refreshing ? null : () => _refresh(),
+            icon: _refreshing
+                ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.4))
+                : const Icon(LucideIcons.refreshCw),
           ),
         ],
       ),
       body: AsyncValueView<HomeVisit>(
         value: visit,
-        onRetry: () => ref.invalidate(visitProvider(widget.id)),
+        onRetry: () => _refresh(),
         data: (v) => RefreshIndicator(
-          onRefresh: () async {
-            ref.invalidate(visitProvider(widget.id));
-            await _pollTracking();
-          },
+          onRefresh: () => _refresh(),
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
             children: [
               _StatusCard(visit: v),
-              if (v.isLive || v.lat != null) ...[const SizedBox(height: 12), _LiveMap(visit: v, tracking: _tracking)],
+              _FreshnessLine(updatedAt: _updatedAt, failed: _lastRefreshFailed, live: v.isLive),
+              if (v.isLive || v.lat != null) ...[const SizedBox(height: 8), _LiveMap(visit: v, tracking: _tracking)],
               if (v.collector != null) ...[
                 const SizedBox(height: 12),
                 _CollectorCard(visitId: v.id, collector: v.collector!, live: v.isLive),
@@ -189,7 +225,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                   children: [
                     for (var i = 0; i < v.tests.length; i++) ...[
                       if (i > 0) const Divider(indent: 16, endIndent: 16),
-                      _TestRow(test: v.tests[i]),
+                      _TestRow(test: v.tests[i], sampleTaken: v.specimens.isNotEmpty),
                     ],
                   ],
                 ),
@@ -258,6 +294,50 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
   }
 }
 
+/// "Live · updated 10:42:05" under the status card, or a quiet warning when
+/// the last refresh failed and what's shown may be out of date.
+class _FreshnessLine extends StatelessWidget {
+  const _FreshnessLine({required this.updatedAt, required this.failed, required this.live});
+
+  final DateTime? updatedAt;
+  final bool failed;
+  final bool live;
+
+  @override
+  Widget build(BuildContext context) {
+    final at = updatedAt == null ? null : DateFormat('h:mm:ss a').format(updatedAt!);
+    final color = failed ? context.status.warning : context.colors.onSurfaceVariant;
+    final text = failed
+        ? "Couldn't update${at == null ? '' : ' since $at'}. Pull down to try again."
+        : '${live ? 'Live' : 'Updates automatically'}${at == null ? '' : ' · updated $at'}';
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+      child: Semantics(
+        liveRegion: failed,
+        child: Row(
+          children: [
+            if (live && !failed)
+              Container(
+                width: 8,
+                height: 8,
+                margin: const EdgeInsets.only(right: 6),
+                decoration: BoxDecoration(color: context.status.success, shape: BoxShape.circle),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: Icon(failed ? LucideIcons.wifiOff : LucideIcons.refreshCw, size: 13, color: color),
+              ),
+            Expanded(
+              child: Text(text, style: context.text.labelSmall?.copyWith(color: color)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _StatusCard extends StatelessWidget {
   const _StatusCard({required this.visit});
 
@@ -288,7 +368,7 @@ class _StatusCard extends StatelessWidget {
             children: [
               const Positioned.fill(child: GlowOrbs(intensity: 0.45)),
               Padding(
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -296,10 +376,10 @@ class _StatusCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         GlassTile(
-                          padding: const EdgeInsets.all(12),
-                          child: Icon(icon, color: accent, size: 26),
+                          padding: const EdgeInsets.all(10),
+                          child: Icon(icon, color: accent, size: 22),
                         ),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,7 +388,10 @@ class _StatusCard extends StatelessWidget {
                                 liveRegion: true,
                                 child: Text(
                                   visitStageLabel(v.stage),
-                                  style: context.text.titleLarge?.copyWith(color: Colors.white),
+                                  style: context.text.titleMedium?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -363,7 +446,7 @@ class _Progress extends StatelessWidget {
   Widget build(BuildContext context) {
     if (stage == 'cancelled' || stage == 'unsuccessful') return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 20),
+      padding: const EdgeInsets.only(top: 14),
       child: StepTracker(
         onDark: true,
         steps: [for (final s in _steps) s.$1],
@@ -596,9 +679,13 @@ class _PayCard extends ConsumerWidget {
 }
 
 class _TestRow extends StatelessWidget {
-  const _TestRow({required this.test});
+  const _TestRow({required this.test, this.sampleTaken = false});
 
   final VisitTest test;
+
+  /// The collector has taken the samples, so a test the lab hasn't received
+  /// yet is on its way rather than waiting for a sample.
+  final bool sampleTaken;
 
   @override
   Widget build(BuildContext context) {
@@ -619,7 +706,10 @@ class _TestRow extends StatelessWidget {
             child: Text(test.name, style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
           ),
           const SizedBox(width: 8),
-          StatusPill(label: labStatusLabel(test.labStatus), tone: tone),
+          StatusPill(
+            label: sampleTaken && test.labStatus == 'not_received' ? 'On the way to the lab' : labStatusLabel(test.labStatus),
+            tone: tone,
+          ),
         ],
       ),
     );
@@ -842,6 +932,7 @@ class _RescheduleSheetState extends ConsumerState<_RescheduleSheet> {
   });
   late DateTime _day = _days.first;
   List<VisitSlot>? _slots;
+  Object? _loadError;
   String? _slot;
   bool _saving = false;
   String? _error;
@@ -853,15 +944,23 @@ class _RescheduleSheetState extends ConsumerState<_RescheduleSheet> {
   }
 
   Future<void> _load() async {
-    final pin = widget.visit.pincode;
-    setState(() => _slots = null);
+    final v = widget.visit;
+    final day = _day;
+    setState(() {
+      _slots = null;
+      _loadError = null;
+    });
     try {
-      final slots = await ref.read(collectRepositoryProvider).slots(_day, pin);
-      if (mounted) setState(() => _slots = slots);
+      // Coverage can be matched by the map pin rather than the PIN code, so
+      // send the visit's pin too (as booking does) or no slots come back.
+      final slots = await ref.read(collectRepositoryProvider).slots(day, v.pincode, lat: v.lat, lng: v.lng);
+      if (mounted && day == _day) setState(() => _slots = slots);
     } catch (e) {
-      if (mounted) setState(() => _error = describeError(e));
+      if (mounted && day == _day) setState(() => _loadError = e);
     }
   }
+
+  bool _isCurrent(VisitSlot s) => s.label == widget.visit.slotLabel && DateUtils.isSameDay(_day, widget.visit.slotDate);
 
   Future<void> _save() async {
     if (_slot == null) return;
@@ -914,7 +1013,9 @@ class _RescheduleSheetState extends ConsumerState<_RescheduleSheet> {
               ),
             ),
             const SizedBox(height: 8),
-            if (_slots == null)
+            if (_slots == null && _loadError != null)
+              ErrorState(error: _loadError!, compact: true, onRetry: _load)
+            else if (_slots == null)
               const Shimmer(
                 child: Wrap(
                   spacing: 8,
@@ -926,7 +1027,10 @@ class _RescheduleSheetState extends ConsumerState<_RescheduleSheet> {
                 ),
               )
             else if (_slots!.isEmpty)
-              const Text('No slots on this day.')
+              Text(
+                'No collection slots on this day. Try another date.',
+                style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+              )
             else
               Wrap(
                 spacing: 8,
@@ -934,9 +1038,21 @@ class _RescheduleSheetState extends ConsumerState<_RescheduleSheet> {
                 children: [
                   for (final s in _slots!)
                     ChoiceChip(
-                      label: Text(s.label),
+                      label: SlotChipLabel(
+                        label: s.label,
+                        hint: _isCurrent(s)
+                            ? 'Current'
+                            : s.available
+                            ? (s.remaining > 0 && s.remaining <= 3 ? '${s.remaining} left' : null)
+                            : switch (s.reason) {
+                                'past' => 'Passed',
+                                'full' => 'Full',
+                                'closed' => 'Closed',
+                                _ => 'Unavailable',
+                              },
+                      ),
                       selected: _slot == s.label,
-                      onSelected: s.available ? (_) => setState(() => _slot = s.label) : null,
+                      onSelected: s.available && !_isCurrent(s) ? (_) => setState(() => _slot = s.label) : null,
                     ),
                 ],
               ),

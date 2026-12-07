@@ -120,6 +120,33 @@ class AuthRepository {
 
   Future<void> logout() => _api.post('/auth/logout', decode: (_) {});
 
+  /// Whether this account can be deleted now, and if not, why.
+  Future<({bool canDelete, List<String> problems})> deletionCheck() => _api.get(
+    '/users/me/deletion',
+    decode: (j) {
+      final m = asJson(j);
+      final problems = m['problems'] is List ? [for (final p in m['problems'] as List) '$p'] : const <String>[];
+      return (canDelete: boolOr(m['can_delete'], false), problems: problems);
+    },
+  );
+
+  /// Sends a one-time code to the account's phone (and email) to confirm.
+  Future<({String challengeId, String sentTo, String? emailSentTo})> startDeletion() => _api.post(
+    '/users/me/deletion/start',
+    decode: (j) {
+      final m = asJson(j);
+      return (
+        challengeId: strOr(m['challenge_id'], ''),
+        sentTo: strOr(m['sent_to'], 'your phone'),
+        emailSentTo: str(m['email_sent_to']),
+      );
+    },
+  );
+
+  /// Deletes the account. The server ends every session.
+  Future<void> confirmDeletion({required String challengeId, required String code}) =>
+      _api.post('/users/me/deletion/confirm', body: {'challenge_id': challengeId, 'code': code}, decode: (_) {});
+
   Future<void> updateProfile({
     String? name,
     String? email,

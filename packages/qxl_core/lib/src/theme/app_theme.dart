@@ -649,8 +649,9 @@ abstract final class AppTheme {
         showDragHandle: true,
         dragHandleColor: scheme.outline.withValues(alpha: 0.5),
         dragHandleSize: const Size(40, 4),
-        backgroundColor: tokens.chrome,
-        modalBackgroundColor: tokens.chrome,
+        // Fully opaque: content under a sheet must not show through its text.
+        backgroundColor: tokens.chrome.withValues(alpha: 1),
+        modalBackgroundColor: tokens.chrome.withValues(alpha: 1),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         modalElevation: 0,

@@ -20,6 +20,7 @@ export 'src/widgets/common.dart';
 export 'src/widgets/frost.dart';
 export 'src/widgets/glass.dart';
 export 'src/widgets/pickers.dart';
+export 'src/widgets/poller.dart';
 export 'src/widgets/states.dart';
 export 'src/maps/qxl_map.dart';
 export 'src/push/push_service.dart';

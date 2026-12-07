@@ -151,7 +151,8 @@ class _JobScreenState extends ConsumerState<JobScreen> {
       if (why != null && mounted) await _arrive(job, reason: why, knownFix: fix);
       return;
     }
-    if (_job?.status == 'arrived') ref.read(locationSharingProvider).stop();
+    // Sharing carries on at the door and on the way to the lab; the profile
+    // refresh after each action tells it when the trip is over.
   }
 
   /// The server says we're outside the pin's fence (or have no GPS).
@@ -297,7 +298,6 @@ class _JobScreenState extends ConsumerState<JobScreen> {
       () => ref.read(jobActionsProvider).complete(job, outcome: 'unsuccessful', reason: reason),
       done: 'Recorded',
     );
-    ref.read(locationSharingProvider).stop();
   }
 
   Future<void> _issue(JobDetail job) async {
@@ -367,6 +367,18 @@ class _JobScreenState extends ConsumerState<JobScreen> {
     );
   }
 
+  /// Quiet background refresh; skipped while an action is in flight so it
+  /// can't overwrite the action's result.
+  Future<void> _poll() async {
+    if (_busy) return;
+    try {
+      final (fresh, _) = await ref.refresh(jobProvider(widget.id).future);
+      if (mounted && !_busy) setState(() => _job = fresh);
+    } catch (_) {
+      // Offline or a blip: keep showing what we have; the next tick retries.
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final value = ref.watch(jobProvider(widget.id));
@@ -382,11 +394,13 @@ class _JobScreenState extends ConsumerState<JobScreen> {
         ),
       );
     }
-    // Reopened mid-journey (app restarted or killed): keep sharing location.
-    if (job.status == 'en_route' && !_sharingResumed) {
+    // Reopened mid-trip (app restarted or killed): resume sharing, unless
+    // another trip is already being shared.
+    if (job.shareLocation && !_sharingResumed) {
       _sharingResumed = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(ref.read(locationSharingProvider).start(job.id));
+        final sharing = ref.read(locationSharingProvider);
+        if (mounted && !sharing.active) unawaited(sharing.ensure(job.id));
       });
     }
     final pendingSync = ref.watch(offlineQueueProvider).hasPendingFor(job.id);
@@ -402,113 +416,118 @@ class _JobScreenState extends ConsumerState<JobScreen> {
             ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await ref.read(offlineQueueProvider).flush();
-          setState(() => _job = null);
-          ref.invalidate(jobProvider(widget.id));
-        },
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
-          children: [
-            const SyncBanner(),
-            const SizedBox(height: 4),
-            BrandCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(LucideIcons.clock, size: 20, color: context.colors.primary),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '${DateFormat('EEE d MMM').format(job.slotDate)} · ${job.slotLabel}',
-                          style: context.text.titleMedium,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  StatusPill(label: jobStatusLabel(job.status), tone: jobTone(job.status)),
-                  if (_jobStep(job.status) >= 0) ...[
-                    const SizedBox(height: 16),
-                    StepTracker(steps: _jobSteps, current: _jobStep(job.status)),
-                  ],
-                ],
-              ),
-            ),
-            if (pendingSync)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text('Changes on this job are waiting to sync.', style: context.text.bodySmall),
-              ),
-            if (job.kind == 'recollection')
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: MedicalNotice(
-                  text:
-                      'Recollection: the lab could not use the earlier sample'
-                      '${job.recollect.isNotEmpty ? ' (${job.recollect.map((r) => '${r['container_type']}: ${r['reason'] ?? 'rejected'}').join(', ')})' : ''}. '
-                      'Use NEW labels.',
-                ),
-              ),
-            const SizedBox(height: 12),
-            _PatientCard(job: job, onCall: () => _call(job)),
-            const SizedBox(height: 12),
-            _AddressCard(job: job, myPosition: sharing.activeJobId == job.id ? sharing.lastPosition : null),
-            if (job.status == 'en_route' && sharing.activeJobId == job.id)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Row(
+      body: Poller(
+        interval: const Duration(seconds: 30),
+        // Keeps the trip figures and any change made by dispatch current.
+        enabled: job.isOpen || job.shareLocation,
+        onTick: _poll,
+        child: RefreshIndicator(
+          onRefresh: () async {
+            await ref.read(offlineQueueProvider).flush();
+            setState(() => _job = null);
+            ref.invalidate(jobProvider(widget.id));
+          },
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+            children: [
+              const SyncBanner(),
+              const SizedBox(height: 4),
+              BrandCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(LucideIcons.mapPinned, color: context.status.success, size: 18),
-                    const SizedBox(width: 6),
-                    Text('Sharing your location with the patient', style: context.text.bodySmall),
+                    Row(
+                      children: [
+                        Icon(LucideIcons.clock, size: 20, color: context.colors.primary),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '${DateFormat('EEE d MMM').format(job.slotDate)} · ${job.slotLabel}',
+                            style: context.text.titleMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    StatusPill(label: jobStatusLabel(job.status), tone: jobTone(job.status)),
+                    if (_jobStep(job.status) >= 0) ...[
+                      const SizedBox(height: 16),
+                      StepTracker(steps: _jobSteps, current: _jobStep(job.status)),
+                    ],
                   ],
                 ),
               ),
-            const SectionHeader(title: 'Tests & containers', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
-            for (final r in job.requirements) _RequirementTile(req: r),
-            if (job.notes != null) ...[const SizedBox(height: 8), MedicalNotice(text: 'Booking note: ${job.notes}')],
-            if (job.status == 'arrived' || job.specimens.isNotEmpty) ...[
-              const SectionHeader(title: 'Specimens', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
-              if (job.specimens.isEmpty)
-                Text('No labels scanned yet.', style: context.text.bodyMedium)
-              else
-                for (final s in job.specimens)
-                  Card(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    child: ListTile(
-                      leading: const IconTile(icon: LucideIcons.qrCode, size: 40),
-                      title: Text(s.barcode),
-                      subtitle: Text(
-                        '${s.containerType} · ${s.bookingIds.length} test(s)${s.pendingSync ? ' · waiting to sync' : ''}',
-                      ),
-                      trailing: job.status == 'arrived' && !s.pendingSync
-                          ? IconButton(
-                              tooltip: 'Void label ${s.barcode}',
-                              icon: const Icon(LucideIcons.trash2),
-                              onPressed: _busy ? null : () => _void(job, s.barcode),
-                            )
-                          : null,
-                    ),
-                  ),
-              if (job.status == 'arrived' && job.uncovered.isNotEmpty)
-                Text(
-                  'Still needed: ${job.uncovered.map((r) => r.name).join(', ')}',
-                  style: context.text.bodySmall?.copyWith(color: context.status.warning),
+              if (pendingSync)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text('Changes on this job are waiting to sync.', style: context.text.bodySmall),
                 ),
-            ],
-            if (!job.isOpen) ...[
-              const SizedBox(height: 16),
-              MedicalNotice(
-                text: job.outcomeReason == null
-                    ? 'This visit is closed (${jobStatusLabel(job.status)}).'
-                    : 'Closed: ${job.outcomeReason}',
+              if (job.kind == 'recollection')
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: MedicalNotice(
+                    text:
+                        'Recollection: the lab could not use the earlier sample'
+                        '${job.recollect.isNotEmpty ? ' (${job.recollect.map((r) => '${r['container_type']}: ${r['reason'] ?? 'rejected'}').join(', ')})' : ''}. '
+                        'Use NEW labels.',
+                  ),
+                ),
+              const SizedBox(height: 12),
+              _PatientCard(job: job, onCall: () => _call(job)),
+              const SizedBox(height: 12),
+              ListenableBuilder(
+                listenable: sharing,
+                builder: (context, _) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _AddressCard(job: job, myPosition: sharing.activeJobId == job.id ? sharing.lastPosition : null),
+                    if (job.shareLocation) _SharingLine(job: job, sharing: sharing),
+                  ],
+                ),
               ),
+              if (job.trip case final trip? when trip.started) ...[const SizedBox(height: 12), _TripCard(trip: trip)],
+              const SectionHeader(title: 'Tests & containers', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
+              for (final r in job.requirements) _RequirementTile(req: r),
+              if (job.notes != null) ...[const SizedBox(height: 8), MedicalNotice(text: 'Booking note: ${job.notes}')],
+              if (job.status == 'arrived' || job.specimens.isNotEmpty) ...[
+                const SectionHeader(title: 'Specimens', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
+                if (job.specimens.isEmpty)
+                  Text('No labels scanned yet.', style: context.text.bodyMedium)
+                else
+                  for (final s in job.specimens)
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      child: ListTile(
+                        leading: const IconTile(icon: LucideIcons.qrCode, size: 40),
+                        title: Text(s.barcode),
+                        subtitle: Text(
+                          '${s.containerType} · ${s.bookingIds.length} test(s)${s.pendingSync ? ' · waiting to sync' : ''}',
+                        ),
+                        trailing: job.status == 'arrived' && !s.pendingSync
+                            ? IconButton(
+                                tooltip: 'Void label ${s.barcode}',
+                                icon: const Icon(LucideIcons.trash2),
+                                onPressed: _busy ? null : () => _void(job, s.barcode),
+                              )
+                            : null,
+                      ),
+                    ),
+                if (job.status == 'arrived' && job.uncovered.isNotEmpty)
+                  Text(
+                    'Still needed: ${job.uncovered.map((r) => r.name).join(', ')}',
+                    style: context.text.bodySmall?.copyWith(color: context.status.warning),
+                  ),
+              ],
+              if (!job.isOpen) ...[
+                const SizedBox(height: 16),
+                MedicalNotice(
+                  text: job.outcomeReason == null
+                      ? 'This visit is closed (${jobStatusLabel(job.status)}).'
+                      : 'Closed: ${job.outcomeReason}',
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
       bottomNavigationBar: job.isOpen && job.visitStatus != 'cancelled'
@@ -524,10 +543,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
       onPressed: _busy ? null : () => _unsuccessful(job),
       child: const Text('Couldn’t collect'),
     );
-    final decline = TextButton(
-      onPressed: _busy ? null : () => _decline(job),
-      child: const Text('Can’t take this job'),
-    );
+    final decline = TextButton(onPressed: _busy ? null : () => _decline(job), child: const Text('Can’t take this job'));
     return switch (job.status) {
       'assigned' => Column(
         mainAxisSize: MainAxisSize.min,
@@ -1081,7 +1097,6 @@ int _jobStep(String status) => switch (status) {
 Color _accent(BuildContext context, String key) =>
     Color.lerp(Brand.accentFor(key), context.isDark ? Colors.white : Colors.black, context.isDark ? 0.3 : 0.25)!;
 
-
 /// Choice list + "something else" field. Returns the chosen reason.
 class _ReasonSheet extends StatefulWidget {
   const _ReasonSheet({
@@ -1208,6 +1223,136 @@ class _DeclineSheet extends StatelessWidget {
       message: 'It goes back to dispatch to reassign. The patient isn’t told until a new collector is assigned.',
       options: ['I’m unwell', 'Vehicle problem', 'Clash with another visit', 'Too far from my area'],
       action: 'Send back to dispatch',
+    );
+  }
+}
+
+/// Whether this trip's location is reaching dispatch (and the patient).
+class _SharingLine extends StatelessWidget {
+  const _SharingLine({required this.job, required this.sharing});
+
+  final JobDetail job;
+  final LocationSharing sharing;
+
+  @override
+  Widget build(BuildContext context) {
+    final mine = sharing.activeJobId == job.id;
+    final problem = mine ? sharing.error : null;
+    final (icon, color, text) = !mine
+        ? (LucideIcons.mapPinOff, context.colors.onSurfaceVariant, 'Location isn’t being shared for this visit.')
+        : problem != null
+        ? (LucideIcons.mapPinOff, context.status.warning, problem)
+        : job.status == 'en_route'
+        ? (LucideIcons.mapPinned, context.status.success, 'Sharing your location with the patient and dispatch')
+        : (
+            LucideIcons.mapPinned,
+            context.status.success,
+            'Sharing your trip with dispatch until the samples are handed over',
+          );
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Semantics(
+        liveRegion: true,
+        child: Row(
+          children: [
+            Icon(icon, color: color, size: 18),
+            const SizedBox(width: 6),
+            Expanded(child: Text(text, style: context.text.bodySmall)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Distance and time for this visit against a normal day with traffic.
+class _TripCard extends StatelessWidget {
+  const _TripCard({required this.trip});
+
+  final Trip trip;
+
+  @override
+  Widget build(BuildContext context) {
+    final spent = trip.spentMin;
+    // Mid-trip the expected time covers the whole trip, so a difference only
+    // means something once it's done, or once a leg is running late.
+    final delta = spent == null
+        ? null
+        : trip.done
+        ? (spent - trip.expectedMin).round()
+        : trip.late
+        ? (trip.deltaMin ?? 0).round()
+        : null;
+    final tone = delta == null || delta <= 5
+        ? context.status.success
+        : delta <= 15
+        ? context.status.warning
+        : context.colors.error;
+    return BrandCard(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(LucideIcons.route, size: 18, color: context.colors.primary),
+              const SizedBox(width: 8),
+              Expanded(child: Text('Trip', style: context.text.titleSmall)),
+              Text('${trip.km.toStringAsFixed(1)} km', style: context.text.titleSmall),
+            ],
+          ),
+          const SizedBox(height: 6),
+          if (trip.stale)
+            Text(
+              'Open since ${trip.startedAt == null ? 'an earlier day' : DateFormat('d MMM, h:mm a').format(trip.startedAt!)}. '
+              'Finish this visit, or tell dispatch so they can close it.',
+              style: context.text.bodyMedium?.copyWith(color: context.colors.error),
+            )
+          else
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: 'Spent ${spent == null ? '—' : formatMinutes(spent)}${trip.done ? '' : ' so far'}'),
+                  TextSpan(
+                    text: ' · expected ${formatMinutes(trip.expectedMin)}',
+                    style: TextStyle(color: context.colors.onSurfaceVariant),
+                  ),
+                  if (delta != null)
+                    TextSpan(
+                      text: trip.done
+                          ? '  ${delta >= 0 ? '+' : '−'}${formatMinutes(delta.abs().toDouble())}'
+                          : '  running late',
+                      style: TextStyle(color: tone, fontWeight: FontWeight.w700),
+                    ),
+                ],
+              ),
+              style: context.text.bodyMedium,
+            ),
+          const SizedBox(height: 8),
+          for (final leg in trip.legs)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Row(
+                children: [
+                  Icon(
+                    leg.done ? LucideIcons.circleCheck : (leg.running ? LucideIcons.circleDot : LucideIcons.circle),
+                    size: 14,
+                    color: leg.done
+                        ? context.status.success
+                        : (leg.running ? context.colors.primary : context.colors.outline),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(leg.label, style: context.text.bodySmall)),
+                  Text(
+                    '${leg.spentMin == null ? '—' : formatMinutes(leg.spentMin!)} / '
+                    '${leg.expectedMin == null ? '—' : formatMinutes(leg.expectedMin!)}',
+                    style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

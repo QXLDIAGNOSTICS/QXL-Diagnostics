@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +18,8 @@ class HomeScreen extends ConsumerWidget {
     final me = ref.watch(sessionProvider).value;
     if (me == null) return const Scaffold(body: LoadingState());
     if (me.isCourier) return const _CourierHome();
+    // Created here so a trip in progress resumes sharing after a restart.
+    ref.watch(locationSharingProvider);
     return DefaultTabController(
       length: 3,
       child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -167,7 +171,61 @@ class _Header extends ConsumerWidget {
             ),
           ],
         ),
+        if (me.tripsToday case final t? when t.any) ...[const SizedBox(height: 8), _TripsToday(totals: t)],
       ],
+    );
+  }
+}
+
+/// "12.4 km · 1 h 40 min spent · expected 1 h 10 min" for today's trips.
+class _TripsToday extends StatelessWidget {
+  const _TripsToday({required this.totals});
+
+  final TripTotals totals;
+
+  @override
+  Widget build(BuildContext context) {
+    final delta = (totals.spentMin - totals.expectedMin).round();
+    final over = delta > 15 ? const Color(0xFFFFB4A8) : (delta > 5 ? const Color(0xFFFFD58A) : const Color(0xFF7FE0A8));
+    final muted = Colors.white.withValues(alpha: 0.75);
+    return GlassTile(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      child: Row(
+        children: [
+          const Icon(LucideIcons.route, size: 16, color: Color(0xFF8AC4FF)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '${totals.km.toStringAsFixed(1)} km',
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                  ),
+                  TextSpan(
+                    text: '  ·  ${formatMinutes(totals.spentMin)}',
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                  TextSpan(
+                    text: ' / expected ${formatMinutes(totals.expectedMin)}',
+                    style: TextStyle(color: muted),
+                  ),
+                ],
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.bodySmall,
+            ),
+          ),
+          // While a trip is on the road, its expected time is for the whole
+          // trip, so the day's difference isn't meaningful yet.
+          if (totals.spentMin > 0 && totals.running == 0)
+            Text(
+              '${delta >= 0 ? '+' : '−'}${formatMinutes(delta.abs().toDouble())}',
+              style: context.text.labelMedium?.copyWith(color: over, fontWeight: FontWeight.w700),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -345,59 +403,69 @@ class _JobList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final jobs = ref.watch(jobsProvider(scope));
-    return AsyncValueView<(List<JobSummary>, bool)>(
-      value: jobs,
-      loading: const SkeletonList(itemHeight: 110),
-      onRetry: () => ref.invalidate(jobsProvider(scope)),
-      data: (result) {
-        final (list, cached) = result;
-        return RefreshIndicator(
-          onRefresh: () async {
-            await ref.read(offlineQueueProvider).flush();
-            ref.invalidate(jobsProvider(scope));
-            await ref.read(sessionProvider.notifier).refreshProfile();
-          },
-          child: list.isEmpty
-              ? ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    const SizedBox(height: 48),
-                    switch (scope) {
-                      'today' => const EmptyState(
-                        icon: LucideIcons.calendarCheck,
-                        title: 'No visits assigned today',
-                        message: 'New assignments appear here. Pull down to refresh.',
-                      ),
-                      'upcoming' => const EmptyState(
-                        icon: LucideIcons.calendarRange,
-                        title: 'No upcoming visits',
-                        message: 'Visits assigned for the coming days appear here.',
-                      ),
-                      _ => const EmptyState(
-                        icon: LucideIcons.history,
-                        title: 'No past visits yet',
-                        message: 'Completed and closed visits appear here.',
-                      ),
-                    },
-                  ],
-                )
-              : ListView.separated(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: EdgeInsets.fromLTRB(16, 12, 16, context.bottomClearance),
-                  itemCount: list.length + (cached ? 1 : 0),
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, i) {
-                    if (cached && i == 0) {
-                      return Text(
-                        'Showing the last saved list (offline).',
-                        style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
-                      );
-                    }
-                    return JobCard(job: list[i - (cached ? 1 : 0)]);
-                  },
-                ),
-        );
+    // New assignments from dispatch show up without pulling down. History
+    // doesn't change on its own, so it isn't polled.
+    return Poller(
+      interval: const Duration(seconds: 30),
+      enabled: scope != 'history',
+      onTick: () {
+        ref.invalidate(jobsProvider(scope));
+        unawaited(ref.read(sessionProvider.notifier).refreshProfile());
       },
+      child: AsyncValueView<(List<JobSummary>, bool)>(
+        value: jobs,
+        loading: const SkeletonList(itemHeight: 110),
+        onRetry: () => ref.invalidate(jobsProvider(scope)),
+        data: (result) {
+          final (list, cached) = result;
+          return RefreshIndicator(
+            onRefresh: () async {
+              await ref.read(offlineQueueProvider).flush();
+              ref.invalidate(jobsProvider(scope));
+              await ref.read(sessionProvider.notifier).refreshProfile();
+            },
+            child: list.isEmpty
+                ? ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    children: [
+                      const SizedBox(height: 48),
+                      switch (scope) {
+                        'today' => const EmptyState(
+                          icon: LucideIcons.calendarCheck,
+                          title: 'No visits assigned today',
+                          message: 'New assignments appear here. Pull down to refresh.',
+                        ),
+                        'upcoming' => const EmptyState(
+                          icon: LucideIcons.calendarRange,
+                          title: 'No upcoming visits',
+                          message: 'Visits assigned for the coming days appear here.',
+                        ),
+                        _ => const EmptyState(
+                          icon: LucideIcons.history,
+                          title: 'No past visits yet',
+                          message: 'Completed and closed visits appear here.',
+                        ),
+                      },
+                    ],
+                  )
+                : ListView.separated(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: EdgeInsets.fromLTRB(16, 12, 16, context.bottomClearance),
+                    itemCount: list.length + (cached ? 1 : 0),
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    itemBuilder: (context, i) {
+                      if (cached && i == 0) {
+                        return Text(
+                          'Showing the last saved list (offline).',
+                          style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                        );
+                      }
+                      return JobCard(job: list[i - (cached ? 1 : 0)]);
+                    },
+                  ),
+          );
+        },
+      ),
     );
   }
 }
@@ -592,54 +660,62 @@ class CourierManifests extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(sessionProvider).value;
     final manifests = ref.watch(courierManifestsProvider);
-    return AsyncValueView<List<Manifest>>(
-      value: manifests,
-      onRetry: () => ref.invalidate(courierManifestsProvider),
-      data: (list) => RefreshIndicator(
-        onRefresh: () => ref.refresh(courierManifestsProvider.future),
-        child: list.isEmpty
-            ? ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: const [
-                  SizedBox(height: 48),
-                  EmptyState(icon: LucideIcons.truck, title: 'No specimens to carry', message: 'Pull down to refresh.'),
-                ],
-              )
-            : ListView.separated(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(16, 16, 16, context.bottomClearance),
-                itemCount: list.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 12),
-                itemBuilder: (_, i) {
-                  final m = list[i];
-                  final mine = m.status == 'in_transit' && m.custodianName == me?.name;
-                  return BrandCard(
-                    padding: const EdgeInsets.all(14),
-                    onTap: () => context.push('/manifests/${m.id}', extra: m),
-                    child: Row(
-                      children: [
-                        IconTile(icon: mine ? LucideIcons.truck : LucideIcons.scanLine, size: 44),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(m.reference, style: context.text.titleSmall),
-                              const SizedBox(height: 2),
-                              Text(
-                                '${m.specimens.length} specimen(s) · ${mine ? 'with you' : 'waiting for your scan'}'
-                                '${m.destinationName != null ? ' · to ${m.destinationName}' : ''}',
-                                style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Icon(LucideIcons.chevronRight, color: context.colors.outline),
-                      ],
+    return Poller(
+      interval: const Duration(seconds: 30),
+      onTick: () => ref.invalidate(courierManifestsProvider),
+      child: AsyncValueView<List<Manifest>>(
+        value: manifests,
+        onRetry: () => ref.invalidate(courierManifestsProvider),
+        data: (list) => RefreshIndicator(
+          onRefresh: () => ref.refresh(courierManifestsProvider.future),
+          child: list.isEmpty
+              ? ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  children: const [
+                    SizedBox(height: 48),
+                    EmptyState(
+                      icon: LucideIcons.truck,
+                      title: 'No specimens to carry',
+                      message: 'Pull down to refresh.',
                     ),
-                  );
-                },
-              ),
+                  ],
+                )
+              : ListView.separated(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(16, 16, 16, context.bottomClearance),
+                  itemCount: list.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (_, i) {
+                    final m = list[i];
+                    final mine = m.status == 'in_transit' && m.custodianName == me?.name;
+                    return BrandCard(
+                      padding: const EdgeInsets.all(14),
+                      onTap: () => context.push('/manifests/${m.id}', extra: m),
+                      child: Row(
+                        children: [
+                          IconTile(icon: mine ? LucideIcons.truck : LucideIcons.scanLine, size: 44),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(m.reference, style: context.text.titleSmall),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${m.specimens.length} specimen(s) · ${mine ? 'with you' : 'waiting for your scan'}'
+                                  '${m.destinationName != null ? ' · to ${m.destinationName}' : ''}',
+                                  style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(LucideIcons.chevronRight, color: context.colors.outline),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+        ),
       ),
     );
   }

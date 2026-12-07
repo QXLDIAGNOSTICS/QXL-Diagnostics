@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,18 +52,11 @@ class CartToggleButton extends ConsumerWidget {
     } else {
       button = FilledButton.icon(
         style: compact,
+        // No toast here: the button turns into "Added" and the cart bar at the
+        // bottom shows the count and total with its own "View cart".
         onPressed: () {
+          HapticFeedback.selectionClick();
           ref.read(cartProvider.notifier).add(item);
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                persist: false,
-                duration: const Duration(seconds: 3),
-                content: Text('${item.name} added to cart'),
-                action: SnackBarAction(label: 'View cart', onPressed: () => context.push(Routes.cart)),
-              ),
-            );
         },
         icon: const Icon(LucideIcons.plus, size: 18),
         label: const Text('Add'),

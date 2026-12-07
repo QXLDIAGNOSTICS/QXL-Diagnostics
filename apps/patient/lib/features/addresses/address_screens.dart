@@ -194,24 +194,19 @@ class _AddressEditorScreenState extends ConsumerState<AddressEditorScreen> with 
         setState(() => _pin = point);
         _map.move(point, 18);
       case LocationUnavailable(:final message, :final fix):
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              persist: false,
-              duration: const Duration(seconds: 8),
-              content: Text('$message You can also drag the map to place the pin.'),
-              action: fix == LocationFix.none
-                  ? null
-                  : SnackBarAction(
-                      label: fix == LocationFix.locationSettings ? 'Turn on' : 'Settings',
-                      onPressed: () {
-                        _retryLocationOnResume = true;
-                        service.openSettings(fix);
-                      },
-                    ),
-            ),
-          );
+        showSnack(
+          context,
+          '$message You can also drag the map to place the pin.',
+          tone: SnackTone.error,
+          duration: const Duration(seconds: 8),
+          actionLabel: fix == LocationFix.none ? null : (fix == LocationFix.locationSettings ? 'Turn on' : 'Settings'),
+          onAction: fix == LocationFix.none
+              ? null
+              : () {
+                  _retryLocationOnResume = true;
+                  service.openSettings(fix);
+                },
+        );
     }
   }
 

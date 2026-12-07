@@ -82,6 +82,12 @@ class AuthController extends AsyncNotifier<AppUser?> {
     state = AsyncData(user);
   }
 
+  /// The account was deleted on the server: forget the session here too.
+  Future<void> accountDeleted() async {
+    await ref.read(sessionStoreProvider).clear();
+    state = const AsyncData(null);
+  }
+
   Future<void> signOut() async {
     try {
       await ref.read(authRepositoryProvider).logout();

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models/collect.dart';
 import '../features/account/account_screen.dart';
+import '../features/account/delete_account_screen.dart';
 import '../features/addresses/address_screens.dart';
 import '../features/assistant/assistant_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -46,6 +47,7 @@ abstract final class Routes {
   static const pay = '/pay';
   static const login = '/login';
   static const profile = '/profile';
+  static const deleteAccount = '/delete-account';
   static const centers = '/centers';
   static const prescriptions = '/prescriptions';
   static const assistant = '/assistant';
@@ -125,6 +127,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       page('/bookings/:id', (s) => BookingDetailScreen(id: s.pathParameters['id']!)),
       page(Routes.login, (_) => const LoginScreen()),
       page(Routes.profile, (s) => ProfileScreen(completing: s.uri.queryParameters['complete'] == '1')),
+      page(Routes.deleteAccount, (_) => const DeleteAccountScreen()),
       page(Routes.prescriptions, (_) => const PrescriptionsScreen()),
       page('/prescriptions/:id', (s) => PrescriptionDetailScreen(id: s.pathParameters['id']!)),
       page(Routes.assistant, (_) => const AssistantScreen()),

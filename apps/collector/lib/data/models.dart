@@ -21,6 +21,8 @@ class CollectorMe {
     this.completedToday = 0,
     this.pendingToday = 0,
     this.unsuccessfulToday = 0,
+    this.tripsToday,
+    this.shareLocationJobId,
   });
 
   factory CollectorMe.fromJson(Json j) {
@@ -45,6 +47,8 @@ class CollectorMe {
       completedToday: intOrNull(stats['completed_today']) ?? 0,
       pendingToday: intOrNull(stats['pending_today']) ?? 0,
       unsuccessfulToday: intOrNull(stats['unsuccessful_today']) ?? 0,
+      tripsToday: stats['trips'] is Map ? TripTotals.fromJson(asJson(stats['trips'])) : null,
+      shareLocationJobId: str(j['share_location_job_id']),
     );
   }
 
@@ -65,6 +69,12 @@ class CollectorMe {
   final int completedToday;
   final int pendingToday;
   final int unsuccessfulToday;
+
+  /// Distance and time on today's trips against a normal day's traffic.
+  final TripTotals? tripsToday;
+
+  /// A job whose location sharing should resume after an app restart.
+  final String? shareLocationJobId;
 
   bool get isCourier => role == 'courier';
   bool get isCollector => role == 'collector';
@@ -229,6 +239,11 @@ class JobDetail {
   List<CollectedSpecimen> get specimens => asJsonList(json['specimens']).map(CollectedSpecimen.fromJson).toList();
   List<String> get checklistKeys => stringList(json['checklist_keys']);
   bool get isDelayed => boolOr(json['is_delayed'], false);
+
+  /// Share location now: travelling, at the door, or carrying the samples
+  /// until they're handed over (the server decides).
+  bool get shareLocation => boolOr(json['share_location'], const {'en_route', 'arrived'}.contains(status));
+  Trip? get trip => json['trip'] is Map ? Trip.fromJson(asJson(json['trip'])) : null;
   String? get outcomeReason => str(json['outcome_reason']);
   bool get hasPin => lat != null && lng != null;
 
@@ -334,3 +349,121 @@ const containerTypes = <String>[
   'Stool container',
   'Other',
 ];
+
+/// Day totals for the collector's trips.
+@immutable
+class TripTotals {
+  const TripTotals({
+    required this.km,
+    required this.spentMin,
+    required this.expectedMin,
+    required this.done,
+    required this.running,
+    required this.late,
+  });
+
+  factory TripTotals.fromJson(Json j) => TripTotals(
+    km: doubleOrNull(j['km_travelled']) ?? 0,
+    spentMin: doubleOrNull(j['spent_min']) ?? 0,
+    expectedMin: doubleOrNull(j['expected_min']) ?? 0,
+    done: intOrNull(j['trips_done']) ?? 0,
+    running: intOrNull(j['trips_running']) ?? 0,
+    late: intOrNull(j['late_trips']) ?? 0,
+  );
+
+  final double km;
+  final double spentMin;
+  final double expectedMin;
+  final int done;
+  final int running;
+  final int late;
+
+  bool get any => done + running > 0;
+}
+
+/// One leg of a trip: to the patient, at the door, to the lab/courier.
+@immutable
+class TripLeg {
+  const TripLeg({
+    required this.key,
+    required this.label,
+    required this.running,
+    required this.done,
+    this.spentMin,
+    this.expectedMin,
+    this.km,
+  });
+
+  factory TripLeg.fromJson(Json j) => TripLeg(
+    key: strOr(j['key'], ''),
+    label: strOr(j['label'], ''),
+    running: boolOr(j['running'], false),
+    done: boolOr(j['done'], false),
+    spentMin: doubleOrNull(j['spent_min']),
+    expectedMin: doubleOrNull(j['expected_min']),
+    km: doubleOrNull(j['km']),
+  );
+
+  final String key;
+  final String label;
+  final bool running;
+  final bool done;
+  final double? spentMin;
+  final double? expectedMin;
+  final double? km;
+}
+
+/// The whole trip for a job, against what a normal day with traffic takes.
+@immutable
+class Trip {
+  const Trip({
+    required this.stage,
+    required this.km,
+    required this.expectedMin,
+    required this.late,
+    required this.legs,
+    this.spentMin,
+    this.stale = false,
+    this.startedAt,
+    this.deltaMin,
+  });
+
+  factory Trip.fromJson(Json j) => Trip(
+    stage: strOr(j['stage'], 'not_started'),
+    stale: boolOr(j['stale'], false),
+    deltaMin: doubleOrNull(j['delta_min']),
+    startedAt: DateTime.tryParse(strOr(j['started_at'], ''))?.toLocal(),
+    km: doubleOrNull(j['km_travelled']) ?? 0,
+    spentMin: doubleOrNull(j['spent_min']),
+    expectedMin: doubleOrNull(j['expected_min']) ?? 0,
+    late: boolOr(j['late'], false),
+    legs: asJsonList(j['legs']).map(TripLeg.fromJson).toList(),
+  );
+
+  final String stage;
+  final double km;
+  final double? spentMin;
+  final double expectedMin;
+  final bool late;
+  final List<TripLeg> legs;
+
+  /// Still open 12+ hours after it started (never closed in the app).
+  final bool stale;
+  final DateTime? startedAt;
+
+  /// Minutes over (or under) what was expected by now.
+  final double? deltaMin;
+
+  bool get done => stage == 'done';
+
+  bool get started => stage != 'not_started';
+}
+
+/// "1 h 40 min" / "35 min".
+String formatMinutes(double minutes) {
+  final total = minutes.round();
+  if (total < 60) return '$total min';
+  final h = total ~/ 60;
+  final m = total % 60;
+  return m == 0 ? '$h h' : '$h h $m min';
+}

@@ -38,6 +38,11 @@ final jobActionsProvider = Provider((ref) => JobActions(ref.read(offlineQueuePro
 final locationSharingProvider = Provider<LocationSharing>((ref) {
   final sharing = LocationSharing(ref.watch(apiClientProvider));
   ref.onDispose(sharing.stop);
+  // The server decides which trip is being shared: resume it after the app
+  // restarts, and stop once the samples are handed over (or on sign-out).
+  ref.listen<AsyncValue<CollectorMe?>>(sessionProvider, (_, next) {
+    if (next is AsyncData<CollectorMe?>) unawaited(sharing.ensure(next.value?.shareLocationJobId));
+  }, fireImmediately: true);
   return sharing;
 });
 

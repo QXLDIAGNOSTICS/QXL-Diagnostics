@@ -148,10 +148,8 @@ class StepTracker extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    steps[i],
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
+                  _StepLabel(
+                    text: steps[i],
                     style: context.text.labelSmall?.copyWith(
                       color: onDark
                           ? (i <= current ? Colors.white : Colors.white.withValues(alpha: 0.6))
@@ -165,6 +163,47 @@ class StepTracker extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// A step name that wraps between words but never inside one: on narrow
+/// screens the font shrinks (to a floor) until the longest word fits, so
+/// "Collected" doesn't become "Collecte / d".
+class _StepLabel extends StatelessWidget {
+  const _StepLabel({required this.text, required this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final base = style ?? DefaultTextStyle.of(context).style;
+        final scaler = MediaQuery.textScalerOf(context);
+        var size = base.fontSize ?? 11;
+        final longest = text.split(' ').reduce((a, b) => a.length >= b.length ? a : b);
+        while (size > 8.5) {
+          final painter = TextPainter(
+            text: TextSpan(text: longest, style: base.copyWith(fontSize: size)),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+            maxLines: 1,
+          )..layout();
+          final fits = painter.width <= constraints.maxWidth - 2;
+          painter.dispose();
+          if (fits) break;
+          size -= 0.5;
+        }
+        return Text(
+          text,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: base.copyWith(fontSize: size),
+        );
+      },
     );
   }
 }
