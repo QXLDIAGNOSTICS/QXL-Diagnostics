@@ -83,8 +83,80 @@ export interface VisitDetail {
   specimens: { barcode: string | null; container_type: string; status: string; collected_at: string; decision_reason: string | null }[];
   reports: { id: string; title: string; version: number; status: string; released_at: string | null }[];
   timeline: { event: string; status: string | null; at: string; details: Record<string, unknown> | null }[];
-  suggestions: { user_id: string; display_name: string; employee_code: string; jobs_that_day: number; jobs_in_slot: number; distance_m: number | null; on_duty: boolean }[];
+  // Manual assignment: every active collector with their load that day.
+  candidates: Candidate[];
+  trip: Trip | null;
   visit_payments: { id: string; amount_paise: number; mode: string; reference: string | null; at: string; reconciled_at: string | null }[];
+}
+
+export interface Candidate {
+  user_id: string;
+  display_name: string;
+  employee_code: string;
+  zone: string;
+  on_duty: boolean;
+  jobs_that_day: number;
+  jobs_in_slot: number;
+  max_daily_jobs: number;
+  distance_m: number | null;
+  is_current: boolean;
+  problems: string[];
+}
+
+/** One leg of a collection trip, with time spent against the expected time. */
+export interface TripLeg {
+  key: "to_patient" | "at_door" | "handover";
+  label: string;
+  started_at: string | null;
+  ended_at: string | null;
+  running: boolean;
+  done: boolean;
+  spent_min: number | null;
+  expected_min: number | null;
+  buffer_min: number | null;
+  speed_kmh: number | null;
+  estimated: boolean;
+  km: number | null;
+}
+
+export interface Trip {
+  job_id: string;
+  stage: "not_started" | "to_patient" | "at_door" | "handover" | "done";
+  started_at: string | null;
+  km_travelled: number;
+  spent_min: number | null;
+  expected_min: number;
+  delta_min: number | null;
+  late: boolean;
+  /** Still open 12+ hours after it started: never closed in the app. */
+  stale?: boolean;
+  legs: TripLeg[];
+}
+
+export interface TripTotals {
+  km_travelled: number;
+  spent_min: number;
+  expected_min: number;
+  trips_done: number;
+  trips_running: number;
+  late_trips: number;
+  stuck_trips?: number;
+}
+
+export interface WorkloadRow {
+  user_id: string;
+  display_name: string;
+  employee_code: string;
+  zone: string;
+  on_duty: boolean;
+  max_daily_jobs: number;
+  assigned: number;
+  to_do: number;
+  active: number;
+  collected: number;
+  unsuccessful: number;
+  slots: Record<string, number>;
+  trips: TripTotals;
 }
 
 export interface Collector {
@@ -104,6 +176,8 @@ export interface Collector {
   on_duty: boolean;
   jobs_today: number;
   last_location: { lat: number; lng: number; at: string } | null;
+  /** Today's trips (live map only). */
+  today?: TripTotals;
   photo_url: string | null;
   // Login account (from the user record).
   email?: string | null;
@@ -229,7 +303,11 @@ export interface LiveJob {
   slot_label: string;
   slot_date: string;
   location: { lat: number; lng: number; at: string } | null;
+  last_seen_at: string | null;
   is_delayed: boolean;
+  /** en_route / arrived / … or "handover" while carrying samples to the lab. */
+  stage: string;
+  trip: Trip | null;
 }
 
 export interface ManifestView {
@@ -341,9 +419,11 @@ export const collectApi = {
   // resend with override + reason to assign anyway.
   assign: (id: string, collectorId: string, reason?: string, override = false) =>
     post<VisitDetail>(`/ops/visits/${id}/assign`, { collector_id: collectorId, reason, override }),
-  autoAssign: (id: string) => post<VisitDetail>(`/ops/visits/${id}/auto-assign`),
-  autoAssignDay: (date: string) =>
-    post<{ assigned: string[]; failed: { reference: string; reason: string }[] }>(`/ops/visits/auto-assign-day${qs({ date })}`),
+  // Auto-assignment is switched off; dispatchers assign by hand.
+  // autoAssign: (id: string) => post<VisitDetail>(`/ops/visits/${id}/auto-assign`),
+  // autoAssignDay: (date: string) =>
+  //   post<{ assigned: string[]; failed: { reference: string; reason: string }[] }>(`/ops/visits/auto-assign-day${qs({ date })}`),
+  workload: (date: string) => get<{ date: string; unassigned: number; collectors: WorkloadRow[] }>(`/ops/workload${qs({ date })}`),
   unassign: (id: string, reason?: string) => post<VisitDetail>(`/ops/visits/${id}/unassign`, { reason }),
   reschedule: (id: string, slotDate: string, slotLabel: string) =>
     post<VisitDetail>(`/ops/visits/${id}/reschedule`, { slot_date: slotDate, slot_label: slotLabel }),
@@ -365,7 +445,7 @@ export const collectApi = {
     post<{ temporary_password: string }>(`/ops/field-staff/${userId}/reset-password`),
   setFieldStatus: (userId: string, active: boolean, reason?: string) =>
     post<Collector>(`/ops/field-staff/${userId}/status`, { active, reason }),
-  live: () => get<{ jobs: LiveJob[]; collectors: Collector[] }>(`/ops/live`),
+  live: () => get<{ jobs: LiveJob[]; collectors: Collector[]; generated_at: string }>(`/ops/live`),
   alerts: () => get<Alert[]>(`/ops/alerts`),
   serviceAreas: () => get<ServiceArea[]>(`/ops/service-areas`),
   saveServiceArea: (body: Omit<ServiceArea, "id">) => put<ServiceArea>(`/ops/service-areas`, body),
@@ -429,3 +509,15 @@ export const todayIso = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
+
+/** "1 h 40 min" / "35 min" / "—". */
+export const minutes = (m: number | null | undefined) => {
+  if (m == null) return "—";
+  const total = Math.round(m);
+  if (total < 60) return `${total} min`;
+  const h = Math.floor(total / 60);
+  const rest = total % 60;
+  return rest ? `${h} h ${rest} min` : `${h} h`;
+};
+
+export const km = (value: number | null | undefined) => (value == null ? "—" : `${value < 10 ? value.toFixed(1) : Math.round(value)} km`);

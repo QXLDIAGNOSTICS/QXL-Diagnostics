@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { Eye, EyeOff, KeyRound, Loader2, LogOut } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 
@@ -129,8 +130,16 @@ export function ChangePasswordGate({ name, onDone, onSignOut }: { name: string; 
 }
 
 /** Forgot password: a code by SMS + a second code by email, then a new password. */
-export function ForgotPasswordFlow({ onDone, onCancel }: { onDone: () => void; onCancel: () => void }) {
-  const [identifier, setIdentifier] = useState("");
+export function ForgotPasswordFlow({
+  onDone,
+  onCancel,
+  initialIdentifier = "",
+}: {
+  onDone: () => void;
+  onCancel: () => void;
+  initialIdentifier?: string;
+}) {
+  const [identifier, setIdentifier] = useState(initialIdentifier);
   const [resetId, setResetId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [phoneCode, setPhoneCode] = useState("");
@@ -240,5 +249,81 @@ export function ForgotPasswordFlow({ onDone, onCancel }: { onDone: () => void; o
         Back to sign in
       </button>
     </form>
+  );
+}
+
+/**
+ * Change your password while signed in: current password + a new one. If the
+ * current one is forgotten, "Reset by code" sends a code to the phone and a
+ * second one to the email (both needed). Other sessions are signed out.
+ */
+export function ChangePasswordDialog({ identifier, onClose }: { identifier: string; onClose: () => void }) {
+  const [mode, setMode] = useState<"change" | "reset">("change");
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const problem = passwordProblem(next);
+    if (problem) return setError(problem);
+    if (next !== confirm) return setError("The new passwords don't match");
+    setBusy(true);
+    setError(null);
+    try {
+      await api.auth.passwordChange(current, next);
+      setDone(true);
+    } catch (err) {
+      setError(errText(err, "Couldn't change the password"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Portalled to <body> so the sticky header's stacking context can't trap it.
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Change password" onClick={onClose}>
+      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl dark:border-gray-800 dark:bg-gray-900" onClick={(e) => e.stopPropagation()}>
+        {done ? (
+          <div className="space-y-4 text-center">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Password changed</h2>
+            <p className="text-sm text-slate-500">You stay signed in here. Other devices were signed out, and we emailed you a notice.</p>
+            <button className={buttonCls} onClick={onClose}>Done</button>
+          </div>
+        ) : mode === "reset" ? (
+          <ForgotPasswordFlow initialIdentifier={identifier} onDone={onClose} onCancel={() => setMode("change")} />
+        ) : (
+          <form onSubmit={submit} className="space-y-4">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Change password</h2>
+            <input
+              className={inputCls}
+              type="password"
+              autoComplete="current-password"
+              placeholder="Current password"
+              aria-label="Current password"
+              value={current}
+              onChange={(e) => setCurrent(e.target.value)}
+            />
+            <NewPasswordFields value={next} confirm={confirm} onChange={setNext} onConfirm={setConfirm} />
+            {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+            <button className={buttonCls} disabled={busy || !current || !next || !confirm}>
+              {busy && <Loader2 className="h-4 w-4 animate-spin" />} Save new password
+            </button>
+            <div className="flex justify-between text-xs">
+              <button type="button" className="font-semibold text-sky-700 hover:underline" onClick={() => setMode("reset")}>
+                Forgot it? Reset by code
+              </button>
+              <button type="button" className="text-slate-500 hover:underline" onClick={onClose}>
+                Cancel
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>,
+    document.body,
   );
 }

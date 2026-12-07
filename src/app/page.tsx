@@ -2,9 +2,15 @@
 
 import { useState, useEffect, useCallback } from "react";
 import StatCard from "@/components/admin/StatCard";
-import { RevenueChart, BookingChart } from "@/components/admin/Charts";
+import dynamic from "next/dynamic";
+
 import { Users, CalendarDays, Stethoscope, Activity, DollarSign, Clock3, X, Loader2 } from "lucide-react";
 import { api, type Booking, type HealthPackage } from "@/lib/api";
+
+// recharts is large: load the charts after the dashboard's numbers are on screen.
+const chartFallback = () => <div className="h-64 animate-pulse rounded-xl bg-slate-100 dark:bg-gray-800" />;
+const RevenueChart = dynamic(() => import("@/components/admin/Charts").then((m) => m.RevenueChart), { ssr: false, loading: chartFallback });
+const BookingChart = dynamic(() => import("@/components/admin/Charts").then((m) => m.BookingChart), { ssr: false, loading: chartFallback });
 
 interface RecentAppointment {
   id: string;

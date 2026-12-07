@@ -1,16 +1,18 @@
 "use client";
 
-import { Search, Moon, Sun, Maximize, LogOut } from "lucide-react";
+import { Search, Moon, Sun, Maximize, LogOut, KeyRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/useAuth";
 import { api } from "@/lib/api";
 import { useEffect, useState } from "react";
 import NotificationCenter from "@/components/admin/NotificationCenter";
+import { ChangePasswordDialog } from "@/components/auth/PasswordForms";
 
 export default function AdminHeader() {
   const { user, refresh } = useAuth();
   const router = useRouter();
   const [isDark, setIsDark] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -103,6 +105,15 @@ export default function AdminHeader() {
         </div>
 
         <button
+          onClick={() => setChangingPassword(true)}
+          title="Change password"
+          aria-label="Change password"
+          className="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-gray-800 rounded-full transition-colors cursor-pointer"
+        >
+          <KeyRound className="w-5 h-5" />
+        </button>
+
+        <button
           onClick={handleLogout}
           title="Log out"
           className="p-2 text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-full transition-colors cursor-pointer"
@@ -111,6 +122,9 @@ export default function AdminHeader() {
         </button>
 
       </div>
+      {changingPassword && (
+        <ChangePasswordDialog identifier={user?.email || user?.phone || ""} onClose={() => setChangingPassword(false)} />
+      )}
     </header>
   );
 }

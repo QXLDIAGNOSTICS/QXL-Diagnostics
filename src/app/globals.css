@@ -165,11 +165,19 @@
             line-height: 1.7;
         }
 
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--primary);
-            margin-top: 0;
-            font-weight: 700;
+        /* Website heading defaults. In a cascade layer so the admin's Tailwind
+           utilities (text-*, dark:text-*, font-*) win; unlayered, this forced
+           every admin heading black on the dark theme. */
+        @layer base {
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                color: var(--primary);
+                margin-top: 0;
+                font-weight: 700;
+            }
+            .dark :is(h1, h2, h3, h4, h5, h6) {
+                color: inherit;
+            }
         }
 
         a {
@@ -244,15 +252,9 @@
             transform: translateY(-2px);
         }
 
-        /* Navigation */
-        header {
-            position: sticky;
-            top: 0;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            z-index: 1000;
-        }
+        /* Navigation: the public website's <header> rule was removed. The admin
+           has no website header, and this unlayered rule painted the admin top
+           bar white over its dark:bg-* classes. */
 
         .nav-container {
             display: flex;

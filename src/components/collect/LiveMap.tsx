@@ -82,7 +82,10 @@ function drawLayers(L: typeof Leaflet, layer: Leaflet.LayerGroup, jobs: LiveJob[
       fillColor: j.is_delayed ? "#ef4444" : "#D69A18",
       fillOpacity: 0.9,
     })
-      .bindTooltip(`${j.visit_reference} · ${j.slot_label} · ${j.status.replace(/_/g, " ")}`)
+      .bindTooltip(
+        `${j.visit_reference} · ${j.slot_label} · ${j.stage === "handover" ? "taking samples to lab" : j.status.replace(/_/g, " ")}` +
+          (j.trip && j.trip.stage !== "not_started" ? ` · ${j.trip.km_travelled.toFixed(1)} km, ${Math.round(j.trip.spent_min ?? 0)} of ~${Math.round(j.trip.expected_min)} min` : ""),
+      )
       .addTo(layer);
     if (j.location) {
       L.polyline([[j.location.lat, j.location.lng], p], { color: "#182A5C", weight: 2, dashArray: "4 6", opacity: 0.6 }).addTo(layer);
@@ -94,7 +97,10 @@ function drawLayers(L: typeof Leaflet, layer: Leaflet.LayerGroup, jobs: LiveJob[
     const p: [number, number] = [c.last_location.lat, c.last_location.lng];
     points.push(p);
     L.circleMarker(p, { radius: 9, color: "#ffffff", weight: 3, fillColor: "#182A5C", fillOpacity: 1 })
-      .bindTooltip(`${c.display_name} · ${new Date(c.last_location.at).toLocaleTimeString("en-IN", { timeStyle: "short" })}`)
+      .bindTooltip(
+        `${c.display_name} · ${new Date(c.last_location.at).toLocaleTimeString("en-IN", { timeStyle: "short" })}` +
+          (c.today && c.today.km_travelled > 0 ? ` · ${c.today.km_travelled.toFixed(1)} km today` : ""),
+      )
       .addTo(layer);
   }
 

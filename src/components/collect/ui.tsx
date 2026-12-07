@@ -83,6 +83,160 @@ export function ErrorNote({ message }: { message: string | null }) {
   );
 }
 
+/** "3:20 pm" today, "3 Dec, 3:20 pm" on another day. */
+export function when(iso: string) {
+  const d = new Date(iso);
+  const today = new Date().toDateString() === d.toDateString();
+  return today
+    ? d.toLocaleTimeString("en-IN", { timeStyle: "short" })
+    : d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+}
+
 export function errorText(e: unknown) {
   return e instanceof Error ? e.message : "Something went wrong";
+}
+
+/**
+ * "Spent 1 h 40 min · expected 1 h 10 min (+30 min)", coloured by how far over.
+ * While a trip is still going, spent and expected aren't comparable yet (the
+ * expected time covers the whole trip), so the difference is shown only once
+ * it's finished, or as soon as it is running late.
+ */
+export function SpentVsExpected({
+  spent,
+  expected,
+  compact,
+  inProgress,
+  late,
+  delta: lateBy,
+}: {
+  spent: number | null | undefined;
+  expected: number | null | undefined;
+  compact?: boolean;
+  inProgress?: boolean;
+  late?: boolean;
+  /** Minutes over what was expected by now (from the server), when late. */
+  delta?: number | null;
+}) {
+  if (spent == null || expected == null) return <span className="text-slate-500">Not started</span>;
+  const fmt = (m: number) => {
+    const t = Math.round(m);
+    return t < 60 ? `${t} min` : `${Math.floor(t / 60)} h${t % 60 ? ` ${t % 60} min` : ""}`;
+  };
+  const delta = Math.round(inProgress && lateBy != null ? lateBy : spent - expected);
+  const tone =
+    delta > 15 ? "text-red-700 dark:text-red-300" : delta > 5 ? "text-amber-700 dark:text-amber-300" : "text-emerald-700 dark:text-emerald-300";
+  return (
+    <span className="whitespace-nowrap">
+      {compact ? "" : "Spent "}
+      <b className="text-slate-900 dark:text-white">{fmt(spent)}</b>
+      {inProgress ? <span className="text-slate-500"> so far</span> : null}
+      <span className="text-slate-500"> · expected {fmt(expected)}</span>{" "}
+      {!inProgress ? (
+        <span className={`font-semibold ${tone}`}>
+          ({delta >= 0 ? "+" : "−"}
+          {fmt(Math.abs(delta))})
+        </span>
+      ) : late ? (
+        <span className="font-semibold text-red-700 dark:text-red-300">
+          {lateBy != null && lateBy > 0 ? `(+${fmt(lateBy)} late)` : "(running late)"}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+type TripLike = {
+  stage: string;
+  delta_min?: number | null;
+  stale?: boolean;
+  started_at?: string | null;
+  km_travelled: number;
+  spent_min: number | null;
+  expected_min: number;
+  late: boolean;
+  legs: {
+    key: string;
+    label: string;
+    running: boolean;
+    done: boolean;
+    spent_min: number | null;
+    expected_min: number | null;
+    buffer_min: number | null;
+    speed_kmh: number | null;
+    estimated: boolean;
+    km: number | null;
+  }[];
+};
+
+/** Whole-trip view: distance, time against a normal day with traffic, and each leg. */
+export function TripSummary({ trip }: { trip: TripLike }) {
+  const fmt = (m: number | null) => (m == null ? "—" : `${Math.round(m)} min`);
+  return (
+    <div className="space-y-3 rounded-lg border border-slate-200 p-3 dark:border-gray-800">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold text-slate-900 dark:text-white">Trip</h3>
+        {trip.stale ? (
+          <Pill tone="red">Stuck</Pill>
+        ) : trip.late ? (
+          <Pill tone="red">Running late</Pill>
+        ) : trip.stage === "done" ? (
+          <Pill tone="green">Done</Pill>
+        ) : (
+          <Pill tone="blue">{trip.stage === "not_started" ? "Not started" : "In progress"}</Pill>
+        )}
+      </div>
+      {trip.stale && (
+        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">
+          Open since {trip.started_at ? when(trip.started_at) : "an earlier day"}. The collector never closed this visit in the
+          app: ask them to finish it, or reassign it.
+        </p>
+      )}
+      <div className="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <div className="text-xs font-semibold text-slate-500">Distance travelled</div>
+          <div className="text-lg font-bold text-slate-900 dark:text-white">{trip.km_travelled.toFixed(1)} km</div>
+        </div>
+        <div>
+          <div className="text-xs font-semibold text-slate-500">Time</div>
+          <div className="text-sm">
+            <SpentVsExpected
+              spent={trip.spent_min}
+              expected={trip.expected_min}
+              compact
+              inProgress={trip.stage !== "done"}
+              late={trip.late}
+              delta={trip.delta_min}
+            />
+          </div>
+        </div>
+      </div>
+      <ol className="space-y-1.5 text-sm">
+        {trip.legs.map((leg) => {
+          const over = leg.spent_min != null && leg.expected_min != null && leg.spent_min > leg.expected_min + 5;
+          return (
+            <li key={leg.key} className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <span className="flex items-center gap-2">
+                <span
+                  className={`h-2 w-2 rounded-full ${leg.done ? "bg-emerald-500" : leg.running ? "animate-pulse bg-sky-500" : "bg-slate-300 dark:bg-gray-700"}`}
+                  aria-hidden
+                />
+                <span className="font-medium">{leg.label}</span>
+                {leg.km != null && leg.km > 0 && <span className="text-slate-500">{leg.km.toFixed(1)} km</span>}
+              </span>
+              <span className={over ? "font-semibold text-amber-700 dark:text-amber-300" : "text-slate-600 dark:text-gray-300"}>
+                {fmt(leg.spent_min)} / {fmt(leg.expected_min)}
+                {leg.speed_kmh ? <span className="text-xs text-slate-500"> · traffic {leg.speed_kmh} km/h, +{fmt(leg.buffer_min)} buffer</span> : null}
+                {leg.estimated ? <span className="text-xs text-slate-500"> · estimate</span> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="text-xs text-slate-500">
+        Expected time assumes a normal day: city speed for the time of day, a buffer for parking and finding the door, time at the door by
+        number of tests, and the drive to the lab or a courier handover.
+      </p>
+    </div>
+  );
 }

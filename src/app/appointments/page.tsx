@@ -154,7 +154,10 @@ function StatCard({
         <Icon className="w-4 h-4" />
       </div>
       <div className="min-w-0">
-        <p className="text-[10.5px] font-bold uppercase tracking-wide text-slate-400 truncate">{label}</p>
+        {/* Wraps to two lines instead of cutting long labels ("Total app…") off. */}
+        <p className="text-[10.5px] font-bold uppercase tracking-wide text-slate-400 leading-tight line-clamp-2" title={label}>
+          {label}
+        </p>
         <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">{value}</p>
       </div>
     </div>
@@ -743,7 +746,7 @@ export default function AppointmentsPage() {
         {showDashboard && d && live && (
           <div className="px-4 pb-4">
             {dashboardTab === "overview" ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6 gap-2.5">
                 <StatCard label="Total appointments" value={d.total_appointments} icon={CalendarDays} />
                 <StatCard label="Today" value={d.today_appointments} icon={CalendarClock} tone="teal" />
                 <StatCard label="Yesterday" value={d.yesterday_appointments} icon={CalendarClock} />
