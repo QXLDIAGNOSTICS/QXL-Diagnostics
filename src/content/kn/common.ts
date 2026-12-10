@@ -71,6 +71,7 @@ export const KN_PATHS: Record<string, string> = {
   "/specialities/bone-disorders": "/kn/specialities/bone-disorders",
   "/specialities/urology": "/kn/specialities/urology",
   "/sexual-health": "/kn/sexual-health",
+  "/blog/nipah-virus-symptoms-diagnosis-prevention": "/kn/blog/nipah-virus-symptoms-diagnosis-prevention",
 };
 
 export const KN_TO_EN: Record<string, string> = Object.fromEntries(

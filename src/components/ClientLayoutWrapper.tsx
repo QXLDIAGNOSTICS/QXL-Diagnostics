@@ -17,6 +17,8 @@ export default function ClientLayoutWrapper({ children }: { children: React.Reac
   const isAdminRoute = pathname?.startsWith("/admin");
   const isEmbedRoute = pathname?.startsWith("/health-tools/embed");
   const isNoFooterRoute = pathname === "/login" || pathname === "/tests";
+  // Nipah awareness article: no booking chat or WhatsApp prompt, so nothing reads as a Nipah test offer.
+  const isNoBookingPromptRoute = pathname?.endsWith("/blog/nipah-virus-symptoms-diagnosis-prevention");
 
   if (isEmbedRoute) {
     return <>{children}</>;
@@ -28,8 +30,8 @@ export default function ClientLayoutWrapper({ children }: { children: React.Reac
         {!isAdminRoute && <Header />}
         <main className={!isAdminRoute ? "pb-[60px] md:pb-0" : ""}>{children}</main>
         {!isAdminRoute && !isNoFooterRoute && <Footer />}
-        {!isAdminRoute && !isNoFooterRoute && <AiChat />}
-        {!isAdminRoute && <WhatsAppButton />}
+        {!isAdminRoute && !isNoFooterRoute && !isNoBookingPromptRoute && <AiChat />}
+        {!isAdminRoute && !isNoBookingPromptRoute && <WhatsAppButton />}
         <AiReferralTracker />
       </SiteSettingsProvider>
     </AuthProvider>

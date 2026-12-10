@@ -248,6 +248,23 @@ export default function BlogPage() {
           )}
         </div>
 
+        {/* Public health awareness: Nipah virus (education only, no booking) */}
+        <Link
+          href="/blog/nipah-virus-symptoms-diagnosis-prevention"
+          className="mb-8 flex flex-col gap-1 rounded-2xl border-2 border-red-200 bg-red-50 p-5 hover:border-red-300 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>
+            <span className="block text-xs font-bold uppercase tracking-wider text-red-700">Public health awareness</span>
+            <span className="mt-1 block text-lg font-bold text-slate-900">
+              Nipah virus: symptoms, warning signs, diagnosis and prevention — 33 FAQs
+            </span>
+            <span className="mt-1 block text-sm text-slate-600">
+              Medically reviewed by Dr. Ajitha Pillai, MD (Microbiology). Also in ಕನ್ನಡ.
+            </span>
+          </span>
+          <span className="mt-2 shrink-0 font-semibold text-red-700 sm:mt-0">Read guide →</span>
+        </Link>
+
         {/* Featured Article Hero Showcase */}
         {featuredBlog && (
           <div className="mb-12">
