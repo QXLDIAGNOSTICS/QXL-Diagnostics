@@ -30,6 +30,7 @@ import LocalityCheckWidget from "../components/LocalityCheckWidget";
 import { parseCartItems, addItemToCart, removeItemFromCart } from "../lib/cart";
 import LifestyleHeroSlider from "../components/LifestyleHeroSlider";
 import PackagesCarousel from "../components/PackagesCarousel";
+import NipahAwarenessSlider from "../components/nipah/NipahAwarenessSlider";
 import CategoriesAndConditions from "../components/CategoriesAndConditions";
 import MostBookedTestsCarousel from "../components/MostBookedTestsCarousel";
 import FeverSeasonSection from "../components/FeverSeasonSection";
@@ -1187,6 +1188,9 @@ export default function Home() {
           onSelectPackage={setSelectedPackage}
         />
 
+        {/* ── 4b. NIPAH VIRUS PUBLIC HEALTH AWARENESS SLIDES ── */}
+        <NipahAwarenessSlider variant="homepage" />
+
         {/* ── 5. STAY AHEAD OF FEVER SEASON (Redesigned Slide Showcase) ── */}
         <FeverSeasonSection
           cartItems={cartItems}
@@ -1813,14 +1817,11 @@ export default function Home() {
         <div className="max-w-[1260px] mx-auto px-4 pt-6">
           <div className="rounded-2xl border border-blue-100 bg-[#f8faff] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
             <p className="font-semibold text-[#0f2d5e]">
-              Public Health &amp; Infectious Disease Guide: Nipah Virus Symptoms, Diagnosis &amp; Prevention (EN &amp; ಕನ್ನಡ)
+              Public Health &amp; Infectious Disease Guide: Nipah Virus Symptoms, Diagnosis &amp; Prevention
             </p>
             <div className="flex items-center gap-4 shrink-0 font-bold text-[#1d4ed8]">
               <Link href="/blog/nipah-virus-symptoms-diagnosis-prevention" className="hover:underline">
-                Read in English →
-              </Link>
-              <Link href="/kn/blog/nipah-virus-symptoms-diagnosis-prevention" lang="kn" className="hover:underline">
-                ಕನ್ನಡದಲ್ಲಿ ಓದಿ →
+                Read Medical Guide →
               </Link>
             </div>
           </div>

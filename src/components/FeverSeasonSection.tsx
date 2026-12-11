@@ -2,7 +2,26 @@
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, ChevronLeft, Dna, Clock, Plus, Check, ShieldCheck, Sparkles, AlertCircle } from "lucide-react";
+import { ChevronRight, ChevronLeft, Dna, Clock, Plus, Check, ShieldCheck, Sparkles } from "lucide-react";
+
+const PORTRAIT_SLIDES = [
+  {
+    src: "/images/nipah/nipah-portrait-1.webp",
+    alt: "Nipah Virus Awareness public health advisory covering spread, symptoms, and precautions.",
+  },
+  {
+    src: "/images/nipah/nipah-portrait-2.webp",
+    alt: "QXL Diagnostics Preventive Health & Diagnostics overview: Comprehensive Health Packages, Fever & Infection Surveillance, and Doorstep Collection.",
+  },
+  {
+    src: "/images/nipah/nipah-portrait-3.webp",
+    alt: "Nipah Virus (NiV) Public Health Advisory: what you and your family need to know.",
+  },
+  {
+    src: "/images/nipah/nipah-portrait-4.webp",
+    alt: "QXL Diagnostics Nipah Virus Public Health Awareness guide: symptoms, prevention, and RT-PCR referral care.",
+  },
+];
 
 export interface FeverPackage {
   id: string;
@@ -94,6 +113,16 @@ export default function FeverSeasonSection({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [portraitIdx, setPortraitIdx] = useState(0);
+  const [portraitPaused, setPortraitPaused] = useState(false);
+
+  useEffect(() => {
+    if (portraitPaused) return;
+    const id = setInterval(() => {
+      setPortraitIdx((prev) => (prev + 1) % PORTRAIT_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [portraitPaused]);
 
   const checkScroll = () => {
     if (scrollRef.current) {
@@ -148,69 +177,61 @@ export default function FeverSeasonSection({
         {/* Main Grid: Left Hero Card + Right Package Slide Carousel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           
-          {/* Left Column: Modern Hero Visual Card (4 Cols on LG, Full width on Mobile) */}
-          <div className="lg:col-span-4 flex flex-col justify-between bg-white rounded-3xl sm:rounded-[30px] p-5 sm:p-6 border border-[#BFDBFE] shadow-sm relative overflow-hidden group">
-            
-            {/* Top Text Content */}
-            <div className="relative z-10">
-              <span className="text-[11px] font-extrabold text-[#2563EB] uppercase tracking-widest block mb-1">
-                Stay Ahead Of
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0f2d5e] tracking-tight leading-tight">
-                Fever Season
-              </h2>
-              <p className="text-xs sm:text-[13px] text-slate-600 font-medium mt-2 leading-relaxed">
-                Early viral screening, Dengue NS1 &amp; platelet monitoring with doorstep blood collection across eligible Bengaluru service areas.
-              </p>
-
-              {/* Clinical Highlights Pills */}
-              <div className="mt-4 space-y-2">
-                <div className="flex items-center gap-2 text-[12px] font-bold text-slate-700 bg-[#EFF6FF] border border-[#DBEAFE] px-3 py-1.5 rounded-xl">
-                  <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse shrink-0"></span>
-                  <span>Same-Day Emergency Platelet TAT (6 hrs)</span>
+          {/* Left Column: 4-Image Awareness & Surveillance Slide Card (4 Cols on LG, Full width on Mobile) */}
+          <div
+            className="lg:col-span-4 bg-white rounded-3xl sm:rounded-[30px] p-3 border border-[#BFDBFE] shadow-sm relative overflow-hidden flex flex-col justify-between"
+            onMouseEnter={() => setPortraitPaused(true)}
+            onMouseLeave={() => setPortraitPaused(false)}
+          >
+            <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-50">
+              {PORTRAIT_SLIDES.map((slide, idx) => (
+                <div
+                  key={slide.src}
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    idx === portraitIdx ? "opacity-100 z-10" : "opacity-0 pointer-events-none z-0"
+                  }`}
+                >
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 380px"
+                    className="object-contain bg-white"
+                    priority={idx === 0}
+                  />
                 </div>
-                <div className="flex items-center gap-2 text-[12px] font-bold text-slate-700 bg-[#F0FDF4] border border-[#DCFCE7] px-3 py-1.5 rounded-xl">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                  <span>Zero Sample Collection Charge in BLR</span>
-                </div>
-              </div>
-            </div>
+              ))}
 
-            {/* Hero Image Card */}
-            <div className="mt-5 relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
-              <Image
-                src="/images/home_sections/fever_season_hero.jpg"
-                alt="Compassionate Home Sample Collection for Fever"
-                fill
-                sizes="(max-width: 1024px) 100vw, 380px"
-                className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-              
-              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-white text-[11px] font-bold bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20">
-                <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-amber-300" />
-                  Fast-track doorstep collection
-                </span>
-                <span className="text-[10px] text-emerald-300 font-black">FASTEST TAT</span>
-              </div>
-            </div>
-
-            {/* Bottom Doctor Consultation Tip */}
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-semibold">
-              <span className="flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
-                Don&apos;t ignore fever &gt; 101°F
-              </span>
-              <a
-                href="https://api.whatsapp.com/send?phone=919964639639&text=Hello%20QXL,%20I%20have%20fever%20symptoms%20and%20need%20urgent%20blood%20test"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#2563EB] font-bold hover:underline"
+              <button
+                type="button"
+                onClick={() => setPortraitIdx((p) => (p - 1 + PORTRAIT_SLIDES.length) % PORTRAIT_SLIDES.length)}
+                aria-label="Previous awareness slide"
+                className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 border border-slate-200 shadow-sm flex items-center justify-center transition-colors cursor-pointer"
               >
-                Chat with Lab
-              </a>
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setPortraitIdx((p) => (p + 1) % PORTRAIT_SLIDES.length)}
+                aria-label="Next awareness slide"
+                className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 border border-slate-200 shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="mt-2.5 flex items-center justify-center gap-1.5">
+              {PORTRAIT_SLIDES.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setPortraitIdx(idx)}
+                  aria-label={`View slide ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    idx === portraitIdx ? "w-6 bg-[#2563EB]" : "w-1.5 bg-slate-300 hover:bg-slate-400"
+                  }`}
+                />
+              ))}
             </div>
           </div>
 

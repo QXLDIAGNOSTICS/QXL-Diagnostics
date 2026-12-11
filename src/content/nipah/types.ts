@@ -14,7 +14,7 @@ export const NIPAH_EVIDENCE_CHECKED = "2026-12-09";
  * The pack says not to invent it: set this to the real go-live time on release.
  * While null, datePublished/dateModified are left out of the structured data.
  */
-export const NIPAH_PUBLISHED: string | null = "2026-12-10T08:35:00+05:30";
+export const NIPAH_PUBLISHED: string | null = "2026-12-11T08:00:00+05:30";
 
 export const NIPAH_REVIEWER = {
   name: "Dr. Ajitha Pillai",

@@ -119,11 +119,11 @@ export default function Footer() {
             <h3 className="!text-white font-black text-[#ffffff] text-lg sm:text-xl tracking-tight" style={{ color: '#ffffff' }}>Book a Test Today</h3>
             <p className="!text-white/90 text-xs sm:text-sm font-semibold mt-0.5" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>Free home sample collection · NABL Accredited · Same-day reports available for many routine investigations (test-specific turnaround times apply)</p>
           </div>
-          <div className="flex gap-2.5 flex-wrap justify-center">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 justify-center shrink-0">
             <a
               href="https://wa.me/919964639639?text=Hi%2C%20I%20want%20to%20book%20a%20test%20at%20QXL%20Diagnostics"
               target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-extrabold px-4 py-2 rounded-full text-xs uppercase tracking-wide transition-all hover:scale-105 text-white"
+              className="inline-flex items-center gap-1.5 font-extrabold px-4 py-2 rounded-full text-xs uppercase tracking-wide transition-all hover:scale-105 text-white whitespace-nowrap"
               style={{ background: '#25D366', boxShadow: '0 4px 16px rgba(37,211,102,0.3)' }}
             >
               <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.998-1.417A9.954 9.954 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fillRule="evenodd" clipRule="evenodd"/></svg>
@@ -131,7 +131,7 @@ export default function Footer() {
             </a>
             <Link
               href="/book"
-              className="inline-flex items-center gap-1.5 font-extrabold px-4 py-2 rounded-full text-xs uppercase tracking-wide text-white transition-all hover:scale-105"
+              className="inline-flex items-center gap-1.5 font-extrabold px-4 py-2 rounded-full text-xs uppercase tracking-wide text-white transition-all hover:scale-105 whitespace-nowrap"
               style={{
                 background: '#2563EB',
                 boxShadow: '0 4px 16px rgba(37, 99, 235,0.3)',
@@ -141,7 +141,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/careers"
-              className="inline-flex items-center gap-1.5 font-extrabold px-4 py-2 rounded-full text-xs uppercase tracking-wide text-white transition-all hover:scale-105"
+              className="inline-flex items-center gap-1.5 font-extrabold px-4 py-2 rounded-full text-xs uppercase tracking-wide text-white transition-all hover:scale-105 whitespace-nowrap"
               style={{
                 background: 'rgba(255, 255, 255, 0.15)',
                 border: '1px solid rgba(255, 255, 255, 0.3)',
@@ -155,15 +155,15 @@ export default function Footer() {
       </div>
 
       {/* Main Footer */}
-      <div className="relative z-10 max-w-[1260px] mx-auto px-4 py-8 sm:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="relative z-10 max-w-[1260px] mx-auto px-4 py-10 sm:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1.15fr] gap-8 lg:gap-10">
 
           {/* Brand & Accreditation Column */}
-          <div className="flex flex-col items-start text-left space-y-3">
+          <div className="flex flex-col items-start text-left space-y-4">
             {/* Logo & NABL Badge Side-by-Side (Equal Height Aligned Cards) */}
-            <div className="w-full max-w-sm grid grid-cols-2 gap-2.5 items-stretch">
+            <div className="w-full max-w-[420px] flex items-stretch gap-2.5">
               <div
-                className="h-16 sm:h-[68px] px-3 py-2 rounded-xl bg-white shadow-2xs flex items-center justify-center overflow-hidden"
+                className="flex-[0.9] min-w-0 h-[72px] px-3 py-2 rounded-2xl bg-white shadow-sm flex items-center justify-center overflow-hidden"
                 style={{ border: GLASS_BORDER }}
               >
                 <img
@@ -179,16 +179,16 @@ export default function Footer() {
                 />
               </div>
               <div
-                className="h-16 sm:h-[68px] px-2.5 py-2 rounded-xl bg-white shadow-2xs flex flex-col items-center justify-center text-center overflow-hidden"
+                className="flex-[1.2] min-w-0 h-[72px] px-3 py-2 rounded-2xl bg-white shadow-sm flex flex-col items-center justify-center text-center overflow-hidden"
                 style={{ border: GLASS_BORDER }}
               >
-                <span className="text-[10px] sm:text-[11px] font-black tracking-wider text-[#0f2d5e] leading-none">
+                <span className="text-[9.5px] font-black tracking-wider text-[#0f2d5e] leading-none whitespace-nowrap">
                   NABL ACCREDITED
                 </span>
-                <span className="text-[10.5px] sm:text-xs font-black text-[#1d4ed8] leading-tight mt-1">
+                <span className="text-[10.5px] sm:text-[11px] font-black text-[#1d4ed8] leading-tight mt-1 whitespace-nowrap tracking-tight">
                   NABLM1126KA10694
                 </span>
-                <span className="text-[9px] sm:text-[9.5px] font-bold text-slate-600 leading-none mt-0.5">
+                <span className="text-[9px] font-bold text-slate-600 leading-none mt-1 whitespace-nowrap">
                   Kengeri · ISO 15189:2022
                 </span>
               </div>
@@ -280,14 +280,14 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Kannada + English Trust Identifier */}
+      {/* English Trust Identifier */}
       <div className="relative z-10 border-t border-white/10 bg-black/25 py-3 px-4 text-center">
         <div className="max-w-[1260px] mx-auto">
           <p className="text-slate-200 text-xs sm:text-[13px] font-bold tracking-wide">
-            QXL Diagnostics — Doctor-Led Diagnostic Laboratory in Bengaluru · ಕ್ಯೂಎಕ್ಸ್ಎಲ್ ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ - ಲ್ಯಾಬ್ ಸೇವಾ ಮಿತ್ರ
+            QXL Diagnostics — Doctor-Led NABL Accredited Diagnostic Laboratory in Bengaluru
           </p>
           <p className="text-slate-400 text-[11px] sm:text-xs mt-0.5 font-medium">
-            ಬೆಂಗಳೂರಿನಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹ ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆಗಳು, ಪರಿಣಿತ ವೈದ್ಯಕೀಯ ಮೇಲ್ವಿಚಾರಣೆ ಮತ್ತು ಮನೆ ಮಾದರಿ ಸಂಗ್ರಹ ಸೇವೆ.
+            Trusted pathology, clinical biochemistry, molecular diagnostics, and doorstep sample collection across Bengaluru.
           </p>
         </div>
       </div>

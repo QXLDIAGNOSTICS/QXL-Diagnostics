@@ -13,10 +13,10 @@ interface ConditionCard {
 }
 
 const CONDITIONS: ConditionCard[] = [
-  { id: "thyroid", name: "Thyroid", image: "/images/home_sections/cond_thyroid.png", link: "/conditions/thyroid" },
-  { id: "hairfall", name: "Hair Fall", image: "/images/home_sections/cond_hairfall.png", link: "/conditions/hair-fall" },
-  { id: "jointpain", name: "Joint Pain", image: "/images/home_sections/cond_jointpain.png", link: "/conditions/joint-pain" },
-  { id: "allergy", name: "Allergy", image: "/images/home_sections/cond_allergy.png", link: "/conditions/allergy" },
+  { id: "thyroid", name: "Thyroid", image: "/images/home_sections/cond_thyroid_clean.jpg", link: "/conditions/thyroid", hasOverlayTitle: true },
+  { id: "hairfall", name: "Hair Fall", image: "/images/home_sections/hero_hairfall_v3.jpg", link: "/conditions/hair-fall", hasOverlayTitle: true },
+  { id: "jointpain", name: "Joint Pain", image: "/images/home_sections/cond_jointpain_clean.jpg", link: "/conditions/joint-pain", hasOverlayTitle: true },
+  { id: "allergy", name: "Allergy", image: "/images/home_sections/cond_allergy_clean.jpg", link: "/conditions/allergy", hasOverlayTitle: true },
   { id: "diabetes", name: "Diabetes", image: "/images/home_sections/cond_diabetes.jpg", link: "/conditions/diabetes-testing", hasOverlayTitle: true },
   { id: "heart", name: "Heart Health", image: "/images/home_sections/cond_heart.jpg", link: "/conditions/cardiac-risk-heart-health", hasOverlayTitle: true },
   { id: "fatigue", name: "Fatigue & Energy", image: "/images/home_sections/cond_fatigue.jpg", link: "/conditions/anaemia-testing", hasOverlayTitle: true },
@@ -80,26 +80,33 @@ export default function CategoriesAndConditions() {
               <Link
                 key={cond.id}
                 href={cond.link}
-                className="shrink-0 w-[160px] sm:w-[185px] md:w-[200px] aspect-[183/258] relative rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 snap-start group/card cursor-pointer border border-stone-200/70 bg-white"
+                className="shrink-0 w-[160px] sm:w-[185px] md:w-[200px] aspect-[183/258] relative rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 snap-start group/card cursor-pointer border border-stone-200/70 bg-white flex flex-col"
               >
-                <Image
-                  src={cond.image}
-                  alt={cond.name}
-                  fill
-                  sizes="(max-width: 640px) 160px, (max-width: 768px) 185px, 200px"
-                  className="object-cover object-center group-hover/card:scale-105 transition-transform duration-500"
-                />
-
-                {/* Overlay Title for newly added real photos */}
-                {cond.hasOverlayTitle && (
+                {cond.hasOverlayTitle ? (
                   <>
-                    <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/90 via-white/50 to-transparent pointer-events-none" />
-                    <div className="absolute top-3.5 left-4 z-10 pointer-events-none">
+                    <div className="px-4 pt-3.5 pb-2.5 shrink-0 bg-white z-10">
                       <span className="text-[16px] sm:text-[18px] font-black text-[#0f2d5e] tracking-tight leading-tight block">
                         {cond.name}
                       </span>
                     </div>
+                    <div className="relative flex-1 w-full overflow-hidden">
+                      <Image
+                        src={cond.image}
+                        alt={cond.name}
+                        fill
+                        sizes="(max-width: 640px) 160px, (max-width: 768px) 185px, 200px"
+                        className="object-cover object-top group-hover/card:scale-105 transition-transform duration-500"
+                      />
+                    </div>
                   </>
+                ) : (
+                  <Image
+                    src={cond.image}
+                    alt={cond.name}
+                    fill
+                    sizes="(max-width: 640px) 160px, (max-width: 768px) 185px, 200px"
+                    className="object-cover object-top scale-[1.06] group-hover/card:scale-110 transition-transform duration-500"
+                  />
                 )}
 
                 <div className="absolute inset-0 bg-black/0 group-hover/card:bg-black/5 transition-colors pointer-events-none" />

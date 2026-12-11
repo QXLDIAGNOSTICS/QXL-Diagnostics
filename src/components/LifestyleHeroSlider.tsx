@@ -7,7 +7,6 @@ import { ChevronRight, ChevronLeft, ArrowRight } from "lucide-react";
 interface HeroCard {
   id: string;
   image: string;
-  altImages?: string[];
   headline: string;
   badgeTitle: string;
   priceText: string;
@@ -20,9 +19,6 @@ const HERO_CARDS: HeroCard[] = [
   {
     id: "lifestyle",
     image: "/images/home_sections/hero_lifestyle_modern_v2.jpg",
-    altImages: [
-      "/images/home_sections/hero_lifestyle_modern.jpg",
-    ],
     headline: "Your lifestyle impacts your health.",
     badgeTitle: "Track it with Quick Fit (80 Params)",
     priceText: "Starts at ₹1,770",
@@ -149,17 +145,6 @@ function HeroCardSlide({
   card: HeroCard;
   onSelectPackage?: (pkg: { name: string; price: number; includes: string } | string) => void;
 }) {
-  const allImages = card.altImages && card.altImages.length > 0 ? [card.image, ...card.altImages] : [card.image];
-  const [activeImgIdx, setActiveImgIdx] = React.useState(0);
-
-  React.useEffect(() => {
-    if (allImages.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveImgIdx((prev) => (prev + 1) % allImages.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [allImages.length]);
-
   return (
     <div
       className="shrink-0 w-[270px] sm:w-[310px] md:w-[350px] aspect-[294/372] relative rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 snap-center group/card cursor-pointer border border-stone-200/70 bg-slate-900"
@@ -174,34 +159,14 @@ function HeroCardSlide({
       }}
     >
       <Link href={card.link} className="block w-full h-full relative">
-        {/* Photo Background (supports multiple images with smooth cross-fade) */}
-        {allImages.map((imgSrc, idx) => (
-          <Image
-            key={imgSrc}
-            src={imgSrc}
-            alt={card.headline}
-            fill
-            sizes="(max-width: 640px) 270px, (max-width: 768px) 310px, 350px"
-            className={`object-cover object-center group-hover/card:scale-[1.03] transition-all duration-700 ${
-              idx === activeImgIdx ? "opacity-100 scale-100" : "opacity-0 pointer-events-none scale-98"
-            }`}
-            priority={card.id === "lifestyle" && idx === 0}
-          />
-        ))}
-
-        {/* Carousel image indicator if multiple images */}
-        {allImages.length > 1 && (
-          <div className="absolute top-4 right-4 z-20 flex gap-1 pointer-events-none bg-black/30 backdrop-blur-xs px-2 py-1 rounded-full">
-            {allImages.map((_, dotIdx) => (
-              <span
-                key={dotIdx}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  dotIdx === activeImgIdx ? "w-3.5 bg-white" : "w-1.5 bg-white/40"
-                }`}
-              />
-            ))}
-          </div>
-        )}
+        <Image
+          src={card.image}
+          alt={card.headline}
+          fill
+          sizes="(max-width: 640px) 270px, (max-width: 768px) 310px, 350px"
+          className="object-cover object-center group-hover/card:scale-[1.03] transition-transform duration-700"
+          priority={card.id === "lifestyle"}
+        />
 
         {/* Top Vignette for Typography Readability */}
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/95 via-white/60 to-transparent pointer-events-none" />

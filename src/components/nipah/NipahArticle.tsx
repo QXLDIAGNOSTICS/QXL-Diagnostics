@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ReactMarkdown, { type Components } from "react-markdown";
+import NipahAwarenessSlider from "./NipahAwarenessSlider";
 import { AlertTriangle, ChevronRight, Languages, Phone, ShieldCheck } from "lucide-react";
 import { SITE_URL } from "@/lib/businessInfo";
 import {
@@ -135,7 +136,7 @@ export default function NipahArticle({ content: c }: { content: NipahContent }) 
               <>
                 {" · "}
                 <time dateTime={NIPAH_PUBLISHED}>
-                  {c.lang === "kn-IN" ? "ಪ್ರಕಟಣೆ: 10 ಡಿಸೆಂಬರ್ 2026" : "Published: 10 December 2026"}
+                  {c.lang === "kn-IN" ? "ಪ್ರಕಟಣೆ: 11 ಡಿಸೆಂಬರ್ 2026" : "Published: 11 December 2026"}
                 </time>
               </>
             )}
@@ -184,15 +185,7 @@ export default function NipahArticle({ content: c }: { content: NipahContent }) 
             </a>
           </section>
 
-          <Image
-            src={NIPAH_IMAGE}
-            alt={c.imageAlt}
-            width={1200}
-            height={630}
-            priority
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="mt-8 h-auto w-full rounded-2xl"
-          />
+          <NipahAwarenessSlider variant="article" lang={c.lang} />
 
           {c.summaryBox && (
             <section className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5" lang={c.summaryBox.lang}>
@@ -231,6 +224,38 @@ export default function NipahArticle({ content: c }: { content: NipahContent }) 
               <ReactMarkdown components={md}>{s.body}</ReactMarkdown>
             </section>
           ))}
+
+          <section aria-label={c.lang === "kn-IN" ? "ನಿಫಾ ಜಾಗೃತಿ ಪೋಸ್ಟರ್‌ಗಳು" : "Nipah Public Health Posters"} className="mt-10">
+            <h2 className="text-xl font-bold text-[#12365a]">
+              {c.lang === "kn-IN" ? "ನಿಫಾ ವೈರಸ್ ಜಾಗೃತಿ ಪೋಸ್ಟರ್‌ಗಳು" : "Nipah Virus Quick-Reference Posters"}
+            </h2>
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {[
+                {
+                  src: "/images/nipah/nipah-portrait-1.webp",
+                  alt: "Nipah Virus Awareness poster: what is Nipah, spread, early symptoms, and precautions.",
+                },
+                {
+                  src: "/images/nipah/nipah-portrait-3.webp",
+                  alt: "Nipah Virus (NiV) family public health advisory poster.",
+                },
+                {
+                  src: "/images/nipah/nipah-portrait-4.webp",
+                  alt: "QXL Diagnostics Nipah Virus public health awareness poster.",
+                },
+              ].map((poster) => (
+                <div key={poster.src} className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+                  <Image
+                    src={poster.src}
+                    alt={poster.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 240px"
+                    className="object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
 
           <section aria-labelledby="faq" className="scroll-mt-24">
             <h2 id="faq" className="mt-12 text-2xl font-bold leading-snug text-[#12365a]">{c.faqHeading}</h2>

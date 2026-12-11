@@ -15,9 +15,9 @@ const MONTH_NAMES = [
  * Open Graph, sitemaps and feeds. It is NOT a medical review date.
  * Change this one value to re-date the whole site.
  */
-export const SITE_CONTENT_DATE = "2026-10-20";
-export const SITE_CONTENT_DATE_DISPLAY = "October 20, 2026";
-export const SITE_CONTENT_DATETIME = "2026-10-20T09:00:00+05:30";
+export const SITE_CONTENT_DATE = "2026-12-11";
+export const SITE_CONTENT_DATE_DISPLAY = "December 11, 2026";
+export const SITE_CONTENT_DATETIME = "2026-12-11T08:00:00+05:30";
 
 /**
  * Formats a date-only string ("YYYY-MM-DD") as "23 November 2026" without going through
