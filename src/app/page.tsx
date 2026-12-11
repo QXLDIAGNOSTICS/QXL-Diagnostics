@@ -1810,6 +1810,21 @@ export default function Home() {
 
         {/* ── Reviews (What Our Patients Say), Blog, FAQ ── */}
         <ReviewsSection />
+        <div className="max-w-[1260px] mx-auto px-4 pt-6">
+          <div className="rounded-2xl border border-blue-100 bg-[#f8faff] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+            <p className="font-semibold text-[#0f2d5e]">
+              Public Health &amp; Infectious Disease Guide: Nipah Virus Symptoms, Diagnosis &amp; Prevention (EN &amp; ಕನ್ನಡ)
+            </p>
+            <div className="flex items-center gap-4 shrink-0 font-bold text-[#1d4ed8]">
+              <Link href="/blog/nipah-virus-symptoms-diagnosis-prevention" className="hover:underline">
+                Read in English →
+              </Link>
+              <Link href="/kn/blog/nipah-virus-symptoms-diagnosis-prevention" lang="kn" className="hover:underline">
+                ಕನ್ನಡದಲ್ಲಿ ಓದಿ →
+              </Link>
+            </div>
+          </div>
+        </div>
         <BlogSlider />
         <FaqSection />
       </div>

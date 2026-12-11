@@ -62,7 +62,7 @@ export default function Accreditations({ decorativeHeading = false }: Props) {
                 Kengeri Main Lab
               </span>
               <span className="text-slate-500 font-semibold text-[10px]">
-                {ISO_STANDARD}
+                ISO 15189:2022
               </span>
             </div>
             

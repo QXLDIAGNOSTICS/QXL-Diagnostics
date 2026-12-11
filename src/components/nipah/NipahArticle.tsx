@@ -43,6 +43,14 @@ function buildSchema(c: NipahContent) {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "MedicalOrganization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "QXL Diagnostics",
+        url: SITE_URL,
+        telephone: "+919964639639",
+        email: "info@qxldiagnostics.com",
+      },
+      {
         "@type": "MedicalWebPage",
         "@id": url,
         url,
@@ -123,6 +131,14 @@ export default function NipahArticle({ content: c }: { content: NipahContent }) 
           </h1>
           <p className="mt-3 text-sm text-slate-500">
             <time dateTime={NIPAH_EVIDENCE_CHECKED}>{c.evidenceLine}</time>
+            {NIPAH_PUBLISHED && (
+              <>
+                {" · "}
+                <time dateTime={NIPAH_PUBLISHED}>
+                  {c.lang === "kn-IN" ? "ಪ್ರಕಟಣೆ: 10 ಡಿಸೆಂಬರ್ 2026" : "Published: 10 December 2026"}
+                </time>
+              </>
+            )}
           </p>
 
           <Link

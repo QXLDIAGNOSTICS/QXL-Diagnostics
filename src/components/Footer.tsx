@@ -160,17 +160,17 @@ export default function Footer() {
 
           {/* Brand & Accreditation Column */}
           <div className="flex flex-col items-start text-left space-y-3">
-            {/* Logo & NABL Badge Side-by-Side (Full Width Equal Grid) */}
-            <div className="w-full max-w-sm flex items-center gap-2.5">
+            {/* Logo & NABL Badge Side-by-Side (Equal Height Aligned Cards) */}
+            <div className="w-full max-w-sm grid grid-cols-2 gap-2.5 items-stretch">
               <div
-                className="flex-1 h-13 sm:h-15 px-3 py-1.5 rounded-xl bg-white shadow-2xs flex items-center justify-center"
+                className="h-16 sm:h-[68px] px-3 py-2 rounded-xl bg-white shadow-2xs flex items-center justify-center overflow-hidden"
                 style={{ border: GLASS_BORDER }}
               >
                 <img
                   src={optimizeCloudinaryUrl(settings.logoImage || FALLBACK_LOGO, { w: 180, h: 50, crop: "fit" })}
                   alt={`${settings.siteName || "QXL"} Logo`}
                   width={180} height={50}
-                  className="h-9 sm:h-11 max-w-full w-auto object-contain"
+                  className="max-h-10 sm:max-h-11 max-w-full w-auto object-contain"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                     const fb = e.currentTarget.parentElement?.querySelector('.logo-text-footer') as HTMLElement;
@@ -179,17 +179,17 @@ export default function Footer() {
                 />
               </div>
               <div
-                className="flex-1 h-13 sm:h-15 px-2.5 py-1.5 rounded-xl bg-white shadow-2xs flex flex-col items-center justify-center text-center"
+                className="h-16 sm:h-[68px] px-2.5 py-2 rounded-xl bg-white shadow-2xs flex flex-col items-center justify-center text-center overflow-hidden"
                 style={{ border: GLASS_BORDER }}
               >
-                <span className="text-[11px] sm:text-xs font-black tracking-tight text-[#0f2d5e] leading-none">
+                <span className="text-[10px] sm:text-[11px] font-black tracking-wider text-[#0f2d5e] leading-none">
                   NABL ACCREDITED
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-[#1d4ed8] leading-tight mt-0.5">
+                <span className="text-[10.5px] sm:text-xs font-black text-[#1d4ed8] leading-tight mt-1">
                   NABLM1126KA10694
                 </span>
-                <span className="text-[9px] font-bold text-slate-600 leading-none">
-                  Kengeri · {ISO_STANDARD}
+                <span className="text-[9px] sm:text-[9.5px] font-bold text-slate-600 leading-none mt-0.5">
+                  Kengeri · ISO 15189:2022
                 </span>
               </div>
             </div>
@@ -244,7 +244,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-white text-xs font-bold mb-0.5">Main Lab (Kengeri)</p>
-                  <p className="text-slate-200 text-[11px] font-medium leading-relaxed">{settings.hqAddress || "3rd Floor, SLN Complex, Kengeri, Bengaluru – 560 060"}</p>
+                  <p className="text-slate-200 text-[11px] font-medium leading-relaxed">3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru – 560060</p>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
@@ -253,7 +253,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-white text-xs font-bold mb-0.5">North Hub (Yelahanka)</p>
-                  <p className="text-slate-200 text-[11px] font-medium leading-relaxed">{settings.northHubAddress || "North City Specialities, Yelahanka New Town, Bengaluru – 560 064"}</p>
+                  <p className="text-slate-200 text-[11px] font-medium leading-relaxed">1st Floor, North City Specialities, Yelahanka New Town, Bengaluru – 560064</p>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
@@ -261,18 +261,18 @@ export default function Footer() {
                   <Phone className="w-3.5 h-3.5 text-[#2563EB]" />
                 </div>
                 <div>
-                  <a href={`tel:${(settings.phone_e164 || settings.contactPhone || '+919964639639').replace(/\s+/g, '')}`} className="text-white text-xs font-extrabold hover:text-[#2563EB] transition-colors">
-                    {settings.phone_display || settings.contactPhone || '+91 9964 639 639'}
+                  <a href="tel:+919964639639" className="text-white text-xs font-extrabold hover:text-[#2563EB] transition-colors">
+                    +91 9964 639 639
                   </a>
-                  <span className="text-slate-300 text-[10px] font-semibold block">{settings.workingHours}</span>
+                  <span className="text-slate-300 text-[10px] font-semibold block">Walk-in 6:30 AM – 8 PM · 24×7 Support</span>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 bg-sky-500/10 border border-sky-500/20">
                   <Mail className="w-3.5 h-3.5 text-[#2563EB]" />
                 </div>
-                <a href={`mailto:${settings.supportEmail}`} className="text-slate-200 text-xs font-medium hover:text-[#2563EB] transition-colors truncate">
-                  {settings.supportEmail}
+                <a href="mailto:info@qxldiagnostics.com" className="text-slate-200 text-xs font-medium hover:text-[#2563EB] transition-colors truncate">
+                  info@qxldiagnostics.com
                 </a>
               </li>
             </ul>

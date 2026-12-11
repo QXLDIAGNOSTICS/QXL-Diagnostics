@@ -1,6 +1,7 @@
 import type { KnPageData } from "../types";
 import { KN_BLOG_POSTS } from "./posts";
 import { callBtn, waBtn } from "../common";
+import { NIPAH_KN } from "@/content/nipah/kn";
 
 const articles = KN_BLOG_POSTS.filter((p) => p.markdown);
 
@@ -25,12 +26,20 @@ export const pillarPage: KnPageData = {
         {
           type: "cards",
           cols: 3,
-          items: articles.map((p, i) => ({
-            badge: `${i + 1}`,
-            title: p.seoTitle.replace(/\s*\|\s*QXL$/, ""),
-            body: p.description,
-            href: `/kn/blog/${p.slug}`,
-          })),
+          items: [
+            ...articles.map((p, i) => ({
+              badge: `${i + 1}`,
+              title: p.seoTitle.replace(/\s*\|\s*QXL$/, ""),
+              body: p.description,
+              href: `/kn/blog/${p.slug}`,
+            })),
+            {
+              badge: `${articles.length + 1}`,
+              title: NIPAH_KN.title,
+              body: NIPAH_KN.metaDescription,
+              href: NIPAH_KN.path,
+            },
+          ],
         },
       ],
     },
