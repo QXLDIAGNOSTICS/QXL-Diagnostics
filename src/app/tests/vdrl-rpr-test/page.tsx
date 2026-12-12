@@ -18,6 +18,7 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
@@ -236,6 +237,7 @@ export default function VdrlRprTestPage() {
           </div>
         </section>
 
+        <HivTestingSafeguards variant="sti" />
         <MedicalReviewNotice path="/tests/vdrl-rpr-test" />
         <SexualHealthNav currentPath="/tests/vdrl-rpr-test" />
       </main>

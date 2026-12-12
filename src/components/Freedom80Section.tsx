@@ -276,7 +276,7 @@ export default function Freedom80Section() {
               </div>
 
               <p className="text-[10px] text-slate-500 mt-4 leading-tight">
-                *Fasting for 8–10 hours recommended. Free Home Sample Collection available across Bengaluru.
+                *Fasting for 8–10 hours recommended. Home Sample Collection (free above ₹1,000) available across Bengaluru.
               </p>
             </div>
           </div>

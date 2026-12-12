@@ -14,7 +14,7 @@ export const fullBodyCheckupBangalore: SeoLandingData = {
     "A full body checkup at QXL Diagnostics Bangalore typically covers CBC, blood sugar, HbA1c, lipid profile, liver function test, kidney function test, thyroid profile (TSH/FT3/FT4), urine routine analysis, plus vitamin D and B12 in comprehensive variants. Samples are collected free at home anywhere in Bengaluru and tested at our NABL Accredited laboratory with same-day reporting for most parameters.",
   aiOverviewPoints: [
     "70+ Parameters in Comprehensive Panels",
-    "Free Home Collection Across Bengaluru",
+    "Home Collection (free above ₹1,000) Across Bengaluru",
     "NABL Accredited Laboratory (NABLM1126KA10694)",
     "Specialist-Reviewed Digital Reports",
   ],
@@ -77,7 +77,7 @@ export const fullBodyCheckupBangalore: SeoLandingData = {
     title: "Included With Every Full Body Checkup",
     items: [
       {
-        title: "Free Home Collection",
+        title: "Home Collection (free above ₹1,000)",
         desc: "Early-morning doorstep sample collection anywhere in Bengaluru, seven days a week.",
       },
       {

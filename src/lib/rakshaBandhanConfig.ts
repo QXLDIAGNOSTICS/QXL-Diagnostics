@@ -93,7 +93,7 @@ export const RAKSHA_CAMPAIGN_CONFIG: RakshaCampaignConfig = {
   discountBadgeText: "62% OFF (SAVE ₹2,926)",
   parameterCount: 80,
   offerValidityText: "SPECIAL PREVENTIVE HEALTH OFFER • VALID TODAY",
-  disclaimerText: "Offer price includes key health parameters and free doorstep blood collection across Bengaluru. Subject to daily phlebotomy slot availability.",
+  disclaimerText: "Offer price includes key health parameters and doorstep blood collection (free above ₹1,000) across Bengaluru. Subject to daily phlebotomy slot availability.",
   contactPhoneDisplay: "+91 9964 639 639",
   contactPhoneE164: "+919964639639",
   whatsappNumber: "919964639639",

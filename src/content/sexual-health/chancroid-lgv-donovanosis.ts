@@ -4,7 +4,7 @@ export const chancroidLgvDonovanosis: ArticleContent = {
   path: "/sexual-health/chancroid-lgv-donovanosis",
   metaTitle: "Chancroid, LGV & Donovanosis | Genital Ulcer Tests | QXL",
   metaDescription:
-    "How chancroid, LGV and donovanosis differ from herpes and syphilis ulcers, and which tests confirm the cause. Reviewed by QXL doctors.",
+    "How chancroid, LGV and donovanosis differ from herpes and syphilis ulcers, and which tests confirm the cause. From the doctors at QXL Diagnostics.",
   h1: "Chancroid, LGV and Donovanosis: Less Common Causes of Genital Ulcers",
   eyebrow: "Specific Tests and Infections",
   answer:

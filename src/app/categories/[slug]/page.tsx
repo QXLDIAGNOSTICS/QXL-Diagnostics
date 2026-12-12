@@ -45,7 +45,7 @@ const CATEGORIES_DATA: Record<string, CategoryData> = {
     heading: "Women's Specialized Health & Diagnostic Checkups",
     subtitle: "Doctor-curated preventive and diagnostic health profiles designed specifically for women of all age groups across Bengaluru.",
     badge: "WOMEN'S WELLNESS",
-    description: "From hormonal balance (Thyroid, PCOD/PCOS, LH, FSH) and reproductive vitality to bone health (Calcium, Vitamin D) and anaemia detection — our NABL-accredited diagnostic panels offer accurate, confidential testing with free doorstep blood collection.",
+    description: "From hormonal balance (Thyroid, PCOD/PCOS, LH, FSH) and reproductive vitality to bone health (Calcium, Vitamin D) and anaemia detection — our NABL-accredited diagnostic panels offer accurate, confidential testing with doorstep blood collection (free above ₹1,000).",
     packages: [
       {
         name: "Full Body Checkup - Complete (Women)",

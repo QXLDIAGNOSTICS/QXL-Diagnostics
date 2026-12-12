@@ -68,7 +68,7 @@ export default function BookingModal({
           
           <h3 className="text-xl font-bold text-white">Book Your Health Checkup</h3>
           <p className="text-sm text-cyan-100 mt-1">
-            NABL Accredited Lab • Free Home Sample Collection Across Bengaluru
+            NABL Accredited Lab • Home Sample Collection (free above ₹1,000) Across Bengaluru
           </p>
         </div>
 

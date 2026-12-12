@@ -1,9 +1,6 @@
-import { SITE_CONTENT_DATETIME } from "@/lib/dateUtils";
-import { NextResponse } from 'next/server';
-import { getAllSexualHealthSlugs } from '@/lib/sexual-health/landingPagesData';
-import { CONDITIONS_DATA } from '@/lib/conditionsData';
-
-const BASE_URL = 'https://qxldiagnostics.com';
+import { getAllSexualHealthSlugs } from "@/lib/sexual-health/landingPagesData";
+import { CONDITIONS_DATA } from "@/lib/conditionsData";
+import { urlsetXml, xmlResponse, type SitemapEntry } from "@/lib/qxl/sitemap";
 
 const GENERAL_HEALTH_PAGES = [
   '/health/symptoms-causes',
@@ -61,34 +58,14 @@ const GENERAL_HEALTH_PAGES = [
   '/sexual-health/medical-review-panel',
 ];
 
+// lastmod is left out: there is no reliable per-page change date for these pages, and one date
+// stamped on every URL makes search engines ignore the field.
 export async function GET() {
-  const lastmod = new Date(SITE_CONTENT_DATETIME).toISOString();
-
-  // Deduplicate and combine general health pages, condition guides, and sexual health landing pages
-  const dedicatedSlugs = getAllSexualHealthSlugs().map((slug) => `/sexual-health/${slug}`);
-  const conditionPages = ['/conditions', ...Object.keys(CONDITIONS_DATA).map((slug) => `/conditions/${slug}`)];
-  const allUniquePages = Array.from(new Set([...GENERAL_HEALTH_PAGES, ...conditionPages, ...dedicatedSlugs]));
-
-  const urlsXml = allUniquePages
-    .map(
-      (path) => `  <url>
-    <loc>${BASE_URL}${path}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${path === '/sexual-health' || path === '/conditions' || path === '/health/symptoms-causes' ? '0.95' : '0.9'}</priority>
-  </url>`
-    )
-    .join('\n');
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlsXml}
-</urlset>`;
-
-  return new NextResponse(xml, {
-    headers: {
-      'Content-Type': 'application/xml',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-    },
-  });
+  const entries: SitemapEntry[] = [
+    ...GENERAL_HEALTH_PAGES,
+    "/conditions",
+    ...Object.keys(CONDITIONS_DATA).map((slug) => `/conditions/${slug}`),
+    ...getAllSexualHealthSlugs().map((slug) => `/sexual-health/${slug}`),
+  ].map((path) => ({ path }));
+  return xmlResponse(urlsetXml(entries));
 }

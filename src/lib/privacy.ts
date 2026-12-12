@@ -7,6 +7,8 @@
  *  - Ad / analytics payloads may only carry the allow-listed, non-health keys below.
  */
 
+import { isSensitivePath as isSexualHealthPath } from "./qxl/sensitive";
+
 const SENSITIVE_PREFIXES = [
   "/login",
   "/profile",
@@ -36,7 +38,7 @@ const SENSITIVE_PREFIXES = [
 export function isSensitivePath(pathname: string | null | undefined): boolean {
   if (!pathname) return true;
   const p = pathname.toLowerCase().replace(/\/+$/, "") || "/";
-  return SENSITIVE_PREFIXES.some((pre) => p === pre || p.startsWith(`${pre}/`));
+  return SENSITIVE_PREFIXES.some((pre) => p === pre || p.startsWith(`${pre}/`)) || isSexualHealthPath(p);
 }
 
 export const CONSENT_STORAGE_KEY = "qxl_consent_v1";

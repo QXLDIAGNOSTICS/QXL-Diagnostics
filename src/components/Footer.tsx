@@ -34,6 +34,7 @@ const GLASS_SOFT = "rgba(148, 163, 184, 0.06)";
 
 export default function Footer() {
   const pathname = usePathname();
+  const logoSrc = /^\/kn(\/|$)/.test(pathname ?? "") ? "/images/qxl-logo-kn.svg" : "/images/qxl-logo.svg";
   const { user } = useAuth();
   const year = new Date().getFullYear();
   const [settings, setSettings] = useState<any>({
@@ -43,8 +44,8 @@ export default function Footer() {
     contactPhone: "+91 9964 639 639",
     supportEmail: "info@qxldiagnostics.com",
     hqAddress: "3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru – 560 060",
-    northHubAddress: "1st Floor, North City Specialities, Yelahanka New Town, Bengaluru – 560 064",
-    workingHours: `Walk-in: Kengeri 6:30 AM–8 PM (24×7 Lab Processing) · Yelahanka 7 AM–8 PM · Home Collection 7 AM–9 PM · 24×7 Support: +91 9964 639 639`,
+    northHubAddress: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560 064",
+    workingHours: `Walk-in: Kengeri 7 AM–9 PM (24×7 Lab Processing) · Yelahanka 7 AM–9 PM · Home Collection 6 AM–9 PM · 24×7 Support: +91 9964 639 639`,
     whatsappNumber: "+91 9964 639 639",
     copyrightText: `© ${year} QXL Diagnostics. All rights reserved.`,
     footerDesc: "QXL Diagnostics is a NABL Accredited super speciality diagnostic laboratory in Bengaluru offering advanced pathology, molecular diagnostics, histopathology, and AI-assisted precision diagnostics.",
@@ -67,15 +68,11 @@ export default function Footer() {
     ]
   });
 
-  const [currentDate, setCurrentDate] = useState("");
 
   useEffect(() => {
     const loadSettings = () => setSettings(cmsStore.getSettings());
     loadSettings();
     window.addEventListener("cms-update", loadSettings);
-    
-    // Set current date on client side to avoid hydration mismatch
-    setCurrentDate(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
     
     return () => window.removeEventListener("cms-update", loadSettings);
   }, []);
@@ -117,7 +114,7 @@ export default function Footer() {
         <div className="max-w-[1260px] mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <div>
             <h3 className="!text-white font-black text-[#ffffff] text-lg sm:text-xl tracking-tight" style={{ color: '#ffffff' }}>Book a Test Today</h3>
-            <p className="!text-white/90 text-xs sm:text-sm font-semibold mt-0.5" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>Free home sample collection · NABL Accredited · Same-day reports available for many routine investigations (test-specific turnaround times apply)</p>
+            <p className="!text-white/90 text-xs sm:text-sm font-semibold mt-0.5" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>Home sample collection (free above ₹1,000) · NABL Accredited · Same-day reports available for many routine investigations (test-specific turnaround times apply)</p>
           </div>
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 justify-center shrink-0">
             <a
@@ -167,8 +164,8 @@ export default function Footer() {
                 style={{ border: GLASS_BORDER }}
               >
                 <img
-                  src={optimizeCloudinaryUrl(settings.logoImage || FALLBACK_LOGO, { w: 180, h: 50, crop: "fit" })}
-                  alt={`${settings.siteName || "QXL"} Logo`}
+                  src={logoSrc}
+                  alt="QXL Diagnostics"
                   width={180} height={50}
                   className="max-h-10 sm:max-h-11 max-w-full w-auto object-contain"
                   onError={(e) => {
@@ -253,7 +250,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-white text-xs font-bold mb-0.5">North Hub (Yelahanka)</p>
-                  <p className="text-slate-200 text-[11px] font-medium leading-relaxed">1st Floor, North City Specialities, Yelahanka New Town, Bengaluru – 560064</p>
+                  <p className="text-slate-200 text-[11px] font-medium leading-relaxed">North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064</p>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
@@ -264,7 +261,7 @@ export default function Footer() {
                   <a href="tel:+919964639639" className="text-white text-xs font-extrabold hover:text-[#2563EB] transition-colors">
                     +91 9964 639 639
                   </a>
-                  <span className="text-slate-300 text-[10px] font-semibold block">Walk-in 6:30 AM – 8 PM · 24×7 Support</span>
+                  <span className="text-slate-300 text-[10px] font-semibold block">Walk-in 7 AM – 9 PM · 24×7 Support</span>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
@@ -306,7 +303,7 @@ export default function Footer() {
             {settings.copyrightText || `© ${year} QXL Diagnostics. All rights reserved.`}
           </p>
           <p className="text-slate-300 text-[11px] font-semibold text-center">
-            {currentDate && `Last updated: ${currentDate} · `}NABL Accredited ({ISO_STANDARD}): Kengeri NABLM1126KA10694 · North Hub, Yelahanka MC-10025 · Bengaluru, Karnataka
+            NABL Accredited ({ISO_STANDARD}): Kengeri NABLM1126KA10694 · North Hub, Yelahanka MC-10025 · Bengaluru, Karnataka
           </p>
           <div className="flex items-center justify-center gap-3 flex-wrap my-1">
             <div className="flex items-center gap-2.5 shrink-0">

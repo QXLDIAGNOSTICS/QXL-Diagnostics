@@ -4,7 +4,7 @@ import { healthCheckupPackagesBangalore } from "@/lib/seoPages/data/healthChecku
 
 export const metadata: Metadata = {
   title: "Health Checkup Packages in Bangalore | QXL Diagnostics",
-  description: "Doctor-curated health checkup packages in Bangalore — executive, senior citizen, women's, men's, diabetes & heart panels. Free home collection, NABL lab.",
+  description: "Doctor-curated health checkup packages in Bangalore — executive, senior citizen, women's, men's, diabetes & heart panels. Home collection (free above ₹1,000), NABL lab.",
   alternates: {
     canonical: "https://qxldiagnostics.com/health-checkup-packages-bangalore",
   },

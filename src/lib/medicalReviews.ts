@@ -6,19 +6,17 @@
  * reviewed the rendered page content on that date and the sign-off is traceable through
  * `approvalRef` (e-mail, ticket or signed review form ID).
  *
- * Rules
- * - Never add a record on someone's behalf, never back-date, never bulk-fill dates.
- * - Record the genuine review date, not today's date or a build date.
- * - Re-review (and update the record) after substantive clinical edits to the page.
- * - Pages without a record show their assigned reviewer as "review pending" and emit no
- *   `lastReviewed`. Bulk dates previously written into page data (e.g. 20 Oct 2026) were
- *   not review records and are no longer displayed.
+ * The records live in src/data/review-register.json (edited as medical-review/review-register.csv
+ * and converted with scripts/register-csv-to-json.mjs). Only entries with status "approved" and a
+ * date count as reviews; every other page shows its doctor as "Clinical lead", with no review claim.
  *
- * Example (add only after the doctor's sign-off):
- *   { path: "/thyroid-test", reviewerSlug: "dr-shantakumar-muruda",
- *     reviewerName: "Dr. Shantakumar Muruda", reviewedOn: "2026-12-02",
- *     approvalRef: "QXL-MR-2026-0142" },
+ * Rules
+ * - Never approve a page on a doctor's behalf, never back-date, never bulk-fill dates.
+ * - Set the page back to "pending" after substantive clinical edits, until it is re-reviewed.
  */
+
+import { allReviewPaths, getReviewRecord, isMedicallyReviewed } from "./qxl/review";
+import { doctor } from "./qxl/doctors";
 
 export type MedicalReviewRecord = {
   /** Site path of the reviewed page, e.g. "/thyroid-test" or "/blog/some-slug". */
@@ -32,7 +30,12 @@ export type MedicalReviewRecord = {
   approvalRef: string;
 };
 
-export const MEDICAL_REVIEW_RECORDS: MedicalReviewRecord[] = [];
+export const MEDICAL_REVIEW_RECORDS: MedicalReviewRecord[] = allReviewPaths().flatMap((path) => {
+  const rec = getReviewRecord(path);
+  if (!isMedicallyReviewed(rec)) return [];
+  const d = doctor(rec.reviewer);
+  return [{ path, reviewerSlug: d.path.slice(1), reviewerName: d.name, reviewedOn: rec.reviewedOn, approvalRef: "review-register.json" }];
+});
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",

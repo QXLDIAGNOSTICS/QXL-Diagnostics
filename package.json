@@ -32,7 +32,11 @@
     "health-tools:test": "node scripts/smart-health/tests.mjs",
     "health-tools:audit": "npx tsx scripts/audit-health-content.ts",
     "catalogue:parity": "npx tsx scripts/check-catalogue-parity.ts",
-    "facts:check": "npx tsx scripts/check-entity-facts.ts"
+    "facts:check": "npx tsx scripts/check-entity-facts.ts",
+    "seo:verify": "node scripts/verify-live.mjs",
+    "seo:indexnow": "node scripts/indexnow-submit.mjs",
+    "seo:redirects": "node scripts/generate-redirects.mjs",
+    "seo:canonicals": "node scripts/check-test-canonicals.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

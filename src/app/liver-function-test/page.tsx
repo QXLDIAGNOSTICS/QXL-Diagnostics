@@ -4,7 +4,7 @@ import { liverFunctionTest } from "@/lib/seoPages/data/liverFunctionTest";
 
 export const metadata: Metadata = {
   title: "Liver Function Test (LFT) in Bangalore | QXL Diagnostics",
-  description: "Liver function test in Bangalore — SGPT, SGOT, GGT, bilirubin & proteins. Fatty liver & hepatitis screening. Free home collection, same-day reports.",
+  description: "Liver function test in Bangalore — SGPT, SGOT, GGT, bilirubin & proteins. Fatty liver & hepatitis screening. Home collection (free above ₹1,000), same-day reports.",
   alternates: {
     canonical: "https://qxldiagnostics.com/liver-function-test",
   },

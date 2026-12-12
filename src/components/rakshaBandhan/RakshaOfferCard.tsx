@@ -154,10 +154,10 @@ export default function RakshaOfferCard({ onOpenBooking }: RakshaOfferCardProps)
                   </span>
                 </div>
 
-                {/* Free Home Sample Collection Box */}
+                {/* Home Sample Collection (free above ₹1,000) Box */}
                 <div className="p-2.5 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl text-xs font-extrabold text-[#2563EB] flex items-center gap-2">
                   <Home className="w-4 h-4 shrink-0 text-[#2563EB]" />
-                  <span>Free Home Sample Collection Included</span>
+                  <span>Home Sample Collection (free above ₹1,000) Included</span>
                 </div>
 
                 {/* Parameters & Accreditation Specs Table */}

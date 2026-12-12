@@ -132,7 +132,7 @@ export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: {
             Complete Diagnostic Packages
           </h1>
           <p className="text-slate-600 text-xs mt-0.5 font-semibold">
-            Doctor-curated health checkups with free doorstep sample collection across Bengaluru &amp; same-day reports available for many routine investigations (test-specific turnaround times apply).
+            Doctor-curated health checkups with doorstep sample collection (free above ₹1,000) across Bengaluru &amp; same-day reports available for many routine investigations (test-specific turnaround times apply).
           </p>
         </div>
 
@@ -264,7 +264,7 @@ export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: {
                       Standard Health Packages
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
-                      Doctor-curated preventive health checkups with transparent pricing and free doorstep sample collection.
+                      Doctor-curated preventive health checkups with transparent pricing and doorstep sample collection (free above ₹1,000).
                     </p>
                   </div>
                 </div>
@@ -569,7 +569,7 @@ export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: {
                       <ShieldCheck className="w-4 h-4 text-emerald-600" />
                       <span>NABL Accredited (NABLM1126KA10694)</span>
                     </div>
-                    <p className="text-[11px] text-slate-500 font-medium">Free Doorstep Home Collection</p>
+                    <p className="text-[11px] text-slate-500 font-medium">Doorstep Home Collection (free above ₹1,000)</p>
                   </div>
                 </div>
               )}

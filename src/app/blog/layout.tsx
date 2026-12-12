@@ -24,15 +24,13 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "IN-KA",
     "geo.placename": "Bengaluru",
-    "geo.position": "12.9177;77.4835",
-    "ICBM": "12.9177, 77.4835",
     "nabl-accreditation": "NABLM1126KA10694",
     "dc.coverage": "Bengaluru, Karnataka, India",
   },
   openGraph: {
     title: "Clinical Diagnostics Blog & Evidence-Based Health Guides | QXL Bengaluru",
     description:
-      "Doctor-reviewed laboratory guides, prenatal screening timelines, cardiac markers, and diagnostic testing in Bengaluru from QXL Diagnostics.",
+      "Laboratory guides from a doctor-led lab, prenatal screening timelines, cardiac markers, and diagnostic testing in Bengaluru from QXL Diagnostics.",
     url: "https://qxldiagnostics.com/blog",
     siteName: "QXL Diagnostics",
     locale: "en_IN",
@@ -50,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Clinical Diagnostics Blog & Evidence-Based Health Guides | QXL Bengaluru",
     description:
-      "Doctor-reviewed laboratory guides, prenatal screening timelines, cardiac markers, and diagnostic testing in Bengaluru from QXL Diagnostics.",
+      "Laboratory guides from a doctor-led lab, prenatal screening timelines, cardiac markers, and diagnostic testing in Bengaluru from QXL Diagnostics.",
     images: [
       "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150388/Assets-QXL/legacy-assets/image/slide_womens_wellness.jpg",
     ],

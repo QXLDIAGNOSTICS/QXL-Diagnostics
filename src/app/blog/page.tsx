@@ -162,7 +162,7 @@ export default function BlogPage() {
             </span>
             <span className="flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-2xs">
               <Stethoscope className="w-4 h-4 text-blue-600" />
-              Doctor-Reviewed Content
+              Doctor-Led Health Guides
             </span>
             <span className="flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full shadow-2xs">
               <MapPin className="w-4 h-4 text-amber-600" />
@@ -516,7 +516,7 @@ export default function BlogPage() {
                 },
                 "publisher": {
                   "@type": ["DiagnosticLab", "MedicalOrganization"],
-                  "@id": "https://qxldiagnostics.com/#kengeri-lab",
+                  "@id": "https://qxldiagnostics.com/locations/kengeri-main-lab#lab",
                   "name": "QXL Diagnostics",
                   "url": "https://qxldiagnostics.com/",
                   "logo": {

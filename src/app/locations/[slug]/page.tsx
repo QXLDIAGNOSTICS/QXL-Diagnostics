@@ -1,3 +1,8 @@
+import { requirePageMeta } from "@/lib/qxl/meta";
+import { labPageGraph, schemaIds } from "@/lib/qxl/schema";
+import { JsonLd } from "@/components/qxl/JsonLd";
+import { NapBlock } from "@/components/qxl/NapBlock";
+import { isIndexableArea } from "@/lib/seo/areaTiers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,7 +15,7 @@ import {
   PHONE_DISPLAY,
   WHATSAPP_LINK,
 } from "@/lib/businessInfo";
-import { buildLocationPageSchema, SEO_FAQS } from "@/lib/seo/schema";
+import { SEO_FAQS } from "@/lib/seo/schema";
 import { homeCollectionAreas } from "@/lib/locationsData";
 import { allAccreditations } from "@/lib/accreditation";
 import { SERVICEABILITY_MASTER } from "@/lib/serviceabilityMaster";
@@ -69,8 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // 1. Check if physical lab
   const loc = LOCATIONS.find((l) => l.slug === slug);
   if (loc) {
-    const title = `${loc.shortName} Diagnostic Lab | ${BUSINESS_NAME} Bengaluru`;
-    const description = fitDescription(`Visit ${loc.name} — NABL (${certificateFor(loc.slug)}) ${ISO_STANDARD} diagnostics near ${loc.shortName}. Home blood collection, CBC, thyroid, full body checkup. Call ${PHONE_DISPLAY}.`);
+    const { title, description } = requirePageMeta(`/locations/${loc.slug}`);
     return {
       title: { absolute: title },
       description,
@@ -99,13 +103,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const title = AREA_TITLE_OVERRIDES[areaLoc.slug] ?? `Blood Test at Home in ${areaLoc.name}, Bengaluru | QXL`;
     return {
       title: { absolute: title },
-      description: fitDescription(`Book blood test with free home collection in ${areaLoc.name}, Bengaluru. NABL Accredited lab, CBC, HbA1c, thyroid, lipid & full body checkup packages with same-day reports.`),
+      description: fitDescription(`Book blood test with home collection (free above ₹1,000) in ${areaLoc.name}, Bengaluru. NABL Accredited lab, CBC, HbA1c, thyroid, lipid & full body checkup packages with same-day reports.`),
       alternates: {
         canonical: `https://qxldiagnostics.com/locations/${slug}`,
       },
+      ...(isIndexableArea(slug) ? {} : { robots: { index: false, follow: true } }),
       openGraph: {
         title,
-        description: `Free home sample collection in ${areaLoc.name}, Bengaluru. NABL Accredited lab, same-day reports.`,
+        description: `Home sample collection (free above ₹1,000) in ${areaLoc.name}, Bengaluru. NABL Accredited lab, same-day reports.`,
         url: `https://qxldiagnostics.com/locations/${slug}`,
         locale: "en_IN",
         type: "website",
@@ -130,7 +135,8 @@ export default async function CombinedLocationPage({ params }: Props) {
   // 1. Render physical lab if matches
   const loc = LOCATIONS.find((l) => l.slug === slug);
   if (loc) {
-    const schema = buildLocationPageSchema(loc.slug);
+    const meta = requirePageMeta(`/locations/${loc.slug}`);
+    const labId = loc.slug.startsWith("kengeri") ? "kengeri" : "yelahanka";
     // Organisation-wide NABL FAQs quote the Kengeri certificate, so a lab page replaces
     // them with one answer built from this laboratory's own record.
     const areaFaqs = [
@@ -143,16 +149,13 @@ export default async function CombinedLocationPage({ params }: Props) {
 
     return (
       <main className="bg-[#f8faff] min-h-screen">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <JsonLd data={labPageGraph(labId, meta.title)} />
         <section className="bg-gradient-to-br from-[#0d2e42] to-[#1e4a6e] text-white py-14 px-4">
           <div className="max-w-[900px] mx-auto">
             <p className="text-blue-200 text-[11px] font-extrabold uppercase tracking-widest mb-2">
               QXL Laboratory · {loc.addressLocality} · {loc.postalCode}
             </p>
-            <h1 className="text-3xl md:text-4xl font-extrabold mb-3 leading-tight !text-white" style={{ color: '#ffffff' }}>{loc.name}</h1>
+            <h1 className="text-3xl md:text-4xl font-extrabold mb-3 leading-tight !text-white" style={{ color: '#ffffff' }}>{meta.h1}</h1>
             <p className="text-blue-100 text-sm md:text-base max-w-2xl leading-relaxed">
               NABL Accredited ({certificateFor(loc.slug)}) · {ISO_STANDARD} · Home sample collection near{" "}
               {loc.shortName}. Same-day digital reports for most routine tests.
@@ -187,15 +190,9 @@ export default async function CombinedLocationPage({ params }: Props) {
         <article className="max-w-[900px] mx-auto px-4 py-12 space-y-8 text-slate-700 text-[15px] leading-relaxed">
           <section>
             <h2 className="text-[#0f2d5e] text-2xl font-extrabold mb-3">
-              Diagnostic lab near {loc.shortName}, Bengaluru
+              Address, hours and phone
             </h2>
-            <p>
-              Patients searching for a <strong>diagnostic lab in {loc.shortName}</strong>,{" "}
-              <strong>pathology lab near {loc.postalCode}</strong>, or{" "}
-              <strong>home blood collection in {loc.addressLocality}</strong> can visit or book with{" "}
-              {BUSINESS_NAME}. Our address is <strong>{loc.displayAddress}</strong>. Centre hours:{" "}
-              {loc.hours}.
-            </p>
+            <NapBlock labIds={[labId]} headingLevel={3} />
             <p className="mt-3">
               Popular bookings from this catchment include CBC, fasting blood sugar / HbA1c, thyroid
               profile, lipid profile, liver &amp; kidney function tests, vitamin B12 / D, fertility
@@ -278,21 +275,7 @@ export default async function CombinedLocationPage({ params }: Props) {
       "name": `QXL Diagnostics Home Sample Collection — ${areaLoc.name}`,
       "description": areaLoc.description,
       "url": `https://qxldiagnostics.com/locations/${slug}`,
-      "provider": {
-        "@type": "DiagnosticLab",
-        "@id": "https://qxldiagnostics.com/#kengeri-lab",
-        "name": "QXL Diagnostics Super Speciality Lab",
-        "url": "https://qxldiagnostics.com",
-        "telephone": "+91-9964-639-639",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "3rd Floor, SLN Complex, Mysore Road, Kengeri",
-          "addressLocality": "Bengaluru",
-          "addressRegion": "Karnataka",
-          "postalCode": "560060",
-          "addressCountry": "IN"
-        }
-      },
+      "provider": { "@id": schemaIds.organization },
       "areaServed": {
         "@type": "Place",
         "name": `${areaLoc.name}, Bengaluru`,
@@ -318,7 +301,7 @@ export default async function CombinedLocationPage({ params }: Props) {
           <div className="max-w-[1260px] mx-auto px-4 w-full">
             <div className="max-w-3xl">
               <span className="inline-block bg-[#FF9933] text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
-                FREE HOME COLLECTION · {areaLoc.name.toUpperCase()}
+                HOME COLLECTION (FREE above ₹1,000) · {areaLoc.name.toUpperCase()}
               </span>
               <h1 className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight !text-white drop-shadow-sm" style={{ color: '#ffffff' }}>
                 Blood Test at Home in {areaLoc.name}
@@ -386,7 +369,7 @@ export default async function CombinedLocationPage({ params }: Props) {
                       <Activity className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="font-extrabold text-slate-800 text-sm mb-1">300+ Medical Tests Available</h3>
+                      <h3 className="font-extrabold text-slate-800 text-sm mb-1">120+ Medical Tests Available</h3>
                       <p className="text-slate-600 text-xs font-medium leading-relaxed">Full Body Checkups, CBC, HbA1c, Lipid, Liver, Kidney, Thyroid, Hormone, Vitamin D3 & B12 tests.</p>
                     </div>
                   </div>
@@ -498,7 +481,7 @@ export default async function CombinedLocationPage({ params }: Props) {
 
                   <div>
                     <span className="text-[10px] text-[#0284c7] uppercase font-extrabold tracking-wider block mb-1">Doorstep Hours</span>
-                    <span className="font-bold text-sm text-slate-700">7:00 AM – 9:00 PM (Mon–Sun)</span>
+                    <span className="font-bold text-sm text-slate-700">6:00 AM – 9:00 PM (Mon–Sun)</span>
                   </div>
 
                   <div>

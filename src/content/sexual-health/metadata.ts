@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ArticleContent } from "./types";
-import { SITE_URL, REVIEW_DATE } from "@/lib/sexual-health/reviewers";
+import { SITE_URL } from "@/lib/sexual-health/reviewers";
 
 /** Next.js metadata (title, description, canonical, Open Graph) for a sexual-health article. */
 export function articleMetadata(c: ArticleContent): Metadata {
@@ -18,7 +18,6 @@ export function articleMetadata(c: ArticleContent): Metadata {
       siteName: "QXL Diagnostics",
       locale: "en_IN",
       publishedTime: c.datePublished,
-      modifiedTime: REVIEW_DATE,
     },
     twitter: { card: "summary", title: c.metaTitle, description: c.metaDescription },
   };

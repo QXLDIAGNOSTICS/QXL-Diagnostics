@@ -17,6 +17,7 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 
 export const metadata: Metadata = {
   title: "Syphilis Test in Bangalore | TPHA & RPR Dual Serology | QXL Diagnostics",
@@ -193,6 +194,7 @@ export default function SyphilisTestPage() {
           </div>
         </section>
 
+        <HivTestingSafeguards variant="sti" />
         <MedicalReviewNotice path="/tests/syphilis-test" />
         <SexualHealthNav currentPath="/tests/syphilis-test" />
       </main>

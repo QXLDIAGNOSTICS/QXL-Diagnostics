@@ -50,7 +50,7 @@ export default function StickyMobileCTA() {
               </span>
               <span className="text-[10.5px] text-[#0284c7] font-bold leading-tight flex items-center gap-1.5 mt-0.5">
                 <span className="liquid-dot inline-block" />
-                <span>Free Doorstep Collection</span>
+                <span>Doorstep Collection (free above ₹1,000)</span>
               </span>
             </div>
           </div>

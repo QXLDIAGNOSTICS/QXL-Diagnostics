@@ -18,6 +18,7 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
@@ -125,7 +126,7 @@ export default function ChlamydiaGonorrheaPcrPage() {
               Molecular NAAT Diagnostic Standard
             </span>
             <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">
-              Chlamydia &amp; Gonorrhea PCR Test in Bengaluru
+              Chlamydia and Gonorrhoea PCR Test
             </h1>
             <p className="text-base sm:text-lg text-sky-100/90 leading-relaxed font-medium">
               Gold-standard Real-Time PCR (NAAT) from non-invasive first-catch urine or swab. Precise pathogen differentiation for burning urination, urethral discharge, or pelvic discomfort.
@@ -196,7 +197,7 @@ export default function ChlamydiaGonorrheaPcrPage() {
               <span className="text-[11px] font-black uppercase text-[#2563eb] tracking-wider block">Specimen Requirements</span>
               <p><strong>Sample Type:</strong> First-catch urine (20–30 mL)</p>
               <p><strong>Preparation:</strong> Hold urine for minimum 1–2 hours</p>
-              <p><strong>Turnaround Time:</strong> 24 to 48 Hours</p>
+              <p><strong>Turnaround Time:</strong> 4–5 days</p>
               <p><strong>Collection:</strong> Home collection kit or walk-in lab</p>
             </div>
           </div>
@@ -217,6 +218,7 @@ export default function ChlamydiaGonorrheaPcrPage() {
           </div>
         </section>
 
+        <HivTestingSafeguards variant="sti" />
         <MedicalReviewNotice path="/tests/chlamydia-gonorrhea-pcr" />
         <SexualHealthNav currentPath="/tests/chlamydia-gonorrhea-pcr" />
       </main>

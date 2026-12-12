@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { requirePageMeta } from "@/lib/qxl/meta";
+import { alternatesFor } from "@/lib/qxl/alternates";
 
 export const metadata: Metadata = {
-  title: "Health Checkup Packages | Full Body & Speciality Panels",
-  description:
-    "Full body checkup, diabetes, cardiac, women's health and speciality packages in Bangalore. NABL-accredited QXL lab, free home sample collection.",
-  alternates: { canonical: "/packages" },
+  title: requirePageMeta("/packages").title,
+  description: requirePageMeta("/packages").description,
+  alternates: alternatesFor("/packages"),
   openGraph: {
     title: "Health Checkup Packages | QXL Diagnostics",
     description: "Full body checkup and speciality health packages with home sample collection in Bengaluru.",

@@ -4,7 +4,7 @@ export const hbsagPositiveResult: ArticleContent = {
   path: "/sexual-health/hbsag-positive-result-meaning",
   metaTitle: "HBsAg Positive Meaning | Hepatitis B Result Explained | QXL",
   metaDescription:
-    "What HBsAg positive means, how to read the hepatitis B triple panel (HBsAg, anti-HBc, anti-HBs) and what to do next. Reviewed by QXL doctors.",
+    "What HBsAg positive means, how to read the hepatitis B triple panel (HBsAg, anti-HBc, anti-HBs) and what to do next. From the doctors at QXL Diagnostics.",
   h1: "HBsAg Positive: What Your Hepatitis B Result Means",
   eyebrow: "Clinical Consultation & Results",
   answer:

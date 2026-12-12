@@ -4,7 +4,7 @@ import { kidneyFunctionTest } from "@/lib/seoPages/data/kidneyFunctionTest";
 
 export const metadata: Metadata = {
   title: "Kidney Function Test (KFT) in Bangalore | QXL Diagnostics",
-  description: "Kidney function test in Bangalore — creatinine, urea, eGFR, uric acid & electrolytes. Diabetes & BP kidney protection. Free home collection.",
+  description: "Kidney function test in Bangalore — creatinine, urea, eGFR, uric acid & electrolytes. Diabetes & BP kidney protection. Home collection (free above ₹1,000).",
   alternates: {
     canonical: "https://qxldiagnostics.com/kidney-function-test",
   },

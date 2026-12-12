@@ -664,7 +664,7 @@ export default function StiTestingAfterOralSexPage() {
                 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru – 560060, Karnataka, India.
               </address>
               <p className="text-[11px] text-slate-500">
-                Opening Hours: Monday to Sunday, 06:30 AM to 08:00 PM
+                Opening Hours: Monday to Sunday, 7:00 AM to 9:00 PM
               </p>
             </div>
 
@@ -680,7 +680,7 @@ export default function StiTestingAfterOralSexPage() {
                 RDL Square, B.B. Road, opposite RMZ Galleria Mall, Yelahanka, Bengaluru – 560064, Karnataka, India.
               </address>
               <p className="text-[11px] text-slate-500">
-                Opening Hours: Monday to Sunday, 07:00 AM to 08:00 PM
+                Opening Hours: Monday to Sunday, 07:00 AM to 09:00 PM
               </p>
             </div>
           </div>
@@ -815,11 +815,7 @@ export default function StiTestingAfterOralSexPage() {
         </section>
 
         {/* Section 14: Medical Reviewer Notice */}
-        <MedicalReviewNotice
-          reviewedBy="Dr. Shantakumar Muruda, MD (Biochemistry)"
-          reviewerTitle="Consultant Clinical Biochemist, Founder & CEO – QXL Diagnostics, NABL Lead & Technical Assessor"
-          path="/sexual-health/sti-testing-after-oral-sex"
-        />
+        <MedicalReviewNotice path="/sexual-health/sti-testing-after-oral-sex" />
 
         {/* Section 15: Footer CTA */}
         <footer className="bg-gradient-to-r from-blue-900 to-indigo-950 text-white p-8 sm:p-10 rounded-3xl space-y-4 shadow-md text-center sm:text-left">

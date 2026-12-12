@@ -12,7 +12,7 @@
       "@id": "https://qxldiagnostics.com/hba1c-test-bangalore#webpage",
       "url": "https://qxldiagnostics.com/hba1c-test-bangalore",
       "name": "HbA1c Test in Bangalore: ₹380, Report in 6 Hours | QXL",
-      "description": "HbA1c shows your average blood sugar over 2–3 months. ₹380 in Bengaluru, no fasting, free home collection, report in 6 hours from a NABL lab.",
+      "description": "HbA1c shows your average blood sugar over 2–3 months. ₹380 in Bengaluru, no fasting, home collection (free above ₹1,000), report in 6 hours from a NABL lab.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://qxldiagnostics.com/#website"
@@ -79,7 +79,7 @@
       "availableChannel": [
         {
           "@type": "ServiceChannel",
-          "name": "Free home sample collection",
+          "name": "Home sample collection (free above ₹1,000)",
           "serviceUrl": "https://qxldiagnostics.com/book"
         },
         {

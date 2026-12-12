@@ -102,7 +102,7 @@ export default async function DoctorDetailPage({ params }: Props) {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Physician",
-    "@id": `${SITE_URL}/doctors/${slug}#physician`,
+    "@id": `${SITE_URL}/doctors/${slug}#person`,
     name: name,
     url: `${SITE_URL}/doctors/${slug}`,
     image: doctorFromApi?.image_url ? absoluteImageUrl(doctorFromApi.image_url) : undefined,

@@ -11,8 +11,8 @@
       "@type": "WebPage",
       "@id": "https://qxldiagnostics.com/home-blood-collection-bangalore#webpage",
       "url": "https://qxldiagnostics.com/home-blood-collection-bangalore",
-      "name": "Blood Test at Home in Bangalore: Free Collection | QXL",
-      "description": "Free home blood sample collection across Bengaluru, 7 AM–9 PM every day. Trained phlebotomists, cold-chain transport to a NABL lab, reports on WhatsApp.",
+      "name": "Blood Test at Home in Bangalore: Collection (free above ₹1,000) | QXL",
+      "description": "Home blood sample collection (free above ₹1,000) across Bengaluru, 6 AM–9 PM every day. Trained phlebotomists, cold-chain transport to a NABL lab, reports on WhatsApp.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://qxldiagnostics.com/#website"
@@ -40,7 +40,7 @@
         "name": "Bengaluru",
         "sameAs": "https://www.wikidata.org/wiki/Q1355"
       },
-      "description": "QXL Diagnostics collects blood samples at home across Bengaluru every day from 7 AM to 9 PM, free within serviceable PIN codes. A trained phlebotomist comes at your chosen slot, the sample travels in temperature-controlled boxes to our NABL-accredited lab, and your doctor-reviewed report arrives on WhatsApp, usually the same day.",
+      "description": "QXL Diagnostics collects blood samples at home across Bengaluru every day from 6 AM to 9 PM, free for orders above ₹1,000. A trained phlebotomist comes at your chosen slot, the sample travels in temperature-controlled boxes to our NABL-accredited lab, and your doctor-reviewed report arrives on WhatsApp, usually the same day.",
       "hoursAvailable": {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": [
@@ -52,7 +52,7 @@
           "https://schema.org/Saturday",
           "https://schema.org/Sunday"
         ],
-        "opens": "07:00",
+        "opens": "06:00",
         "closes": "21:00"
       },
       "offers": {
@@ -106,7 +106,7 @@
           "name": "What time can the phlebotomist come?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Any slot from 7 AM to 9 PM, every day. For fasting tests, choose an early-morning slot."
+            "text": "Any slot from 6 AM to 9 PM, every day. For fasting tests, choose an early-morning slot."
           }
         },
         {

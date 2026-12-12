@@ -1,0 +1,102 @@
+{
+  "/": {
+    "title": "QXL Diagnostics | NABL Accredited Diagnostic Lab in Bengaluru",
+    "description": "Doctor-led, NABL-accredited diagnostic lab with labs in Kengeri and Yelahanka. Book blood tests and health packages with home collection across Bengaluru.",
+    "h1": "Doctor-led, NABL-accredited diagnostic lab in Bengaluru"
+  },
+  "/kn": {
+    "title": "QXL ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ | ಬೆಂಗಳೂರಿನ NABL ಮಾನ್ಯತೆ ಪಡೆದ ಪ್ರಯೋಗಾಲಯ",
+    "description": "ಕೆಂಗೇರಿ ಮತ್ತು ಯಲಹಂಕದಲ್ಲಿ ವೈದ್ಯರ ನೇತೃತ್ವದ NABL ಮಾನ್ಯತೆ ಪಡೆದ ಪ್ರಯೋಗಾಲಯ. ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮನೆಯಿಂದಲೇ ರಕ್ತ ಮಾದರಿ ಸಂಗ್ರಹ.",
+    "h1": "ಬೆಂಗಳೂರಿನ ವೈದ್ಯರ ನೇತೃತ್ವದ ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಪ್ರಯೋಗಾಲಯ"
+  },
+  "/packages": {
+    "title": "Health Checkup Packages in Bangalore | QXL Diagnostics",
+    "description": "Full body, diabetes, thyroid, heart, women's and senior health packages from an NABL-accredited Bengaluru lab. See what's included, prices and report times.",
+    "h1": "Health checkup packages"
+  },
+  "/centers": {
+    "title": "Find a QXL Lab or Collection Centre Near You | Bengaluru",
+    "description": "QXL labs in Kengeri and Yelahanka plus partner collection centres across Bengaluru. Addresses, hours, directions and phone, or book home collection.",
+    "h1": "QXL labs and collection centres in Bengaluru"
+  },
+  "/locations/kengeri-main-lab": {
+    "title": "Diagnostic Lab in Kengeri, Mysore Road | QXL Diagnostics",
+    "description": "QXL's main NABL-accredited lab on Mysore Road, Kengeri. Walk in 7 AM to 9 PM daily; samples processed 24x7. Directions, tests and home collection.",
+    "h1": "QXL Diagnostics Kengeri: main laboratory on Mysore Road"
+  },
+  "/locations/yelahanka-north-hub": {
+    "title": "Diagnostic Lab in Yelahanka, Bellary Road | QXL Diagnostics",
+    "description": "NABL-accredited QXL lab at North City Specialities, L Square, opposite RMZ Galleria Mall, Yelahanka. Walk in 7 AM to 9 PM daily. Home collection too.",
+    "h1": "QXL Diagnostics Yelahanka North Hub"
+  },
+  "/home-blood-collection-bangalore": {
+    "title": "Home Blood Test Collection in Bangalore | QXL Diagnostics",
+    "description": "Blood tests at home anywhere in Bengaluru, 6 AM to 9 PM every day. Free collection on orders above ₹1,000. Trained phlebotomists; pick your slot online.",
+    "h1": "Home blood collection in Bengaluru"
+  },
+  "/diagnostic-lab-bangalore": {
+    "title": "Doctor-Led Diagnostic Lab in Bangalore | QXL Diagnostics",
+    "description": "Reports authorised by MD doctors in pathology, microbiology and biochemistry. NABL-accredited labs in Kengeri and Yelahanka, with specialist autoimmune panels.",
+    "h1": "A doctor-led diagnostic lab in Bengaluru"
+  },
+  "/pathology-lab-bangalore": {
+    "title": "Pathology & Histopathology Lab in Bangalore | QXL",
+    "description": "Biopsy and histopathology reporting led by a senior consultant histopathologist, plus pathologist-reviewed blood tests. NABL-accredited lab in Bengaluru.",
+    "h1": "Pathology and histopathology in Bengaluru"
+  },
+  "/hba1c": {
+    "title": "HbA1c Test in Bangalore at ₹380 | Report in 6 Hrs | QXL",
+    "description": "HbA1c shows your average blood sugar over the past 2 to 3 months. ₹380, no fasting, report in about 6 hours. NABL-accredited lab with home collection.",
+    "h1": "HbA1c Test in Bangalore"
+  },
+  "/thyroid-profile": {
+    "title": "Thyroid Profile Test (T3, T4, TSH) in Bangalore | QXL",
+    "description": "Thyroid profile with T3, T4 and TSH at an NABL-accredited Bengaluru lab. See the price, preparation and report time, and book home collection.",
+    "h1": "Thyroid Profile Test in Bangalore"
+  },
+  "/autoimmune-encephalitis-panel": {
+    "title": "Autoimmune Encephalitis Antibody Panel in Bangalore | QXL",
+    "description": "Antibody panel for suspected autoimmune encephalitis at QXL's NABL-accredited Bengaluru lab. Antibodies tested, sample type, report time and hospital pickup.",
+    "h1": "Autoimmune Encephalitis Antibody Panel"
+  },
+  "/paraneoplastic-panel": {
+    "title": "Paraneoplastic Antibody Panel Test in Bangalore | QXL",
+    "description": "Paraneoplastic neurological antibody panel at QXL's NABL-accredited lab in Bengaluru. Which antibodies are tested, sample type, price and report time.",
+    "h1": "Paraneoplastic Neurological Antibody Panel"
+  },
+  "/aldosterone-renin-ratio-test": {
+    "title": "Aldosterone-Renin Ratio (ARR) Test in Bangalore | QXL",
+    "description": "Aldosterone-renin ratio test for suspected primary aldosteronism. Preparation, medicines to discuss with your doctor, price and report time in Bengaluru.",
+    "h1": "Aldosterone-Renin Ratio (ARR) Test"
+  },
+  "/ana-ifa-test": {
+    "title": "ANA by Immunofluorescence (HEp-2 IFA) Test in Bangalore",
+    "description": "ANA by HEp-2 immunofluorescence, the reference method, reported with titre and pattern. Price, sample and report time at QXL's NABL-accredited lab, Bengaluru.",
+    "h1": "ANA by Immunofluorescence (HEp-2 IFA)"
+  },
+  "/anca-pr3-mpo-test": {
+    "title": "ANCA Test with PR3 and MPO in Bangalore | QXL Diagnostics",
+    "description": "ANCA by immunofluorescence with PR3 and MPO antibodies for suspected vasculitis. Sample, price and report time at QXL's NABL-accredited lab in Bengaluru.",
+    "h1": "ANCA with PR3 and MPO"
+  },
+  "/sexual-health": {
+    "title": "Confidential STD & HIV Testing in Bangalore | QXL",
+    "description": "Private STI and HIV testing in Bengaluru: PCR tests run in our own lab, consent and counselling before HIV tests, discreet home collection, adults only.",
+    "h1": "Confidential sexual health testing in Bengaluru"
+  },
+  "/tests/hiv-4th-generation-test": {
+    "title": "HIV 4th Generation Test (p24 + Antibody) in Bangalore | QXL",
+    "description": "HIV 1/2 antigen and antibody test with written consent and pre-test counselling by a QXL doctor. Window period, price and report time. Adults only.",
+    "h1": "HIV 4th Generation Test: p24 Antigen & Antibody Combo"
+  },
+  "/tests/chlamydia-gonorrhea-pcr": {
+    "title": "Chlamydia & Gonorrhoea PCR Test in Bangalore | QXL",
+    "description": "Chlamydia and gonorrhoea PCR (NAAT) run in QXL's own lab. Urine or swab sample, discreet home collection, price and report time. Adults only.",
+    "h1": "Chlamydia and Gonorrhoea PCR Test"
+  },
+  "/quality-accreditation": {
+    "title": "NABL Accreditation & Quality at QXL Diagnostics, Bengaluru",
+    "description": "Both QXL labs are NABL-accredited to ISO 15189:2022. See certificate numbers and validity, scope, external quality schemes and how we check every result.",
+    "h1": "NABL accreditation and quality"
+  }
+}

@@ -182,7 +182,7 @@ export default function TestsPage() {
                   NABL ACCREDITED ({NABL_CERTIFICATE})
                 </span>
                 <span className="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-3 py-1 rounded-full border border-emerald-400/30">
-                  Free Doorstep Collection
+                  Doorstep Collection (free above ₹1,000)
                 </span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 text-white">
@@ -279,7 +279,7 @@ export default function TestsPage() {
               {selectedCategory === "All Categories" ? "All Diagnostic Tests" : selectedCategory}
             </h2>
             <p className="text-xs text-slate-500 font-semibold mt-0.5">
-              Showing {filteredTests.length} popular test{filteredTests.length !== 1 ? "s" : ""} (from 300+ total catalogue) available in Bengaluru
+              Showing {filteredTests.length} popular test{filteredTests.length !== 1 ? "s" : ""} (from 120+ total catalogue) available in Bengaluru
             </p>
           </div>
 
@@ -407,7 +407,7 @@ export default function TestsPage() {
             Full Diagnostic Tests Directory (Alphabetical &amp; Specialty Index)
           </h2>
           <p className="text-slate-500 text-xs font-medium mt-1">
-            Browse all 300+ diagnostic tests offered at QXL Diagnostics Bengaluru by Specialty and Alphabetically.
+            Browse all 120+ diagnostic tests offered at QXL Diagnostics Bengaluru by Specialty and Alphabetically.
           </p>
         </div>
 
@@ -461,7 +461,7 @@ export default function TestsPage() {
               <h3 className="font-extrabold text-slate-900 mb-1 flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-amber-600 shrink-0" /> Doorstep Phlebotomy Across Bengaluru
               </h3>
-              <p>Free home blood sample collection available across Kengeri, Yelahanka, RR Nagar, Nagarabhavi, Vijayanagar, JP Nagar, Whitefield, HSR, and all major areas with cold-chain transport.</p>
+              <p>Home blood sample collection (free above ₹1,000) available across Kengeri, Yelahanka, RR Nagar, Nagarabhavi, Vijayanagar, JP Nagar, Whitefield, HSR, and all major areas with cold-chain transport.</p>
             </div>
             <div>
               <h3 className="font-extrabold text-slate-900 mb-1 flex items-center gap-1.5">

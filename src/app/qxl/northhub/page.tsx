@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = {
   title: "QXL Diagnostics — Yelahanka North Hub | NABL Accredited Laboratory",
   description:
-    "Visit QXL Diagnostics Yelahanka North Hub at 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru. NABL Accredited (MC-10025) pathology, blood tests, full body checkups & express sample processing.",
+    "Visit QXL Diagnostics Yelahanka North Hub at North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru. NABL Accredited (MC-10025) pathology, blood tests, full body checkups & express sample processing.",
   alternates: {
     canonical: "https://qxldiagnostics.com/qxl/northhub",
   },
@@ -44,40 +44,31 @@ export default function QXlNorthHubPage() {
   const hubSchema = {
     "@context": "https://schema.org",
     "@type": ["MedicalClinic", "DiagnosticLab", "LocalBusiness"],
-    "@id": "https://qxldiagnostics.com/qxl/northhub#hub",
+    "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#lab",
     "name": "QXL Diagnostics — Yelahanka North Hub",
     "alternateName": "QXL North Hub Yelahanka",
     "description":
-      "NABL Accredited (MC-10025, ISO 15189:2022) super speciality diagnostic laboratory North Hub at North City Specialities, Yelahanka New Town, Bengaluru. Specializing in pathology, clinical biochemistry, hormones, and express home collection.",
+      "NABL Accredited (MC-10025, ISO 15189:2022) super speciality diagnostic laboratory North Hub at North City Specialities, Yelahanka, Bengaluru. Specializing in pathology, clinical biochemistry, hormones, and express home collection.",
     "url": "https://qxldiagnostics.com/qxl/northhub",
     "telephone": PHONE_E164,
     "email": "info@qxldiagnostics.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "1st Floor, North City Specialities, Yelahanka New Town",
+      "streetAddress": "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
       "addressLocality": "Bengaluru",
       "addressRegion": "Karnataka",
       "postalCode": "560064",
       "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 13.1007,
-      "longitude": 77.5963
     },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         "opens": "07:00",
-        "closes": "20:00"
+        "closes": "21:00"
       }
     ],
-    "parentOrganization": {
-      "@type": "Organization",
-      "name": BUSINESS_NAME,
-      "url": "https://qxldiagnostics.com"
-    }
+    "parentOrganization": { "@id": "https://qxldiagnostics.com/#organization" }
   };
 
   const popularPackages = [
@@ -128,15 +119,15 @@ export default function QXlNorthHubPage() {
   const faqs = [
     {
       q: "Where is QXL Diagnostics North Hub located?",
-      a: "Our North Hub is located on the 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru – 560064. It is easily accessible from Yelahanka New Town, Old Town, Sahakarnagar, and Hebbal.",
+      a: "Our North Hub is located on the North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064. It is easily accessible from Yelahanka New Town, Old Town, Sahakarnagar, and Hebbal.",
     },
     {
       q: "What are the walk-in and sample processing hours at North Hub?",
-      a: "Walk-in patient appointments and sample collection are available from 7:00 AM to 8:00 PM (Monday to Sunday). Laboratory processing operates with express turnaround times for rapid report delivery.",
+      a: "Walk-in patient appointments and sample collection are available from 7:00 AM to 9:00 PM (Monday to Sunday). Laboratory processing operates with express turnaround times for rapid report delivery.",
     },
     {
       q: "Does North Hub provide doorstep home sample collection?",
-      a: "Yes! North Hub dispatches trained phlebotomists across Yelahanka, Hebbal, Sahakarnagar, Vidyaranyapura, Jakkur, Thanisandra, and surrounding North Bengaluru localities from 7:00 AM to 9:00 PM daily.",
+      a: "Yes! North Hub dispatches trained phlebotomists across Yelahanka, Hebbal, Sahakarnagar, Vidyaranyapura, Jakkur, Thanisandra, and surrounding North Bengaluru localities from 6:00 AM to 9:00 PM daily.",
     },
     {
       q: "Is QXL North Hub NABL Accredited?",
@@ -171,7 +162,7 @@ export default function QXlNorthHubPage() {
               </h1>
 
               <p className="text-sky-100 text-xs sm:text-base font-medium leading-relaxed mb-6 sm:mb-8 max-w-2xl">
-                State-of-the-art diagnostic laboratory hub located at North City Specialities, Yelahanka New Town. Serving Yelahanka, Sahakarnagar, Hebbal, Vidyaranyapura, Jakkur, and North Bengaluru with doctor-led accuracy &amp; same-day digital reports.
+                State-of-the-art diagnostic laboratory hub located at North City Specialities L Square, opposite RMZ Galleria Mall, Yelahanka. Serving Yelahanka, Sahakarnagar, Hebbal, Vidyaranyapura, Jakkur, and North Bengaluru with doctor-led accuracy &amp; same-day digital reports.
               </p>
 
               <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
@@ -211,20 +202,20 @@ export default function QXlNorthHubPage() {
                     Location Address
                   </span>
                   <p className="font-semibold text-white leading-relaxed">
-                    1st Floor, North City Specialities, Yelahanka New Town, Bengaluru – 560064
+                    North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064
                   </p>
                 </div>
                 <div>
                   <span className="text-sky-200 uppercase font-black tracking-wider text-[9.5px] block mb-0.5">
                     Walk-In &amp; Sample Desk Hours
                   </span>
-                  <p className="font-semibold text-white">7:00 AM – 8:00 PM (Mon–Sun)</p>
+                  <p className="font-semibold text-white">7:00 AM – 9:00 PM (Mon–Sun)</p>
                 </div>
                 <div>
                   <span className="text-sky-200 uppercase font-black tracking-wider text-[9.5px] block mb-0.5">
                     Doorstep Home Collection
                   </span>
-                  <p className="font-semibold text-white">7:00 AM – 9:00 PM (All 7 Days)</p>
+                  <p className="font-semibold text-white">6:00 AM – 9:00 PM (All 7 Days)</p>
                 </div>
                 <div>
                   <span className="text-sky-200 uppercase font-black tracking-wider text-[9.5px] block mb-0.5">
@@ -287,7 +278,7 @@ export default function QXlNorthHubPage() {
                 <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <h3 className="font-black text-[#0f2d5e] text-xs sm:text-sm mb-1">Free Home Collection</h3>
+                <h3 className="font-black text-[#0f2d5e] text-xs sm:text-sm mb-1">Home Collection (free above ₹1,000)</h3>
                 <p className="text-slate-600 text-[11px] sm:text-xs font-medium leading-relaxed">
                   Painless doorstep sample collection with sterile equipment and cold-chain transport.
                 </p>
@@ -352,7 +343,7 @@ export default function QXlNorthHubPage() {
               Routine &amp; Speciality Tests Available at North Hub
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-3xl">
-              Over 300+ pathology, biochemistry, endocrine, and microbiology tests processed under NABL-certified cold chain and quality assurance.
+              Over 120+ pathology, biochemistry, endocrine, and microbiology tests processed under NABL-certified cold chain and quality assurance.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
               {routineTests.map((t) => (
@@ -386,7 +377,7 @@ export default function QXlNorthHubPage() {
                         QXL Diagnostics North Hub
                       </strong>
                       <p className="leading-relaxed">
-                        1st Floor, North City Specialities, Yelahanka New Town, Bengaluru, Karnataka 560064
+                        North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064
                       </p>
                     </div>
                   </div>
@@ -395,7 +386,7 @@ export default function QXlNorthHubPage() {
                     <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#2563eb] shrink-0 mt-0.5" />
                     <div>
                       <strong className="block text-slate-900 font-extrabold text-xs sm:text-sm mb-0.5">Timings</strong>
-                      <p>Walk-in Desk: 7:00 AM – 8:00 PM (Mon–Sun)</p>
+                      <p>Walk-in Desk: 7:00 AM – 9:00 PM (Mon–Sun)</p>
                       <p className="text-slate-500 text-[11px] mt-0.5">Lab processing operates 24×7</p>
                     </div>
                   </div>

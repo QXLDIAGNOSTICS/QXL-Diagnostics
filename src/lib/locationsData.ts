@@ -34,7 +34,7 @@ export const homeCollectionAreas: HomeCollectionArea[] = [
     name: "Rajarajeshwari Nagar (RR Nagar)",
     slug: "rajarajeshwari-nagar",
     nearestLab: "Kengeri Main Lab (Mysore Road)",
-    description: "Book home sample collection in Rajarajeshwari Nagar (RR Nagar, Ideal Homes, BEML Layout). We offer 300+ diagnostic tests with same-day digital reports delivered straight to WhatsApp.",
+    description: "Book home sample collection in Rajarajeshwari Nagar (RR Nagar, Ideal Homes, BEML Layout). We offer 120+ diagnostic tests with same-day digital reports delivered straight to WhatsApp.",
     pincodes: ["560098"],
     popularTests: ["Full Body Package", "Thyroid Care", "Vitamin D3 & B12", "Liver Function Test"]
   },
@@ -61,7 +61,7 @@ export const homeCollectionAreas: HomeCollectionArea[] = [
     name: "Mysore Road",
     slug: "mysore-road",
     nearestLab: "Kengeri Main Lab (Mysore Road)",
-    description: "Located near Mysore Road? Book free doorstep sample collection or visit QXL Diagnostics Kengeri Main Lab. NABL Accredited facility for high precision diagnostics.",
+    description: "Located near Mysore Road? Book doorstep sample collection (free above ₹1,000) or visit QXL Diagnostics Kengeri Main Lab. NABL Accredited facility for high precision diagnostics.",
     pincodes: ["560026", "560039", "560060"],
     popularTests: ["Cardiac Risk Profile", "Allergy Testing", "Full Body Health Check", "Vitamin Profile"]
   },
@@ -178,7 +178,7 @@ export const homeCollectionAreas: HomeCollectionArea[] = [
     name: "Bellandur",
     slug: "bellandur",
     nearestLab: "QXL Kengeri Main Laboratory (Doorstep Sample Pickup)",
-    description: "Free home sample collection in Bellandur, Green Glen Layout, and Devarabeesanahalli. Doctor-reviewed reports delivered straight to your smartphone.",
+    description: "Home sample collection (free above ₹1,000) in Bellandur, Green Glen Layout, and Devarabeesanahalli. Doctor-reviewed reports delivered straight to your smartphone.",
     pincodes: ["560103"],
     popularTests: ["Vitamin D3 & B12", "Full Body Checkup", "Lipid Profile", "HbA1c Test"]
   },
@@ -214,7 +214,7 @@ export const homeCollectionAreas: HomeCollectionArea[] = [
     name: "KR Puram (Krishnarajapuram)",
     slug: "kr-puram",
     nearestLab: "QXL Yelahanka Patient Collection Center",
-    description: "Free home sample collection in KR Puram, TC Palya, Bhattarahalli, and ITI Layout. Reliable pathology & biochemistry testing.",
+    description: "Home sample collection (free above ₹1,000) in KR Puram, TC Palya, Bhattarahalli, and ITI Layout. Reliable pathology & biochemistry testing.",
     pincodes: ["560036", "560049"],
     popularTests: ["Full Body Health Check", "Fever Profile", "Diabetes Check", "Vitamin Panel"]
   },
@@ -295,7 +295,7 @@ export const homeCollectionAreas: HomeCollectionArea[] = [
     name: "Nagawara",
     slug: "nagawara",
     nearestLab: "QXL Yelahanka Patient Collection Center",
-    description: "Free home sample collection in Nagawara, Manyata Tech Park area, and AC Post. NABL Accredited quality diagnostics.",
+    description: "Home sample collection (free above ₹1,000) in Nagawara, Manyata Tech Park area, and AC Post. NABL Accredited quality diagnostics.",
     pincodes: ["560045"],
     popularTests: ["Executive Health Check", "Thyroid Care", "HbA1c", "Lipid Profile"]
   },
@@ -376,7 +376,7 @@ export const homeCollectionAreas: HomeCollectionArea[] = [
     name: "Yeshwanthpur",
     slug: "yeshwanthpur",
     nearestLab: "Kengeri Main Laboratory (Mysore Road)",
-    description: "Free home blood sample collection in Yeshwanthpur, APMC Yard, and Mathikere. NABL Accredited laboratory accuracy.",
+    description: "Home blood sample collection (free above ₹1,000) in Yeshwanthpur, APMC Yard, and Mathikere. NABL Accredited laboratory accuracy.",
     pincodes: ["560022"],
     popularTests: ["CBC", "Thyroid Profile", "Vitamin B12", "Lipid Profile"]
   },
@@ -412,7 +412,7 @@ export const homeCollectionAreas: HomeCollectionArea[] = [
     name: "Mahalakshmi Layout",
     slug: "mahalakshmi-layout",
     nearestLab: "Kengeri Main Lab (Mysore Road)",
-    description: "Free home collection in Mahalakshmi Layout, ISKCON Temple area, and Nandini Layout. Fast report delivery on WhatsApp.",
+    description: "Home collection (free above ₹1,000) in Mahalakshmi Layout, ISKCON Temple area, and Nandini Layout. Fast report delivery on WhatsApp.",
     pincodes: ["560086", "560096"],
     popularTests: ["Master Wellness Check", "CBC", "Liver Panel", "Kidney Function"]
   },
@@ -466,7 +466,7 @@ export const homeCollectionAreas: HomeCollectionArea[] = [
     name: "Richmond Town",
     slug: "richmond-town",
     nearestLab: "QXL Kengeri Main Laboratory (Doorstep Sample Pickup)",
-    description: "Free home collection in Richmond Town, Langford Town, and Victoria Layout. Hygienic blood draw by trained phlebotomists.",
+    description: "Home collection (free above ₹1,000) in Richmond Town, Langford Town, and Victoria Layout. Hygienic blood draw by trained phlebotomists.",
     pincodes: ["560025"],
     popularTests: ["Senior Citizen Profile", "Thyroid Care", "HbA1c", "Vitamin B12"]
   },

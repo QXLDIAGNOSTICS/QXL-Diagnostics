@@ -103,7 +103,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Chlamydia & Gonorrhea Real-Time PCR (NAAT)",
         "specimen": "First-catch urine or anatomical swab",
         "window": "14 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Gold standard molecular amplification; does not require bacterial viability."
       },
@@ -233,7 +233,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Chlamydia & Gonorrhea NAAT/PCR",
         "specimen": "First-catch urine or targeted swab",
         "window": "10\u201314 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "High-sensitivity DNA amplification; reliable 2 weeks post-exposure."
       },
@@ -452,7 +452,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "PrEP Quarterly Monitoring Profile",
         "specimen": "Venous Blood & Urine",
         "window": "Every 3 Months",
-        "tat": "6 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,650",
         "clinicalNote": "HIV 4th Gen Duo, Serum Creatinine, Urine Protein/Creatinine Ratio, and STI NAAT screen."
       },
@@ -526,7 +526,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Rectal Chlamydia & Gonorrhea NAAT/PCR",
         "specimen": "Rectal Swab (Flocked/Dacron)",
         "window": "14 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Direct molecular detection from the rectal mucosa; highly sensitive."
       },
@@ -621,7 +621,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Chlamydia & Gonorrhea NAAT/PCR",
         "specimen": "Vaginal Swab (women) or First-catch Urine (men)",
         "window": "14 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "High-accuracy molecular amplification assay."
       },
@@ -707,7 +707,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Essential STI Screening Panel",
         "specimen": "First-catch Urine & Venous Blood",
         "window": "Routine / Post-Window",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b92,499",
         "clinicalNote": "Covers HIV 4th Gen Duo, Syphilis RPR/TPHA, Hepatitis B, and Chlamydia/Gonorrhea PCR."
       },
@@ -715,7 +715,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Triple STI PCR Molecular Screen",
         "specimen": "First-catch Urine or Swab",
         "window": "14 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b93,499",
         "clinicalNote": "Targeted PCR for Chlamydia trachomatis, Neisseria gonorrhoeae, and Trichomonas vaginalis."
       },
@@ -785,7 +785,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Chlamydia & Gonorrhea Real-Time PCR (NAAT)",
         "specimen": "First-catch Urine or Urethral Swab",
         "window": "Immediate upon symptoms",
-        "tat": "24 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Definitive molecular test differentiating Gonorrhea and Chlamydia."
       },
@@ -793,7 +793,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Extended Urogenital Pathogen PCR (7 Targets)",
         "specimen": "First-catch Urine",
         "window": "Immediate upon symptoms",
-        "tat": "48 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b94,200",
         "clinicalNote": "Includes Mycoplasma genitalium, Ureaplasma urealyticum, and Trichomonas."
       },
@@ -876,7 +876,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "HSV-1 & HSV-2 Type-Specific PCR / Serology",
         "specimen": "Lesion Swab or Venous Blood",
         "window": "Immediate for swab; 6\u201312 weeks for IgG",
-        "tat": "24 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,450",
         "clinicalNote": "Identifies Herpes Simplex viral involvement."
       },
@@ -954,7 +954,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "HSV-1 & HSV-2 Lesion Swab DNA PCR",
         "specimen": "Ulcer / Blister Fluid Swab",
         "window": "Active Lesion Stage (Days 1\u20133)",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,850",
         "clinicalNote": "Gold standard molecular test for active herpes outbreaks."
       },
@@ -1033,7 +1033,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Chlamydia & Gonorrhea NAAT/PCR",
         "specimen": "Vaginal Swab or Cervical Swab",
         "window": "Immediate upon symptoms",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "High-sensitivity molecular DNA test for cervical pathogens."
       },
@@ -1108,7 +1108,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Pharyngeal Chlamydia & Gonorrhea NAAT/PCR",
         "specimen": "Throat Swab (Flocked Swab)",
         "window": "10\u201314 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Validated molecular assay for pharyngeal specimens."
       },
@@ -1116,7 +1116,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Oral Lesion HSV-1/2 PCR",
         "specimen": "Oral Ulcer Swab",
         "window": "Active Lesion Stage",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,850",
         "clinicalNote": "Differentiates herpes simplex from aphthous ulcers."
       },
@@ -1266,7 +1266,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Chlamydia & Gonorrhea NAAT/PCR",
         "specimen": "First-Catch Urine (First 20\u201330 mL)",
         "window": "10\u201314 Days (Immediate with symptoms)",
-        "tat": "24 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Molecular assay detecting urethral STI pathogens."
       },
@@ -1344,7 +1344,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Chlamydia & Gonorrhea Dual Real-Time PCR",
         "specimen": "First-catch urine or anatomical swab",
         "window": "10\u201314 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Automated thermocycler molecular DNA amplification."
       },
@@ -1352,7 +1352,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Triple STI PCR (Chlamydia + Gonorrhea + Trichomonas)",
         "specimen": "First-catch urine or swab",
         "window": "14 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b93,499",
         "clinicalNote": "Expanded multiplex PCR covering the three primary non-viral pathogens."
       },
@@ -1360,7 +1360,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Extragenital Dual Site PCR (Pharyngeal + Rectal)",
         "specimen": "Two Swabs",
         "window": "14 Days",
-        "tat": "48 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b93,499",
         "clinicalNote": "Comprehensive extragenital screening for oral and anal exposures."
       }
@@ -1658,7 +1658,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "HSV-1 & HSV-2 DNA Real-Time PCR",
         "specimen": "Lesion Swab (Fluid/Base of Ulcer)",
         "window": "Active Outbreak (Days 1\u20133)",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,850",
         "clinicalNote": "Molecular detection from active blister fluid; highest analytical sensitivity."
       },
@@ -1728,7 +1728,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "High-Risk HPV DNA PCR (14/16 Genotypes)",
         "specimen": "Cervical Swab / Vaginal Swab / Anatomical Swab",
         "window": "Routine / Annual Screening",
-        "tat": "48\u201372 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b92,800",
         "clinicalNote": "Specifically identifies HPV 16 and 18, with pooled high-risk group detection."
       },
@@ -1798,7 +1798,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Trichomonas vaginalis Real-Time PCR (NAAT)",
         "specimen": "First-catch urine or vaginal swab",
         "window": "10\u201314 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,150",
         "clinicalNote": "High-accuracy DNA detection; independent of protozoan viability."
       },
@@ -1806,7 +1806,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Triple STI PCR Screen (Chlamydia + Gonorrhea + Trichomonas)",
         "specimen": "Urine or Swab",
         "window": "14 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b93,499",
         "clinicalNote": "Comprehensive single-test evaluation for all three common discharge pathogens."
       },
@@ -1876,7 +1876,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Mycoplasma genitalium Real-Time PCR",
         "specimen": "First-catch Urine / Urethral Swab",
         "window": "Immediate upon persistent symptoms",
-        "tat": "48 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,850",
         "clinicalNote": "High-specificity molecular amplification targeting MgPa gene."
       },
@@ -1884,7 +1884,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Extended Urogenital Molecular PCR (7 Pathogens)",
         "specimen": "First-catch Urine",
         "window": "Immediate",
-        "tat": "48\u201372 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b94,200",
         "clinicalNote": "Detects M. genitalium, M. hominis, U. urealyticum, U. parvum, Trichomonas, Chlamydia, Gonorrhea."
       },
@@ -1954,7 +1954,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Mycoplasma & Ureaplasma Speciation PCR",
         "specimen": "Urine / Swab",
         "window": "Immediate",
-        "tat": "48 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b92,450",
         "clinicalNote": "Differentiates M. genitalium, M. hominis, U. urealyticum, and U. parvum."
       },
@@ -2040,7 +2040,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       {
         "name": "Discrete Home Sample Collection Service",
         "specimen": "Home Phlebotomy & Swab Assist",
-        "window": "Book Slot (6:30 AM \u2013 8:00 PM)",
+        "window": "Book Slot (6:00 AM \u2013 9:00 PM)",
         "tat": "Same-Day",
         "price": "Free (>\u20b9500)",
         "clinicalNote": "Certified phlebotomist with temperature-controlled cold-chain transport."
@@ -2103,7 +2103,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Test-of-Cure Chlamydia & Gonorrhea NAAT/PCR",
         "specimen": "Urine or Swab",
         "window": "3\u20134 Weeks Post-Antibiotics",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Confirms true bacterial clearance after non-viable DNA has cleared."
       },
@@ -2316,7 +2316,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Couples Pre-Marital Comprehensive Panel",
         "specimen": "Blood & First-catch Urine (Dual Partner)",
         "window": "Pre-Wedding / Relationship Start",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b94,800 (Couple)",
         "clinicalNote": "HIV 4th Gen Duo, Syphilis RPR/TPHA, Hepatitis B Triple, HCV, and Chlamydia/Gonorrhea PCR."
       },
@@ -2456,7 +2456,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Tubal Risk Molecular PCR Screen (Chlamydia + Gonorrhea)",
         "specimen": "Vaginal Swab or First-catch Urine",
         "window": "Preconception / Post-Exposure",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Molecular assay detecting silent ascending pathogens."
       },
@@ -2697,7 +2697,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Chlamydia & Gonorrhea Dual NAAT/PCR",
         "specimen": "Urine or Swab",
         "window": "14 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b91,999",
         "clinicalNote": "Automated molecular amplification assay."
       },
@@ -2713,7 +2713,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Essential STI Screening Package",
         "specimen": "Blood & Urine",
         "window": "Comprehensive",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b92,499",
         "clinicalNote": "Covers HIV 4th Gen, Syphilis, HBV, and Chlamydia/Gonorrhea PCR (MRP \u20b94,900)."
       },
@@ -2721,7 +2721,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "Triple STI PCR Screen",
         "specimen": "Urine or Swab",
         "window": "14 Days",
-        "tat": "24\u201348 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b93,499",
         "clinicalNote": "Chlamydia, Gonorrhea, and Trichomonas molecular NAAT."
       }
@@ -2770,10 +2770,10 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
     "overview": [
       "We understand that visiting a diagnostic laboratory or clinic for sexual health testing can feel stressful or inconvenient. Our dedicated home sample collection service brings accredited laboratory care directly to your residence.",
       "Our certified, trained phlebotomy specialists operate with strict clinical rigor: using single-use vacuum collection needles, observing antiseptic skin preparation, and transporting specimens in validated 2\u00b0C\u20138\u00b0C cold-chain transport boxes to preserve sample stability across Bengaluru traffic.",
-      "Collections can be booked from 6:30 AM to 8:00 PM across Indiranagar, Koramangala, Whitefield, HSR Layout, Jayanagar, Kengeri, Yelahanka, Electronic City, and over 50 additional localities."
+      "Collections can be booked from 6:00 AM to 9:00 PM across Indiranagar, Koramangala, Whitefield, HSR Layout, Jayanagar, Kengeri, Yelahanka, Electronic City, and over 50 additional localities."
     ],
     "keyTakeaways": [
-      "Operating across 60+ Bengaluru localities from 6:30 AM to 8:00 PM.",
+      "Operating across 60+ Bengaluru localities from 6:00 AM to 9:00 PM.",
       "Strict 2\u00b0C\u20138\u00b0C cold-chain transport ensures specimen integrity for sensitive molecular assays.",
       "Trained phlebotomy specialists adhere to single-use sterile vacuum protocols.",
       "Discreet service: plain-clothes arrival available upon request for residential privacy."
@@ -2807,7 +2807,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       },
       {
         "question": "Can I book a slot early in the morning before going to work?",
-        "answer": "Yes! We offer early morning collection slots starting from 6:30 AM, allowing you to complete your sample collection comfortably before your workday begins."
+        "answer": "Yes! We offer early morning collection slots starting from 6:00 AM, allowing you to complete your sample collection comfortably before your workday begins."
       }
     ],
     "clinicalReferences": [
@@ -2923,7 +2923,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "name": "3-Site Extragenital Comprehensive Molecular Panel",
         "specimen": "Throat Swab + Rectal Swab + Urine/Blood",
         "window": "14 Days",
-        "tat": "48 Hours",
+        "tat": "4–5 Days",
         "price": "\u20b93,999",
         "clinicalNote": "Comprehensive dual NAAT across all three anatomical exposure sites."
       },

@@ -263,7 +263,7 @@ export default function SymptomsCausesHubPage() {
           </nav>
 
           <span className="inline-block bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] text-[11px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
-            Clinically Reviewed Health Information
+            Health Information
           </span>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 leading-tight text-white tracking-tight max-w-4xl">

@@ -1,0 +1,1205 @@
+[
+ {
+  "key": "cbc",
+  "name": "Complete Blood Count (CBC)",
+  "canonical": "/cbc-test-bangalore",
+  "aliases": [
+   "/cbc-test"
+  ],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "hba1c",
+  "name": "HbA1c (Glycated Haemoglobin)",
+  "canonical": "/hba1c",
+  "aliases": [
+   "/hba1c-test-bangalore",
+   "/hba1c-test"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "fbs",
+  "name": "Fasting Blood Sugar (Fasting Plasma Glucose)",
+  "canonical": "/fasting-blood-sugar",
+  "aliases": [
+   "/fasting-blood-sugar-test-bangalore",
+   "/fasting-plasma-glucose"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "ppbs",
+  "name": "Post-Prandial Blood Sugar",
+  "canonical": "/post-prandial-blood-sugar",
+  "aliases": [
+   "/postprandial-blood-glucose"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "rbs",
+  "name": "Random Blood Sugar",
+  "canonical": "/random-blood-sugar",
+  "aliases": [
+   "/random-plasma-glucose"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "thyroid-profile",
+  "name": "Thyroid Profile Total (T3, T4, TSH)",
+  "canonical": "/thyroid-profile",
+  "aliases": [
+   "/thyroid-test-bangalore",
+   "/thyroid-test"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "tsh",
+  "name": "TSH (Thyroid-Stimulating Hormone)",
+  "canonical": "/tsh",
+  "aliases": [
+   "/tsh-test"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "ft3",
+  "name": "Free T3 (FT3)",
+  "canonical": "/free-t3",
+  "aliases": [
+   "/free-triiodothyronine"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "ft4",
+  "name": "Free T4 (FT4)",
+  "canonical": "/free-t4",
+  "aliases": [
+   "/free-thyroxine"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "anti-tpo",
+  "name": "Anti-TPO (Thyroid Peroxidase) Antibody",
+  "canonical": "/anti-tpo",
+  "aliases": [
+   "/thyroid-peroxidase-antibody"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "anti-tg",
+  "name": "Thyroglobulin Antibody",
+  "canonical": "/thyroglobulin-antibody",
+  "aliases": [],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "lipid",
+  "name": "Lipid Profile",
+  "canonical": "/lipid-profile",
+  "aliases": [
+   "/lipid-profile-test-bangalore",
+   "/lipid-profile-test"
+  ],
+  "department": "Cardiac and Metabolic Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "apob",
+  "name": "Apolipoprotein B (ApoB)",
+  "canonical": "/apob-test",
+  "aliases": [],
+  "department": "Cardiac and Metabolic Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "lpa",
+  "name": "Lipoprotein(a)",
+  "canonical": "/lipoprotein-a",
+  "aliases": [
+   "/lipoprotein-a-test"
+  ],
+  "department": "Cardiac and Metabolic Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "homocysteine",
+  "name": "Homocysteine",
+  "canonical": "/homocysteine-test",
+  "aliases": [],
+  "department": "Cardiac and Metabolic Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "hs-crp",
+  "name": "High-Sensitivity CRP (hs-CRP)",
+  "canonical": "/hs-crp",
+  "aliases": [
+   "/hscrp-test"
+  ],
+  "department": "Cardiac and Metabolic Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "hs-troponin",
+  "name": "High-Sensitivity Troponin",
+  "canonical": "/high-sensitivity-troponin-test",
+  "aliases": [
+   "/troponin-test",
+   "/high-sensitivity-cardiac-troponin"
+  ],
+  "department": "Cardiac and Metabolic Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "nt-probnp",
+  "name": "NT-proBNP",
+  "canonical": "/nt-probnp",
+  "aliases": [],
+  "department": "Cardiac and Metabolic Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "ck-mb",
+  "name": "CK-MB (Creatine Kinase-MB Mass)",
+  "canonical": "/ck-mb",
+  "aliases": [
+   "/creatine-kinase-mb-mass"
+  ],
+  "department": "Cardiac and Metabolic Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "lft",
+  "name": "Liver Function Test (LFT)",
+  "canonical": "/liver-function-test",
+  "aliases": [
+   "/liver-function-test-bangalore"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "kft",
+  "name": "Kidney Function Test (KFT)",
+  "canonical": "/kidney-function-test",
+  "aliases": [
+   "/kidney-function-test-bangalore"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "creatinine",
+  "name": "Creatinine with eGFR",
+  "canonical": "/creatinine",
+  "aliases": [
+   "/creatinine-test"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "urine-acr",
+  "name": "Urine Albumin-Creatinine Ratio (Microalbumin)",
+  "canonical": "/urine-microalbumin",
+  "aliases": [
+   "/urine-albumin-creatinine-ratio"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "urea-24h",
+  "name": "24-Hour Urine Urea",
+  "canonical": "/24-hour-urine-urea",
+  "aliases": [
+   "/timed-urinary-urea-excretion"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "oxalate-24h",
+  "name": "24-Hour Urine Oxalate",
+  "canonical": "/24-hour-urine-oxalate",
+  "aliases": [
+   "/24-hour-urinary-oxalic-acid",
+   "/urinary-oxalate-excretion"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "upcr-24h",
+  "name": "Urine Protein-Creatinine Ratio",
+  "canonical": "/24-hour-urine-protein-creatinine-ratio",
+  "aliases": [
+   "/timed-urine-protein-to-creatinine-ratio",
+   "/24-hour-urine-pcr"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "creatinine-24h",
+  "name": "24-Hour Urine Creatinine",
+  "canonical": "/24-hour-urine-creatinine",
+  "aliases": [
+   "/timed-urinary-creatinine",
+   "/daily-creatinine-excretion"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "glucose-24h",
+  "name": "24-Hour Urine Glucose",
+  "canonical": "/24-hour-urine-glucose",
+  "aliases": [
+   "/timed-urine-sugar",
+   "/24-hour-glycosuria-measurement"
+  ],
+  "department": "Kidney and Liver Health",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "uric-acid",
+  "name": "Uric Acid",
+  "canonical": "/uric-acid",
+  "aliases": [
+   "/uric-acid-test"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "crp",
+  "name": "C-Reactive Protein (CRP)",
+  "canonical": "/crp",
+  "aliases": [
+   "/crp-test"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "calcium",
+  "name": "Calcium (Total)",
+  "canonical": "/calcium",
+  "aliases": [
+   "/total-calcium"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "magnesium",
+  "name": "Magnesium",
+  "canonical": "/magnesium",
+  "aliases": [
+   "/magnesium-test"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "electrolytes",
+  "name": "Electrolytes (Sodium, Potassium, Chloride)",
+  "canonical": "/electrolytes",
+  "aliases": [
+   "/electrolyte-panel"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "total-protein",
+  "name": "Total Protein",
+  "canonical": "/total-protein",
+  "aliases": [
+   "/total-protein-test"
+  ],
+  "department": "Clinical Biochemistry",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "vitamin-d",
+  "name": "Vitamin D (25-Hydroxy)",
+  "canonical": "/vitamin-d",
+  "aliases": [
+   "/vitamin-d-test-bangalore",
+   "/vitamin-d-test"
+  ],
+  "department": "Nutrition and Vitamins",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "vitamin-b12",
+  "name": "Vitamin B12",
+  "canonical": "/vitamin-b12",
+  "aliases": [
+   "/vitamin-b12-test-bangalore",
+   "/vitamin-b12-test"
+  ],
+  "department": "Nutrition and Vitamins",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "active-vitamin-d",
+  "name": "1,25-Dihydroxy Vitamin D (Calcitriol)",
+  "canonical": "/1-25-dihydroxy-vitamin-d",
+  "aliases": [
+   "/calcitriol",
+   "/25-oh-2d",
+   "/active-vitamin-d"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "insulin",
+  "name": "Insulin (Fasting)",
+  "canonical": "/insulin-fasting",
+  "aliases": [
+   "/insulin-serum"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "c-peptide",
+  "name": "C-Peptide",
+  "canonical": "/c-peptide",
+  "aliases": [
+   "/c-peptide-test"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "homa-ir",
+  "name": "HOMA-IR (Insulin Resistance)",
+  "canonical": "/homa-ir",
+  "aliases": [
+   "/homa-ir-calculation"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "testosterone-total",
+  "name": "Testosterone (Total)",
+  "canonical": "/testosterone-total",
+  "aliases": [
+   "/total-testosterone"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "testosterone-free",
+  "name": "Testosterone (Free)",
+  "canonical": "/testosterone-free",
+  "aliases": [
+   "/free-testosterone"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "testosterone-shbg",
+  "name": "Testosterone and SHBG Profile",
+  "canonical": "/testosterone-shbg-profile",
+  "aliases": [],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "prolactin",
+  "name": "Prolactin",
+  "canonical": "/prolactin",
+  "aliases": [
+   "/prolactin-test"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "lh",
+  "name": "LH (Luteinizing Hormone)",
+  "canonical": "/lh",
+  "aliases": [
+   "/luteinizing-hormone"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "fsh",
+  "name": "FSH (Follicle-Stimulating Hormone)",
+  "canonical": "/fsh",
+  "aliases": [
+   "/follicle-stimulating-hormone"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "estradiol",
+  "name": "Estradiol (E2)",
+  "canonical": "/estradiol-test",
+  "aliases": [
+   "/estradioli"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "progesterone",
+  "name": "Progesterone",
+  "canonical": "/progesterone",
+  "aliases": [
+   "/progesterone-test"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "amh",
+  "name": "AMH (Anti-Mullerian Hormone)",
+  "canonical": "/amh-test",
+  "aliases": [
+   "/amh"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "cortisol",
+  "name": "Cortisol",
+  "canonical": "/cortisol-test",
+  "aliases": [
+   "/cortisol"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "dhea-s",
+  "name": "DHEA-S",
+  "canonical": "/dhea-s-test",
+  "aliases": [
+   "/dhea-s"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "17-ohp",
+  "name": "17-Hydroxyprogesterone (17-OHP)",
+  "canonical": "/17-oh-progesterone-test",
+  "aliases": [
+   "/17-alpha-hydroxyprogesterone",
+   "/17-ohp",
+   "/17-hydroxyprogesterone"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "21-oh-ab",
+  "name": "21-Hydroxylase (Adrenal) Antibodies",
+  "canonical": "/21-hydroxylase-antibodies-serum",
+  "aliases": [
+   "/21-oh-antibodies",
+   "/adrenal-21-hydroxylase-autoantibodies"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "acth",
+  "name": "ACTH",
+  "canonical": "/acth-test",
+  "aliases": [],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "pth",
+  "name": "Parathyroid Hormone (PTH)",
+  "canonical": "/pth-parathyroid-hormone-test",
+  "aliases": [],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "arr",
+  "name": "Aldosterone-Renin Ratio",
+  "canonical": "/aldosterone-renin-ratio-test",
+  "aliases": [],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
+  "key": "beta-hcg",
+  "name": "Beta-hCG (Quantitative)",
+  "canonical": "/beta-hcg",
+  "aliases": [
+   "/quantitative-beta-hcg"
+  ],
+  "department": "Pregnancy and Women's Health",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "double-marker",
+  "name": "Double Marker Test (First Trimester)",
+  "canonical": "/double-marker-test",
+  "aliases": [
+   "/first-trimester-double-marker-screen"
+  ],
+  "department": "Pregnancy and Women's Health",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "papp-a",
+  "name": "PAPP-A",
+  "canonical": "/papp-a-test",
+  "aliases": [
+   "/pregnancy-associated-plasma-protein-a"
+  ],
+  "department": "Pregnancy and Women's Health",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "free-beta-hcg",
+  "name": "Free Beta-hCG",
+  "canonical": "/free-beta-hcg-test",
+  "aliases": [
+   "/free-beta-hcg"
+  ],
+  "department": "Pregnancy and Women's Health",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "triple-marker",
+  "name": "Triple Marker Test (Second Trimester)",
+  "canonical": "/triple-marker-test",
+  "aliases": [
+   "/second-trimester-triple-marker-screen"
+  ],
+  "department": "Pregnancy and Women's Health",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "quad-marker",
+  "name": "Quadruple Marker Test (Second Trimester)",
+  "canonical": "/quadruple-marker-test",
+  "aliases": [
+   "/second-trimester-quadruple-marker-screen"
+  ],
+  "department": "Pregnancy and Women's Health",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "ana-screen",
+  "name": "ANA (Antinuclear Antibody) Screen",
+  "canonical": "/ana-test",
+  "aliases": [
+   "/antinuclear-antibody-screen"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "ana-profile",
+  "name": "ANA Profile",
+  "canonical": "/ana-profile",
+  "aliases": [
+   "/antinuclear-antibody-profile"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "ana-ifa",
+  "name": "ANA by HEp-2 Immunofluorescence",
+  "canonical": "/ana-ifa-test",
+  "aliases": [
+   "/ana-hep-2-ifa"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "dsdna",
+  "name": "Anti-dsDNA Antibody",
+  "canonical": "/anti-dsdna-test",
+  "aliases": [
+   "/anti-double-stranded-dna-antibody"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "ena",
+  "name": "ENA Profile",
+  "canonical": "/ena-profile",
+  "aliases": [
+   "/ena-profile-test",
+   "/extractable-nuclear-antigen-profile"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "anti-ccp",
+  "name": "Anti-CCP Antibody",
+  "canonical": "/anti-ccp-test",
+  "aliases": [
+   "/anti-cyclic-citrullinated-peptide-antibody"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "rf",
+  "name": "Rheumatoid Factor",
+  "canonical": "/rheumatoid-factor-test",
+  "aliases": [
+   "/rheumatoid-factor"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "anca",
+  "name": "ANCA with PR3 and MPO",
+  "canonical": "/anca-pr3-mpo-test",
+  "aliases": [
+   "/anca-test",
+   "/antineutrophil-cytoplasmic-antibodies-ifa"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "pr3",
+  "name": "PR3 (Proteinase 3) Antibody",
+  "canonical": "/pr3-test",
+  "aliases": [
+   "/proteinase-3-antibody"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "mpo",
+  "name": "MPO (Myeloperoxidase) Antibody",
+  "canonical": "/mpo-test",
+  "aliases": [
+   "/myeloperoxidase-antibody"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "c3",
+  "name": "Complement C3",
+  "canonical": "/c3-complement-test",
+  "aliases": [
+   "/complement-component-c3"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "c4",
+  "name": "Complement C4",
+  "canonical": "/c4-complement-test",
+  "aliases": [
+   "/complement-component-c4"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "c3-c4",
+  "name": "Complement C3 and C4",
+  "canonical": "/complement-c3-c4-test",
+  "aliases": [],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "coeliac",
+  "name": "Coeliac Antibody Profile (tTG-IgA and Total IgA)",
+  "canonical": "/ttg-iga-total-iga-celiac-test",
+  "aliases": [
+   "/coeliac-profile",
+   "/coeliac-disease-antibody-profile"
+  ],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "calprotectin",
+  "name": "Faecal Calprotectin",
+  "canonical": "/faecal-calprotectin-test",
+  "aliases": [],
+  "department": "Immunology and Autoimmunity",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "total-ige",
+  "name": "Total IgE",
+  "canonical": "/total-ige-test",
+  "aliases": [
+   "/total-immunoglobulin-e"
+  ],
+  "department": "Allergy",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "specific-ige",
+  "name": "Allergen-Specific IgE",
+  "canonical": "/specific-ige-test",
+  "aliases": [
+   "/allergen-specific-immunoglobulin-e"
+  ],
+  "department": "Allergy",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "allergy-profile",
+  "name": "Allergy Profile",
+  "canonical": "/allergy-profile-test",
+  "aliases": [
+   "/allergy-profile"
+  ],
+  "department": "Allergy",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "food-igg",
+  "name": "Food-Specific IgG Panel (287 foods)",
+  "canonical": "/tests/food-sensitivity-test-bangalore",
+  "aliases": [
+   "/food-intolerance-test",
+   "/food-specific-igg-panel"
+  ],
+  "department": "Allergy",
+  "reviewer": "suhas"
+ },
+ {
+  "key": "psa-total",
+  "name": "PSA (Total)",
+  "canonical": "/psa-test",
+  "aliases": [
+   "/total-prostate-specific-antigen"
+  ],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "psa-free",
+  "name": "PSA (Free)",
+  "canonical": "/free-psa",
+  "aliases": [
+   "/free-prostate-specific-antigen"
+  ],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "psa-panel",
+  "name": "PSA Total and Free (with Percent Free PSA)",
+  "canonical": "/psa-total-free",
+  "aliases": [],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "ca-125",
+  "name": "CA-125",
+  "canonical": "/ca-125-test",
+  "aliases": [
+   "/ca-125",
+   "/cancer-antigen-125"
+  ],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "cea",
+  "name": "CEA (Carcinoembryonic Antigen)",
+  "canonical": "/cea-test",
+  "aliases": [
+   "/cea",
+   "/carcinoembryonic-antigen"
+  ],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "afp",
+  "name": "AFP (Alpha-Fetoprotein)",
+  "canonical": "/afp-test",
+  "aliases": [
+   "/afp",
+   "/alpha-fetoprotein-tumour-marker"
+  ],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "ca-19-9",
+  "name": "CA 19-9",
+  "canonical": "/ca-19-9",
+  "aliases": [
+   "/cancer-antigen-19-9"
+  ],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "ca-15-3",
+  "name": "CA 15-3",
+  "canonical": "/ca-15-3",
+  "aliases": [
+   "/cancer-antigen-15-3"
+  ],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "beta-hcg-tm",
+  "name": "Beta-hCG (Tumour Marker)",
+  "canonical": "/beta-hcg-tumour-marker",
+  "aliases": [],
+  "department": "Histopathology and Oncology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "esr",
+  "name": "ESR (Erythrocyte Sedimentation Rate)",
+  "canonical": "/erythrocyte-sedimentation-rate",
+  "aliases": [
+   "/esr-test"
+  ],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "ferritin",
+  "name": "Ferritin",
+  "canonical": "/ferritin-test",
+  "aliases": [],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "iron-profile",
+  "name": "Iron Profile",
+  "canonical": "/iron-profile",
+  "aliases": [
+   "/iron-profile-test"
+  ],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "spep",
+  "name": "Serum Protein Electrophoresis (SPEP)",
+  "canonical": "/spep",
+  "aliases": [
+   "/serum-protein-electrophoresis"
+  ],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "ife",
+  "name": "Serum Immunofixation Electrophoresis",
+  "canonical": "/immunofixation",
+  "aliases": [
+   "/serum-immunofixation-electrophoresis"
+  ],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "sflc",
+  "name": "Serum Free Light Chains (Kappa/Lambda Ratio)",
+  "canonical": "/serum-free-light-chains",
+  "aliases": [
+   "/serum-free-light-chains-kappa-lambda-ratio"
+  ],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "upep",
+  "name": "Urine Protein Electrophoresis",
+  "canonical": "/urine-protein-electrophoresis",
+  "aliases": [],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "flow",
+  "name": "Flow Cytometry Immunophenotyping",
+  "canonical": "/flow-cytometry",
+  "aliases": [
+   "/flow-cytometry-immunophenotyping"
+  ],
+  "department": "Haematology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "urine-routine",
+  "name": "Urine Routine and Microscopy",
+  "canonical": "/urine-routine-microscopy",
+  "aliases": [
+   "/urine-routine"
+  ],
+  "department": "Clinical Pathology",
+  "reviewer": "naveen"
+ },
+ {
+  "key": "dengue-ns1",
+  "name": "Dengue NS1 Antigen",
+  "canonical": "/dengue-ns1-antigen",
+  "aliases": [],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "dengue-ab",
+  "name": "Dengue IgM and IgG",
+  "canonical": "/dengue-igm-igg",
+  "aliases": [
+   "/dengue-igm-and-igg-antibodies"
+  ],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "malaria",
+  "name": "Malaria Parasite Test",
+  "canonical": "/malaria-parasite",
+  "aliases": [
+   "/malaria-parasite-detection"
+  ],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "widal",
+  "name": "Widal Test",
+  "canonical": "/widal-test",
+  "aliases": [],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "typhoid",
+  "name": "Typhoid Fever Testing",
+  "canonical": "/typhoid-fever-diagnostic-testing",
+  "aliases": [
+   "/typhoid-test"
+  ],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "hbsag",
+  "name": "Hepatitis B Surface Antigen (HBsAg)",
+  "canonical": "/hepatitis-b-surface-antigen",
+  "aliases": [
+   "/hbsag"
+  ],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "hcv",
+  "name": "Hepatitis C Antibody (Anti-HCV)",
+  "canonical": "/anti-hcv",
+  "aliases": [
+   "/hepatitis-c-antibody"
+  ],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "h1n1",
+  "name": "Influenza A (H1N1) RT-PCR",
+  "canonical": "/h1n1-pcr-test",
+  "aliases": [
+   "/influenza-a-h1n1-rt-pcr"
+  ],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "tb-pcr",
+  "name": "TB PCR (CBNAAT)",
+  "canonical": "/tb-pcr-cbnaat-test",
+  "aliases": [],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "resp-panel",
+  "name": "Respiratory Multiplex PCR Panel",
+  "canonical": "/respiratory-multiplex-pcr-panel",
+  "aliases": [],
+  "department": "Microbiology and Infectious Diseases",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "hiv-hub",
+  "name": "HIV Test in Bangalore",
+  "canonical": "/tests/hiv-test-bangalore",
+  "aliases": [],
+  "department": "Sexual Health",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "hiv-4g",
+  "name": "HIV 1/2 Antigen and Antibody (4th Generation)",
+  "canonical": "/tests/hiv-4th-generation-test",
+  "aliases": [
+   "/hiv-1-2-antigen-and-antibody-screening"
+  ],
+  "department": "Sexual Health",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "hiv-ab",
+  "name": "HIV 1/2 Antibody",
+  "canonical": "/hiv-1-2-antibody",
+  "aliases": [],
+  "department": "Sexual Health",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "std-panel",
+  "name": "STD/STI Panel",
+  "canonical": "/tests/std-sti-panel",
+  "aliases": [],
+  "department": "Sexual Health",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "vdrl",
+  "name": "VDRL / RPR Test",
+  "canonical": "/tests/vdrl-rpr-test",
+  "aliases": [],
+  "department": "Sexual Health",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "syphilis",
+  "name": "Syphilis Test",
+  "canonical": "/tests/syphilis-test",
+  "aliases": [],
+  "department": "Sexual Health",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "ct-ng",
+  "name": "Chlamydia and Gonorrhoea PCR",
+  "canonical": "/tests/chlamydia-gonorrhea-pcr",
+  "aliases": [],
+  "department": "Sexual Health",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "hsv",
+  "name": "Herpes (HSV) Test",
+  "canonical": "/tests/hsv-herpes-test",
+  "aliases": [],
+  "department": "Sexual Health",
+  "reviewer": "pillai"
+ },
+ {
+  "key": "aqp4",
+  "name": "Aquaporin-4 (NMO) Antibody",
+  "canonical": "/aqp4-nmo-antibody",
+  "aliases": [
+   "/aquaporin-4-igg-antibody"
+  ],
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "mog",
+  "name": "MOG Antibody",
+  "canonical": "/mog-antibody",
+  "aliases": [
+   "/myelin-oligodendrocyte-glycoprotein-igg1-antibody"
+  ],
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "nmda",
+  "name": "Anti-NMDA Receptor Antibody",
+  "canonical": "/anti-nmda-receptor-antibody",
+  "aliases": [
+   "/n-methyl-d-aspartate-receptor-antibody"
+  ],
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "paraneoplastic",
+  "name": "Paraneoplastic Neurologic Antibody Panel",
+  "canonical": "/paraneoplastic-panel",
+  "aliases": [
+   "/paraneoplastic-neurologic-antibody-panel"
+  ],
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "ae-panel",
+  "name": "Autoimmune Encephalitis Antibody Panel",
+  "canonical": "/autoimmune-encephalitis-panel",
+  "aliases": [
+   "/autoimmune-encephalitis-antibody-panel"
+  ],
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewer": "rout"
+ },
+ {
+  "key": "ocb",
+  "name": "Oligoclonal Bands (Paired CSF and Serum)",
+  "canonical": "/oligoclonal-bands",
+  "aliases": [
+   "/oligoclonal-bands-paired-csf-and-serum"
+  ],
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewer": "rout"
+ }
+]

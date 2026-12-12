@@ -120,7 +120,7 @@ export default function EmotionalFamilyCampaign() {
               Share with someone who always puts their health last.
             </h3>
             <p className="text-slate-600 text-xs sm:text-sm font-medium">
-              Free home blood collection across Bengaluru with same-day doctor-verified reports.
+              Home blood collection (free above ₹1,000) across Bengaluru with same-day doctor-verified reports.
             </p>
           </div>
 

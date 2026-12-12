@@ -1,6 +1,7 @@
 import React from 'react';
 import { enAlternates } from "@/content/kn/common";
 import { Metadata } from 'next';
+import { requirePageMeta } from '@/lib/qxl/meta';
 import Link from 'next/link';
 import { ShieldCheck, CheckCircle2, Clock, MapPin, Phone, MessageSquare, ArrowRight, Award, UserCheck, ThermometerSnowflake, FileCheck, ArrowLeft, CheckCircle } from 'lucide-react';
 import BookingFormWidget from '@/components/BookingFormWidget';
@@ -12,8 +13,8 @@ import HomeCollectionClientForm from './HomeCollectionClientForm';
 const SITE_URL = "https://qxldiagnostics.com";
 
 export const metadata: Metadata = {
-  title: "Home Blood Sample Collection in Bangalore | QXL",
-  description: "Book home blood sample collection across Bangalore, 7 AM–9 PM daily. NABL-accredited lab (NABLM1126KA10694), cold-chain transport, same-day reports.",
+  title: requirePageMeta("/home-blood-collection-bangalore").title,
+  description: requirePageMeta("/home-blood-collection-bangalore").description,
   alternates: enAlternates("/home-blood-collection-bangalore"),
   openGraph: {
     title: "Home Blood Sample Collection in Bangalore | QXL",
@@ -109,7 +110,7 @@ export default function HomeBloodCollectionPage() {
               </div>
               
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-white drop-shadow-sm">
-                Home Blood Sample Collection <br className="hidden sm:block" /> Across Bengaluru
+                Home blood collection in Bengaluru
               </h1>
 
               <p className="text-blue-100 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -120,7 +121,7 @@ export default function HomeBloodCollectionPage() {
                 <div className="bg-white/10 backdrop-blur border border-white/15 p-3 rounded-xl">
                   <Clock className="w-5 h-5 text-amber-300 mb-1" />
                   <span className="block text-xs text-blue-200">Early Slot</span>
-                  <span className="text-sm font-bold text-white">6:30 AM Onwards</span>
+                  <span className="text-sm font-bold text-white">6:00 AM Onwards</span>
                 </div>
                 <div className="bg-white/10 backdrop-blur border border-white/15 p-3 rounded-xl">
                   <ThermometerSnowflake className="w-5 h-5 text-cyan-300 mb-1" />

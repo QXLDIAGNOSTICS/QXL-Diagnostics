@@ -73,7 +73,7 @@ export const CENTRE_MASTER: Record<string, PhysicalCentre> = {
       whatsappNumber: "919964639639",
     },
     operatingHours: {
-      walkIn: "6:30 AM – 8:00 PM (Monday – Sunday)",
+      walkIn: "7:00 AM – 9:00 PM (Monday – Sunday)",
       processing: "24×7 Central Laboratory & Emergency Processing",
       emergencyStatTesting: "24×7 Available for Inpatient and Critical Care Hospital Partners",
     },
@@ -100,14 +100,14 @@ export const CENTRE_MASTER: Record<string, PhysicalCentre> = {
     type: "REGIONAL_PROCESSING_HUB",
     isPhysicalHub: true,
     address: {
-      building: "1st Floor, North City Specialities",
-      street: "Yelahanka New Town",
+      building: "North City Specialities L Square, R D",
+      street: "BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony",
       locality: "Yelahanka",
       city: "Bengaluru",
       state: "Karnataka",
       pincode: "560064",
-      fullFormatted: "1st Floor, North City Specialities, Yelahanka New Town, Bengaluru, Karnataka 560064",
-      landmarks: "North City Specialities, Yelahanka New Town",
+      fullFormatted: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064",
+      landmarks: "North City Specialities L Square, opposite RMZ Galleria Mall, Yelahanka",
     },
     geo: {
       lat: 13.1007,
@@ -120,7 +120,7 @@ export const CENTRE_MASTER: Record<string, PhysicalCentre> = {
       whatsappNumber: "919964639639",
     },
     operatingHours: {
-      walkIn: "7:00 AM – 8:00 PM (Monday – Sunday)",
+      walkIn: "7:00 AM – 9:00 PM (Monday – Sunday)",
       processing: "7:00 AM – 8:30 PM (Pre-analytical centrifugation & regional dispatch)",
       emergencyStatTesting: "Primary centrifugation & rapid courier transfer to Kengeri Central Lab",
     },

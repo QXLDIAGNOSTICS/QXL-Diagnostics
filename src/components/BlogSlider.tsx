@@ -10,11 +10,23 @@ import { getAutoBlogDate } from "../lib/dateUtils";
 import { defaultBlogs } from "../lib/blogsData";
 import { normalizeApiBlogPost } from "../lib/blogUtils";
 
-export default function BlogSlider({ decorativeHeading = false }: { decorativeHeading?: boolean }) {
-  const [blogs, setBlogs] = useState<any[]>(defaultBlogs.slice(0, 8));
+/** Guides to the most-booked tests, shown instead of whatever was published last. */
+const COMMON_TEST_POSTS = [
+  "hba1c-test-normal-range-meaning-importance-bangalore",
+  "thyroid-function-test-t3-t4-tsh-normal-range-bangalore",
+  "vitamin-d3-b12-deficiency-holotranscobalamin-optimal-levels-guide",
+];
+const commonTestPosts = COMMON_TEST_POSTS.flatMap((slug) => defaultBlogs.filter((b) => b.slug === slug));
+
+/** One complete sentence, so a summary never ends mid-word. */
+const summary = (text = "") => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
+
+export default function BlogSlider({ decorativeHeading = false, commonTests = false }: { decorativeHeading?: boolean; commonTests?: boolean }) {
+  const [blogs, setBlogs] = useState<any[]>(commonTests ? commonTestPosts : defaultBlogs.slice(0, 8));
   const Heading = decorativeHeading ? 'p' : 'h2';
 
   useEffect(() => {
+    if (commonTests) return;
     let cancelled = false;
     (async () => {
       let apiItems: BlogPost[] = [];
@@ -61,7 +73,7 @@ export default function BlogSlider({ decorativeHeading = false }: { decorativeHe
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [commonTests]);
 
   if (blogs.length === 0) return null;
 
@@ -74,7 +86,7 @@ export default function BlogSlider({ decorativeHeading = false }: { decorativeHe
             <span className="inline-block bg-[#2563EB] text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-widest mb-2 shadow-sm">
               Health Insights
             </span>
-            <Heading className="text-[#0f2d5e] text-2xl font-extrabold mt-0.5">Latest From Our Blog</Heading>
+            <Heading className="text-[#0f2d5e] text-2xl font-extrabold mt-0.5">{commonTests ? "From our doctors" : "Latest From Our Blog"}</Heading>
             <p className="text-slate-500 text-xs font-semibold mt-1">
               Read up on health tips, medical news, and wellness advice from experts.
             </p>
@@ -104,8 +116,8 @@ export default function BlogSlider({ decorativeHeading = false }: { decorativeHe
                 <h3 className="text-[15px] font-bold text-[#0d2e42] mb-2 line-clamp-2 leading-snug group-hover:text-[#2563EB] transition-colors">
                   {blog.title}
                 </h3>
-                <p className="text-xs text-slate-500 mb-4 line-clamp-3 leading-relaxed flex-1">
-                  {blog.excerpt}
+                <p className="text-xs text-slate-500 mb-4 leading-relaxed flex-1">
+                  {summary(blog.excerpt)}
                 </p>
                 <div className="mt-auto pt-2">
                   <Link

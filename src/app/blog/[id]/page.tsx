@@ -16,7 +16,7 @@ import {
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { defaultBlogs, getDefaultBlogBySlug, getBlogCategory, getReadingTime } from "@/lib/blogsData";
-import { getAutoBlogDate, SITE_CONTENT_DATETIME } from "@/lib/dateUtils";
+import { getAutoBlogDate, getBlogPublishedIso } from "@/lib/dateUtils";
 import { getMedicalReview } from "@/lib/medicalReviews";
 import { extractHeadings, slugifyHeading, getNodeText } from "@/lib/blogUtils";
 import ReadingProgressBar from "@/components/blog/ReadingProgressBar";
@@ -29,7 +29,7 @@ import { fitDescription } from "@/lib/seo/description";
 
 type Props = { params: Promise<{ id: string }> };
 
-const pickDates = (o: { datePublished: string; dateModified: string }) => ({
+const pickDates = (o: { datePublished?: string; dateModified?: string }) => ({
   datePublished: o.datePublished,
   dateModified: o.dateModified,
 });
@@ -84,8 +84,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     other: {
       "geo.region": "IN-KA",
       "geo.placename": "Bengaluru",
-      "geo.position": "12.9177;77.4835",
-      "ICBM": "12.9177, 77.4835",
       ...(((blog as any).review_pending || !getMedicalReview(`/blog/${blog.slug}`))
         ? {}
         : {
@@ -102,8 +100,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "QXL Diagnostics",
       locale: "en_IN",
       type: "article",
-      publishedTime: (blog as any).created_at || SITE_CONTENT_DATETIME,
-      modifiedTime: (blog as any).updated_at || (blog as any).created_at || SITE_CONTENT_DATETIME,
+      publishedTime: getBlogPublishedIso(blog as any),
+      modifiedTime: (blog as any).updated_at || getBlogPublishedIso(blog as any),
       section: category,
       tags: (blog as any).keywords,
       authors: [blog.author],
@@ -174,7 +172,7 @@ export default async function SingleBlogPage({ params }: Props) {
   // Review claims come only from the medical review registry (src/lib/medicalReviews.ts).
   // A `review_pending` flag on the post still forces the pending state.
   const blogReview = (blog as any).review_pending ? undefined : getMedicalReview(`/blog/${blog.slug}`);
-  const publishedIso = (blog as any).created_at || SITE_CONTENT_DATETIME;
+  const publishedIso = getBlogPublishedIso(blog as any);
   const modifiedIso = (blog as any).updated_at || publishedIso;
   const articleImage =
     (blog as any).image ||
@@ -332,7 +330,7 @@ export default async function SingleBlogPage({ params }: Props) {
                   {category}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Verified Clinical Guide
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Health Guide
                 </span>
               </div>
 
@@ -347,7 +345,7 @@ export default async function SingleBlogPage({ params }: Props) {
                 </div>
                 <div>
                   <span>
-                    {(blog as any).review_pending ? "Assigned medical reviewer:" : "Clinically Reviewed by"}{" "}
+                    {blogReview ? "Medically reviewed by" : "Clinical lead:"}{" "}
                     <strong className="text-slate-900">{reviewer}</strong>
                   </span>
                   <span className="block text-[11px] text-slate-500 font-normal">
@@ -562,7 +560,7 @@ export default async function SingleBlogPage({ params }: Props) {
                         </strong>
                         <span>
                           Central Lab: 3rd Flr SLN Complex, Mysore Rd, Kengeri (560060) · North Hub:
-                          North City Specialities, Yelahanka New Town (560064). NABL certificates: Kengeri NABLM1126KA10694 · North Hub MC-10025.
+                          North City Specialities L Square, opposite RMZ Galleria Mall, Yelahanka (560064). NABL certificates: Kengeri NABLM1126KA10694 · North Hub MC-10025.
                         </span>
                       </div>
                     </div>

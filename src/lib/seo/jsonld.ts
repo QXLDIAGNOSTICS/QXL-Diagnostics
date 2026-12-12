@@ -126,7 +126,7 @@ export function testPageGraph(t: TestCopy, d: TestPageData): Json {
     provider: { '@id': ORG_ID },
     areaServed: CITY,
     availableChannel: [
-      { '@type': 'ServiceChannel', name: 'Free home sample collection', serviceUrl: `${SITE}/book` },
+      { '@type': 'ServiceChannel', name: 'Home sample collection (free above ₹1,000)', serviceUrl: `${SITE}/book` },
       {
         '@type': 'ServiceChannel',
         name: 'Walk-in, Kengeri main lab',

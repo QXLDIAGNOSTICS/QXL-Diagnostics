@@ -1,84 +1,16 @@
 // JSON-LD builders for QXL sexual-health pages.
-// The live pages currently ship no JSON-LD; these add MedicalWebPage (with reviewedBy,
-// lastReviewed, citation), FAQPage, BreadcrumbList and the publishing lab.
+// MedicalWebPage, FAQPage and BreadcrumbList. The organisation, labs and doctors are in the
+// sitewide graph (root layout) and referenced by @id; reviewedBy needs an approved register entry.
 
-import {
-  SITE_URL,
-  REVIEW_DATE,
-  REVIEWERS,
-  APPROVER_ID,
-  PRIMARY_REFERENCE,
-  GUIDELINE_REFERENCES,
-  type ReviewerId,
-} from "../sexual-health/reviewers";
+import { SITE_URL, PRIMARY_REFERENCE, GUIDELINE_REFERENCES } from "../sexual-health/reviewers";
+import { getReviewRecord, isMedicallyReviewed } from "../qxl/review";
+import { schemaIds } from "../qxl/schema";
 import { getReviewAssignment } from "../sexual-health/review-map";
 
 export interface FaqItem {
   q: string;
   a: string;
 }
-
-const physician = (id: ReviewerId) => {
-  const r = REVIEWERS[id];
-  return {
-    "@type": "Physician",
-    "@id": `${SITE_URL}${r.profilePath}#physician`,
-    name: r.name,
-    url: `${SITE_URL}${r.profilePath}`,
-    jobTitle: r.role,
-    medicalSpecialty: r.specialty,
-    hasCredential: r.qualification,
-    worksFor: { "@id": `${SITE_URL}/#organization` },
-  };
-};
-
-/** The lab organisation, matching the accreditation numbers shown on the live site. */
-export const labOrganization = {
-  "@type": ["MedicalOrganization", "DiagnosticLab"],
-  "@id": `${SITE_URL}/#organization`,
-  name: "QXL Diagnostics",
-  legalName: "Qualitify Healthtech Pvt Ltd",
-  url: SITE_URL,
-  telephone: "+91-9964639639",
-  email: "info@qxldiagnostics.com",
-  areaServed: { "@type": "City", name: "Bengaluru" },
-  department: [
-    {
-      "@type": "DiagnosticLab",
-      name: "QXL Diagnostics — Kengeri Main Lab",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "3rd Floor, SLN Complex, Mysore Road, Kengeri",
-        addressLocality: "Bengaluru",
-        postalCode: "560060",
-        addressRegion: "Karnataka",
-        addressCountry: "IN",
-      },
-      hasCredential: {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "NABL accreditation (ISO 15189:2022)",
-        identifier: "NABLM1126KA10694",
-      },
-    },
-    {
-      "@type": "DiagnosticLab",
-      name: "QXL Diagnostics — North Hub, Yelahanka",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "1st Floor, North City Specialities, Yelahanka New Town",
-        addressLocality: "Bengaluru",
-        postalCode: "560064",
-        addressRegion: "Karnataka",
-        addressCountry: "IN",
-      },
-      hasCredential: {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "NABL accreditation (ISO 15189:2022)",
-        identifier: "MC-10025",
-      },
-    },
-  ],
-};
 
 interface PageSchemaInput {
   path: string; // e.g. "/sexual-health/syphilis-rpr-tpha-testing"
@@ -95,12 +27,10 @@ export function buildSexualHealthSchema(input: PageSchemaInput) {
   const assignment = getReviewAssignment(input.path);
   if (!assignment) return null;
 
-  const reviewerIds = Array.from(new Set<ReviewerId>([...assignment.reviewers, APPROVER_ID]));
+  const review = getReviewRecord(input.path);
   const pageUrl = `${SITE_URL}${input.path}`;
 
   const graph: Record<string, unknown>[] = [
-    labOrganization,
-    ...reviewerIds.map(physician),
     {
       "@type": "MedicalWebPage",
       "@id": `${pageUrl}#webpage`,
@@ -111,10 +41,10 @@ export function buildSexualHealthSchema(input: PageSchemaInput) {
       isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "QXL Diagnostics" },
       about: { "@type": "MedicalCondition", name: assignment.topic },
       audience: { "@type": "PeopleAudience", geographicArea: { "@type": "City", name: "Bengaluru" } },
-      lastReviewed: REVIEW_DATE,
       ...(input.datePublished ? { datePublished: input.datePublished } : {}),
-      dateModified: REVIEW_DATE,
-      reviewedBy: reviewerIds.map((id) => ({ "@id": `${SITE_URL}${REVIEWERS[id].profilePath}#physician` })),
+      ...(isMedicallyReviewed(review)
+        ? { reviewedBy: { "@id": schemaIds.doctor(review.reviewer) }, lastReviewed: review.reviewedOn }
+        : {}),
       publisher: { "@id": `${SITE_URL}/#organization` },
       citation: [
         {

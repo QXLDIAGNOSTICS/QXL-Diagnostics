@@ -18,6 +18,7 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
@@ -182,7 +183,7 @@ export default function HsvHerpesTestPage() {
               <p><strong>Active Sores:</strong> Sterile Dacron swab in viral transport medium (VTM)</p>
               <p><strong>Past Exposure Screen:</strong> 3 mL Venous Blood (Serum)</p>
               <p><strong>Fasting:</strong> No Fasting Required</p>
-              <p><strong>Turnaround Time:</strong> 24 to 48 Hours</p>
+              <p><strong>Turnaround Time:</strong> 4–5 days</p>
               <div className="pt-2">
                 <Link
                   href="/health-hub/genital-sores-causes"
@@ -210,6 +211,7 @@ export default function HsvHerpesTestPage() {
           </div>
         </section>
 
+        <HivTestingSafeguards variant="sti" />
         <MedicalReviewNotice path="/tests/hsv-herpes-test" />
         <SexualHealthNav currentPath="/tests/hsv-herpes-test" />
       </main>

@@ -24,7 +24,7 @@ export default function LocationsIndexPage() {
             Diagnostic Labs & Home Collection Areas in Bengaluru
           </h1>
           <p className="text-slate-600 text-sm md:text-base max-w-2xl mx-auto font-medium">
-            Find your nearest QXL Diagnostics laboratory or patient collection facility, or book free home blood sample collection in your locality across 60+ Bengaluru areas.
+            Find your nearest QXL Diagnostics laboratory or patient collection facility, or book home blood sample collection (free above ₹1,000) in your locality across 60+ Bengaluru areas.
           </p>
         </div>
 

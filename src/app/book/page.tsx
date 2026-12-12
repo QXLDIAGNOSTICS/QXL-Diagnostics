@@ -1,6 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { BookingConsent, type ConsentState } from "@/components/qxl/BookingConsent";
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
+import { PincodeCheck } from "@/components/qxl/PincodeCheck";
+import { facts } from "@/lib/qxl/facts";
+import { pushEvent } from "@/lib/qxl/analytics";
 import Link from "next/link";
 import { MASTER_CATALOGUE, matchMasterItem } from "@/lib/masterCatalogue";
 import { api, ApiError, type CreateOrderResponse } from "@/lib/api";
@@ -252,10 +257,16 @@ const ADDR_PRESETS = [
   "Koramangala"
 ];
 
-const SLOTS = ["6:00 – 8:00 AM", "8:00 – 10:00 AM", "10:00 AM – 12:00 PM", "2:00 – 4:00 PM", "4:00 – 6:00 PM"];
+const SLOTS = ["6:00 – 8:00 AM", "8:00 – 10:00 AM", "10:00 AM – 12:00 PM", "12:00 – 2:00 PM", "2:00 – 4:00 PM", "4:00 – 6:00 PM", "6:00 – 9:00 PM"];
 const NOW_SLOT = "Next 60 Minutes (Urgent)";
 const COLLECT_FEE = 150;
-const FREE_ABOVE = 499;
+/** Home collection is free only when the order is above this amount (facts.json). */
+const FREE_ABOVE = facts.homeCollection.freeAboveInr ?? 1000;
+const GENDERS = ["Female", "Male", "Other"];
+
+/** Cart items carry names, not page paths, so HIV and STI tests are recognised by name. */
+const STI_ITEM = /\b(hiv|sti|std|vdrl|rpr|tpha|syphilis|chlamydia|gonorrh?(?:ea|oea)|trichomonas|hsv|herpes)\b/i;
+const HIV_ITEM = /\b(hiv|sti|std)\b/i;
 
 const POPULAR_TAGS = ["Full Body", "HbA1c", "Thyroid", "Vitamin D", "CBC", "Lipid Profile"];
 
@@ -313,6 +324,13 @@ export default function BookPage() {
 
   const [patientName, setPatientName] = useState("");
   const [patientPhone, setPatientPhone] = useState("");
+  const [patientAge, setPatientAge] = useState("");
+  const [patientGender, setPatientGender] = useState("");
+  const [detailsError, setDetailsError] = useState("");
+  const [pincode, setPincode] = useState("");
+  // The sidebar form and the mobile drawer each hold their own consent boxes.
+  const [sidebarConsent, setSidebarConsent] = useState<ConsentState>({ valid: false, record: null });
+  const [drawerConsent, setDrawerConsent] = useState<ConsentState>({ valid: false, record: null });
   const [nameError, setNameError] = useState("");
   const [phoneError, setPhoneError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"online" | "cod">("online");
@@ -624,13 +642,17 @@ export default function BookPage() {
 
   const cartItems = cartIds.map(getTestById);
   const subtotal = cartItems.reduce((sum, item) => sum + item.price, 0);
-  const collectFee = subtotal >= FREE_ABOVE || subtotal === 0 ? 0 : COLLECT_FEE;
+  const collectFee = subtotal > FREE_ABOVE || subtotal === 0 ? 0 : COLLECT_FEE;
   const grandTotal = subtotal + collectFee;
   const canPay = cartItems.length > 0 && grandTotal > 0;
+  const hivInCart = cartItems.some((item) => HIV_ITEM.test(item.name));
+  const adultOnly = hivInCart || cartItems.some((item) => STI_ITEM.test(item.name));
+
+  const handlePincode = (pin: string, ok: boolean) => setPincode(ok ? pin : "");
 
   const getSlotsForDate = (idx: number) => (idx === 0 ? [NOW_SLOT, ...SLOTS] : SLOTS);
 
-  const handleBookSubmit = async () => {
+  const handleBookSubmit = async (consent: ConsentState) => {
     if (!canPay) {
       showToast("Please add at least one test or package with a valid price to proceed.");
       return;
@@ -651,7 +673,23 @@ export default function BookPage() {
       setPhoneError("");
     }
 
+    const age = Number(patientAge);
+    if (!patientAge || !Number.isInteger(age) || age < 0 || age > 120 || !patientGender) {
+      setDetailsError("Please enter the patient's age and sex");
+      valid = false;
+    } else if (adultOnly && age < facts.hivTestingPolicy.minimumAge) {
+      setDetailsError(`HIV and STI tests are for patients aged ${facts.hivTestingPolicy.minimumAge} and over`);
+      valid = false;
+    } else {
+      setDetailsError("");
+    }
+
     if (!valid) return;
+    if (!consent.valid || !consent.record) {
+      showToast("Please tick the consent boxes to continue.");
+      return;
+    }
+    const consentNote = `Consent v${consent.record.version} at ${consent.record.acceptedAt}: ${consent.record.items.join(", ")}`;
 
     const finalName = patientName.trim() || `Patient (${patientPhone.trim()})`;
 
@@ -662,12 +700,12 @@ export default function BookPage() {
       showToast("Please pick a collection date.");
       return;
     }
-    const finalAddr = customAddress.trim() || ADDR_PRESETS[addrIndex] + ", Bengaluru";
+    const finalAddr = (customAddress.trim() || ADDR_PRESETS[addrIndex] + ", Bengaluru") + (pincode ? ` - ${pincode}` : "");
 
     // Save one booking per cart item. Items already saved by an earlier
     // attempt with the same details are reused, so retrying after a failure
     // (or after closing the payment window) never creates duplicates.
-    const attemptKey = [finalName, patientPhone.trim(), selectedDate.iso, slot, finalAddr].join("|");
+    const attemptKey = [finalName, patientPhone.trim(), patientAge, patientGender, selectedDate.iso, slot, finalAddr].join("|");
     if (savedBookingsRef.current.key !== attemptKey) savedBookingsRef.current = { key: attemptKey, byItem: {} };
     const saved = savedBookingsRef.current.byItem;
 
@@ -678,12 +716,15 @@ export default function BookPage() {
         const booking = await api.bookings.create({
           patient_name: finalName,
           patient_phone: patientPhone.trim(),
+          patient_age: age,
+          patient_gender: patientGender,
           test_name: item.name,
           collection_type: "home",
           collection_address: finalAddr,
           preferred_date: selectedDate.iso,
           preferred_time: slot,
           is_urgent: slot === NOW_SLOT,
+          notes: consentNote,
         });
         saved[item.id] = booking.id;
       } catch (err) {
@@ -695,6 +736,7 @@ export default function BookPage() {
       showToast(failures.join(" "));
       return;
     }
+    pushEvent({ event: "booking_submit", test_count: cartItems.length, sensitive_booking: adultOnly, ...(adultOnly ? {} : { value: grandTotal }), collection: "home" });
     const createdBookingIds = cartItems.map((item) => saved[item.id]);
 
     const newOrder: OrderDetails = {
@@ -780,6 +822,53 @@ export default function BookPage() {
       );
     }
   };
+
+  const patientDetails = (
+    <div>
+      <div className="grid grid-cols-2 gap-2">
+        <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+          Age <span className="text-red-500">*</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            maxLength={3}
+            placeholder="Years"
+            value={patientAge}
+            onChange={(e) => setPatientAge(e.target.value.replace(/\D/g, "").slice(0, 3))}
+            className="mt-0.5 w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-extrabold outline-none focus:border-amber-400"
+          />
+        </label>
+        <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider">
+          Sex <span className="text-red-500">*</span>
+          <select
+            value={patientGender}
+            onChange={(e) => setPatientGender(e.target.value)}
+            className="mt-0.5 w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-bold outline-none focus:border-amber-400"
+          >
+            <option value="">Select</option>
+            {GENDERS.map((g) => (
+              <option key={g} value={g}>{g}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {detailsError && <p className="text-red-500 text-[10px] font-bold mt-0.5">{detailsError}</p>}
+    </div>
+  );
+
+  const collectionNote =
+    collectFee > 0 ? (
+      <p className="text-[10.5px] text-slate-500 font-medium">
+        Home collection is ₹{COLLECT_FEE} on this order, and free above ₹{FREE_ABOVE.toLocaleString("en-IN")}.
+      </p>
+    ) : null;
+
+  const consentFields = (onChange: (state: ConsentState) => void) => (
+    <div className="space-y-2">
+      {adultOnly && <HivTestingSafeguards variant={hivInCart ? "hiv" : "sti"} />}
+      <BookingConsent adultOnly={adultOnly} hivConsent={hivInCart} onChange={onChange} />
+    </div>
+  );
 
   const handleRxSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -1145,6 +1234,7 @@ export default function BookPage() {
       {/* ── CATALOG SCREEN ── */}
       {screen === "catalog" && (
         <main className="w-full max-w-[1280px] mx-auto px-3 sm:px-5 py-4 sm:py-6 flex-1">
+          <h1 className="text-lg sm:text-2xl font-black text-[#0B2545] mb-2">Book a blood test or health package</h1>
           {/* SLEEK COMPACT CONTROL STRIP */}
           <div className="space-y-1.5 mb-3">
             {/* 1. CATEGORY PILLS BAR (COMPACT ON MOBILE) */}
@@ -1675,6 +1765,8 @@ export default function BookPage() {
                     {phoneError && <p className="text-red-500 text-[9px] font-bold mt-0.5">{phoneError}</p>}
                   </div>
 
+                  {patientDetails}
+
                   <div>
                     <label className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider mb-0.5">
                       Collection Date &amp; Slot
@@ -1734,6 +1826,8 @@ export default function BookPage() {
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-[10.5px] font-semibold outline-none focus:border-amber-400 resize-none"
                     />
                   </div>
+
+                  <PincodeCheck onResult={handlePincode} />
 
                   {/* PAYMENT METHOD SELECTOR */}
                   <div>
@@ -1796,13 +1890,16 @@ export default function BookPage() {
                     <span>Grand Total:</span>
                     <span className="text-emerald-700 font-black">₹{grandTotal}</span>
                   </div>
+                  {collectionNote}
                 </div>
+
+                {consentFields(setSidebarConsent)}
 
                 <button
                   type="button"
-                  disabled={isSubmitting || !canPay}
-                  aria-disabled={isSubmitting || !canPay}
-                  onClick={handleBookSubmit}
+                  disabled={isSubmitting || !canPay || !sidebarConsent.valid}
+                  aria-disabled={isSubmitting || !canPay || !sidebarConsent.valid}
+                  onClick={() => handleBookSubmit(sidebarConsent)}
                   className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 px-3 rounded-xl text-[11px] uppercase tracking-wider shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting
@@ -1828,7 +1925,7 @@ export default function BookPage() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-black text-white truncate">
+                <span className="text-xs font-black text-slate-900 truncate">
                   {cartItems.length} {cartItems.length === 1 ? "Test" : "Tests"} Selected
                 </span>
                 <span className="text-[9.5px] bg-amber-400 text-slate-950 font-black px-1.5 py-0.2 rounded-md uppercase tracking-wider">
@@ -1838,7 +1935,7 @@ export default function BookPage() {
               <div className="text-sm font-black text-emerald-400 flex items-center gap-1.5">
                 <span>Total: ₹{grandTotal}</span>
                 {collectFee === 0 && (
-                  <span className="text-[10px] text-sky-200 font-bold hidden sm:inline">• FREE Collection</span>
+                  <span className="text-[10px] text-sky-200 font-bold hidden sm:inline">• Collection FREE</span>
                 )}
               </div>
             </div>
@@ -1940,6 +2037,8 @@ export default function BookPage() {
               </div>
 
               {/* Date & Time Slot */}
+              {patientDetails}
+
               <div className="space-y-2">
                 <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
                   Collection Date:
@@ -2006,6 +2105,8 @@ export default function BookPage() {
               </div>
 
               {/* PAYMENT METHOD SELECTOR */}
+              <PincodeCheck onResult={handlePincode} />
+
               <div className="space-y-2">
                 <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
                   Payment Mode:
@@ -2056,15 +2157,17 @@ export default function BookPage() {
                 <span>Total Amount:</span>
                 <span className="text-base font-black text-emerald-700">₹{grandTotal}</span>
               </div>
+              {collectionNote}
+              {consentFields(setDrawerConsent)}
             </div>
 
             {/* Bottom Submit CTA */}
             <div className="p-3 border-t border-slate-100 bg-white shrink-0">
               <button
                 type="button"
-                disabled={isSubmitting || !canPay}
-                aria-disabled={isSubmitting || !canPay}
-                onClick={handleBookSubmit}
+                disabled={isSubmitting || !canPay || !drawerConsent.valid}
+                aria-disabled={isSubmitting || !canPay || !drawerConsent.valid}
+                onClick={() => handleBookSubmit(drawerConsent)}
                 className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 rounded-2xl text-xs uppercase tracking-widest shadow-md transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting
@@ -2147,7 +2250,7 @@ export default function BookPage() {
               <div>
                 <div className="font-bold mb-0.5">Digital PDF Reports</div>
                 <p className="text-[10.5px] text-sky-800 font-medium">
-                  Reports will be sent directly to your WhatsApp ({order.phone}) within 6–12 hours.
+                  Reports will be sent directly to your WhatsApp ({order.phone}). Report time depends on the test and is shown with each one.
                 </p>
               </div>
             </div>

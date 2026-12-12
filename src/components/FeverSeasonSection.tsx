@@ -75,7 +75,7 @@ export const FEVER_PACKAGES: FeverPackage[] = [
   },
   {
     id: "fever-comprehensive",
-    name: "Acute Fever Profile (#36)",
+    name: "Acute Fever Profile",
     parametersCount: 69,
     tat: "12 hours",
     originalPrice: 3200,
@@ -166,10 +166,10 @@ export default function FeverSeasonSection({
           </div>
 
           <Link
-            href="/packages"
+            href="/book?tests=cbc-test&tests=crp&tests=dengue-ns1-antigen"
             className="text-xs sm:text-sm font-extrabold text-[#2563EB] hover:text-[#1D4ED8] hover:underline flex items-center gap-1 transition-colors"
           >
-            <span>View All Infectious Disease Panels</span>
+            <span>Book Fever Tests</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>

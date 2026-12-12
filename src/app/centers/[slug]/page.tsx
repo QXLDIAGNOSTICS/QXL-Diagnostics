@@ -67,9 +67,6 @@ export default async function CenterDetailPage({ params }: Props) {
       addressRegion: "Karnataka",
       addressCountry: "IN",
     },
-    geo: hasCoords
-      ? { "@type": "GeoCoordinates", latitude: center.lat, longitude: center.lng }
-      : undefined,
     openingHours: center.hours || undefined,
     parentOrganization: {
       "@type": "MedicalOrganization",

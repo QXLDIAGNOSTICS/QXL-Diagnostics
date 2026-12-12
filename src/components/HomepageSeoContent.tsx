@@ -32,7 +32,7 @@ export default function HomepageSeoContent() {
             search for a trustworthy pathology lab for CBC, thyroid (TSH/T3/T4), HbA1c, lipid
             profile, vitamin D, hormone panels, cancer markers, and full body checkup packages —
             QXL combines doctor-driven reporting, AI-assisted quality checks, and{" "}
-            <strong>free home sample collection</strong> across the city.
+            <strong>home sample collection (free above ₹1,000)</strong> across the city.
           </p>
           <p>
             Unlike marketplace-only aggregators, QXL operates its own clinical lab with senior

@@ -10,7 +10,14 @@ import WebVitalsReporter from "@/components/WebVitalsReporter";
 import AiChat from "@/components/AiChat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { getCurrentDateIso } from "@/lib/dateUtils";
+import ClientLayoutWrapper from "@/components/ClientLayoutWrapper";
+import { JsonLd } from "@/components/qxl/JsonLd";
+import { SensitivePageGuard } from "@/components/qxl/SensitivePageGuard";
+import { ContactClickTracking } from "@/components/qxl/ContactClickTracking";
+import { siteGraph } from "@/lib/qxl/schema";
+import { facts } from "@/lib/qxl/facts";
+import { requirePageMeta } from "@/lib/qxl/meta";
+import "@/components/qxl/qxl.css";
 
 const geistSans = { variable: "font-sans" };
 const geistMono = { variable: "font-mono" };
@@ -20,6 +27,8 @@ export const viewport = {
   themeColor: "#2563eb",
 };
 
+const HOME = requirePageMeta("/");
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://qxldiagnostics.com"),
   icons: {
@@ -28,30 +37,27 @@ export const metadata: Metadata = {
     apple: "/icon.png",
   },
   title: {
-    default: "NABL Accredited Diagnostic Lab in Bengaluru | QXL Diagnostics",
+    default: HOME.title,
     template: "%s",
   },
   alternates: {
     // "./" resolves to each page's own path, so pages without an explicit canonical
     // self-canonicalise instead of all pointing at the homepage.
     canonical: "./",
-    languages: { "en-IN": "./", "x-default": "./" },
     types: { "application/rss+xml": [{ url: "/blog/feed.xml", title: "QXL Diagnostics Health Articles" }] },
   },
-  description:
-    "NABL Accredited diagnostic lab in Bengaluru (NABLM1126KA10694). 300+ tests, free home collection, doctor-reviewed reports in 24 hrs.",
+  description: HOME.description,
   manifest: "/manifest.json",
   authors: [{ name: "QXL Diagnostics" }],
   creator: "QXL Diagnostics",
-  publisher: "Qualitify Healthtech Pvt Ltd",
+  publisher: facts.brand.legalName,
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://qxldiagnostics.com",
     siteName: "QXL Diagnostics",
-    title: "NABL Accredited Diagnostic Lab in Bengaluru | QXL Diagnostics",
-    description:
-      "Advanced diagnostic testing in Bengaluru. NABL Accredited (NABLM1126KA10694), free doorstep sample collection, 300+ tests, same-day digital reports.",
+    title: HOME.title,
+    description: HOME.description,
     images: [
       {
         url: "https://res.cloudinary.com/btjglif5/image/upload/c_fill,w_1200,h_630,f_auto,q_auto/v1784150719/Assets-QXL/legacy-assets/images/banners/qxl_hero_1_1781507207090.jpg",
@@ -64,9 +70,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "NABL Accredited Diagnostic Lab in Bengaluru | QXL Diagnostics",
-    description:
-      "NABL Accredited diagnostic lab in Bengaluru. Home collection, 300+ tests, same-day reports.",
+    title: HOME.title,
+    description: HOME.description,
     images: [
       "https://res.cloudinary.com/btjglif5/image/upload/c_fill,w_1200,h_630,f_auto,q_auto/v1784150719/Assets-QXL/legacy-assets/images/banners/qxl_hero_1_1781507207090.jpg",
     ],
@@ -85,299 +90,22 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "IN-KA",
     "geo.placename": "Bengaluru",
-    "geo.position": "12.9177;77.4835",
-    "ICBM": "12.9177, 77.4835",
     "dc.coverage": "Bengaluru, Karnataka, India",
     "nabl-accreditation": "NABLM1126KA10694",
     "lab-iso-standard": "ISO 15189:2022",
   },
-  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
-    : {}),
-};
-
-// JSON-LD Structured Data
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": ["DiagnosticLab", "LocalBusiness"],
-  "@id": "https://qxldiagnostics.com/#lab",
-  name: "QXL Diagnostics Super Speciality Lab",
-  legalName: "Qualitify Healthtech Pvt Ltd",
-  alternateName: ["QXL Diagnostics", "QXL Diagnostics Bengaluru", "QXL Diagnostics Bangalore"],
-  description:
-    "NABL Accredited (NABLM1126KA10694) doctor-led super speciality diagnostic laboratory in Bengaluru offering 300+ tests, free home sample collection, and same-day digital reports.",
-  url: "https://qxldiagnostics.com",
-  telephone: "+91-9964-639639",
-  email: "info@qxldiagnostics.com",
-  logo: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150021/Assets-QXL/legacy-assets/image/Logo_1.png",
-  image: "https://res.cloudinary.com/btjglif5/image/upload/c_fill,w_1200,h_630,f_auto,q_auto/v1784150719/Assets-QXL/legacy-assets/images/banners/qxl_hero_1_1781507207090.jpg",
-  hasCredential: [
-    {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "Laboratory Accreditation",
-      name: "NABL Accreditation Certificate NABLM1126KA10694 — Kengeri main laboratory",
-      description: "ISO 15189:2022 accreditation (in lieu of MC-6849), issued 23 November 2026, valid until 22 November 2030. 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru.",
-      url: "https://qxldiagnostics.com/certificates/nabl-kengeri-NABLM1126KA10694.jpeg",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "NABL — National Accreditation Board for Testing and Calibration Laboratories",
-        url: "https://www.nabl-india.org"
-      }
-    }
-    // MC-10025 belongs to the North Hub only: it sits on the North Hub node
-    // (https://qxldiagnostics.com/locations/yelahanka#location) in organizationSchema.
-  ],
-  sameAs: [
-    "https://www.facebook.com/qxldiagnostics",
-    "https://www.linkedin.com/company/qxl-diagnostics",
-    "https://twitter.com/qxldiagnostics",
-    "https://www.instagram.com/qxldiagnostics",
-    "https://www.practo.com/bangalore/diagnostic-centre/qxl-diagnostics",
-    "https://www.justdial.com/Bangalore/QXL-Diagnostics",
-    "https://maps.google.com/?q=QXL+Diagnostics+Kengeri+Bengaluru"
-  ],
-  medicalSpecialty: [
-    "Pathology", "Clinical Biochemistry", "Microbiology", "Histopathology",
-    "Haematology", "Molecular Diagnostics", "Immunology", "Cytopathology",
-    "Oncology Biomarkers", "Autoimmune Diagnostics", "Reproductive Endocrinology"
-  ],
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "06:30",
-      closes: "20:00",
-    },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "3rd Floor, SLN Complex, Mysore Road, Kengeri",
-    addressLocality: "Bengaluru",
-    addressRegion: "Karnataka",
-    postalCode: "560060",
-    addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 12.9113827,
-    longitude: 77.4850301,
-  },
-  areaServed: {
-    "@type": "GeoCircle",
-    geoMidpoint: { "@type": "GeoCoordinates", latitude: 12.9716, longitude: 77.5946 },
-    geoRadius: "30000"
-  },
-  priceRange: "₹₹",
-  currenciesAccepted: "INR",
-  paymentAccepted: "Cash, UPI, Credit Card, Debit Card, Razorpay",
-  dateModified: getCurrentDateIso(),
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "500",
+  // Tokens come from Google Search Console and Bing Webmaster Tools; nothing is printed until they are set.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
   },
 };
-
-// No sitewide FAQPage schema: FAQ markup is emitted only on pages that show the same Q&As.
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  "@id": "https://qxldiagnostics.com/#organization",
-  "name": "QXL Diagnostics",
-  "alternateName": "QXL Diagnostics Super Speciality Lab",
-  "url": "https://qxldiagnostics.com/",
-  "description":
-    "QXL Diagnostics is a doctor-led, NABL-accredited super speciality diagnostic laboratory in Bengaluru offering pathology, biochemistry, molecular diagnostics, histopathology, preventive health checkups and home sample collection.",
-  "telephone": "+91-9964-639-639",
-  "email": "info@qxldiagnostics.com",
-  "slogan": "Doctor-Led NABL Accredited Diagnostic Lab in Bengaluru",
-  "logo": "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150021/Assets-QXL/legacy-assets/image/Logo_1.png",
-  "sameAs": [
-    "https://www.facebook.com/qxldiagnostics",
-    "https://www.linkedin.com/company/qxl-diagnostics",
-    "https://twitter.com/qxldiagnostics",
-    "https://www.instagram.com/qxldiagnostics",
-    "https://www.practo.com/bangalore/diagnostic-centre/qxl-diagnostics",
-    "https://www.justdial.com/Bangalore/QXL-Diagnostics",
-    "https://maps.google.com/?q=QXL+Diagnostics+Kengeri+Bengaluru"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "3rd Floor, SLN Complex, Mysore Road, Kengeri",
-    "addressLocality": "Bengaluru",
-    "addressRegion": "Karnataka",
-    "postalCode": "560060",
-    "addressCountry": "IN"
-  },
-  "areaServed": {
-    "@type": "City",
-    "name": "Bengaluru"
-  },
-  "identifier": [
-    {
-      "@type": "PropertyValue",
-      "propertyID": "NABL Accreditation Number",
-      "value": "NABLM1126KA10694"
-    },
-    {
-      "@type": "PropertyValue",
-      "propertyID": "Laboratory Standard",
-      "value": "ISO 15189:2022"
-    }
-  ],
-  "hasCredential": {
-    "@type": "EducationalOccupationalCredential",
-    "credentialCategory": "Laboratory Accreditation",
-    "name": "NABL Medical Laboratory Accreditation NABLM1126KA10694 (Kengeri, valid until 22 November 2030)"
-  },
-  "department": {
-    "@type": "MedicalBusiness",
-    "@id": "https://qxldiagnostics.com/locations/yelahanka#location",
-    "name": "QXL Diagnostics – Super Speciality Lab North Hub at North City Specialities",
-    "hasCredential": {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "Laboratory Accreditation",
-      "name": "NABL Medical Laboratory Accreditation MC-10025 (valid until 1 April 2030)",
-      "identifier": "MC-10025",
-      "url": "https://qxldiagnostics.com/certificates/nabl-north-hub-MC-10025.jpeg"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "1st Floor, North City Specialities, Yelahanka New Town",
-      "addressLocality": "Bengaluru",
-      "addressRegion": "Karnataka",
-      "postalCode": "560064",
-      "addressCountry": "IN"
-    },
-    "telephone": "+91-9964-639-639"
-  }
-};
-
-// Speakable Schema — marks key content blocks for AI voice assistants & AI search
-const speakableSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://qxldiagnostics.com",
-  "name": "QXL Diagnostics — NABL Accredited Super Speciality Lab Bengaluru",
-  "description": "NABL Accredited (NABLM1126KA10694) diagnostic laboratory in Bengaluru. Free home collection, 300+ tests, same-day reports.",
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": [
-      "h1", "[data-speakable]", ".clinical-overview", ".when-to-test", ".faq-item"
-    ]
-  },
-  "publisher": {
-    "@type": "Organization",
-    "@id": "https://qxldiagnostics.com/#organization"
-  }
-};
-
-const doctorsSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://qxldiagnostics.com/#founder",
-      "name": "Dr. Shantakumar Muruda",
-      "jobTitle": "Founder & CEO, Clinical Biochemist",
-      "worksFor": {
-        "@type": "MedicalOrganization",
-        "name": "QXL Diagnostics",
-        "url": "https://qxldiagnostics.com"
-      },
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "Rajiv Gandhi University of Health Sciences"
-      },
-      "description": "Dr. Shantakumar Muruda, MD, is the Founder & CEO of QXL Diagnostics. He has over two decades of experience as a Clinical Biochemist, Laboratory Director, and NABL Lead Assessor, having completed over 150 NABL assessments."
-    },
-    {
-      "@type": "Person",
-      "@id": "https://qxldiagnostics.com/#dr-ajitha",
-      "name": "Dr. Ajitha Pillai",
-      "jobTitle": "Senior Consultant Clinical Microbiologist",
-      "worksFor": {
-        "@type": "MedicalOrganization",
-        "name": "QXL Diagnostics",
-        "url": "https://qxldiagnostics.com"
-      },
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "Medical College Trivandrum, University of Kerala"
-      },
-      "description": "Dr. Ajitha Pillai is an experienced Clinical Microbiologist with extensive expertise in Microbiology, Molecular Biology, Infection Serology, Autoimmune Serology, and Infection Control."
-    },
-    {
-      "@type": "Person",
-      "@id": "https://qxldiagnostics.com/#dr-pritilata",
-      "name": "Dr. Pritilata Rout",
-      "jobTitle": "Senior Consultant Histopathologist",
-      "worksFor": {
-        "@type": "MedicalOrganization",
-        "name": "QXL Diagnostics",
-        "url": "https://qxldiagnostics.com"
-      },
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "National Institute of Mental Health and Neurosciences (NIMHANS)"
-      },
-      "description": "Dr. Pritilata Rout is a Senior Consultant Histopathologist with advanced expertise in Neuropathology, Cytopathology, Endocrine Pathology, and Onco-Pathology."
-    },
-    {
-      "@type": "Person",
-      "@id": "https://qxldiagnostics.com/#dr-naveen",
-      "name": "Dr. Naveen Kumar N",
-      "jobTitle": "Consultant Pathologist",
-      "worksFor": {
-        "@type": "MedicalOrganization",
-        "name": "QXL Diagnostics",
-        "url": "https://qxldiagnostics.com"
-      },
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "M.S. Ramaiah Medical College, Bangalore"
-      },
-      "description": "Dr. Naveen Kumar N is a Consultant Pathologist and hematology specialist with 8 years of diagnostic experience."
-    }
-  ]
-};
-
-const rakshaOfferSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Full Body Health Checkup (80 Params)",
-  "image": "https://qxldiagnostics.com/images/posters/165a1294-8527-4943-ba13-ac45a6139251.jpeg",
-  "description": "Comprehensive 80 Health Parameters full body preventive checkup in Bengaluru including CBC (26), HbA1c & Fasting Glucose (3), Heart & Lipid Profile (8), Liver Function (11), Kidney Function (8), Thyroid Profile (3), Bone & Urinary Markers (21). Free home sample collection across Bengaluru.",
-  "brand": {
-    "@type": "Brand",
-    "name": "QXL Diagnostics"
-  },
-  "offers": {
-    "@type": "Offer",
-    "url": "https://qxldiagnostics.com/raksha-bandhan-health-checkup-bangalore",
-    "priceCurrency": "INR",
-    "price": "800",
-    "priceValidUntil": "2027-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "Organization",
-      "name": "QXL Diagnostics Super Speciality Lab"
-    }
-  }
-};
-
-import ClientLayoutWrapper from "@/components/ClientLayoutWrapper";
-import { buildRootSchemaGraph } from "@/lib/seo/schema";
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const rootSchemaGraph = buildRootSchemaGraph();
-
   return (
     <html
       lang="en-IN"
@@ -443,30 +171,8 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootSchemaGraph) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(doctorsSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(rakshaOfferSchema) }}
-        />
+        {/* One sitewide graph: organisation, website, both labs, five doctors (src/data/facts.json). */}
+        <JsonLd data={siteGraph()} />
         {/* Third-party tags are consent- and route-gated: see <ThirdPartyTags /> (audit QXL-010). */}
       </head>
       <body className="min-h-full flex flex-col relative selection:bg-sky-200 selection:text-blue-900">
@@ -487,6 +193,8 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <ChatGPTTracker />
         </Suspense>
+        <SensitivePageGuard />
+        <ContactClickTracking />
         <ThirdPartyTags />
         <ConsentBanner />
         <ClientLayoutWrapper>{children}</ClientLayoutWrapper>

@@ -2,8 +2,10 @@
  * QXL facts: single source of truth for names, addresses, hours,
  * phone numbers, NABL certificates and doctors.
  */
+import { facts, labById } from './qxl/facts';
+
 export const SITE_URL = 'https://qxldiagnostics.com';
-export const FACTS_UPDATED = '2026-12-05';
+export const FACTS_UPDATED = facts.asOf;
 
 export type DayOfWeek =
   | 'Monday'
@@ -32,12 +34,12 @@ export const ORG = {
     'QXL Diagnostics Super Speciality Lab',
     'QXL Diagnostics Super Speciality Laboratory',
   ],
-  legalName: 'Qualitify Healthtech Pvt Ltd',
+  legalName: facts.brand.legalName,
   cin: 'U85320KA2020PTC140145',
   description:
     'Doctor-led, NABL-accredited medical laboratory in Bengaluru offering routine and super-speciality testing, home sample collection, B2B reference testing and hospital laboratory management.',
   url: SITE_URL,
-  logoUrl: `${SITE_URL}/qxl/logo.jpg`,
+  logoUrl: facts.brand.logoUrl,
   email: 'info@qxldiagnostics.com',
   phoneE164: '+919964639639',
   phoneDisplay: '+91 9964 639 639',
@@ -91,7 +93,7 @@ export const LABS: readonly Lab[] = [
     areaSlug: 'kengeri',
     pageUrl: `${SITE_URL}/locations/kengeri-main-lab`,
     address: {
-      streetAddress: '3rd Floor, SLN Complex, Mysore Road, Kengeri',
+      streetAddress: labById('kengeri').streetAddress,
       addressLocality: 'Bengaluru',
       addressRegion: 'Karnataka',
       postalCode: '560060',
@@ -99,7 +101,7 @@ export const LABS: readonly Lab[] = [
     },
     geo: { latitude: 12.9113827, longitude: 77.4850301 },
     phoneE164: '+919964639639',
-    walkInHours: { days: EVERY_DAY, opens: '06:30', closes: '20:00' },
+    walkInHours: { days: EVERY_DAY, opens: labById('kengeri').walkIn.opens, closes: labById('kengeri').walkIn.closes },
     processing24x7: true,
     nabl: {
       certificate: 'NABLM1126KA10694',
@@ -117,7 +119,7 @@ export const LABS: readonly Lab[] = [
     areaSlug: 'yelahanka',
     pageUrl: `${SITE_URL}/locations/yelahanka-north-hub`,
     address: {
-      streetAddress: '1st Floor, North City Specialities, Yelahanka New Town',
+      streetAddress: labById('yelahanka').streetAddress,
       addressLocality: 'Bengaluru',
       addressRegion: 'Karnataka',
       postalCode: '560064',
@@ -125,7 +127,7 @@ export const LABS: readonly Lab[] = [
     },
     geo: { latitude: 13.0948532, longitude: 77.5941602 },
     phoneE164: '+919964639639',
-    walkInHours: { days: EVERY_DAY, opens: '07:00', closes: '20:00' },
+    walkInHours: { days: EVERY_DAY, opens: labById('yelahanka').walkIn.opens, closes: labById('yelahanka').walkIn.closes },
     processing24x7: false,
     nabl: {
       certificate: 'MC-10025',
@@ -145,7 +147,7 @@ export function getLab(id: LabId): Lab {
 }
 
 export const HOME_COLLECTION = {
-  hours: { days: EVERY_DAY, opens: '07:00', closes: '21:00' } as Hours,
+  hours: { days: EVERY_DAY, opens: facts.homeCollection.opens, closes: facts.homeCollection.closes } as Hours,
   areaCheckUrl: `${SITE_URL}/home-blood-collection-bangalore`,
   hubs: [
     { name: 'Jayanagar hub', covers: 'Jayanagar, JP Nagar, Banashankari and South Bengaluru' },

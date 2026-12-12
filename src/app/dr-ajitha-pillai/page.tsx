@@ -19,7 +19,7 @@ export default function DrAjithaPillaiPage() {
   const physicianSchema = {
     "@context": "https://schema.org",
     "@type": "Physician",
-    "@id": `${SITE_URL}/dr-ajitha-pillai#physician`,
+    "@id": `${SITE_URL}/dr-ajitha-pillai#person`,
     "name": "Dr. Ajitha Pillai",
     "jobTitle": "Senior Consultant Clinical Microbiologist",
     "medicalSpecialty": ["Microbiology", "Infectious Diseases", "Molecular Diagnostics", "Allergy Testing"],

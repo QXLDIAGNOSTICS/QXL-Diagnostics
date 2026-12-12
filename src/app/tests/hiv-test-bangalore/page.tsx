@@ -23,6 +23,7 @@ import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator'
 import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
@@ -358,6 +359,7 @@ export default function HivTestBangalorePage() {
           </div>
         </section>
 
+        <HivTestingSafeguards variant="hiv" />
         <MedicalReviewNotice path="/tests/hiv-test-bangalore" />
         <SexualHealthNav currentPath="/tests/hiv-test-bangalore" />
       </main>

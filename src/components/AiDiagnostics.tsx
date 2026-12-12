@@ -303,14 +303,14 @@ const findAnswer = (query: string): { text: string; relatedQuestions?: string[] 
   
   if (q.includes('nearest center') || q.includes('location') || q.includes('branch') || q.includes('where is')) {
     return {
-      text: "📍 **QXL Diagnostics Center Locations**\n\nOur main super-specialty laboratory is located at:\n**3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru – 560 060**\n\nOur Yelahanka Patient Collection Center is at:\n**L Square, opposite RMZ Galleria Mall, Yelahanka, Bengaluru – 560 064**\n\nWe also provide 100% free home sample collection across all Bengaluru localities.\n\n🕒 **Walk-in Hours:** Kengeri 6:30 AM – 8:00 PM (24×7 Central Lab Processing) · Yelahanka 7:00 AM – 8:00 PM · Home Collection 7:00 AM – 9:00 PM\n📞 **24×7 Helpline / WhatsApp:** +91 9964 639 639",
+      text: "📍 **QXL Diagnostics Center Locations**\n\nOur main super-specialty laboratory is located at:\n**3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru – 560 060**\n\nOur Yelahanka Patient Collection Center is at:\n**L Square, opposite RMZ Galleria Mall, Yelahanka, Bengaluru – 560 064**\n\nWe also provide 100% home sample collection (free above ₹1,000) across all Bengaluru localities.\n\n🕒 **Walk-in Hours:** Kengeri 7:00 AM – 9:00 PM (24×7 Central Lab Processing) · Yelahanka 7:00 AM – 9:00 PM · Home Collection 6:00 AM – 9:00 PM\n📞 **24×7 Helpline / WhatsApp:** +91 9964 639 639",
       relatedQuestions: ["Book Home Collection", "Working Hours"]
     };
   }
   
   if (q.includes('home collection') || q.includes('home sample') || q.includes('technician visit')) {
     return {
-      text: "🏠 **Home Sample Collection Booking**\n\nWe offer convenient home sample collection across Bengaluru!\n\n**How it works:**\n1. Book online or message us on WhatsApp.\n2. Choose a date and time slot (available 7:00 AM - 9:00 PM daily).\n3. Our trained phlebotomy specialist visits you.\n4. Secure digital reports are delivered same-day (within 6 to 12 hours) via WhatsApp.\n\nWould you like me to schedule a collection slot for you today?",
+      text: "🏠 **Home Sample Collection Booking**\n\nWe offer convenient home sample collection across Bengaluru!\n\n**How it works:**\n1. Book online or message us on WhatsApp.\n2. Choose a date and time slot (available 6:00 AM - 9:00 PM daily).\n3. Our trained phlebotomy specialist visits you.\n4. Secure digital reports are delivered same-day (within 6 to 12 hours) via WhatsApp.\n\nWould you like me to schedule a collection slot for you today?",
       relatedQuestions: ["Is there any extra charge?", "Is fasting required?"]
     };
   }
@@ -332,14 +332,14 @@ const findAnswer = (query: string): { text: string; relatedQuestions?: string[] 
 
   if (q.includes('offers') || q.includes('discounts') || q.includes('discount') || q.includes('promo')) {
     return {
-      text: "💰 **Exclusive Today's Offers**\n\n• **Wellness Health Packages:** Save up to 50% on complete body profiles.\n• **Free Home Collection:** Free sample collection at home for bookings above ₹500.\n• **Senior Citizens:** Flat 10% special discount on routine center walk-ins.\n\nWhatsApp us a photo of your prescription to get a custom, discounted price estimate instantly!",
+      text: "💰 **Exclusive Today's Offers**\n\n• **Wellness Health Packages:** Save up to 50% on complete body profiles.\n• **Home Collection (free above ₹1,000):** Sample collection (free above ₹1,000) at home for bookings above ₹500.\n• **Senior Citizens:** Flat 10% special discount on routine center walk-ins.\n\nWhatsApp us a photo of your prescription to get a custom, discounted price estimate instantly!",
       relatedQuestions: ["What is the price of CBC?", "Which package is best?"]
     };
   }
 
   if (q.includes('working hours') || q.includes('timings') || q.includes('hours') || q.includes('open')) {
     return {
-      text: "🕒 **QXL Diagnostics Operating Hours**\n\n• **Kengeri Main Lab:** Walk-in 6:30 AM – 8:00 PM (Mon–Sun) | 24×7 Emergency & Central Lab Processing\n• **Yelahanka North Hub:** Walk-in 7:00 AM – 8:00 PM (Mon–Sun)\n• **Doorstep Home Collection:** 7:00 AM to 9:00 PM (Daily across Bengaluru)\n• **Support & Phone Bookings:** 24×7 Helpline (+91 9964 639 639)\n\nWe recommend booking home collection in advance for early morning fasting slots.",
+      text: "🕒 **QXL Diagnostics Operating Hours**\n\n• **Kengeri Main Lab:** Walk-in 7:00 AM – 9:00 PM (Mon–Sun) | 24×7 Emergency & Central Lab Processing\n• **Yelahanka North Hub:** Walk-in 7:00 AM – 9:00 PM (Mon–Sun)\n• **Doorstep Home Collection:** 6:00 AM to 9:00 PM (Daily across Bengaluru)\n• **Support & Phone Bookings:** 24×7 Helpline (+91 9964 639 639)\n\nWe recommend booking home collection in advance for early morning fasting slots.",
       relatedQuestions: ["Find Nearest Center", "Do you provide home sample collection?"]
     };
   }

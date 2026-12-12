@@ -66,7 +66,7 @@ export default function BlogSidebar({ currentSlug, trendingBlogs }: BlogSidebarP
             <div className="w-5 h-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
               <MapPin className="w-3.5 h-3.5 text-amber-600" />
             </div>
-            <span>Free Doorstep Collection across Bengaluru</span>
+            <span>Doorstep Collection (free above ₹1,000) across Bengaluru</span>
           </div>
         </div>
 

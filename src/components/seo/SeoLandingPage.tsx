@@ -35,6 +35,7 @@ import {
 import type { IconName, SeoLandingData } from "@/lib/seoPages/types";
 import { SITE_URL, WHATSAPP_LINK } from "@/lib/businessInfo";
 import { getMedicalReview, formatReviewDate } from "@/lib/medicalReviews";
+import { clinicalLead } from "@/lib/qxl/review";
 
 const ICONS: Record<IconName, React.ComponentType<{ className?: string }>> = {
   award: Award,
@@ -76,7 +77,7 @@ function buildJsonLd(data: SeoLandingData) {
   const reviewerNode = data.reviewerName
     ? {
         "@type": "Physician",
-        "@id": `${SITE_URL}/${data.reviewerSlug || "dr-shantakumar-muruda"}#physician`,
+        "@id": `${SITE_URL}/${data.reviewerSlug || "dr-shantakumar-muruda"}#person`,
         name: data.reviewerName,
         url: `${SITE_URL}/${data.reviewerSlug || "dr-shantakumar-muruda"}`,
         medicalSpecialty: data.reviewerQuals || "Pathology & Clinical Biochemistry",
@@ -275,7 +276,19 @@ export default function SeoLandingPage({ data }: { data: SeoLandingData }) {
                     <span className="text-slate-500">Last reviewed: {formatReviewDate(review.reviewedOn)}</span>
                   </>
                 ) : (
-                  <span>Doctor review in progress</span>
+                  (() => {
+                    const lead = clinicalLead(data.slug);
+                    return (
+                      <>
+                        <span>Clinical lead:</span>
+                        <Link href={lead.path} className="font-extrabold text-[#0B2545] hover:underline">
+                          {lead.name}
+                        </Link>
+                        <span className="text-slate-300">•</span>
+                        <span className="text-slate-500">{lead.credentials}</span>
+                      </>
+                    );
+                  })()
                 )}
               </div>
             </div>
@@ -509,7 +522,7 @@ export default function SeoLandingPage({ data }: { data: SeoLandingData }) {
             Ready to Book? Get Tested with QXL Diagnostics Today
           </h2>
           <p className="text-slate-300 text-sm font-medium max-w-2xl mx-auto">
-            Free home sample collection across Bengaluru • NABL Accredited laboratory (NABLM1126KA10694) •
+            Home sample collection (free above ₹1,000) across Bengaluru • NABL Accredited laboratory (NABLM1126KA10694) •
             Same-day digital reports for most routine tests.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">

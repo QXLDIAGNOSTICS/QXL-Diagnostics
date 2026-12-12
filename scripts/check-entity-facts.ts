@@ -64,7 +64,7 @@ let wrongAttribution = 0;
 for (const file of ROOTS.flatMap((r) => walk(r))) {
   const lines = readFileSync(file, "utf8").split("\n");
   lines.forEach((line, i) => {
-    if (/MC-?\s?6849/.test(line)) {
+    if (/\bMC-?\s?6849\b/.test(line)) {
       legacyHits++;
       if (!HISTORICAL.test(line)) failures.push(`MC-6849 without historical context: ${file}:${i + 1}`);
     }

@@ -795,7 +795,7 @@ export default function Home() {
     {
       badge: "🩸 ROUTINE SCREENING",
       title: "CBC & Blood Count",
-      sub: "26 Haematology Parameters with Free Home Collection",
+      sub: "26 Haematology Parameters with Home Collection (free above ₹1,000)",
       price: "₹250",
       bgGradient: "bg-gradient-to-br from-sky-50/95 via-cyan-50/90 to-blue-50/80 border border-sky-200/90 shadow-sm",
       badgeStyle: "bg-sky-100 text-sky-950 border border-sky-200",
@@ -947,7 +947,7 @@ export default function Home() {
       image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150207/Assets-QXL/legacy-assets/image/home_blood_draw.jpg",
       imageFit: "cover",
       bgFrom: "#fff7ed", bgTo: "#f0fdf4",
-      features: ["300+ Specialized Tests", "NABL Accredited (NABLM1126KA10694)", "ISO 15189 Quality", "Fast Digital Delivery"],
+      features: ["120+ Specialized Tests", "NABL Accredited (NABLM1126KA10694)", "ISO 15189 Quality", "Fast Digital Delivery"],
     },
   ];
 
@@ -1085,9 +1085,9 @@ export default function Home() {
 
         {/* Single page H1 (audit P1): the primary entity + intent, in crawlable text. */}
         <h1 className="text-center text-[15px] sm:text-xl font-black text-[#0f2d5e] leading-snug px-2 my-2 sm:my-3">
-          Doctor-Led, NABL-Accredited Diagnostic Lab in Bengaluru
+          Doctor-led, NABL-accredited diagnostic lab in Bengaluru
           <span className="block text-[11px] sm:text-sm font-semibold text-slate-500 mt-0.5">
-            Kengeri &amp; Yelahanka labs · Free home sample collection · Same-day reports for most routine tests
+            Kengeri &amp; Yelahanka labs · Home sample collection (free above ₹1,000) · Same-day reports for most routine tests
           </span>
         </h1>
 
@@ -1133,7 +1133,7 @@ export default function Home() {
                   </div>
                   <div className="text-left">
                     <h3 className="font-extrabold text-[#0f2d5e] text-[14px]">Home Sample Collection</h3>
-                    <p className="text-[11px] text-slate-500 font-medium">Free sample pickup</p>
+                    <p className="text-[11px] text-slate-500 font-medium">Sample pickup (free above ₹1,000)</p>
                   </div>
                 </div>
                 <div className="w-8.5 h-8.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center flex-shrink-0 group-hover:bg-[#2563EB] group-hover:border-[#2563EB] transition-all shadow-2xs">
@@ -1453,7 +1453,7 @@ export default function Home() {
                 </span>
                 <span className="text-sky-100 font-bold shrink-0">•</span>
                 <span className="font-extrabold text-white text-[12px] tracking-wide shrink-0">
-                  DOCTOR-LED DIAGNOSTICS &amp; 300+ TEST PANELS
+                  DOCTOR-LED DIAGNOSTICS &amp; 120+ TEST PANELS
                 </span>
                 <span className="text-sky-100 font-bold shrink-0">•</span>
 
@@ -1462,7 +1462,7 @@ export default function Home() {
                 </span>
                 <span className="text-sky-100 font-bold shrink-0">•</span>
                 <span className="font-extrabold text-white text-[12px] tracking-wide shrink-0">
-                  FREE HOME SAMPLE COLLECTION ACROSS BENGALURU · SAME DAY DIGITAL REPORTS
+                  HOME SAMPLE COLLECTION (FREE above ₹1,000) ACROSS BENGALURU · SAME DAY DIGITAL REPORTS
                 </span>
                 <span className="text-sky-100 font-bold shrink-0">•</span>
 
@@ -1733,7 +1733,7 @@ export default function Home() {
                       </div>
                       <div>
                         <h3 className="text-xs font-extrabold text-[#0f2d5e]">Address &amp; Accessibility</h3>
-                        <p className="text-xs text-slate-600 font-medium">3rd Floor, SLN Complex, Mysuru Road, Kengeri, Bengaluru 560060 (Opp. Kengeri Bus Terminal)</p>
+                        <p className="text-xs text-slate-600 font-medium">3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060 (Opp. Kengeri Bus Terminal)</p>
                       </div>
                     </div>
 
@@ -1743,7 +1743,7 @@ export default function Home() {
                       </div>
                       <div>
                         <h3 className="text-xs font-extrabold text-[#0f2d5e]">Operational Hours</h3>
-                        <p className="text-xs text-slate-600 font-medium">Walk-in Phlebotomy: 6:30 AM – 8:00 PM (All 7 Days) | Emergency Lab Testing: 24x7</p>
+                        <p className="text-xs text-slate-600 font-medium">Walk-in Phlebotomy: 7:00 AM – 9:00 PM (All 7 Days) | Emergency Lab Testing: 24x7</p>
                       </div>
                     </div>
 
@@ -1826,7 +1826,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <BlogSlider />
+        <BlogSlider commonTests />
         <FaqSection />
       </div>
 
@@ -1911,7 +1911,7 @@ export default function Home() {
               )}
 
               <div className="pt-2 text-xs text-slate-500 flex items-center gap-4 font-semibold">
-                <span>🏠 Free Home Collection</span>
+                <span>🏠 Home Collection (free above ₹1,000)</span>
                 <span>📋 NABL Accredited (NABLM1126KA10694)</span>
               </div>
             </div>

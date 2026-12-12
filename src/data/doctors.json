@@ -1,0 +1,100 @@
+{
+  "approver": "muruda",
+  "doctors": {
+    "muruda": {
+      "id": "muruda",
+      "name": "Dr. Shantakumar Muruda",
+      "credentials": "MD (Medical Biochemistry)",
+      "role": "Founder & CEO, Consultant Clinical Biochemist",
+      "path": "/dr-shantakumar-muruda",
+      "specialty": "Clinical Biochemistry",
+      "knowsAbout": [
+        "Clinical biochemistry",
+        "Endocrinology testing",
+        "Laboratory quality management",
+        "ISO 15189 accreditation"
+      ],
+      "departments": [
+        "Cardiac and Metabolic Health",
+        "Clinical Biochemistry",
+        "Endocrinology",
+        "Kidney and Liver Health",
+        "Laboratory Medicine",
+        "Nutrition and Vitamins"
+      ]
+    },
+    "rout": {
+      "id": "rout",
+      "name": "Dr. Pritilata Rout",
+      "credentials": "MD (Pathology), PDF (Neuropathology, NIMHANS)",
+      "role": "Senior Consultant Histopathologist",
+      "path": "/dr-pritilata-rout",
+      "specialty": "Histopathology",
+      "knowsAbout": [
+        "Histopathology",
+        "Cytopathology",
+        "Neuropathology",
+        "Oncopathology"
+      ],
+      "departments": [
+        "Histopathology and Oncology",
+        "Neuroimmunology and Neuropathology"
+      ]
+    },
+    "pillai": {
+      "id": "pillai",
+      "name": "Dr. Ajitha Pillai",
+      "credentials": "MD (Microbiology)",
+      "role": "Senior Consultant Microbiologist",
+      "path": "/dr-ajitha-pillai",
+      "specialty": "Microbiology",
+      "knowsAbout": [
+        "Clinical microbiology",
+        "Infectious disease serology",
+        "Molecular diagnostics",
+        "Sexually transmitted infections"
+      ],
+      "departments": [
+        "Microbiology and Infectious Diseases",
+        "Sexual Health"
+      ]
+    },
+    "naveen": {
+      "id": "naveen",
+      "name": "Dr. Naveen Kumar N",
+      "credentials": "DCP, DNB (Pathology)",
+      "role": "Consultant Pathologist",
+      "path": "/dr-naveen-kumar-n",
+      "specialty": "Haematology and Clinical Pathology",
+      "knowsAbout": [
+        "Haematology",
+        "Clinical pathology",
+        "Flow cytometry",
+        "Coagulation"
+      ],
+      "departments": [
+        "Clinical Pathology",
+        "Haematology"
+      ]
+    },
+    "suhas": {
+      "id": "suhas",
+      "name": "Dr. Suhas B N",
+      "credentials": "MD (Pathology)",
+      "role": "Consultant Pathologist",
+      "path": "/dr-suhas-b-n",
+      "specialty": "Pathology",
+      "knowsAbout": [
+        "Autoimmune serology",
+        "Allergy testing",
+        "Prenatal screening",
+        "General pathology"
+      ],
+      "departments": [
+        "Allergy",
+        "Immunology and Autoimmunity",
+        "Pregnancy and Women's Health"
+      ]
+    }
+  }
+}

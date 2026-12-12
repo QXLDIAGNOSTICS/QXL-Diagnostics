@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK } from "@/lib/businessInfo";
 import { getMedicalReview, formatReviewDate } from "@/lib/medicalReviews";
+import { clinicalLead } from "@/lib/qxl/review";
 
 export interface SymptomSection {
   heading: string;
@@ -74,7 +75,7 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
         ? {
             reviewedBy: {
               "@type": "Physician",
-              "@id": `${SITE_URL}/${review.reviewerSlug}#physician`,
+              "@id": `${SITE_URL}/${review.reviewerSlug}#person`,
               name: review.reviewerName,
               url: `${SITE_URL}/${review.reviewerSlug}`,
               worksFor: { "@id": `${SITE_URL}/#organization` },
@@ -121,7 +122,7 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
           </nav>
 
           <span className="inline-block bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] text-[11px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
-            Health Information · Clinically Reviewed
+            Health Information
           </span>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black mb-4 leading-tight !text-white tracking-tight max-w-4xl" style={{ color: '#ffffff' }}>
@@ -142,16 +143,21 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
           </p>
 
           {/* Trust Strip */}
-          <div className="flex flex-wrap items-center gap-5 pt-5 border-t border-white/15">
-            <div className="flex items-center gap-2 text-xs text-slate-100 font-bold">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{review ? `Medically reviewed by ${review.reviewerName}` : "Doctor review in progress"}</span>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-slate-100 font-bold">
-              <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>{review ? `Last reviewed: ${formatReviewDate(review.reviewedOn)}` : "Clinical review pending"}</span>
-            </div>
-          </div>
+          {(() => {
+            const lead = clinicalLead(data.url);
+            return (
+              <div className="flex flex-wrap items-center gap-5 pt-5 border-t border-white/15">
+                <div className="flex items-center gap-2 text-xs text-slate-100 font-bold">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>{review ? `Medically reviewed by ${review.reviewerName}` : `Clinical lead: ${lead.name}`}</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-slate-100 font-bold">
+                  <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>{review ? `Last reviewed: ${formatReviewDate(review.reviewedOn)}` : `${lead.credentials} · ${lead.role}`}</span>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -293,11 +299,19 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
                 Medical Review
               </h3>
               <p className="text-xs text-slate-600 font-semibold leading-relaxed">
-                <strong>Medical review:</strong> {review ? review.reviewerName : "Doctor review in progress (no sign-off recorded yet)"}
+                <strong>Medical review:</strong>{" "}
+                {review
+                  ? review.reviewerName
+                  : (() => {
+                      const lead = clinicalLead(data.url);
+                      return `Clinical lead: ${lead.name} (${lead.credentials})`;
+                    })()}
               </p>
-              <p className="text-xs text-slate-600 font-semibold mt-1">
-                <strong>Last medically reviewed:</strong> {review ? formatReviewDate(review.reviewedOn) : "Pending clinician sign-off"}
-              </p>
+              {review && (
+                <p className="text-xs text-slate-600 font-semibold mt-1">
+                  <strong>Last medically reviewed:</strong> {formatReviewDate(review.reviewedOn)}
+                </p>
+              )}
               <p className="text-xs text-slate-600 font-semibold mt-1">
                 <strong>Clinical reference framework:</strong> Harrison&apos;s Principles of Internal Medicine; Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics; and relevant specialty guidance as clinically appropriate.
               </p>
@@ -317,7 +331,7 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
             <div className="bg-gradient-to-br from-[#0B2545] to-[#0f2d5e] rounded-2xl p-6 text-white sticky top-5">
               <h3 className="font-black text-base mb-2">Book a Test</h3>
               <p className="text-xs text-sky-200 font-semibold leading-relaxed mb-5">
-                When your doctor recommends a laboratory test, QXL provides NABL-accredited testing with free home collection across Bengaluru.
+                When your doctor recommends a laboratory test, QXL provides NABL-accredited testing with home collection (free above ₹1,000) across Bengaluru.
               </p>
               <div className="space-y-3">
                 <a
@@ -340,7 +354,7 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
                   href="/home-sample-collection"
                   className="w-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-4 py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all"
                 >
-                  <span>Free Home Collection →</span>
+                  <span>Home Collection (free above ₹1,000) →</span>
                 </Link>
               </div>
 

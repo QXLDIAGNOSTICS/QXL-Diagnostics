@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Health Conditions & Diagnostic Testing Directory Bangalore | QXL Diagnostics",
     description:
-      "Doctor-reviewed clinical diagnostic guides for metabolic, hormonal, cardiovascular, renal, and nutritional health conditions in Bengaluru.",
+      "Clinical diagnostic guides for metabolic, hormonal, cardiovascular, renal, and nutritional health conditions in Bengaluru.",
     url: `${SITE_URL}/conditions`,
     siteName: "QXL Diagnostics",
     locale: "en_IN",
@@ -55,7 +55,7 @@ export default function ConditionsDirectoryPage() {
         "@id": `${SITE_URL}/conditions#webpage`,
         "url": `${SITE_URL}/conditions`,
         "name": "Health Conditions & Diagnostic Testing Directory Bangalore",
-        "description": "Comprehensive doctor-reviewed clinical diagnostic guides for major health conditions in Bengaluru.",
+        "description": "Diagnostic guides for major health conditions in Bengaluru.",
         "inLanguage": "en-IN",
         "publisher": {
           "@type": "DiagnosticLab",
@@ -108,7 +108,7 @@ export default function ConditionsDirectoryPage() {
         <div className="max-w-[1200px] mx-auto px-4 space-y-4">
           <div className="inline-flex items-center gap-2 bg-blue-500/30 text-blue-200 border border-blue-400/30 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            15 Doctor-Reviewed Diagnostic Guides
+            15 Diagnostic Guides
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
             Health Conditions &amp; Diagnostic Testing in Bangalore

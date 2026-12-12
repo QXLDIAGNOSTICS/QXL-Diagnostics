@@ -1,0 +1,3432 @@
+{
+ "/1-25-dihydroxy-vitamin-d": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/17-oh-progesterone-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/21-hydroxylase-antibodies-serum": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/24-hour-urine-creatinine": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/24-hour-urine-glucose": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/24-hour-urine-oxalate": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/24-hour-urine-protein-creatinine-ratio": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/24-hour-urine-urea": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/acth-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/afp-test": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/aldosterone-renin-ratio-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/allergy-profile-test": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/amh-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/ana-ifa-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/ana-profile": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/ana-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/anca-pr3-mpo-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/anti-ccp-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/anti-dsdna-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/anti-hcv": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/anti-nmda-receptor-antibody": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/anti-tpo": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/apob-test": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/aqp4-nmo-antibody": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/autoimmune-encephalitis-panel": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/beta-hcg": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/beta-hcg-tumour-marker": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/15-important-blood-tests-everyone-should-know-bangalore": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/17-oh-progesterone-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/acth-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/advanced-autoimmune-tests-dsdna-ena-c3-c4-anca": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/advanced-speciality-diagnostic-tests-bangalore": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/advances-in-clinical-diagnostics-2026-molecular-pcr-immunoassays": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/afp-alpha-fetoprotein-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/afp-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/aldosterone-renin-ratio-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/allergen-specific-ige-vs-total-ige-bangalore-allergy-test": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/allergy-ige-vs-food-intolerance-clinical-diagnostics-guide": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/allergy-specific-ige-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/allergy-testing-identifying-triggers": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/amh-anti-mullerian-hormone-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/amh-pcos-bengaluru": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/amh-pcos-dheas-shbg-testosterone-17ohp": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/amh-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/ana-ifa-bengaluru": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/ana-ifa-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/anca-pr3-mpo-bengaluru": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/anca-pr3-mpo-test-bengaluru": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/anca-pr3-mpo-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/anti-ccp-antibody-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/anti-dsdna-antibody-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/anti-nmda-receptor-antibody-bengaluru": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/anti-tpo-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/apob-lipoprotein-a-bengaluru": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/apob-vs-ldl-c-atherogenic-cardiovascular-risk-guide": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/aqp4-mog-antibodies-bengaluru": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/arthritis-exercise-joint-pain-blood-tests-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/autoimmune-diagnostics-ana-ifa-immunofluorescence-gold-standard": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/autoimmune-encephalitis-paraneoplastic-antibody-panels-bangalore": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/biopsy-histopathology-bengaluru": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/blood-test-fasting-guidelines-bangalore": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/breast-ihc-panel-bengaluru": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/c-peptide-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/ca-125-bengaluru": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/ca-125-test-bengaluru": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/ca-125-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/ca-125-tumour-marker-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/ca-19-9-test-pancreatic-cancer": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/ca19-9-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/can-emotional-stress-affect-thyroid-cortisol-hashimotos-connection": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/cardiac-biomarkers-hs-troponin-hscrp-nt-probnp-guide": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/cbc-peripheral-smear-bengaluru": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/blog/cea-carcinoembryonic-antigen-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/cea-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/complement-c3-c4-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/complete-blood-count-cbc-26-parameters-guide-bangalore": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/blog/confidential-hiv-sti-testing-after-exposure": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/cortisol-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/cortisol-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/csf-analysis-bengaluru": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/cytology-fnac-pap-bengaluru": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/d-dimer-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/blog/dengue-ns1-igm-pcr-when-to-test": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/dengue-tests-bengaluru": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/dhea-s-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/dhea-s-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/doctor-led-nabl-iso-15189-2022-diagnostics-bengaluru-quality": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/double-marker-first-trimester-screening-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/ena-profile-bengaluru": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/ena-profile-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/faecal-calprotectin-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/fasting-insulin-homa-ir-bengaluru": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/fasting-insulin-homa-ir-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/fatty-liver-masld-fib4-score-liver-fibrosis-tests-bangalore": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/fecal-calprotectin-test-bengaluru": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/food-specific-igg-287-foods-sensitivity-elimination-guide": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/gastritis-reflux-vs-pancreatic-pain": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/getting-shorter-with-age-osteoporosis-warning-signs-bone-density-blood-tests": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/glp-1-advanced-blood-tests-monitoring-bangalore": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/greasy-stool-faecal-elastase-test": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/h-pylori-stool-antigen-bengaluru": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/h-pylori-stool-antigen-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/hashimotos-thyroid-antibodies-anti-tpo-tsh-fatigue-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/hba1c-bengaluru": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/hba1c-fasting-insulin-homa-ir-prediabetes-guide-bengaluru": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/hba1c-test-normal-range-meaning-importance-bangalore": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/hba1c-vs-fasting-blood-sugar-dual-testing-diabetes": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/heavy-metal-toxicology-bengaluru": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/hemoglobin-electrophoresis-hplc-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/blog/high-risk-hpv-dna-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/high-sensitivity-cardiac-troponin-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/high-sensitivity-troponin-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/high-uric-acid-kidney-damage-diabetes-2026-study": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/high-uric-acid-kidney-disease-diabetes-clinical-spotlight": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/hiv-1-2-antigen-antibody-4th-generation-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/hiv-sti-testing-bengaluru": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/hla-b27-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/homocysteine-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/hs-crp-bengaluru": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/intact-parathyroid-hormone-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/jaundice-dark-urine-pale-stools-pancreas-liver": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/kidney-function-test-creatinine-egfr-bun-normal-range-bangalore": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/lipid-profile-cholesterol-advanced-cardiac-risk": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/lipid-profile-test-cholesterol-hdl-ldl-triglycerides-bangalore": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/lipoprotein-a-lpa-genetic-heart-risk-test-bangalore": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/mini-stroke-tia-warning-signs-blood-tests-cardiovascular-risk": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/morning-cortisol-bengaluru": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/nabl-iso-15189-2022-accreditation-sample-precision": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/new-diabetes-weight-loss-pancreatic-cancer": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/nipah-virus-symptoms-diagnosis-prevention": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/nipt-cell-free-dna-prenatal-screening-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/nt-probnp-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/nt-probnp-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/oligoclonal-bands-bengaluru": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/pancreatic-cancer-blood-tests-imaging-biopsy": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/pancreatic-cancer-early-warning-signs": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/pancreatic-cancer-family-history-screening": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/pancreatic-cancer-vs-acidity": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/pap-smear-liquid-based-cytology-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/personalised-pregnancy-testing-bengaluru": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/preventive-health-checkups-by-age-guide-bangalore": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/prolactin-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/psa-bengaluru": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/psa-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/psa-total-free-psa-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/psa-total-free-test-bengaluru": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/pth-parathyroid-hormone-test-bengaluru": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/pth-parathyroid-hormone-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/rapid-molecular-pcr-diagnostic-testing-bengaluru-pathogen-identification": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/respiratory-multiplex-pcr-panel-patient-guide": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/respiratory-viral-panel-bengaluru": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/shingles-herpes-zoster-symptoms-pcr-test-vaccine-antibodies": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/speciality-kidney-liver-function-egfr-cystatin-c-lft-guide": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/spep-immunofixation-bengaluru": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/blog/std-sti-testing-bangalore-window-period-pcr-confidential": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/tb-pcr-cbnaat-test-bengaluru": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/tb-pcr-cbnaat-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/tb-pcr-cbnaat-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/testosterone-shbg-profile-patient-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/testosterone-test-bengaluru-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/thrombophilia-coagulation-bengaluru": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/blog/thyroid-dysfunction-vitamin-d-deficiency-twin-epidemics": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/thyroid-function-test-t3-t4-tsh-normal-range-bangalore": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/thyroid-profile-bengaluru": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/thyroid-profile-tsh-t3-t4-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/ttg-iga-coeliac-disease-test-bengaluru": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/ttg-iga-total-iga-celiac-test-patient-guide": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/blog/tumour-marker-tests-psa-ca125-cea-afp": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/blog/typhoid-fever-testing-bangalore-widal-vs-typhidot-blood-culture": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/blog/understanding-19-key-health-symptoms-blood-screening": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/understanding-amh-fertility-testing": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/urine-acr-bengaluru": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/vitamin-b12-deficiency-memory-loss-brain-fog-nerve-damage": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/vitamin-b12-folate-bengaluru": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/vitamin-d-b12-testing-guide": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/vitamin-d-bengaluru": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/vitamin-d3-b12-deficiency-holotranscobalamin-optimal-levels-guide": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/what-is-nabl-accreditation-iso-15189-patient-guide": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/your-liver-works-in-silence-simple-blood-test": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/c-peptide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/c3-complement-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/c4-complement-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/ca-125-test": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/ca-15-3": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/ca-19-9": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/calcium": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/cbc-test-bangalore": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/cea-test": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/ck-mb": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/complement-c3-c4-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/conditions": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/allergy": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/conditions/anaemia-testing": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/conditions/cardiac-risk-heart-health": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/diabetes-testing": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/fatty-liver-lft-screening": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/fever-season": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/conditions/food-intolerance-digestive": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/conditions/hair-fall": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/joint-pain": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/conditions/kidney-renal-health-screening": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/pcos-pcod-hormone-testing": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/senior-citizen-health-screening": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/thyroid": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/thyroid-disorders": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/conditions/vitamin-deficiency-fatigue": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/corporate-health-packages": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/cortisol-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/creatinine": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/crp": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/dengue-igm-igg": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/dengue-ns1-antigen": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/dhea-s-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/diagnostic-lab-bangalore": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/doctor-led-diagnostics": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/double-marker-test": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/electrolytes": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/ena-profile": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/erythrocyte-sedimentation-rate": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/estradiol-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/faecal-calprotectin-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/fasting-blood-sugar": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/ferritin-test": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/flow-cytometry": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/free-beta-hcg-test": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/free-psa": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/free-t3": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/free-t4": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/fsh": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/full-body-checkup-bangalore": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/h1n1-pcr-test": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/hba1c": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-hub/after-unprotected-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/health-hub/genital-sores-causes": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/health-hub/hiv-test-window-period": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/health-tools": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/antenatal-test-planner": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/apob-apoa1-ratio": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/ast-alt-ratio": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/bmr-calculator": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/body-fat-estimator": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/cervical-screening": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/health-tools/chronic-bloating": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/chronic-diarrhoea": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/health-tools/ckd-monitoring": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/coeliac-risk": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/colorectal-screening": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/health-tools/daily-calorie-calculator": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/diabetes-monitoring": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/fatty-liver-risk": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/gestational-diabetes": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/glp1-monitoring": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/hair-fall-guide": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/heavy-menstrual-bleeding": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/homa-ir": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/hydration-guide": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/ideal-body-weight": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/joint-pain-assessment": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/kidney-stone-assessment": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/lipoprotein-a": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/mean-arterial-pressure": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/menstrual-cycle": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/metabolic-syndrome": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/non-hdl-cholesterol": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/ovulation-window": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/postmenopausal-bone-health": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/preconception-checklist": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/prediabetes-result-checker": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/pregnancy-due-date": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/pregnancy-week": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health-tools/preventive-screening-planner": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/prostate-screening": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/health-tools/protein-requirement": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/pulse-pressure": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/runner-recovery": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/sleep-apnoea-assessment": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/sleep-duration": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/tg-hdl-ratio": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/urine-acr": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/vitamin-b12-risk": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health-tools/vitamin-d-risk": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/bloating-after-eating-food-sensitivity": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health/body-pain-muscle-aches-causes": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/chest-pain-causes": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/chronic-stress-fertility-blood-tests": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/cough-causes": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/health/diarrhoea-loose-motion-causes": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/health/dizziness-causes": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/health/fatigue-tiredness": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/health/fever-causes": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/health/frequent-urination-excessive-thirst-causes": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/hair-loss-causes": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/headache-causes": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/joint-pain-causes": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health/nausea-vomiting-causes": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/numbness-tingling-causes": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/health/recurrent-infections-causes": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/health/shortness-of-breath-causes": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/skin-rash-itching-causes": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/health/stomach-abdominal-pain-causes": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/swelling-feet-ankles-face-causes": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/symptoms-causes": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/health/unexplained-weight-loss": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/hepatitis-b-surface-antigen": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/high-sensitivity-troponin-test": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/hiv-1-2-antibody": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/homa-ir": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/homocysteine-test": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/hs-crp": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/immunofixation": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/insulin-fasting": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/iron-profile": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/kidney-function-test": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/allergy-test": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/kn/blog/beta-hcg-test": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/kn/blog/blood-sugar-test": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/cbc-test": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/kn/blog/creatinine-test": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/crp-test": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/dengue-test": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/kn/blog/esr-test": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/kn/blog/haemoglobin-test": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/kn/blog/hba1c-test": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/hiv-test": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/kn/blog/kidney-function-test": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/laboratory-tests-guide": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/lipid-profile-test": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/liver-function-test": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/nipah-virus-symptoms-diagnosis-prevention": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/kn/blog/testosterone-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/thyroid-profile-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/tsh-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/uric-acid-test": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/urine-routine-test": {
+  "approver": "muruda",
+  "department": "Clinical Pathology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/kn/blog/vitamin-b12-test": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/blog/vitamin-d-test": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/packages": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/sexual-health": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/kn/specialities": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/specialities/bone-disorders": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/specialities/cardiology": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/specialities/endocrinology": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/specialities/gastroenterology": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/kn/specialities/hematology": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/kn/specialities/infectious-diseases": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/kn/specialities/neurology": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/kn/specialities/oncology": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/kn/specialities/urology": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/kn/specialities/womens-health": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/lh": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/lipid-profile": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/lipoprotein-a": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/liver-function-test": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/magnesium": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/malaria-parasite": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/mog-antibody": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/mpo-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/nt-probnp": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/oligoclonal-bands": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/packages": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/packages/cardiac-risk-profile": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/packages/diabetes-health-check": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/packages/essential-sti-screening": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/packages/oral-rectal-sti-screening": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/packages/thyroid-health-check": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/packages/triple-sti-pcr-screen": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/packages/vaginal-infection-profile": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/packages/vitamin-deficiency-profile": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/papp-a-test": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/paraneoplastic-panel": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/pathology-lab-bangalore": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/post-prandial-blood-sugar": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/pr3-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/precision-medicine": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/progesterone": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/prolactin": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/psa-test": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/psa-total-free": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/pth-parathyroid-hormone-test": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/quadruple-marker-test": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/quality-accreditation": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/raksha-bandhan-health-checkup-bangalore": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/random-blood-sugar": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/respiratory-multiplex-pcr-panel": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/rheumatoid-factor-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/serum-free-light-chains": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/sexual-health": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/asymptomatic-sti-screening": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/chancroid-lgv-donovanosis": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/condom-break-sti-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/confidential-sti-testing-bangalore": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/couples-sti-screening": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/faq": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/genital-discharge-and-burning": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/genital-herpes-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/genital-itching-and-irritation": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/genital-sores-blisters-ulcers": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/gonorrhea-chlamydia-pcr": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/hbsag-positive-result-meaning": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/hepatitis-b-triple-panel": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/hepatitis-c-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/hiv-pep-prep-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/hiv-reactive-result-meaning": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/hiv-symptoms-and-anxiety": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/hiv-testing-after-exposure": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/hpv-dna-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/inclusive-sexual-health-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/negative-sti-test-persistent-symptoms": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/oral-throat-symptoms": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/other-genital-infections": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/packages": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/persistent-urethritis-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/pregnancy-and-sti-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-and-fertility": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-home-sample-collection": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-risk-kissing-and-genital-contact": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-sample-collection": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-test-cost-bangalore": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-testing-after-anal-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-testing-after-antibiotics": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-testing-after-oral-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-testing-after-vaginal-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/sti-testing-window-periods": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/anal-itching-discharge-pain": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/bleeding-after-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/burning-urination-after-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/genital-blisters": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/genital-boils-bumps": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/genital-rash-spots-marks": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/genital-ulcers-sores": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/genital-warts-skin-tags": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/lower-abdominal-pelvic-pain": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/mouth-throat-after-oral-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/no-symptoms-after-unprotected-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/pain-during-after-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/penile-discharge": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/private-part-itching": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/testicular-pain-swelling": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/urine-frequency-after-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/vaginal-discharge-odor": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/symptoms/watery-discharge-after-sex": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/syphilis-rpr-tpha-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/trichomonas-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/understanding-sti-test-results": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/urgent-medical-support": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/uti-vs-sti": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/vaginal-discharge-testing": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/sexual-health/vdrl-rpr-reactive-result-meaning": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/specialities": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/specialities/bone-disorders": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/specialities/cardiology": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/specialities/endocrinology": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/specialities/gastroenterology": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/specialities/hematology": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/specialities/infectious-diseases": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/specialities/neurology": {
+  "approver": "muruda",
+  "department": "Neuroimmunology and Neuropathology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/specialities/oncology": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/specialities/urology": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/specialities/womens-health": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/speciality-tests": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/specific-ige-test": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/spep": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/tb-pcr-cbnaat-test": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/testosterone-free": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/testosterone-shbg-profile": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/testosterone-total": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/tests/chlamydia-gonorrhea-pcr": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/tests/food-sensitivity-test-bangalore": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/tests/hiv-4th-generation-test": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "2026-12-04",
+  "reviewer": "pillai",
+  "status": "approved"
+ },
+ "/tests/hiv-test-bangalore": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/tests/hsv-herpes-test": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/tests/std-sti-panel": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/tests/syphilis-test": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/tests/vdrl-rpr-test": {
+  "approver": "muruda",
+  "department": "Sexual Health",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/thyroglobulin-antibody": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/thyroid-profile": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/total-ige-test": {
+  "approver": "muruda",
+  "department": "Allergy",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/total-protein": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/triple-marker-test": {
+  "approver": "muruda",
+  "department": "Pregnancy and Women's Health",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/tsh": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/ttg-iga-total-iga-celiac-test": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/typhoid-fever-diagnostic-testing": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/uric-acid": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/urine-microalbumin": {
+  "approver": "muruda",
+  "department": "Kidney and Liver Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/urine-protein-electrophoresis": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/urine-routine-microscopy": {
+  "approver": "muruda",
+  "department": "Clinical Pathology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
+  "status": "pending"
+ },
+ "/vitamin-b12": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/vitamin-d": {
+  "approver": "muruda",
+  "department": "Nutrition and Vitamins",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/widal-test": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ }
+}

@@ -115,7 +115,7 @@ export default function LocalityCheckWidget({
               Check Doorstep Collection in Your Area
             </h3>
             <p className="text-[10.5px] text-slate-500 font-semibold">
-              Free home collection across all 60+ Bengaluru localities
+              Home collection (free above ₹1,000) across all 60+ Bengaluru localities
             </p>
           </div>
         </div>
@@ -222,7 +222,7 @@ export default function LocalityCheckWidget({
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1 flex-wrap">
                 <h4 className="text-xs sm:text-sm font-black text-emerald-950 truncate">
-                  Free Doorstep Collection Available in {selectedArea.name}
+                  Doorstep Collection (free above ₹1,000) Available in {selectedArea.name}
                 </h4>
                 <span className="text-[10px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full shadow-2xs">
                   Pin {matchedPincode || selectedArea.pincodes[0]}

@@ -243,7 +243,7 @@ export default function DoctorLedSeoPage() {
                   </div>
                   <div className="flex items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Free Home Collection Across Bengaluru</span>
+                    <span>Home Collection (free above ₹1,000) Across Bengaluru</span>
                   </div>
                 </div>
               </div>

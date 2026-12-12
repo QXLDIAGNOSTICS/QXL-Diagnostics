@@ -49,7 +49,7 @@ export const anaTest: SeoLandingData = {
     {
       icon: "home",
       title: "Home Sample Collection",
-      desc: "Free sample collection across all Bengaluru localities under strict cold-chain preservation.",
+      desc: "Sample collection (free above ₹1,000) across all Bengaluru localities under strict cold-chain preservation.",
     },
   ],
   sections: [
@@ -70,7 +70,7 @@ export const anaTest: SeoLandingData = {
   faqs: [
     {
       q: "What is the cost of an ANA test in Bangalore?",
-      a: "ANA IFA and ANA Profile tests at QXL Diagnostics range from ₹1,200 to ₹1,800 depending on whether an extended ENA blot panel is included. Free home collection across Bengaluru is included.",
+      a: "ANA IFA and ANA Profile tests at QXL Diagnostics range from ₹1,200 to ₹1,800 depending on whether an extended ENA blot panel is included. Home collection (free above ₹1,000) across Bengaluru is included.",
     },
     {
       q: "Does a positive ANA always mean I have lupus or an autoimmune disease?",

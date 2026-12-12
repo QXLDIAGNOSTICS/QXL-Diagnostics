@@ -1,0 +1,108 @@
+{
+ "pairs": [
+  {
+   "kn": "/kn",
+   "en": "/"
+  },
+  {
+   "kn": "/kn/about",
+   "en": "/about"
+  },
+  {
+   "kn": "/kn/team",
+   "en": "/team"
+  },
+  {
+   "kn": "/kn/packages",
+   "en": "/packages"
+  },
+  {
+   "kn": "/kn/home-collection",
+   "en": "/home-blood-collection-bangalore"
+  },
+  {
+   "kn": "/kn/upload-prescription",
+   "en": "/upload-prescription"
+  },
+  {
+   "kn": "/kn/centers",
+   "en": "/centers"
+  },
+  {
+   "kn": "/kn/specialities",
+   "en": "/specialities"
+  },
+  {
+   "kn": "/kn/specialities/cardiology",
+   "en": "/specialities/cardiology"
+  },
+  {
+   "kn": "/kn/specialities/endocrinology",
+   "en": "/specialities/endocrinology"
+  },
+  {
+   "kn": "/kn/specialities/neurology",
+   "en": "/specialities/neurology"
+  },
+  {
+   "kn": "/kn/specialities/oncology",
+   "en": "/specialities/oncology"
+  },
+  {
+   "kn": "/kn/specialities/womens-health",
+   "en": "/specialities/womens-health"
+  },
+  {
+   "kn": "/kn/specialities/infectious-diseases",
+   "en": "/specialities/infectious-diseases"
+  },
+  {
+   "kn": "/kn/specialities/gastroenterology",
+   "en": "/specialities/gastroenterology"
+  },
+  {
+   "kn": "/kn/specialities/hematology",
+   "en": "/specialities/hematology"
+  },
+  {
+   "kn": "/kn/specialities/bone-disorders",
+   "en": "/specialities/bone-disorders"
+  },
+  {
+   "kn": "/kn/specialities/urology",
+   "en": "/specialities/urology"
+  },
+  {
+   "kn": "/kn/sexual-health",
+   "en": "/sexual-health"
+  },
+  {
+   "kn": "/kn/blog/nipah-virus-symptoms-diagnosis-prevention",
+   "en": "/blog/nipah-virus-symptoms-diagnosis-prevention"
+  }
+ ],
+ "kannadaOnly": [
+  "/kn/blog/laboratory-tests-guide",
+  "/kn/blog/cbc-test",
+  "/kn/blog/thyroid-profile-test",
+  "/kn/blog/hba1c-test",
+  "/kn/blog/vitamin-d-test",
+  "/kn/blog/vitamin-b12-test",
+  "/kn/blog/lipid-profile-test",
+  "/kn/blog/liver-function-test",
+  "/kn/blog/kidney-function-test",
+  "/kn/blog/blood-sugar-test",
+  "/kn/blog/tsh-test",
+  "/kn/blog/urine-routine-test",
+  "/kn/blog/beta-hcg-test",
+  "/kn/blog/hiv-test",
+  "/kn/blog/crp-test",
+  "/kn/blog/dengue-test",
+  "/kn/blog/haemoglobin-test",
+  "/kn/blog/esr-test",
+  "/kn/blog/creatinine-test",
+  "/kn/blog/uric-acid-test",
+  "/kn/blog/allergy-test",
+  "/kn/blog/testosterone-test"
+ ]
+}

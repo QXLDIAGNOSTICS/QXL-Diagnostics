@@ -19,7 +19,7 @@ export default function DrNaveenKumarPage() {
   const physicianSchema = {
     "@context": "https://schema.org",
     "@type": "Physician",
-    "@id": `${SITE_URL}/dr-naveen-kumar-n#physician`,
+    "@id": `${SITE_URL}/dr-naveen-kumar-n#person`,
     "name": "Dr. Naveen Kumar N",
     "jobTitle": "Consultant Pathologist & Haematologist",
     "medicalSpecialty": ["Pathology", "Haematology", "Autoimmune Serology", "Coagulation"],

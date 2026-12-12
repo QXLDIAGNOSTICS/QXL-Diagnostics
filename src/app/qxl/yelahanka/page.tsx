@@ -27,7 +27,7 @@ import { northHubAccreditation } from "@/lib/accreditation";
 // quotes the North Hub record (MC-10025), the same record used by the centre directory.
 // It must never show the Kengeri certificate.
 const NORTH_HUB_CERT = northHubAccreditation.certificateNumber;
-const NORTH_HUB_ACCREDITATION_TEXT = `Samples collected in Yelahanka are processed at the QXL Diagnostics Super Speciality Lab North Hub at North City Specialities, Yelahanka New Town, accredited by NABL to ISO 15189:2022 under Certificate ${NORTH_HUB_CERT}, valid from 2 April 2026 to 1 April 2030. Accreditation applies to the tests in the North Hub's approved scope, subject to continued compliance.`;
+const NORTH_HUB_ACCREDITATION_TEXT = `Samples collected in Yelahanka are processed at the QXL Diagnostics Super Speciality Lab North Hub at North City Specialities, Yelahanka, accredited by NABL to ISO 15189:2022 under Certificate ${NORTH_HUB_CERT}, valid from 2 April 2026 to 1 April 2030. Accreditation applies to the tests in the North Hub's approved scope, subject to continued compliance.`;
 
 export const metadata: Metadata = {
   title: {
@@ -68,24 +68,15 @@ export default function QXlYelahankaPage() {
       "postalCode": "560064",
       "addressCountry": "IN"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 13.1007,
-      "longitude": 77.5963
-    },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         "opens": "07:00",
-        "closes": "20:00"
+        "closes": "21:00"
       }
     ],
-    "parentOrganization": {
-      "@type": "Organization",
-      "name": BUSINESS_NAME,
-      "url": "https://qxldiagnostics.com"
-    }
+    "parentOrganization": { "@id": "https://qxldiagnostics.com/#organization" }
   };
 
   const topPackages = [
@@ -133,11 +124,11 @@ export default function QXlYelahankaPage() {
   const faqs = [
     {
       q: "Where can I walk in for blood tests in Yelahanka?",
-      a: "You can walk in at our primary centre at L Square, opposite RMZ Galleria Mall, Yelahanka (7:00 AM – 8:00 PM) or at our partner collection centre Shushrusha Hospital in Yelahanka Old Town.",
+      a: "You can walk in at our primary centre at L Square, opposite RMZ Galleria Mall, Yelahanka (7:00 AM – 9:00 PM) or at our partner collection centre Shushrusha Hospital in Yelahanka Old Town.",
     },
     {
       q: "Is home sample collection free in Yelahanka?",
-      a: "Yes. QXL Diagnostics provides free home blood sample collection across Yelahanka New Town, Yelahanka Old Town, Kogilu, Sahakarnagar, and surrounding pin codes.",
+      a: "Yes. QXL Diagnostics provides home blood sample collection (free above ₹1,000) across Yelahanka New Town, Yelahanka Old Town, Kogilu, Sahakarnagar, and surrounding pin codes.",
     },
     {
       q: "Is the Yelahanka laboratory NABL accredited?",
@@ -170,7 +161,7 @@ export default function QXlYelahankaPage() {
                   <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> NORTH HUB NABL ({NORTH_HUB_CERT})
                 </span>
                 <span className="bg-emerald-500 text-white text-[9.5px] sm:text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-xs">
-                  FREE HOME COLLECTION
+                  HOME COLLECTION (FREE above ₹1,000)
                 </span>
               </div>
 
@@ -234,7 +225,7 @@ export default function QXlYelahankaPage() {
                   <span className="text-sky-200 uppercase font-black tracking-wider text-[9.5px] block mb-0.5">
                     Walk-In Hours
                   </span>
-                  <p className="font-semibold text-white">7:00 AM – 8:00 PM (Mon–Sun)</p>
+                  <p className="font-semibold text-white">7:00 AM – 9:00 PM (Mon–Sun)</p>
                 </div>
                 <div>
                   <span className="text-sky-200 uppercase font-black tracking-wider text-[9.5px] block mb-0.5">
@@ -285,7 +276,7 @@ export default function QXlYelahankaPage() {
                 <MapPin className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <h3 className="font-black text-[#0f2d5e] text-xs sm:text-sm mb-1">Free Home Collection</h3>
+                <h3 className="font-black text-[#0f2d5e] text-xs sm:text-sm mb-1">Home Collection (free above ₹1,000)</h3>
                 <p className="text-slate-600 text-[11px] sm:text-xs font-medium leading-relaxed">
                   Doorstep sample collection across Yelahanka New Town, Old Town &amp; Kogilu.
                 </p>
@@ -297,7 +288,7 @@ export default function QXlYelahankaPage() {
                 <Microscope className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <h3 className="font-black text-[#0f2d5e] text-xs sm:text-sm mb-1">300+ Medical Tests</h3>
+                <h3 className="font-black text-[#0f2d5e] text-xs sm:text-sm mb-1">120+ Medical Tests</h3>
                 <p className="text-slate-600 text-[11px] sm:text-xs font-medium leading-relaxed">
                   From routine CBC &amp; HbA1c to advanced hormone panels, allergy &amp; vitamin tests.
                 </p>

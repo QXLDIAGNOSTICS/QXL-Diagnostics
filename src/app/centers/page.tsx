@@ -50,10 +50,10 @@ const DEFAULT_CENTERS = [
     slug: "kengeri-main-lab",
     pincode: "560060",
     locality: "Kengeri",
-    address: "3rd Floor, SLN Complex, Mysuru Road, Kengeri, Bengaluru – 560060",
+    address: "3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru – 560060",
     city: "Bengaluru",
     phone: PHONE_DISPLAY,
-    hours: "Walk-in: 6:30 AM – 8:00 PM (Mon–Sun) | Lab Operations: 24x7",
+    hours: "Walk-in: 7:00 AM – 9:00 PM (Mon–Sun) | Lab Operations: 24x7",
     lat: 12.9113827,
     lng: 77.4850301,
     is_nabl: true,
@@ -65,10 +65,10 @@ const DEFAULT_CENTERS = [
     slug: "yelahanka-galleria-mall",
     pincode: "560064",
     locality: "Yelahanka",
-    address: "1st Floor, North City Specialities, Yelahanka New Town, Bengaluru – 560064",
+    address: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064",
     city: "Bengaluru",
     phone: PHONE_DISPLAY,
-    hours: "Walk-in: 7:00 AM – 8:00 PM (Mon–Sun)",
+    hours: "Walk-in: 7:00 AM – 9:00 PM (Mon–Sun)",
     lat: 13.0991,
     lng: 77.5968,
     is_nabl: true,
@@ -76,11 +76,11 @@ const DEFAULT_CENTERS = [
   },
   {
     id: "center-3",
-    name: "Nayandahalli (Mysuru Road) – Spandana Hospital, Powered by QXL Diagnostics",
+    name: "Nayandahalli (Mysore Road) – Spandana Hospital, Powered by QXL Diagnostics",
     slug: "nayandahalli-spandana-hospital",
     pincode: "560039",
     locality: "Nayandahalli",
-    address: "Spandana Hospital, Mysuru Road, Nayandahalli, Bengaluru – 560039",
+    address: "Spandana Hospital, Mysore Road, Nayandahalli, Bengaluru – 560039",
     city: "Bengaluru",
     phone: PHONE_DISPLAY,
     hours: "Walk-in & Sample Collection: 7:00 AM – 8:00 PM (Mon–Sun)",
@@ -173,7 +173,7 @@ const DEFAULT_CENTERS = [
     address: "Non-Walk-In Service Dispatch Hub (Coverage: Jayanagar, JP Nagar, Banashankari & South Bengaluru)",
     city: "Bengaluru",
     phone: PHONE_DISPLAY,
-    hours: "Doorstep Home Collection: 7:00 AM – 9:00 PM (Mon–Sun)",
+    hours: "Doorstep Home Collection: 6:00 AM – 9:00 PM (Mon–Sun)",
     lat: 12.9250,
     lng: 77.5838,
     is_nabl: false,
@@ -188,7 +188,7 @@ const DEFAULT_CENTERS = [
     address: "Non-Walk-In Service Dispatch Hub (Coverage: Indiranagar, HAL 2nd Stage, Domlur & Central Bengaluru)",
     city: "Bengaluru",
     phone: PHONE_DISPLAY,
-    hours: "Doorstep Home Collection: 7:00 AM – 9:00 PM (Mon–Sun)",
+    hours: "Doorstep Home Collection: 6:00 AM – 9:00 PM (Mon–Sun)",
     lat: 12.9719,
     lng: 77.6412,
     is_nabl: false,
@@ -203,7 +203,7 @@ const DEFAULT_CENTERS = [
     address: "Non-Walk-In Service Dispatch Hub (Coverage: Whitefield, ITPL, Kadugodi, Hope Farm, Brookefield & EPIP Zone)",
     city: "Bengaluru",
     phone: PHONE_DISPLAY,
-    hours: "Doorstep Home Collection: 7:00 AM – 9:00 PM (Mon–Sun)",
+    hours: "Doorstep Home Collection: 6:00 AM – 9:00 PM (Mon–Sun)",
     lat: 12.9863,
     lng: 77.7337,
     is_nabl: false,
@@ -333,17 +333,7 @@ export default function CentersPage() {
       },
       "telephone": PHONE_E164,
       "email": EMAIL,
-      "openingHours": "Mo-Su 06:30-20:00",
-      "geo": c.lat && c.lng ? {
-        "@type": "GeoCoordinates",
-        "latitude": c.lat,
-        "longitude": c.lng
-      } : undefined,
-      "parentOrganization": {
-        "@type": "DiagnosticLab",
-        "name": "QXL Diagnostics Super Speciality Lab",
-        "url": "https://qxldiagnostics.com"
-      }
+      "parentOrganization": { "@id": "https://qxldiagnostics.com/#organization" }
     }))
   };
 
@@ -360,7 +350,7 @@ export default function CentersPage() {
                 Diagnostic Network
               </span>
               <h1 className="text-xl sm:text-3xl font-black text-[#0f2d5e] leading-tight">
-                QXL Diagnostic Labs &amp; Collection Centres
+                QXL labs and collection centres in Bengaluru
               </h1>
               <p className="text-slate-600 text-xs sm:text-sm font-medium max-w-xl">
                 Locate QXL&apos;s two NABL-accredited laboratories (Kengeri {NABL_CERTIFICATE} and North Hub, Yelahanka MC-10025) and partner collection centres across Bengaluru. Search by 6-digit pincode, area, or GPS distance.

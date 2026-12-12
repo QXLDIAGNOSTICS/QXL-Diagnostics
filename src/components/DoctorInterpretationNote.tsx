@@ -48,7 +48,7 @@ export default function DoctorInterpretationNote({
           <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-emerald-50 border border-emerald-200 rounded-full mb-1">
             <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
             <span className="text-emerald-700 text-[10px] font-extrabold uppercase tracking-wider">
-              Doctor-Reviewed Content
+              {review ? "Doctor-Reviewed Content" : "Interpretation note"}
             </span>
           </div>
           <div>
@@ -72,7 +72,7 @@ export default function DoctorInterpretationNote({
           {note}
         </p>
         <p className="text-slate-400 text-[10px] font-semibold mt-3 pt-3 border-t border-slate-100">
-          {review ? `Clinically reviewed · ${formatReviewDate(review.reviewedOn)}` : "Clinician's interpretation note · clinical review pending"} · QXL Diagnostics
+          {review ? `Clinically reviewed · ${formatReviewDate(review.reviewedOn)}` : "General interpretation note"} · QXL Diagnostics
         </p>
       </div>
     </div>

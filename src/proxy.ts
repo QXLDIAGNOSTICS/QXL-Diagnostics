@@ -21,7 +21,16 @@ function logCrawler(request: NextRequest) {
   }
 }
 
+const PRIMARY_HOST = 'qxldiagnostics.com';
+const OTHER_HOSTS = new Set(['www.qxldiagnostics.com', 'qxldiagnostics.in', 'www.qxldiagnostics.in']);
+
 export function proxy(request: NextRequest) {
+  const host = (request.headers.get('host') || '').toLowerCase().split(':')[0];
+  if (OTHER_HOSTS.has(host)) {
+    const url = new URL(request.nextUrl.pathname + request.nextUrl.search, `https://${PRIMARY_HOST}`);
+    return NextResponse.redirect(url, 308);
+  }
+
   const { pathname } = request.nextUrl;
   const lowerPath = pathname.toLowerCase();
   logCrawler(request);

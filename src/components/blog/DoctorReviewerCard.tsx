@@ -18,6 +18,7 @@ const PROFILE_LINKS: Record<string, string> = {
   "pritilata rout": "/dr-pritilata-rout",
   "naveen kumar": "/dr-naveen-kumar-n",
   "ajitha pillai": "/dr-ajitha-pillai",
+  "suhas b n": "/dr-suhas-b-n",
 };
 
 export default function DoctorReviewerCard({
@@ -57,7 +58,7 @@ export default function DoctorReviewerCard({
           <div className="flex flex-wrap items-center gap-2 mb-1.5">
             {pending ? (
               <span className="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                <Award className="w-3 h-3 text-amber-600" /> Assigned Medical Reviewer
+                <Award className="w-3 h-3 text-amber-600" /> Clinical Lead
               </span>
             ) : (
               <>
@@ -89,7 +90,7 @@ export default function DoctorReviewerCard({
 
       <div className="mt-5 pt-5 border-t border-blue-150/70 text-xs text-slate-600 leading-relaxed space-y-2">
         <p>
-          <strong className="text-slate-800">QXL Clinical Editorial Commitment:</strong> Every health guide, biomarker explanation, and screening schedule published on this portal undergoes rigorous clinical review by qualified MD pathologists and biochemists to ensure adherence to peer-reviewed evidence (ACOG, WHO, ICMR) and laboratory diagnostic accuracy.
+          <strong className="text-slate-800">QXL Clinical Editorial Commitment:</strong> Each guide has a named doctor as clinical lead and cites its sources. "Medically Reviewed" and a date appear only after that doctor has signed the page off.
         </p>
       </div>
 

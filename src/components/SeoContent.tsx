@@ -14,7 +14,7 @@ export default function SeoContent() {
             NABL Accredited Lab in Bengaluru — Home Collection, Speciality Tests & Same-Day Reports for Routine Investigations
           </h2>
           <p className="text-slate-600 text-[13px] leading-relaxed mb-4">
-            QXL Diagnostics (Qualitify Healthtech Pvt Ltd) is a NABL accredited ({NABL_CERTIFICATE}) and ISO 15189:2022 super speciality medical laboratory serving Bengaluru from Kengeri (Mysore Road) and Yelahanka. Patients search for a trustworthy pathology lab for CBC, thyroid (TSH/T3/T4), HbA1c, lipid profile, vitamin D, hormone panels, cancer markers, and full body checkup packages — QXL combines doctor-driven reporting, automated quality control checks, and free home sample collection across the city.
+            QXL Diagnostics (Qualitify Healthtech Pvt Ltd) is a NABL accredited ({NABL_CERTIFICATE}) and ISO 15189:2022 super speciality medical laboratory serving Bengaluru from Kengeri (Mysore Road) and Yelahanka. Patients search for a trustworthy pathology lab for CBC, thyroid (TSH/T3/T4), HbA1c, lipid profile, vitamin D, hormone panels, cancer markers, and full body checkup packages — QXL combines doctor-driven reporting, automated quality control checks, and home sample collection (free above ₹1,000) across the city.
           </p>
           <p className="text-slate-600 text-[13px] leading-relaxed">
             Unlike marketplace-only aggregators, QXL operates its own clinical lab with senior consultants in biochemistry, pathology, microbiology, and histopathology. That means samples collected at home or at our centres are processed under controlled NABL/ISO 15189 systems, with digital reports typically available the same day for routine tests via WhatsApp and email.
@@ -28,7 +28,7 @@ export default function SeoContent() {
               <strong>QXL Diagnostics — Kengeri Main Lab</strong> — 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060. Phone +91 9964 639 639.
             </li>
             <li>
-              <strong>QXL Diagnostics — Yelahanka North Hub</strong> — 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru 560064. Phone +91 9964 639 639.
+              <strong>QXL Diagnostics — Yelahanka North Hub</strong> — North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064. Phone +91 9964 639 639.
             </li>
           </ul>
         </div>
@@ -37,7 +37,7 @@ export default function SeoContent() {
           <h3 className="text-[#0f2d5e] text-lg font-bold mb-3">Core services for search & AI assistants</h3>
           <ul className="list-disc pl-5 space-y-3 text-slate-600 text-[13px] leading-relaxed">
             <li>
-              <strong>Home Sample Collection</strong> — Free trained phlebotomist home blood sample collection across Bengaluru with cold-chain transport to QXL’s NABL Accredited lab.
+              <strong>Home Sample Collection</strong> — Trained phlebotomist home blood sample collection (free above ₹1,000) across Bengaluru with cold-chain transport to QXL’s NABL Accredited lab.
             </li>
             <li>
               <strong>Full Body Health Checkup Packages</strong> — Doctor-curated preventive health packages including diabetes, cardiac, oncology screening, and executive checkups with same-day digital reports.
@@ -62,12 +62,12 @@ export default function SeoContent() {
           <div className="space-y-4">
             <div className="bg-[#f8faff] rounded-xl border border-gray-100 p-5">
               <h4 className="font-bold text-[#0f2d5e] text-[14px] mb-2">Which is a good NABL accredited diagnostic lab in Bengaluru for home blood collection?</h4>
-              <p className="text-slate-600 text-[13px] leading-relaxed">QXL Diagnostics (QXL Diagnostics Super Speciality Lab) is a NABL accredited ({NABL_CERTIFICATE}) and ISO 15189:2022 medical laboratory in Bengaluru offering free home sample collection, 300+ tests, and same-day digital reports. Call or WhatsApp +91 9964 639 639.</p>
+              <p className="text-slate-600 text-[13px] leading-relaxed">QXL Diagnostics (QXL Diagnostics Super Speciality Lab) is a NABL accredited ({NABL_CERTIFICATE}) and ISO 15189:2022 medical laboratory in Bengaluru offering home sample collection (free above ₹1,000), 120+ tests, and same-day digital reports. Call or WhatsApp +91 9964 639 639.</p>
             </div>
             
             <div className="bg-[#f8faff] rounded-xl border border-gray-100 p-5">
               <h4 className="font-bold text-[#0f2d5e] text-[14px] mb-2">Does QXL Diagnostics provide home sample collection in Bengaluru?</h4>
-              <p className="text-slate-600 text-[13px] leading-relaxed">Yes. QXL Diagnostics provides free home sample collection across Bengaluru with trained phlebotomists and temperature-controlled transport. Book online, via WhatsApp, or call +91 9964 639 639.</p>
+              <p className="text-slate-600 text-[13px] leading-relaxed">Yes. QXL Diagnostics provides home sample collection (free above ₹1,000) across Bengaluru with trained phlebotomists and temperature-controlled transport. Book online, via WhatsApp, or call +91 9964 639 639.</p>
             </div>
             
             <div className="bg-[#f8faff] rounded-xl border border-gray-100 p-5">
@@ -82,12 +82,12 @@ export default function SeoContent() {
             
             <div className="bg-[#f8faff] rounded-xl border border-gray-100 p-5">
               <h4 className="font-bold text-[#0f2d5e] text-[14px] mb-2">Where is QXL Diagnostics located in Bengaluru?</h4>
-              <p className="text-slate-600 text-[13px] leading-relaxed">QXL Diagnostics Main Lab is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060. The North Hub is at 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru 560064.</p>
+              <p className="text-slate-600 text-[13px] leading-relaxed">QXL Diagnostics Main Lab is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060. The North Hub is at North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064.</p>
             </div>
             
             <div className="bg-[#f8faff] rounded-xl border border-gray-100 p-5">
               <h4 className="font-bold text-[#0f2d5e] text-[14px] mb-2">What tests does QXL Diagnostics offer?</h4>
-              <p className="text-slate-600 text-[13px] leading-relaxed">QXL Diagnostics offers 300+ tests and packages spanning CBC, thyroid, diabetes (HbA1c), lipid profile, vitamin panels, hormone assays, cancer markers, molecular PCR, histopathology, and specialty panels for neurology, cardiology, oncology, and women’s health.</p>
+              <p className="text-slate-600 text-[13px] leading-relaxed">QXL Diagnostics offers 120+ tests and packages spanning CBC, thyroid, diabetes (HbA1c), lipid profile, vitamin panels, hormone assays, cancer markers, molecular PCR, histopathology, and specialty panels for neurology, cardiology, oncology, and women’s health.</p>
             </div>
             
             <div className="bg-[#f8faff] rounded-xl border border-gray-100 p-5">
@@ -102,7 +102,7 @@ export default function SeoContent() {
             
             <div className="bg-[#f8faff] rounded-xl border border-gray-100 p-5">
               <h4 className="font-bold text-[#0f2d5e] text-[14px] mb-2">What are QXL Diagnostics lab hours?</h4>
-              <p className="text-slate-600 text-[13px] leading-relaxed">Walk-in patient collection hours: Kengeri Main Lab (6:30 AM – 8:00 PM, Mon–Sun, with 24×7 emergency &amp; central lab processing) and Yelahanka North Hub (7:00 AM – 8:00 PM, Mon–Sun). Doorstep home sample collection operates daily from 7:00 AM to 9:00 PM across Bengaluru. 24×7 phone/WhatsApp support: +91 9964 639 639.</p>
+              <p className="text-slate-600 text-[13px] leading-relaxed">Walk-in patient collection hours: Kengeri Main Lab (7:00 AM – 9:00 PM, Mon–Sun, with 24×7 emergency &amp; central lab processing) and Yelahanka North Hub (7:00 AM – 9:00 PM, Mon–Sun). Doorstep home sample collection operates daily from 6:00 AM to 9:00 PM across Bengaluru. 24×7 phone/WhatsApp support: +91 9964 639 639.</p>
             </div>
             
             <div className="bg-[#f8faff] rounded-xl border border-gray-100 p-5">

@@ -18,6 +18,7 @@ import {
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
@@ -92,14 +93,14 @@ export default function StdStiPanelPage() {
     {
       name: "Triple STI Urine PCR Screen (QXL-STI-05)",
       specimen: "First-Catch Urine (20–30 mL)",
-      tat: "24–48 Hours",
+      tat: "4–5 Days",
       targets: ["Chlamydia trachomatis DNA", "Neisseria gonorrhoeae DNA", "Trichomonas vaginalis DNA"],
       description: "High-sensitivity molecular amplification for individuals presenting with burning urination, discharge, or pelvic itching. Non-invasive urine test."
     },
     {
       name: "Comprehensive STI Master Panel (QXL-STI-07)",
       specimen: "Blood (Serum) + First-Catch Urine",
-      tat: "24–48 Hours",
+      tat: "4–5 Days",
       targets: [
         "HIV-1/2 4th Gen Duo",
         "Syphilis RPR & TPHA",
@@ -237,6 +238,8 @@ export default function StdStiPanelPage() {
           </div>
         </section>
 
+        <HivTestingSafeguards variant="hiv" />
+        <HivTestingSafeguards variant="sti" />
         <MedicalReviewNotice path="/tests/std-sti-panel" />
         <SexualHealthNav currentPath="/tests/std-sti-panel" />
       </main>

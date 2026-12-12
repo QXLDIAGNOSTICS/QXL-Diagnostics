@@ -24,9 +24,9 @@ export const LOCATIONS: QxlLocation[] = [
       country: "IN"
     },
     phone: "+919964639639",
-    walkInHours: "6:30 AM–8:00 PM Mon–Sun",
+    walkInHours: "7:00 AM–9:00 PM Mon–Sun",
     processingHours: "24×7 emergency and laboratory processing",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun",
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun",
     lat: 12.9177,
     lng: 77.4837
   },
@@ -34,11 +34,11 @@ export const LOCATIONS: QxlLocation[] = [
   // ── SERVICE DISPATCH HUBS (COLD-CHAIN COURIER & PHLEBOTOMY HUBS) ───────────
   {
     id: "yelahanka-hub",
-    slug: "locations/yelahanka",
+    slug: "locations/yelahanka-north-hub",
     type: "service_hub",
     publicName: "QXL Diagnostics — North Bengaluru Phlebotomy Dispatch Hub",
     address: {
-      street: "L Square, Near RMZ Galleria Mall, Yelahanka",
+      street: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
       locality: "Yelahanka",
       city: "Bengaluru",
       state: "Karnataka",
@@ -46,9 +46,9 @@ export const LOCATIONS: QxlLocation[] = [
       country: "IN"
     },
     phone: "+919964639639",
-    walkInHours: "7:00 AM–7:00 PM Mon–Sun (Phlebotomy station)",
+    walkInHours: "7:00 AM–9:00 PM Mon–Sun (Phlebotomy station)",
     processingHours: "Centralized processing at Kengeri Main Lab",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   },
   {
     id: "indiranagar-hub",
@@ -56,7 +56,7 @@ export const LOCATIONS: QxlLocation[] = [
     type: "service_hub",
     publicName: "QXL Diagnostics — East Bengaluru Express Phlebotomy Hub",
     phone: "+919964639639",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun",
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun",
     processingHours: "Centralized processing at Kengeri Main Lab"
   },
   {
@@ -65,7 +65,7 @@ export const LOCATIONS: QxlLocation[] = [
     type: "service_hub",
     publicName: "QXL Diagnostics — Whitefield IT Corridor Phlebotomy Hub",
     phone: "+919964639639",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun",
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun",
     processingHours: "Centralized processing at Kengeri Main Lab"
   },
 
@@ -75,56 +75,56 @@ export const LOCATIONS: QxlLocation[] = [
     slug: "locations/rajarajeshwari-nagar",
     type: "service_area",
     publicName: "QXL Home Blood Collection — Rajarajeshwari Nagar (RR Nagar)",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   },
   {
     id: "nagarabhavi",
     slug: "locations/nagarabhavi",
     type: "service_area",
     publicName: "QXL Home Blood Collection — Nagarabhavi",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   },
   {
     id: "vijayanagar",
     slug: "locations/vijayanagar",
     type: "service_area",
     publicName: "QXL Home Blood Collection — Vijayanagar",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   },
   {
     id: "banashankari",
     slug: "locations/banashankari",
     type: "service_area",
     publicName: "QXL Home Blood Collection — Banashankari",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   },
   {
     id: "jayanagar",
     slug: "locations/jayanagar",
     type: "service_area",
     publicName: "QXL Home Blood Collection — Jayanagar",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   },
   {
     id: "koramangala",
     slug: "locations/koramangala",
     type: "service_area",
     publicName: "QXL Home Blood Collection — Koramangala",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   },
   {
     id: "hsr-layout",
     slug: "locations/hsr-layout",
     type: "service_area",
     publicName: "QXL Home Blood Collection — HSR Layout",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   },
   {
     id: "electronic-city",
     slug: "locations/electronic-city",
     type: "service_area",
     publicName: "QXL Home Blood Collection — Electronic City",
-    homeCollectionHours: "6:00 AM–8:00 PM Mon–Sun"
+    homeCollectionHours: "6:00 AM–9:00 PM Mon–Sun"
   }
 ];
 

@@ -47,7 +47,7 @@ export const NORTH_HUB_ACCREDITATION: FacilityAccreditation = {
   scope_url: "https://qxldiagnostics.com/quality-accreditation",
   certificate_url: "https://qxldiagnostics.com/certificates/nabl-north-hub-MC-10025.jpeg",
   last_verified: "2026-11-25",
-  approved_wording: "NABL-accredited medical laboratory under Certificate MC-10025 (ISO 15189:2022) — North Hub, 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru",
+  approved_wording: "NABL-accredited medical laboratory under Certificate MC-10025 (ISO 15189:2022) — North Hub, North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru",
   accreditation_body: "National Accreditation Board for Testing and Calibration Laboratories (NABL), India",
 };
 

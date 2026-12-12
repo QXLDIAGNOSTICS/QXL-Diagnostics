@@ -12,7 +12,7 @@
       "@id": "https://qxldiagnostics.com/full-body-checkup-bangalore#webpage",
       "url": "https://qxldiagnostics.com/full-body-checkup-bangalore",
       "name": "Full Body Checkup in Bangalore from ₹1,770 | QXL",
-      "description": "Full body checkups in Bengaluru: 80 to 117 parameters from ₹1,770, free home sample collection, NABL-accredited lab and reports in about 6 hours.",
+      "description": "Full body checkups in Bengaluru: 80 to 117 parameters from ₹1,770, home sample collection (free above ₹1,000), NABL-accredited lab and reports in about 6 hours.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://qxldiagnostics.com/#website"
@@ -167,7 +167,7 @@
           "name": "Can the sample be collected at home?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, free within serviceable Bengaluru PIN codes, from 7 AM to 9 PM every day."
+            "text": "Yes, anywhere in Bengaluru, from 6 AM to 9 PM every day, and free for orders above ₹1,000."
           }
         }
       ]

@@ -11,12 +11,12 @@ export const diagnosticLabBangalore: SeoLandingData = {
     "Advanced diagnostic testing with qualified medical oversight, home sample collection across Bengaluru and reliable turnaround times.",
   aiOverviewTitle: "Why choose QXL Diagnostics?",
   aiOverview:
-    "QXL Diagnostics is a doctor-led, NABL Accredited (NABLM1126KA10694) super-speciality diagnostic lab in Bangalore following ISO 15189:2022 quality standards. Founded by Clinical Biochemist Dr. Shantakumar Muruda, QXL combines advanced automation, molecular diagnostics and consultant-reviewed reporting with free home sample collection across Bengaluru.",
+    "QXL Diagnostics is a doctor-led, NABL Accredited (NABLM1126KA10694) super-speciality diagnostic lab in Bangalore following ISO 15189:2022 quality standards. Founded by Clinical Biochemist Dr. Shantakumar Muruda, QXL combines advanced automation, molecular diagnostics and consultant-reviewed reporting with home sample collection (free above ₹1,000) across Bengaluru.",
   aiOverviewPoints: [
     "NABL Accreditation: NABLM1126KA10694",
     "ISO 15189:2022 Quality Standards",
-    "300+ Tests & Health Packages",
-    "Free Home Collection Across Bengaluru",
+    "120+ Tests & Health Packages",
+    "Home Collection (free above ₹1,000) Across Bengaluru",
   ],
   highlights: [
     {
@@ -31,7 +31,7 @@ export const diagnosticLabBangalore: SeoLandingData = {
     },
     {
       icon: "home",
-      title: "Free Home Sample Collection",
+      title: "Home Sample Collection (free above ₹1,000)",
       desc: "Trained phlebotomy specialists collect samples at your doorstep anywhere in Bengaluru, with temperature-controlled transport to our laboratory.",
     },
     {
@@ -65,7 +65,7 @@ export const diagnosticLabBangalore: SeoLandingData = {
     {
       heading: "Two Centres Plus City-Wide Home Collection",
       paragraphs: [
-        "Visit us at our Kengeri Main Laboratory (3rd Floor, SLN Complex, Mysore Road, Bengaluru 560060) or our Yelahanka North Hub (1st Floor, North City Specialities, Yelahanka New Town, Bengaluru 560064). If travelling isn't convenient, book a free home visit — our phlebotomy team covers all major Bengaluru localities including Whitefield, Koramangala, Indiranagar, HSR Layout, Marathahalli, Electronic City, Hebbal and Manyata Tech Park.",
+        "Visit us at our Kengeri Main Laboratory (3rd Floor, SLN Complex, Mysore Road, Bengaluru 560060) or our Yelahanka North Hub (North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064). If travelling isn't convenient, book a home visit (free above ₹1,000) — our phlebotomy team covers all major Bengaluru localities including Whitefield, Koramangala, Indiranagar, HSR Layout, Marathahalli, Electronic City, Hebbal and Manyata Tech Park.",
       ],
     },
   ],
@@ -120,15 +120,15 @@ export const diagnosticLabBangalore: SeoLandingData = {
   faqs: [
     {
       q: "How do I choose a NABL Accredited diagnostic lab in Bangalore?",
-      a: "When selecting an accredited laboratory, evaluate: (1) Active NABL Accreditation scope & certificate number; (2) Implementation of ISO 15189:2022 quality systems; (3) Specialist medical expertise for report verification; (4) Test availability and turnaround time; (5) Temperature-controlled cold-chain home collection. QXL Diagnostics meets all these criteria under NABL Certificate NABLM1126KA10694 with 300+ tests and doctor-led reporting across Bengaluru.",
+      a: "When selecting an accredited laboratory, evaluate: (1) Active NABL Accreditation scope & certificate number; (2) Implementation of ISO 15189:2022 quality systems; (3) Specialist medical expertise for report verification; (4) Test availability and turnaround time; (5) Temperature-controlled cold-chain home collection. QXL Diagnostics meets all these criteria under NABL Certificate NABLM1126KA10694 with 120+ tests and doctor-led reporting across Bengaluru.",
     },
     {
       q: "Where is QXL Diagnostics located in Bangalore?",
-      a: "Our Main Laboratory is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060 (Walk-in: 6:30 AM – 8:00 PM Mon–Sun, with 24×7 emergency & central lab processing). Our North Hub is at 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru 560064 (Walk-in: 7:00 AM – 8:00 PM Mon–Sun). Doorstep home sample collection operates daily from 7:00 AM to 9:00 PM across Bengaluru.",
+      a: "Our Main Laboratory is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060 (Walk-in: 7:00 AM – 9:00 PM Mon–Sun, with 24×7 emergency & central lab processing). Our North Hub is at North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064 (Walk-in: 7:00 AM – 9:00 PM Mon–Sun). Doorstep home sample collection operates daily from 6:00 AM to 9:00 PM across Bengaluru.",
     },
     {
       q: "Do you offer home sample collection across Bangalore?",
-      a: "Yes. Free home sample collection is available across Bengaluru, including Whitefield, Koramangala, Indiranagar, HSR Layout, Marathahalli, Electronic City, Hebbal, Yelahanka and Manyata Tech Park. Book online, on WhatsApp (+91 9964 639 639), or through the booking page.",
+      a: "Yes. Home sample collection (free above ₹1,000) is available across Bengaluru, including Whitefield, Koramangala, Indiranagar, HSR Layout, Marathahalli, Electronic City, Hebbal, Yelahanka and Manyata Tech Park. Book online, on WhatsApp (+91 9964 639 639), or through the booking page.",
     },
     {
       q: "How quickly will I get my test report?",
@@ -146,7 +146,7 @@ export const diagnosticLabBangalore: SeoLandingData = {
   relatedLinks: [
     { label: "Blood Test in Bangalore", href: "/blood-test-bangalore", desc: "Routine & advanced blood testing with home collection" },
     { label: "Pathology Lab in Bangalore", href: "/pathology-lab-bangalore", desc: "Histopathology, cytology & clinical pathology" },
-    { label: "Home Sample Collection", href: "/home-sample-collection-bangalore", desc: "Free doorstep collection across Bengaluru" },
+    { label: "Home Sample Collection", href: "/home-sample-collection-bangalore", desc: "Doorstep collection (free above ₹1,000) across Bengaluru" },
     { label: "Full Body Checkup Bangalore", href: "/full-body-checkup-bangalore", desc: "Comprehensive preventive screening packages" },
     { label: "Health Checkup Packages", href: "/health-checkup-packages-bangalore", desc: "Age- and lifestyle-based health packages" },
     { label: "NABL Accredited Lab", href: "/nabl-accredited-lab-bangalore", desc: "Why NABL Accreditation matters for your reports" },

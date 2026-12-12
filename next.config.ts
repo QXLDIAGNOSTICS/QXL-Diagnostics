@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 import path from "path";
+import { mergeRedirects } from "./src/config/merge-redirects";
+import qxlRedirects from "./src/config/redirects.json";
 
 const isDev = process.env.NODE_ENV !== "production";
 const backendUrl =
@@ -96,7 +98,8 @@ const nextConfig: NextConfig = {
     };
   },
   async redirects() {
-    return [
+    // Canonical test/location redirects (src/config/redirects.json) are merged in by mergeRedirects.
+    return mergeRedirects([
       // ── Host canonicalisation: one indexable host (https://qxldiagnostics.com) ──
       // www.qxldiagnostics.com currently serves a duplicate 200; qxldiagnostics.in is a legacy domain
       // (takes effect once the .in domain is attached to this Vercel project).
@@ -568,7 +571,21 @@ const nextConfig: NextConfig = {
       // Restore 287-food sensitivity panel URL (301/308 to canonical test page)
       { source: "/food-sensitivity-test-bangalore", destination: "/tests/food-sensitivity-test-bangalore", permanent: true },
       { source: "/food-sensitivity-test-bangalore/", destination: "/tests/food-sensitivity-test-bangalore", permanent: true },
-    ];
+      // ── QXL SEO fix kit: duplicate test, location and landing URLs ──
+      // Skip the 5 sources that would conflict/loop with existing canonical rules above.
+      ...qxlRedirects
+        .filter(
+          (r) =>
+            ![
+              "/cbc-test",
+              "/hba1c-test-bangalore",
+              "/hba1c-test",
+              "/thyroid-test-bangalore",
+              "/thyroid-test",
+            ].includes(r.source),
+        )
+        .map(({ source, destination, permanent }) => ({ source, destination, permanent })),
+    ]);
   },
   async headers() {
     const embedFrameAncestors =

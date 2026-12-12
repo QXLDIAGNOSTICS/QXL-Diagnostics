@@ -42,7 +42,7 @@ export default function RakshaPosterCarousel({ onOpenBooking }: RakshaPosterCaro
     {
       id: "poster-4",
       title: "Raksha Bandhan Festive Offer — Upto 50% Off",
-      subtitle: "Exclusive Festive Health Packages • Free Home Collection across Bengaluru",
+      subtitle: "Exclusive Festive Health Packages • Home Collection (free above ₹1,000) across Bengaluru",
       price: "UPTO 50% OFF",
       imageSrc: "/images/posters/03960ebd-40e9-4efb-9b7e-38577ef50d5f.jpeg",
       altText: "Raksha Bandhan Offer Upto 50 Percent Off Poster",
@@ -194,7 +194,7 @@ export default function RakshaPosterCarousel({ onOpenBooking }: RakshaPosterCaro
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                    <span>Free Home Collection across Bengaluru</span>
+                    <span>Home Collection (free above ₹1,000) across Bengaluru</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />

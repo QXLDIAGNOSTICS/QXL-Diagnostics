@@ -150,7 +150,7 @@ export const pathologyLabBangalore: SeoLandingData = {
   ],
   relatedLinks: [
     { label: "Diagnostic Lab Bangalore", href: "/diagnostic-lab-bangalore", desc: "Full-service NABL super-speciality laboratory" },
-    { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "300+ blood tests with home collection" },
+    { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "120+ blood tests with home collection" },
     { label: "CBC Test", href: "/cbc-test", desc: "Complete blood count & haematology screening" },
     { label: "NABL Accredited Lab", href: "/nabl-accredited-lab-bangalore", desc: "Accreditation details & quality systems" },
     { label: "Book a Test", href: "/book", desc: "Schedule collection online in minutes" },

@@ -40,7 +40,7 @@ export const CLAIMS_MASTER: Record<string, GovernedClaim> = {
   HOME_COLLECTION_SERVICEABILITY: {
     id: "CLM-COL-01",
     topic: "Home Collection Pricing & Coverage",
-    approvedText: "Free home sample collection for eligible bookings across supported Bengaluru service areas. Serviceability and slot availability are confirmed by PIN code at booking.",
+    approvedText: "Home sample collection (free above ₹1,000) for eligible bookings across supported Bengaluru service areas. Serviceability and slot availability are confirmed by PIN code at booking.",
     prohibitedTerms: [
       "100% of pin codes in Bangalore without restriction",
       "Guaranteed collection everywhere in Karnataka within 30 minutes",

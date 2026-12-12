@@ -5,7 +5,14 @@ import { Phone, CheckCircle2, ShieldCheck, Activity, Clock, ArrowRight, Beaker, 
 import { getDynamicPageData } from "@/lib/seoPages/dynamicPageResolver";
 import { PHONE_DISPLAY, WHATSAPP_LINK, NABL_CERTIFICATE, ISO_STANDARD, SITE_URL } from "@/lib/businessInfo";
 import { getTestInternalLinks } from "@/lib/seo/internalLinks";
-import { getMedicalReview } from "@/lib/medicalReviews";
+import { alternatesFor } from "@/lib/qxl/alternates";
+import { testForPath } from "@/lib/qxl/canonical";
+import { pageMeta } from "@/lib/qxl/meta";
+import { testPageGraph } from "@/lib/qxl/schema";
+import { includesHivTest } from "@/lib/qxl/sensitive";
+import { JsonLd } from "@/components/qxl/JsonLd";
+import { HomeCollectionFee } from "@/components/qxl/HomeCollectionFee";
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 
 import MedicalReviewerBadge from "@/components/MedicalReviewerBadge";
 import ReferenceRangesTable from "@/components/ReferenceRangesTable";
@@ -31,13 +38,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Page Not Found | QXL Diagnostics" };
   }
 
-  const links = getTestInternalLinks(slug);
-  const canonical = `${SITE_URL}/${slug}`;
+  const alternates = alternatesFor(`/${slug}`);
+  const override = pageMeta(`/${slug}`);
+  const title = override?.title ?? pageData.title;
+  const description = override?.description ?? fitDescription(pageData.metaDescription);
 
   return {
-    title: pageData.title,
-    description: fitDescription(pageData.metaDescription),
-    alternates: { canonical },
+    title,
+    description,
+    alternates,
     robots: {
       index: true,
       follow: true,
@@ -52,28 +61,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     other: {
       "geo.region": "IN-KA",
       "geo.placename": "Bengaluru",
-      "geo.position": "12.9177;77.4835",
-      "ICBM": "12.9177, 77.4835",
-      "dc.coverage": "Bengaluru, Karnataka, India",
-      "medical-reviewed-by": links?.doctorName ?? pageData.doctorName ?? "Dr. Shantakumar Muruda",
-      "medical-reviewer-credentials": links?.doctorQuals ?? pageData.doctorQuals ?? "MD Biochemistry",
-      ...(getMedicalReview(`/${slug}`) ? { "medical-review-date": getMedicalReview(`/${slug}`)!.reviewedOn } : {}),
       "medical-specialty": pageData.category,
       "nabl-accreditation": NABL_CERTIFICATE,
       "lab-iso-standard": ISO_STANDARD,
     },
     openGraph: {
-      title: pageData.title,
-      description: pageData.metaDescription,
-      url: canonical,
+      title,
+      description,
+      url: alternates.canonical,
       siteName: "QXL Diagnostics",
       locale: "en_IN",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: pageData.title,
-      description: pageData.metaDescription,
+      title,
+      description,
     },
     keywords: [
       pageData.h1Title,
@@ -88,7 +91,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DynamicSlugTestPage({ params }: Props) {
   const { slug } = await params;
-  const pageReview = getMedicalReview(`/${slug}`);
 
   if (slug.includes('.') || slug.startsWith('_') || INVALID_SLUGS.has(slug.toLowerCase())) {
     notFound();
@@ -104,11 +106,6 @@ export default async function DynamicSlugTestPage({ params }: Props) {
   const doctorSlug = data.doctorSlug ?? links?.doctorSlug ?? "dr-shantakumar-muruda";
   const doctorName = data.doctorName ?? links?.doctorName ?? "Dr. Shantakumar Muruda";
   const doctorQuals = data.doctorQuals ?? links?.doctorQuals ?? "MD Biochemistry, NABL Lead Assessor";
-
-  const parsedParams = parseInt(String(data.parametersCount || "1"), 10);
-  const testTypes = !isNaN(parsedParams) && parsedParams > 1
-    ? ["MedicalTest", "MedicalTestPanel", "DiagnosticProcedure"]
-    : ["MedicalTest", "DiagnosticProcedure"];
 
   const sampleLower = (data.sampleType || "").toLowerCase();
   const slugLower = slug.toLowerCase();
@@ -144,133 +141,42 @@ export default async function DynamicSlugTestPage({ params }: Props) {
     tatLower.includes("10 hour") ||
     tatLower.includes("12 hour");
 
-  const fullDescription = `${data.metaDescription} Specimen: ${data.sampleType}. Turnaround time: ${data.turnaroundTime}.`;
+  const path = `/${slug}`;
+  const meta = pageMeta(path);
+  const heading = meta?.h1 ?? data.h1Title;
+  const testName = testForPath(path)?.name ?? data.h1Title;
+  const priceInr = Number(String(data.price).replace(/[^\d.]/g, "")) || undefined;
+  const mrpInr = Number(String(data.oldPrice).replace(/[^\d.]/g, "")) || undefined;
+  const bookHref = `/book?test=${encodeURIComponent(slug)}`;
+  const hasHiv = includesHivTest(path);
 
-  const jsonLdSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": testTypes,
-        "@id": `${SITE_URL}/${slug}#test`,
-        "name": data.h1Title,
-        "description": fullDescription,
-        "url": `${SITE_URL}/${slug}`,
-        "howPerformed": data.method || "Automated Clinical Diagnostic Analyser — ISO 15189:2022 / NABL Accredited",
-        "usesDevice": { "@type": "MedicalDevice", "name": "Automated Clinical Analyser — NABL Accredited" },
-        "normalRange": data.referenceRanges
-          ? data.referenceRanges.map(r => ({
-              "@type": "MedicalIntangible",
-              "name": r.label,
-              "description": `${r.range} ${r.unit}`
-            }))
-          : undefined,
-        "preparation": data.fastingRequired,
-        "relevantSpecialty": { "@type": "MedicalSpecialty", "name": data.category },
-        "code": data.testCode ? {
-          "@type": "MedicalCode",
-          "code": data.testCode,
-          "codingSystem": "Internal/LOINC"
-        } : undefined,
-        "offers": {
-          "@type": "Offer",
-          "price": data.price,
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock",
-          "url": `${SITE_URL}/book?test=${slug}`
-        },
-        "provider": {
-          "@type": "DiagnosticLab",
-          "@id": `${SITE_URL}/#kengeri-lab`,
-          "name": "QXL Diagnostics Super Speciality Lab",
-          "alternateName": ["QXL Diagnostics", "Qualitify Healthtech"],
-          "url": SITE_URL,
-          "telephone": PHONE_DISPLAY,
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "3rd Floor, SLN Complex, Mysore Road, Kengeri",
-            "addressLocality": "Bengaluru",
-            "addressRegion": "Karnataka",
-            "postalCode": "560060",
-            "addressCountry": "IN"
-          },
-          "hasCredential": {
-            "@type": "EducationalOccupationalCredential",
-            "name": `NABL Accreditation ${NABL_CERTIFICATE}`,
-            "credentialCategory": "ISO 15189:2022 Medical Laboratory"
-          }
-        },
-        ...(pageReview ? {
-          "reviewedBy": {
-            "@type": "Person",
-            "name": pageReview.reviewerName,
-            "url": `${SITE_URL}/${pageReview.reviewerSlug}`,
-            "worksFor": { "@type": "Organization", "name": "QXL Diagnostics" }
-          },
-          "lastReviewed": pageReview.reviewedOn,
-        } : {}),
-        "subjectOf": data.relatedGuide ? {
-          "@type": "MedicalWebPage",
-          "name": data.relatedGuide.title,
-          "url": `${SITE_URL}${data.relatedGuide.href}`,
-          "description": data.relatedGuide.description
-        } : undefined
-      },
-      {
-        "@type": "Service",
-        "@id": `${SITE_URL}/${slug}#service`,
-        "name": isSpecialistProcedure
-          ? `${data.h1Title} - Diagnostic Laboratory Testing`
-          : isSpecimenVarying
-          ? `${data.h1Title} - Laboratory & Specimen Diagnostic Testing`
-          : `${data.h1Title} with Home Sample Collection`,
-        "serviceType": "Diagnostic Medical Testing",
-        "description": isSpecialistProcedure
-          ? `Clinical testing at NABL Accredited Central Lab (${NABL_CERTIFICATE}). Specialist clinical collection required. ${data.turnaroundTime} report delivery.`
-          : isSpecimenVarying
-          ? `Laboratory diagnostic testing at NABL Accredited Central Lab (${NABL_CERTIFICATE}). Home collection available for serum; clinical collection for CSF. ${data.turnaroundTime} digital report delivery.`
-          : `Doorstep blood collection across Bengaluru with temperature-controlled cold chain and testing at NABL Accredited Central Lab (${NABL_CERTIFICATE}). ${data.turnaroundTime} digital report delivery.`,
-        "provider": { "@id": `${SITE_URL}/#kengeri-lab` },
-        "areaServed": { "@type": "City", "name": "Bengaluru" },
-        "offers": {
-          "@type": "Offer",
-          "price": data.price,
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock",
-          "url": `${SITE_URL}/book?test=${slug}`
-        }
-      }
-    ]
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": data.faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-      { "@type": "ListItem", "position": 2, "name": "Tests", "item": `${SITE_URL}/tests` },
-      { "@type": "ListItem", "position": 3, "name": data.h1Title, "item": `${SITE_URL}/${slug}` }
-    ]
-  };
+  const pageGraph = testPageGraph(
+    {
+      path,
+      title: meta?.title ?? data.title,
+      description: meta?.description ?? data.metaDescription,
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Tests", path: "/test-directory" },
+        { name: heading, path },
+      ],
+    },
+    {
+      path,
+      name: testName,
+      description: data.metaDescription,
+      priceInr,
+      mrpInr,
+      turnaround: data.turnaroundTime,
+      sampleType: data.sampleType,
+      fasting: data.fastingRequired,
+    },
+    data.faqs.map(({ question, answer }) => ({ question, answer })),
+  );
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-24">
-      {/* JSON-LD Schemas */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <JsonLd data={pageGraph} />
 
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="bg-white border-b border-slate-100 px-4 py-2.5">
@@ -294,7 +200,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
             </span>
 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 leading-tight !text-white drop-shadow-sm" style={{ color: '#ffffff' }}>
-              {data.h1Title}
+              {heading}
             </h1>
 
             <p className="text-blue-100 text-sm md:text-base max-w-3xl leading-relaxed mb-4">
@@ -329,7 +235,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href={`/book?package=${encodeURIComponent(data.h1Title)}`}
+                href={bookHref}
                 className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold px-8 py-3.5 rounded-full transition-all shadow-lg text-sm uppercase tracking-wide flex items-center gap-2"
               >
                 Book Test @ ₹{data.price} <ArrowRight className="w-4 h-4" />
@@ -363,7 +269,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
             </span>
           ) : (
             <span className="flex items-center gap-1.5 text-[11px] font-extrabold text-sky-700 bg-sky-50 px-3 py-1.5 rounded-full border border-sky-200">
-              <Activity className="w-3.5 h-3.5" /> Free Home Sample Collection
+              <Activity className="w-3.5 h-3.5" /> Home Sample Collection (free above ₹1,000)
             </span>
           )}
           <span className="flex items-center gap-1.5 text-[11px] font-extrabold text-purple-700 bg-purple-50 px-3 py-1.5 rounded-full border border-purple-200">
@@ -374,6 +280,12 @@ export default async function DynamicSlugTestPage({ params }: Props) {
           </span>
         </div>
       </div>
+
+      {hasHiv && (
+        <div className="max-w-[1260px] mx-auto px-4 pt-8">
+          <HivTestingSafeguards variant="hiv" />
+        </div>
+      )}
 
       {/* Main Content Layout */}
       <section className="py-10">
@@ -560,7 +472,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="bg-[#2563eb] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                        Doctor-Reviewed Clinical Guide
+                        Clinical Guide
                       </span>
                       <span className="text-xs font-semibold text-blue-900">2026 Evidence Update</span>
                     </div>
@@ -624,10 +536,10 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                   ? "Specialist procedure required (e.g. CSF / Bone Marrow)"
                   : isSpecimenVarying
                   ? "Home collection for serum; clinical procedure for CSF"
-                  : "Includes free doorstep home sample collection"}
+                  : <HomeCollectionFee orderValueInr={priceInr} />}
               </p>
               <Link
-                href={`/book?package=${encodeURIComponent(data.h1Title)}`}
+                href={bookHref}
                 className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold py-3.5 rounded-2xl text-center block text-sm uppercase tracking-wider shadow-md transition-all"
               >
                 {isSpecialistProcedure ? "Enquire / Book Test →" : "Book Home Collection →"}
@@ -686,7 +598,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                         ? "Specialist Clinical Collection"
                         : isSpecimenVarying
                         ? "Specimen-Specific Collection"
-                        : "Free Doorstep Collection"}
+                        : "Doorstep Collection (free above ₹1,000)"}
                     </p>
                     <p className="text-slate-600 mt-0.5">
                       {isSpecialistProcedure
@@ -701,7 +613,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
 
               <div className="mt-6 pt-5 border-t border-blue-200/80 relative z-10">
                 <Link
-                  href={`/book?package=${encodeURIComponent(data.h1Title)}`}
+                  href={bookHref}
                   className="w-full bg-[#2563eb] hover:bg-[#1D4ED8] text-white font-extrabold py-3 rounded-xl text-center block text-xs uppercase tracking-wider shadow-md"
                 >
                   {isSpecialistProcedure ? "Book / Coordinate Test" : "Schedule Home Collection"}
@@ -716,10 +628,10 @@ export default async function DynamicSlugTestPage({ params }: Props) {
             <div className="bg-white border border-gray-200 rounded-3xl p-5 shadow-sm">
               <h3 className="text-sm font-extrabold text-[#0f2d5e] mb-3">Home Collection Locations</h3>
               <div className="grid grid-cols-2 gap-1.5 text-xs font-semibold text-[#2563eb]">
-                {["Kengeri", "RR Nagar", "Nagarabhavi", "Vijayanagar", "Yelahanka", "Rajajinagar"].map(area => (
+                {[["Kengeri", "kengeri-main-lab"], ["RR Nagar", "rr-nagar"], ["Nagarabhavi", "nagarabhavi"], ["Vijayanagar", "vijayanagar"], ["Yelahanka", "yelahanka-north-hub"], ["Rajajinagar", "rajajinagar"]].map(([area, areaSlug]) => (
                   <Link
                     key={area}
-                    href={`/locations/${area.toLowerCase().replace(/\s+/g, '-')}`}
+                    href={`/locations/${areaSlug}`}
                     className="hover:underline flex items-center gap-1"
                   >
                     → {area}
@@ -747,7 +659,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
           </div>
         </div>
         <Link
-          href={`/book?package=${encodeURIComponent(data.h1Title)}`}
+          href={bookHref}
           className="flex-shrink-0 bg-[#2563eb] text-white font-extrabold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wide shadow-md active:scale-95 transition-transform"
         >
           Book Now →

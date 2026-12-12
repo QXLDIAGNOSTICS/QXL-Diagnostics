@@ -64,7 +64,7 @@ export const doubleMarkerTest: SeoLandingData = {
   faqs: [
     {
       q: "What is the price of Double Marker test in Bangalore?",
-      a: "The Double Marker test at QXL Diagnostics costs ₹2,200, including FMF risk calculation software reporting and free home sample collection across Bengaluru.",
+      a: "The Double Marker test at QXL Diagnostics costs ₹2,200, including FMF risk calculation software reporting and home sample collection (free above ₹1,000) across Bengaluru.",
     },
     {
       q: "Do I need an ultrasound scan before taking the Double Marker blood test?",

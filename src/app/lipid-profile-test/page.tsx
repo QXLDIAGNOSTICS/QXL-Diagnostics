@@ -11,7 +11,7 @@ const title = master
   ? `Lipid Profile Test in Bangalore – ${formatINR(master.price)} | QXL`
   : "Lipid Profile Test in Bangalore | QXL";
 const description =
-  "Lipid profile test in Bangalore: LDL, HDL, non-HDL, triglycerides and ratios. Price, fasting, sample and report time, with free home collection.";
+  "Lipid profile test in Bangalore: LDL, HDL, non-HDL, triglycerides and ratios. Price, fasting, sample and report time, with home collection (free above ₹1,000).";
 
 export const metadata: Metadata = {
   title: { absolute: title },

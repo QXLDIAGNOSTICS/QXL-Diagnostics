@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { requirePageMeta } from "@/lib/qxl/meta";
 import SeoLandingPage from "@/components/seo/SeoLandingPage";
 import { pathologyLabBangalore } from "@/lib/seoPages/data/pathologyLabBangalore";
 
 export const metadata: Metadata = {
-  title: "Pathology Lab in Bangalore | Consultant-Reported | QXL Diagnostics",
-  description: "Super-speciality pathology lab in Bangalore — histopathology, FNAC, PAP smear & clinical pathology reported by senior consultant pathologists. NABL Accredited.",
+  title: requirePageMeta("/pathology-lab-bangalore").title,
+  description: requirePageMeta("/pathology-lab-bangalore").description,
   alternates: {
     canonical: "https://qxldiagnostics.com/pathology-lab-bangalore",
   },

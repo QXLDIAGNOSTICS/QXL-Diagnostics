@@ -56,7 +56,7 @@ const LABS = [
   {
     label: "North Hub, Yelahanka",
     // Address exactly as on NABL certificate MC-10025.
-    address: "1st Floor, North City Specialities, Yelahanka New Town, Bengaluru 560064",
+    address: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064",
     hours: BUSINESS_HOURS.walkInHours.yelahanka.display,
     cert: NORTH_HUB_ACCREDITATION,
   },

@@ -19,6 +19,7 @@ import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator'
 import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
@@ -125,14 +126,14 @@ export default function HivFourthGenTestPage() {
               Diagnostic Microbiology Standard
             </span>
             <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">
-              HIV 4th Generation Test: p24 Antigen &amp; Antibody Combo
+              HIV 4th Generation Test: p24 Antigen & Antibody Combo
             </h1>
             <p className="text-base sm:text-lg text-sky-100/90 leading-relaxed font-medium">
               Simultaneous detection of viral p24 protein and HIV-1/2 antibodies via automated chemiluminescence. The CDC and NACO recommended standard for early, highly specific diagnosis.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
-                href="/book"
+                href="/book?test=hiv-4th-generation-test"
                 className="bg-[#2563eb] hover:bg-blue-600 text-white font-black px-7 py-3.5 rounded-full text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center gap-2"
               >
                 <span>Book 4th Gen Test (₹945)</span>
@@ -215,6 +216,7 @@ export default function HivFourthGenTestPage() {
           </div>
         </section>
 
+        <HivTestingSafeguards variant="hiv" />
         <MedicalReviewNotice path="/tests/hiv-4th-generation-test" />
         <SexualHealthNav currentPath="/tests/hiv-4th-generation-test" />
       </main>

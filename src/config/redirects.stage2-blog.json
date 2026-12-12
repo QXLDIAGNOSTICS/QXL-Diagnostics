@@ -1,0 +1,320 @@
+[
+  {
+    "source": "/blog/psa-total-free-test-bengaluru",
+    "destination": "/blog/psa-total-free-psa-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: PSA"
+  },
+  {
+    "source": "/blog/psa-bengaluru",
+    "destination": "/blog/psa-total-free-psa-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: PSA"
+  },
+  {
+    "source": "/blog/psa-test-bengaluru-guide",
+    "destination": "/blog/psa-total-free-psa-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: PSA"
+  },
+  {
+    "source": "/blog/ca-125-test-bengaluru",
+    "destination": "/blog/ca-125-tumour-marker-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: CA-125"
+  },
+  {
+    "source": "/blog/ca-125-bengaluru",
+    "destination": "/blog/ca-125-tumour-marker-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: CA-125"
+  },
+  {
+    "source": "/blog/ca-125-test-bengaluru-guide",
+    "destination": "/blog/ca-125-tumour-marker-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: CA-125"
+  },
+  {
+    "source": "/blog/amh-test-bengaluru-guide",
+    "destination": "/blog/amh-anti-mullerian-hormone-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: AMH"
+  },
+  {
+    "source": "/blog/understanding-amh-fertility-testing",
+    "destination": "/blog/amh-anti-mullerian-hormone-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: AMH"
+  },
+  {
+    "source": "/blog/amh-pcos-bengaluru",
+    "destination": "/blog/amh-pcos-dheas-shbg-testosterone-17ohp",
+    "permanent": true,
+    "reason": "Blog consolidation: PCOS hormones"
+  },
+  {
+    "source": "/blog/morning-cortisol-bengaluru",
+    "destination": "/blog/cortisol-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: Cortisol"
+  },
+  {
+    "source": "/blog/cortisol-test-bengaluru-guide",
+    "destination": "/blog/cortisol-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: Cortisol"
+  },
+  {
+    "source": "/blog/dhea-s-test-bengaluru-guide",
+    "destination": "/blog/dhea-s-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: DHEA-S"
+  },
+  {
+    "source": "/blog/testosterone-test-bengaluru-guide",
+    "destination": "/blog/testosterone-shbg-profile-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: Testosterone"
+  },
+  {
+    "source": "/blog/ena-profile-bengaluru",
+    "destination": "/blog/ena-profile-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: ENA"
+  },
+  {
+    "source": "/blog/anca-pr3-mpo-test-bengaluru",
+    "destination": "/blog/anca-pr3-mpo-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: ANCA"
+  },
+  {
+    "source": "/blog/anca-pr3-mpo-bengaluru",
+    "destination": "/blog/anca-pr3-mpo-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: ANCA"
+  },
+  {
+    "source": "/blog/ana-ifa-bengaluru",
+    "destination": "/blog/ana-ifa-test-bengaluru-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: ANA IFA"
+  },
+  {
+    "source": "/blog/autoimmune-diagnostics-ana-ifa-immunofluorescence-gold-standard",
+    "destination": "/blog/ana-ifa-test-bengaluru-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: ANA IFA"
+  },
+  {
+    "source": "/blog/high-sensitivity-cardiac-troponin-bengaluru-guide",
+    "destination": "/blog/high-sensitivity-troponin-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: hs-Troponin"
+  },
+  {
+    "source": "/blog/nt-probnp-test-bengaluru-guide",
+    "destination": "/blog/nt-probnp-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: NT-proBNP"
+  },
+  {
+    "source": "/blog/cea-test-bengaluru-guide",
+    "destination": "/blog/cea-carcinoembryonic-antigen-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: CEA"
+  },
+  {
+    "source": "/blog/afp-test-bengaluru-guide",
+    "destination": "/blog/afp-alpha-fetoprotein-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: AFP"
+  },
+  {
+    "source": "/blog/ca19-9-test-bengaluru-guide",
+    "destination": "/blog/ca-19-9-test-pancreatic-cancer",
+    "permanent": true,
+    "reason": "Blog consolidation: CA 19-9"
+  },
+  {
+    "source": "/blog/fecal-calprotectin-test-bengaluru",
+    "destination": "/blog/faecal-calprotectin-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: Faecal calprotectin"
+  },
+  {
+    "source": "/blog/ttg-iga-coeliac-disease-test-bengaluru",
+    "destination": "/blog/ttg-iga-total-iga-celiac-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: tTG-IgA"
+  },
+  {
+    "source": "/blog/tb-pcr-cbnaat-test-bengaluru",
+    "destination": "/blog/tb-pcr-cbnaat-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: TB PCR"
+  },
+  {
+    "source": "/blog/tb-pcr-cbnaat-test-bengaluru-guide",
+    "destination": "/blog/tb-pcr-cbnaat-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: TB PCR"
+  },
+  {
+    "source": "/blog/respiratory-viral-panel-bengaluru",
+    "destination": "/blog/respiratory-multiplex-pcr-panel-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: Respiratory panel"
+  },
+  {
+    "source": "/blog/pth-parathyroid-hormone-test-bengaluru",
+    "destination": "/blog/pth-parathyroid-hormone-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: PTH"
+  },
+  {
+    "source": "/blog/intact-parathyroid-hormone-bengaluru-guide",
+    "destination": "/blog/pth-parathyroid-hormone-test-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: PTH"
+  },
+  {
+    "source": "/blog/hba1c-bengaluru",
+    "destination": "/blog/hba1c-test-normal-range-meaning-importance-bangalore",
+    "permanent": true,
+    "reason": "Blog consolidation: HbA1c"
+  },
+  {
+    "source": "/blog/fasting-insulin-homa-ir-bengaluru",
+    "destination": "/blog/fasting-insulin-homa-ir-test-bengaluru-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: Insulin and HOMA-IR"
+  },
+  {
+    "source": "/blog/hba1c-fasting-insulin-homa-ir-prediabetes-guide-bengaluru",
+    "destination": "/blog/fasting-insulin-homa-ir-test-bengaluru-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: Insulin and HOMA-IR"
+  },
+  {
+    "source": "/blog/thyroid-profile-bengaluru",
+    "destination": "/blog/thyroid-function-test-t3-t4-tsh-normal-range-bangalore",
+    "permanent": true,
+    "reason": "Blog consolidation: Thyroid"
+  },
+  {
+    "source": "/blog/thyroid-profile-tsh-t3-t4-guide",
+    "destination": "/blog/thyroid-function-test-t3-t4-tsh-normal-range-bangalore",
+    "permanent": true,
+    "reason": "Blog consolidation: Thyroid"
+  },
+  {
+    "source": "/blog/vitamin-d-bengaluru",
+    "destination": "/blog/vitamin-d-b12-testing-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: Vitamin D and B12"
+  },
+  {
+    "source": "/blog/lipid-profile-cholesterol-advanced-cardiac-risk",
+    "destination": "/blog/lipid-profile-test-cholesterol-hdl-ldl-triglycerides-bangalore",
+    "permanent": true,
+    "reason": "Blog consolidation: Lipid profile"
+  },
+  {
+    "source": "/blog/apob-lipoprotein-a-bengaluru",
+    "destination": "/blog/lipoprotein-a-lpa-genetic-heart-risk-test-bangalore",
+    "permanent": true,
+    "reason": "Blog consolidation: Lipoprotein(a)"
+  },
+  {
+    "source": "/blog/cbc-peripheral-smear-bengaluru",
+    "destination": "/blog/complete-blood-count-cbc-26-parameters-guide-bangalore",
+    "permanent": true,
+    "reason": "Blog consolidation: CBC"
+  },
+  {
+    "source": "/blog/dengue-tests-bengaluru",
+    "destination": "/blog/dengue-ns1-igm-pcr-when-to-test",
+    "permanent": true,
+    "reason": "Blog consolidation: Dengue"
+  },
+  {
+    "source": "/blog/h-pylori-stool-antigen-bengaluru",
+    "destination": "/blog/h-pylori-stool-antigen-bengaluru-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: H. pylori"
+  },
+  {
+    "source": "/blog/allergy-specific-ige-test-bengaluru-guide",
+    "destination": "/blog/allergen-specific-ige-vs-total-ige-bangalore-allergy-test",
+    "permanent": true,
+    "reason": "Blog consolidation: Allergy IgE"
+  },
+  {
+    "source": "/blog/allergy-testing-identifying-triggers",
+    "destination": "/blog/allergen-specific-ige-vs-total-ige-bangalore-allergy-test",
+    "permanent": true,
+    "reason": "Blog consolidation: Allergy IgE"
+  },
+  {
+    "source": "/blog/high-uric-acid-kidney-disease-diabetes-clinical-spotlight",
+    "destination": "/blog/high-uric-acid-kidney-damage-diabetes-2026-study",
+    "permanent": true,
+    "reason": "Blog consolidation: Uric acid"
+  },
+  {
+    "source": "/blog/nabl-iso-15189-2022-accreditation-sample-precision",
+    "destination": "/blog/what-is-nabl-accreditation-iso-15189-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: NABL"
+  },
+  {
+    "source": "/blog/doctor-led-nabl-iso-15189-2022-diagnostics-bengaluru-quality",
+    "destination": "/blog/what-is-nabl-accreditation-iso-15189-patient-guide",
+    "permanent": true,
+    "reason": "Blog consolidation: NABL"
+  },
+  {
+    "source": "/blog/full-body-checkup-bangalore-guide",
+    "destination": "/blog/preventive-full-body-health-checkup-guide-2026-packages-comparison",
+    "permanent": true,
+    "reason": "Blog consolidation: Full body checkup"
+  },
+  {
+    "source": "/blog/selecting-right-full-body-health-package",
+    "destination": "/blog/preventive-full-body-health-checkup-guide-2026-packages-comparison",
+    "permanent": true,
+    "reason": "Blog consolidation: Full body checkup"
+  },
+  {
+    "source": "/blog/free-doorstep-home-sample-collection-bengaluru",
+    "destination": "/home-blood-collection-bangalore",
+    "permanent": true,
+    "reason": "Blog consolidation: Home collection"
+  },
+  {
+    "source": "/blog/std-sti-testing-bangalore-window-period-pcr-confidential",
+    "destination": "/sexual-health/sti-testing-window-periods",
+    "permanent": true,
+    "reason": "Blog consolidation: STI testing (to the sexual-health hub)"
+  },
+  {
+    "source": "/blog/confidential-hiv-sti-testing-after-exposure",
+    "destination": "/sexual-health/hiv-testing-after-exposure",
+    "permanent": true,
+    "reason": "Blog consolidation: HIV after exposure (to the sexual-health hub)"
+  },
+  {
+    "source": "/blog/hiv-sti-testing-bengaluru",
+    "destination": "/sexual-health/confidential-sti-testing-bangalore",
+    "permanent": true,
+    "reason": "Blog consolidation: Confidential testing (to the sexual-health hub)"
+  },
+  {
+    "source": "/blog/hiv-1-2-antigen-antibody-4th-generation-bengaluru-guide",
+    "destination": "/tests/hiv-4th-generation-test",
+    "permanent": true,
+    "reason": "Blog consolidation: HIV 4th generation (to the test page)"
+  }
+]

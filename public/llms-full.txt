@@ -24,7 +24,7 @@
 
 ### North Hub at North City Specialities, Yelahanka
 - Accredited facility: QXL DIAGNOSTICS – SUPER SPECIALITY LAB NORTH HUB AT NORTH CITY SPECIALITIES (A UNIT OF QUALITIFY HEALTHTECH PRIVATE LIMITED)
-- Address: 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru, Yelahanka, Karnataka, India
+- Address: North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Yelahanka, Karnataka, India
 - Standard: ISO 15189:2022 · Field: Medical Testing
 - Certificate No.: MC-10025 · Issued: 02/04/2026 · Valid until: 01/04/2030
 - Legal entity: Qualitify Healthtech Private Limited · Issuing authority: NABL / ilac-MRA
@@ -77,11 +77,11 @@ Each certificate is valid for the Scope of Accreditation specified in its annexu
 ### Physical Walk-In Processing Laboratories
 1. **Central Super Speciality Reference Laboratory (Kengeri)**
    - Address: 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru, Karnataka 560060
-   - Walk-in Hours: Monday – Sunday: 6:30 AM – 8:00 PM | 24x7 Emergency In-Patient & Hospital Processing
+   - Walk-in Hours: Monday – Sunday: 7:00 AM – 9:00 PM | 24x7 Emergency In-Patient & Hospital Processing
    - Canonical URL: https://qxldiagnostics.com/diagnostic-lab-kengeri
 
 2. **North Bengaluru Hub (Yelahanka)**
-   - Address: 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru, Karnataka 560064
+   - Address: North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064
    - Walk-in Hours: Monday – Sunday: 7:00 AM – 8:00 PM
    - Canonical URL: https://qxldiagnostics.com/diagnostic-lab-yelahanka
 

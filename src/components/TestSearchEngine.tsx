@@ -15,7 +15,7 @@ interface TestSearchEngineProps {
 
 export default function TestSearchEngine({
   title = "Find Diagnostic Tests & Packages",
-  subtitle = "Search 300+ blood, pathology, and speciality tests by name, symptom, or preparation",
+  subtitle = "Search 120+ blood, pathology, and speciality tests by name, symptom, or preparation",
   showCategoryPills = true,
   limitResults,
 }: TestSearchEngineProps) {
@@ -180,7 +180,7 @@ export default function TestSearchEngine({
                   <span className="text-lg font-black text-emerald-600">₹{test.price}</span>
                   <span className="text-xs text-slate-400 line-through">₹{test.mrp}</span>
                 </div>
-                <span className="text-[10px] text-slate-500 font-semibold">Free home collection</span>
+                <span className="text-[10px] text-slate-500 font-semibold">Home collection (free above ₹1,000)</span>
               </div>
               <Link
                 href={test.slug}

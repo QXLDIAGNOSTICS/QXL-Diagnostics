@@ -4,17 +4,17 @@ export const bloodTestBangalore: SeoLandingData = {
   slug: "/blood-test-bangalore",
   breadcrumbLabel: "Blood Test Bangalore",
   pageType: "service",
-  heroBadge: "300+ Blood Tests | Free Home Collection in Bengaluru",
+  heroBadge: "120+ Blood Tests | Home Collection (free above ₹1,000) in Bengaluru",
   h1Lead: "Blood Test in Bangalore —",
   h1Highlight: "NABL Accredited Lab, Home Collection, Same-Day Reports",
   heroIntro:
     "Book any blood test in Bengaluru with QXL Diagnostics. From routine CBC and diabetes profiles to advanced hormone, autoimmune, and molecular panels, your sample is collected at home by trained phlebotomy specialists and tested at our NABL Accredited (NABLM1126KA10694) super-speciality laboratory.",
   aiOverviewTitle: "Booking a blood test with QXL",
   aiOverview:
-    "QXL Diagnostics offers 300+ blood tests across biochemistry, haematology, hormones, vitamins, immunity and infection markers in Bangalore. Free home sample collection is available city-wide, most routine reports are delivered the same day, and every abnormal result is reviewed by a specialist consultant before release.",
+    "QXL Diagnostics offers 120+ blood tests across biochemistry, haematology, hormones, vitamins, immunity and infection markers in Bangalore. Home sample collection (free above ₹1,000) is available city-wide, most routine reports are delivered the same day, and every abnormal result is reviewed by a specialist consultant before release.",
   aiOverviewPoints: [
-    "300+ Tests Across All Specialities",
-    "Free Home Collection Across Bengaluru",
+    "120+ Tests Across All Specialities",
+    "Home Collection (free above ₹1,000) Across Bengaluru",
     "Same-Day Reports for Routine Tests",
     "Doctor-Reviewed Abnormal Results",
   ],
@@ -87,7 +87,7 @@ export const bloodTestBangalore: SeoLandingData = {
     title: "Why Patients Across Bengaluru Choose QXL for Blood Tests",
     items: [
       {
-        title: "Free Home Collection",
+        title: "Home Collection (free above ₹1,000)",
         desc: "No hidden visit charges. Trained phlebotomy specialists, sterile single-use equipment, and convenient early-morning slots.",
       },
       {
@@ -137,7 +137,7 @@ export const bloodTestBangalore: SeoLandingData = {
     },
     {
       q: "Can I get a blood test at home in Bangalore?",
-      a: "Yes. QXL Diagnostics provides free home blood sample collection across Bengaluru. A trained phlebotomy specialist visits at your chosen slot, collects the sample using sterile single-use equipment, and transports it under cold-chain conditions to our NABL Accredited laboratory.",
+      a: "Yes. QXL Diagnostics provides home blood sample collection (free above ₹1,000) across Bengaluru. A trained phlebotomy specialist visits at your chosen slot, collects the sample using sterile single-use equipment, and transports it under cold-chain conditions to our NABL Accredited laboratory.",
     },
     {
       q: "Do I need to fast before my blood test?",

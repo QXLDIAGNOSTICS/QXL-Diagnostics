@@ -69,7 +69,7 @@ export default function HomeCollectionSection({ decorativeHeading = false }: { d
             Convenience at your Doorstep
           </span>
           <Heading className="text-[#0f2d5e] text-xl sm:text-2xl md:text-3xl font-black tracking-tight mb-2">
-            Free Home Sample Collection
+            Home Sample Collection (free above ₹1,000)
           </Heading>
           <p className="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto font-medium mb-6 leading-relaxed">
             Home sample collection is available in eligible Bengaluru PIN codes, subject to slot confirmation. Samples are transported under strict cold chain according to test-specific pre-analytical requirements, with digital reports confirmed at booking.

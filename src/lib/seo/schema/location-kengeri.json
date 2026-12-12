@@ -24,7 +24,7 @@
       "parentOrganization": {
         "@id": "https://qxldiagnostics.com/#organization"
       },
-      "description": "QXL Diagnostics' main laboratory on Mysore Road, opposite Kengeri Bus Terminal. Walk-in sample collection 6:30 AM–8:00 PM daily; laboratory processing and emergency testing 24×7.",
+      "description": "QXL Diagnostics' main laboratory on Mysore Road, opposite Kengeri Bus Terminal. Walk-in sample collection 7:00 AM–9:00 PM daily; laboratory processing and emergency testing 24×7.",
       "telephone": "+919964639639",
       "email": "info@qxldiagnostics.com",
       "address": {
@@ -48,8 +48,8 @@
             "https://schema.org/Saturday",
             "https://schema.org/Sunday"
           ],
-          "opens": "06:30",
-          "closes": "20:00"
+          "opens": "07:00",
+          "closes": "21:00"
         }
       ],
       "hasCredential": {
@@ -119,7 +119,7 @@
       "@id": "https://qxldiagnostics.com/locations/kengeri-main-lab#webpage",
       "url": "https://qxldiagnostics.com/locations/kengeri-main-lab",
       "name": "Diagnostic Lab in Kengeri, Mysore Road | QXL Diagnostics",
-      "description": "QXL's NABL-accredited main lab: 3rd Floor, SLN Complex, Mysore Road, Kengeri. Walk in 6:30 AM–8 PM daily; lab runs 24×7. Free home collection.",
+      "description": "QXL's NABL-accredited main lab: 3rd Floor, SLN Complex, Mysore Road, Kengeri. Walk in 7 AM–9 PM daily; lab runs 24×7. Home collection (free above ₹1,000).",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://qxldiagnostics.com/#website"
@@ -167,7 +167,7 @@
           "name": "Is there a lab open 24 hours in Kengeri?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "QXL's Kengeri lab processes samples and emergency tests 24×7. Walk-in sample collection runs from 6:30 AM to 8 PM; for an urgent test outside those hours, call +91 9964 639 639 first."
+            "text": "QXL's Kengeri lab processes samples and emergency tests 24×7. Walk-in sample collection runs from 7 AM to 9 PM; for an urgent test outside those hours, call +91 9964 639 639 first."
           }
         },
         {
@@ -183,7 +183,7 @@
           "name": "Do I need an appointment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Walk-ins are welcome from 6:30 AM to 8 PM, or you can book online or on WhatsApp first."
+            "text": "No. Walk-ins are welcome from 7 AM to 9 PM, or you can book online or on WhatsApp first."
           }
         }
       ]

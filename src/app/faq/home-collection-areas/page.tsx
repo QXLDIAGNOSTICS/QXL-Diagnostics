@@ -5,7 +5,7 @@ import { SITE_URL, PHONE_DISPLAY } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
   title: "Home Blood Sample Collection Coverage Areas Bengaluru | QXL Diagnostics",
-  description: "Check QXL Diagnostics free home blood collection coverage across Bengaluru: Kengeri, Yelahanka, Jayanagar, Indiranagar, Whitefield, Koramangala, and 40+ localities.",
+  description: "Check QXL Diagnostics home blood collection (free above ₹1,000) coverage across Bengaluru: Kengeri, Yelahanka, Jayanagar, Indiranagar, Whitefield, Koramangala, and 40+ localities.",
   alternates: { canonical: `${SITE_URL}/faq/home-collection-areas` },
 };
 

@@ -17,7 +17,7 @@ export const CAMPAIGNS: Campaign[] = [
   //   name: "Monsoon Health Checkup",
   //   startDate: "2026-09-01",
   //   endDate: "2026-09-30",
-  //   announcementText: "Monsoon Preventive Health Panel — Free Home Sample Collection",
+  //   announcementText: "Monsoon Preventive Health Panel — Home Sample Collection (free above ₹1,000)",
   //   badgeText: "SEASONAL WELLNESS",
   //   ctaText: "Book Wellness Check",
   //   ctaLink: "/packages",
@@ -25,7 +25,7 @@ export const CAMPAIGNS: Campaign[] = [
 ];
 
 export const STANDARD_ANNOUNCEMENT = {
-  announcementText: "NABL Accredited Medical Laboratory (NABLM1126KA10694) • Free Home Blood Collection Across Bengaluru • 6-Hour Digital Reports",
+  announcementText: "NABL Accredited Medical Laboratory (NABLM1126KA10694) • Home Blood Collection (free above ₹1,000) Across Bengaluru • 6-Hour Digital Reports",
   badgeText: "NABL ACCREDITED (NABLM1126KA10694)",
   ctaText: "BOOK A TEST NOW",
   ctaLink: "/book",

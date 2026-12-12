@@ -8,9 +8,9 @@
 export const META_OVERRIDES: Record<string, { primaryKeyword: string; title: string; description: string }> = {
   "/sexual-health": {
     primaryKeyword: "std test bangalore",
-    title: "STD & STI Test in Bangalore | Confidential HIV Testing | QXL",
+    title: "Confidential STD & HIV Testing in Bangalore | QXL",
     description:
-      "Confidential STD/STI and HIV testing in Bengaluru, reviewed by QXL doctors. 10 STI packages, in-house PCR, home collection and an HIV window-period calculator.",
+      "Private STI and HIV testing in Bengaluru: PCR tests run in our own lab, consent and counselling before HIV tests, discreet home collection, adults only.",
   },
   "/tests/hiv-test-bangalore": {
     primaryKeyword: "hiv test bangalore",
@@ -20,21 +20,21 @@ export const META_OVERRIDES: Record<string, { primaryKeyword: string; title: str
   },
   "/tests/hiv-4th-generation-test": {
     primaryKeyword: "hiv 4th generation test",
-    title: "HIV 4th Generation Test (p24 Ag + Antibody) | QXL",
+    title: "HIV 4th Generation Test (p24 + Antibody) in Bangalore | QXL",
     description:
-      "How the 4th Gen HIV Duo test detects p24 antigen and HIV-1/2 antibodies, when it is conclusive (45 days) and how to book it confidentially in Bengaluru.",
+      "HIV 1/2 antigen and antibody test with written consent and pre-test counselling by a QXL doctor. Window period, price and report time. Adults only.",
   },
   "/health-hub/hiv-test-window-period": {
     primaryKeyword: "hiv window period",
     title: "HIV Window Period: When Is an HIV Test Conclusive? | QXL",
     description:
-      "HIV test window periods explained: PCR from about 10 days, 4th Gen test conclusive at 45 days, 90 days after PEP. Free calculator, reviewed by QXL doctors.",
+      "HIV test window periods explained: PCR from about 10 days, 4th Gen test conclusive at 45 days, 90 days after PEP. Free calculator, from QXL doctors.",
   },
   "/sexual-health/sti-testing-window-periods": {
     primaryKeyword: "how soon after sex std test",
     title: "How Soon After Sex Can You Test for STDs? | QXL",
     description:
-      "When chlamydia, gonorrhoea, syphilis, HIV, hepatitis B and C tests become reliable after exposure, and when to retest. Reviewed by QXL microbiologists.",
+      "When chlamydia, gonorrhoea, syphilis, HIV, hepatitis B and C tests become reliable after exposure, and when to retest. From the doctors at QXL Diagnostics.",
   },
   "/health-hub/after-unprotected-sex": {
     primaryKeyword: "unprotected sex what to do",
@@ -46,7 +46,7 @@ export const META_OVERRIDES: Record<string, { primaryKeyword: string; title: str
     primaryKeyword: "condom broke what to do",
     title: "Condom Broke? What to Do and When to Get Tested | QXL",
     description:
-      "Condom burst or slipped? PEP within 72 hours, emergency contraception, and which STI tests to take and when. Reviewed by QXL doctors.",
+      "Condom burst or slipped? PEP within 72 hours, emergency contraception, and which STI tests to take and when. From the doctors at QXL Diagnostics.",
   },
   "/sexual-health/hiv-pep-prep-testing": {
     primaryKeyword: "pep bangalore",
@@ -64,7 +64,7 @@ export const META_OVERRIDES: Record<string, { primaryKeyword: string; title: str
     primaryKeyword: "std test at home bangalore",
     title: "STD Test at Home in Bangalore | Discreet Collection | QXL",
     description:
-      "Book a discreet STD/STI test at home in Bengaluru. Trained phlebotomists, unmarked packaging, sealed tubes and private reports. Reviewed by QXL doctors.",
+      "Book a discreet STD/STI test at home in Bengaluru. Trained phlebotomists, unmarked packaging, sealed tubes and private reports. From the doctors at QXL Diagnostics.",
   },
   "/sexual-health/sti-test-cost-bangalore": {
     primaryKeyword: "std test cost bangalore",
@@ -82,13 +82,13 @@ export const META_OVERRIDES: Record<string, { primaryKeyword: string; title: str
     primaryKeyword: "vdrl test",
     title: "VDRL / RPR Test in Bangalore | Syphilis Screening | QXL",
     description:
-      "VDRL/RPR syphilis test with TPHA confirmation in Bengaluru. What reactive results and titres mean, and when to retest. Reviewed by QXL doctors.",
+      "VDRL/RPR syphilis test with TPHA confirmation in Bengaluru. What reactive results and titres mean, and when to retest. From the doctors at QXL Diagnostics.",
   },
   "/tests/chlamydia-gonorrhea-pcr": {
     primaryKeyword: "chlamydia test bangalore",
     title: "Chlamydia & Gonorrhoea PCR Test in Bangalore | QXL",
     description:
-      "Urine or swab PCR for chlamydia and gonorrhoea, performed in-house at QXL. Reliable from 2 weeks after exposure. Confidential testing in Bengaluru.",
+      "Chlamydia and gonorrhoea PCR (NAAT) run in QXL's own lab. Urine or swab sample, discreet home collection, price and report time. Adults only.",
   },
   "/tests/hsv-herpes-test": {
     primaryKeyword: "herpes test bangalore",
@@ -100,6 +100,6 @@ export const META_OVERRIDES: Record<string, { primaryKeyword: string; title: str
     primaryKeyword: "hiv symptoms in men",
     title: "Early HIV Symptoms and HIV Anxiety: When to Test | QXL",
     description:
-      "Early HIV symptoms in men and women, why symptoms cannot diagnose HIV, and how a correctly timed test ends the worry. Reviewed by QXL doctors.",
+      "Early HIV symptoms in men and women, why symptoms cannot diagnose HIV, and how a correctly timed test ends the worry. From the doctors at QXL Diagnostics.",
   },
 };

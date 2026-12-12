@@ -30,7 +30,7 @@ export default async function DoctorsPage() {
     "@context": "https://schema.org",
     "@graph": activeDoctors.map((doc) => ({
       "@type": "Physician",
-      "@id": `${SITE_URL}/doctors/${doc.slug}#physician`,
+      "@id": `${SITE_URL}/doctors/${doc.slug}#person`,
       name: doc.name,
       url: `${SITE_URL}/doctors/${doc.slug}`,
       image: doc.image_url ? absoluteImageUrl(doc.image_url) : undefined,

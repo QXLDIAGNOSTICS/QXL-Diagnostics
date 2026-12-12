@@ -43,7 +43,7 @@ export default function RakshaBandhanClientPage() {
               SPECIAL OFFER
             </span>
             <span className="truncate">
-              Full Body Preventive Health Checkup @ ₹800 (80 Health Parameters) • Free Home Sample Collection across Bengaluru
+              Full Body Preventive Health Checkup @ ₹800 (80 Health Parameters) • Home Sample Collection (free above ₹1,000) across Bengaluru
             </span>
           </div>
 

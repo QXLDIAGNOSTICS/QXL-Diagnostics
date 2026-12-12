@@ -46,7 +46,7 @@ export default function QXlIndexPage() {
               </p>
               <div className="space-y-2 text-xs text-slate-700 font-semibold mb-6">
                 <p>📍 L Square, opposite RMZ Galleria Mall, Yelahanka, Bengaluru – 560064</p>
-                <p>⏰ Walk-in: 7:00 AM – 8:00 PM (Mon–Sun)</p>
+                <p>⏰ Walk-in: 7:00 AM – 9:00 PM (Mon–Sun)</p>
                 <p>📞 Phone: {PHONE_DISPLAY}</p>
               </div>
             </div>

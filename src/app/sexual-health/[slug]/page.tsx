@@ -337,7 +337,7 @@ export default async function SexualHealthLandingPageDynamic({ params }: PagePro
           <div className="space-y-2">
             <span className="text-xs font-black uppercase tracking-widest text-[#2563eb]">Recommended Investigations</span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0c4a6e]">
-              Available Laboratory Assays &amp; Pricing
+              Available Laboratory Assays
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
               NABL-accredited diagnostic investigations performed under strict ISO 15189:2022 standards.
@@ -352,7 +352,6 @@ export default async function SexualHealthLandingPageDynamic({ params }: PagePro
                   <th className="py-3 px-4">Specimen Type</th>
                   <th className="py-3 px-4">Window / Timing</th>
                   <th className="py-3 px-4">Turnaround Time</th>
-                  <th className="py-3 px-4">Price (₹)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 bg-white">
@@ -365,7 +364,6 @@ export default async function SexualHealthLandingPageDynamic({ params }: PagePro
                     <td className="py-3.5 px-4 text-slate-700">{inv.specimen}</td>
                     <td className="py-3.5 px-4 text-slate-700 font-medium">{inv.window}</td>
                     <td className="py-3.5 px-4 text-slate-700 font-medium">{inv.tat}</td>
-                    <td className="py-3.5 px-4 font-black text-[#2563eb]">{inv.price}</td>
                   </tr>
                 ))}
               </tbody>
@@ -443,7 +441,7 @@ export default async function SexualHealthLandingPageDynamic({ params }: PagePro
               </p>
               <div className="text-xs text-slate-400 space-y-1">
                 <div><strong>Kengeri Main Laboratory:</strong> 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060</div>
-                <div><strong>North Hub, Yelahanka:</strong> 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru 560064</div>
+                <div><strong>North Hub, Yelahanka:</strong> North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064</div>
               </div>
             </div>
 

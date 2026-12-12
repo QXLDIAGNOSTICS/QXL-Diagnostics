@@ -25,6 +25,7 @@ import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import StiPackageCard from '@/components/sexual-health/StiPackageCard';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 import SexualHealthGuidesDirectory from '@/components/sexual-health/SexualHealthGuidesDirectory';
 import { VerifiedSexualHealthLinks } from '@/components/qxl-seo/VerifiedSexualHealthLinks';
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
@@ -128,7 +129,7 @@ export default function SexualHealthHubPage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
-              Confidential STD, STI &amp; HIV Testing in Bengaluru
+              Confidential sexual health testing in Bengaluru
             </h1>
 
             <p className="text-base sm:text-lg text-sky-100/90 leading-relaxed font-medium">
@@ -349,6 +350,8 @@ export default function SexualHealthHubPage() {
         </section>
 
         {/* 7. Medical Review Notice */}
+        <HivTestingSafeguards variant="hiv" />
+        <HivTestingSafeguards variant="sti" />
         <MedicalReviewNotice path="/sexual-health" />
         <p className="text-center text-xs text-slate-600">
           Who reviews this content and how:{' '}

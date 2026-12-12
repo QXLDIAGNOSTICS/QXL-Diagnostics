@@ -16,7 +16,7 @@ export const liverFunctionTest: SeoLandingData = {
   aiOverviewPoints: [
     "Enzymes + Bilirubin + Proteins",
     "Fatty Liver & Hepatitis Screening",
-    "Free Home Collection in Bengaluru",
+    "Home Collection (free above ₹1,000) in Bengaluru",
     "Same-Day Digital Report",
   ],
   highlights: [
@@ -111,7 +111,7 @@ export const liverFunctionTest: SeoLandingData = {
   faqs: [
     {
       q: "What is the LFT test price in Bangalore?",
-      a: "At QXL Diagnostics, a Liver Function Test (LFT) in Bangalore costs ₹750 (MRP ₹1,100), including 11 parameters (SGPT, SGOT, Bilirubin, ALP, GGT, Proteins, Albumin, Globulin, A/G Ratio) and same-day digital report with free home collection.",
+      a: "At QXL Diagnostics, a Liver Function Test (LFT) in Bangalore costs ₹750 (MRP ₹1,100), including 11 parameters (SGPT, SGOT, Bilirubin, ALP, GGT, Proteins, Albumin, Globulin, A/G Ratio) and same-day digital report with home collection (free above ₹1,000).",
     },
     {
       q: "Is fasting required for a liver function test?",

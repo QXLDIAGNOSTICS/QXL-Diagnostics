@@ -574,7 +574,7 @@ export default function SmartSearchBar({
                       Intelligent Search Results ({matchedResults.length})
                     </span>
                   </div>
-                  <span className="text-[11px] font-bold text-emerald-700">✓ Free Home Collection</span>
+                  <span className="text-[11px] font-bold text-emerald-700">✓ Home Collection (free above ₹1,000)</span>
                 </div>
 
                 {matchedResults.length === 0 ? (

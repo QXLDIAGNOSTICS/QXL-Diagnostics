@@ -8,6 +8,7 @@ import { QXL_STI_PACKAGES } from '@/lib/sexualHealthData';
 import StiPackageCard from '@/components/sexual-health/StiPackageCard';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 
 const pkg = QXL_STI_PACKAGES.find(p => p.code === 'QXL-STI-08')!;
 
@@ -107,6 +108,7 @@ export default function VaginalInfectionPackagePage() {
           </p>
         </section>
 
+        <HivTestingSafeguards variant="sti" />
         <MedicalReviewNotice path="/packages/vaginal-infection-profile" />
         <SexualHealthNav currentPath="/packages/vaginal-infection-profile" />
       </main>

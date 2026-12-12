@@ -683,7 +683,7 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span>Free doorstep home collection across all Bengaluru localities</span>
+              <span>Doorstep home collection (free above ₹1,000) across all Bengaluru localities</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />

@@ -20,7 +20,7 @@ export default function DrShantakumarMurudaPage() {
   const physicianSchema = {
     "@context": "https://schema.org",
     "@type": "Physician",
-    "@id": `${SITE_URL}/dr-shantakumar-muruda#physician`,
+    "@id": `${SITE_URL}/dr-shantakumar-muruda#person`,
     "name": "Dr. Shantakumar Muruda",
     "jobTitle": "Founder & CEO, Chief Clinical Biochemist",
     "medicalSpecialty": ["Clinical Biochemistry", "Laboratory Quality Management", "Metabolic Diagnostics", "Diabetes & Endocrinology"],

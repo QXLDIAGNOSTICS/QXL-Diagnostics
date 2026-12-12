@@ -5,7 +5,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "complete-blood-count",
     "title": "Complete Blood Count Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Complete Blood Count (CBC) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at ₹250. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Complete Blood Count (CBC) in Bangalore",
     "subtitle": "Complete Blood Count evaluates 26 parameters (rbc, wbc, differential, platelets, indices) with NABL Accredited precision. No fasting required.",
     "price": "250",
@@ -46,7 +46,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Complete Blood Count test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Complete Blood Count across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Complete Blood Count across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -57,7 +57,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "hemoglobin",
     "title": "Hemoglobin Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Hemoglobin (Hb) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Hemoglobin (Hb) in Bangalore",
     "subtitle": "Hemoglobin evaluates haemoglobin concentration & hematocrit with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -98,7 +98,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Hemoglobin test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Hemoglobin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Hemoglobin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -109,7 +109,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "erythrocyte-sedimentation-rate",
     "title": "Erythrocyte Sedimentation Rate Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Erythrocyte Sedimentation Rate (ESR) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Erythrocyte Sedimentation Rate (ESR) in Bangalore",
     "subtitle": "Erythrocyte Sedimentation Rate evaluates erythrocyte sedimentation rate with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -150,7 +150,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Erythrocyte Sedimentation Rate test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Erythrocyte Sedimentation Rate across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Erythrocyte Sedimentation Rate across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -161,7 +161,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "blood-group-rh-typing",
     "title": "Blood Group & Rh Typing Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Blood Group & Rh Typing (ABO Rh) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9250. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Blood Group & Rh Typing (ABO Rh) in Bangalore",
     "subtitle": "Blood Group & Rh Typing evaluates abo blood grouping & rh factor determination with NABL Accredited precision. No fasting required.",
     "price": "250",
@@ -202,7 +202,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Blood Group & Rh Typing test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Blood Group & Rh Typing across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Blood Group & Rh Typing across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -213,7 +213,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "peripheral-blood-smear",
     "title": "Peripheral Blood Smear Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Peripheral Blood Smear (PBS) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9350. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Peripheral Blood Smear (PBS) in Bangalore",
     "subtitle": "Peripheral Blood Smear evaluates cellular morphology, atypia & parasite screening with NABL Accredited precision. No fasting required.",
     "price": "350",
@@ -254,7 +254,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Peripheral Blood Smear test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Peripheral Blood Smear across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Peripheral Blood Smear across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -265,7 +265,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "reticulocyte-count",
     "title": "Reticulocyte Count Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Reticulocyte Count (Retic) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9400. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Reticulocyte Count (Retic) in Bangalore",
     "subtitle": "Reticulocyte Count evaluates reticulocyte percentage & absolute count with NABL Accredited precision. No fasting required.",
     "price": "400",
@@ -306,7 +306,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Reticulocyte Count test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Reticulocyte Count across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Reticulocyte Count across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -317,7 +317,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "iron-profile",
     "title": "Iron Profile Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Iron Profile (Fe Panel) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9900. 10\u201312 hours fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Iron Profile (Fe Panel) in Bangalore",
     "subtitle": "Iron Profile evaluates serum iron, tibc, uibc & % transferrin saturation with NABL Accredited precision. 10\u201312 hours fasting required.",
     "price": "900",
@@ -358,7 +358,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Iron Profile test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Iron Profile across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Iron Profile across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -369,7 +369,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "ferritin",
     "title": "Ferritin Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Ferritin (Serum Ferritin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9600. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Ferritin (Serum Ferritin) in Bangalore",
     "subtitle": "Ferritin evaluates serum ferritin concentration with NABL Accredited precision. No fasting required.",
     "price": "600",
@@ -410,7 +410,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Ferritin test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Ferritin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Ferritin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -421,7 +421,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "vitamin-b12",
     "title": "Vitamin B12 Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Vitamin B12 (Cobalamin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9890. 6\u20138 hours fasting recommended.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Vitamin B12 (Cobalamin) in Bangalore",
     "subtitle": "Vitamin B12 evaluates serum b12 (cobalamin) with NABL Accredited precision. 6\u20138 hours fasting recommended.",
     "price": "890",
@@ -462,7 +462,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Vitamin B12 test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Vitamin B12 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Vitamin B12 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -473,7 +473,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "folate",
     "title": "Folate Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Folate (Folic Acid) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9800. 8 hours fasting recommended.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Folate (Folic Acid) in Bangalore",
     "subtitle": "Folate evaluates serum folate concentration with NABL Accredited precision. 8 hours fasting recommended.",
     "price": "800",
@@ -514,7 +514,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Folate test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Folate across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Folate across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -525,7 +525,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "hba1c",
     "title": "HbA1c Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book HbA1c (Glycated Hb) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9350. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "HbA1c (Glycated Hb) in Bangalore",
     "subtitle": "HbA1c evaluates hba1c percentage & estimated average glucose (eag) with NABL Accredited precision. No fasting required.",
     "price": "350",
@@ -566,7 +566,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book HbA1c test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for HbA1c across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for HbA1c across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -577,7 +577,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "fasting-blood-sugar",
     "title": "Fasting Blood Sugar Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Fasting Blood Sugar (FBS) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9150. 8\u201310 hours strict overnight fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Fasting Blood Sugar (FBS) in Bangalore",
     "subtitle": "Fasting Blood Sugar evaluates fasting plasma glucose with NABL Accredited precision. 8\u201310 hours strict overnight fasting required.",
     "price": "150",
@@ -618,7 +618,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Fasting Blood Sugar test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Fasting Blood Sugar across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Fasting Blood Sugar across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -629,7 +629,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "post-prandial-blood-sugar",
     "title": "Post Prandial Blood Sugar Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Post Prandial Blood Sugar (PPBS) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9150. Blood drawn exactly 2 hours after meal.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Post Prandial Blood Sugar (PPBS) in Bangalore",
     "subtitle": "Post Prandial Blood Sugar evaluates 2-hour post prandial plasma glucose with NABL Accredited precision. Blood drawn exactly 2 hours after meal.",
     "price": "150",
@@ -670,7 +670,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Post Prandial Blood Sugar test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Post Prandial Blood Sugar across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Post Prandial Blood Sugar across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -681,7 +681,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "random-blood-sugar",
     "title": "Random Blood Sugar Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Random Blood Sugar (RBS) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9150. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Random Blood Sugar (RBS) in Bangalore",
     "subtitle": "Random Blood Sugar evaluates random plasma glucose with NABL Accredited precision. No fasting required.",
     "price": "150",
@@ -722,7 +722,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Random Blood Sugar test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Random Blood Sugar across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Random Blood Sugar across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -733,7 +733,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "insulin-fasting",
     "title": "Insulin \u2013 Fasting Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Insulin \u2013 Fasting (Fasting Insulin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9750. 8\u201310 hours fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Insulin \u2013 Fasting (Fasting Insulin) in Bangalore",
     "subtitle": "Insulin \u2013 Fasting evaluates fasting serum insulin concentration with NABL Accredited precision. 8\u201310 hours fasting required.",
     "price": "750",
@@ -774,7 +774,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Insulin \u2013 Fasting test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Insulin \u2013 Fasting across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Insulin \u2013 Fasting across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -785,7 +785,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "c-peptide",
     "title": "C-Peptide Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book C-Peptide (C-Peptide) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9950. 8\u201310 hours fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "C-Peptide (C-Peptide) in Bangalore",
     "subtitle": "C-Peptide evaluates fasting serum c-peptide concentration with NABL Accredited precision. 8\u201310 hours fasting required.",
     "price": "950",
@@ -826,7 +826,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book C-Peptide test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for C-Peptide across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for C-Peptide across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -837,7 +837,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "lipid-profile",
     "title": "Lipid Profile Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Lipid Profile (Lipid Panel) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9650. 10\u201312 hours strict fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Lipid Profile (Lipid Panel) in Bangalore",
     "subtitle": "Lipid Profile evaluates total cholesterol, hdl, ldl, vldl, triglycerides & ratios with NABL Accredited precision. 10\u201312 hours strict fasting required.",
     "price": "650",
@@ -878,7 +878,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Lipid Profile test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Lipid Profile across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Lipid Profile across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -889,7 +889,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "liver-function-test",
     "title": "Liver Function Test Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Liver Function Test (LFT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9750. 8 hours fasting recommended.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Liver Function Test (LFT) in Bangalore",
     "subtitle": "Liver Function Test evaluates 11 parameters (bilirubin, sgot, sgpt, alp, ggt, proteins) with NABL Accredited precision. 8 hours fasting recommended.",
     "price": "750",
@@ -930,7 +930,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Liver Function Test test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Liver Function Test across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Liver Function Test across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -941,7 +941,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "kidney-function-test",
     "title": "Kidney Function Test Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Kidney Function Test (KFT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9690. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Kidney Function Test (KFT) in Bangalore",
     "subtitle": "Kidney Function Test evaluates urea, creatinine, uric acid, bun & electrolytes with NABL Accredited precision. No fasting required.",
     "price": "690",
@@ -982,7 +982,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Kidney Function Test test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Kidney Function Test across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Kidney Function Test across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -993,7 +993,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "electrolytes",
     "title": "Electrolytes Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Electrolytes (Serum Electrolytes) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9450. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Electrolytes (Serum Electrolytes) in Bangalore",
     "subtitle": "Electrolytes evaluates sodium, potassium & chloride with NABL Accredited precision. No fasting required.",
     "price": "450",
@@ -1034,7 +1034,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Electrolytes test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Electrolytes across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Electrolytes across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1045,7 +1045,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "calcium",
     "title": "Calcium Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Calcium (Serum Calcium) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9250. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Calcium (Serum Calcium) in Bangalore",
     "subtitle": "Calcium evaluates total serum calcium concentration with NABL Accredited precision. No fasting required.",
     "price": "250",
@@ -1086,7 +1086,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Calcium test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Calcium across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Calcium across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1097,7 +1097,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "phosphorus",
     "title": "Phosphorus Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Phosphorus (Inorganic Phosphorus) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9250. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Phosphorus (Inorganic Phosphorus) in Bangalore",
     "subtitle": "Phosphorus evaluates serum inorganic phosphorus with NABL Accredited precision. No fasting required.",
     "price": "250",
@@ -1138,7 +1138,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Phosphorus test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Phosphorus across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Phosphorus across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1149,7 +1149,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "magnesium",
     "title": "Magnesium Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Magnesium (Serum Magnesium) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9400. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Magnesium (Serum Magnesium) in Bangalore",
     "subtitle": "Magnesium evaluates serum magnesium concentration with NABL Accredited precision. No fasting required.",
     "price": "400",
@@ -1190,7 +1190,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Magnesium test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Magnesium across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Magnesium across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1201,7 +1201,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "uric-acid",
     "title": "Uric Acid Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Uric Acid (Uric Acid) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9250. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Uric Acid (Uric Acid) in Bangalore",
     "subtitle": "Uric Acid evaluates serum uric acid concentration with NABL Accredited precision. No fasting required.",
     "price": "250",
@@ -1242,7 +1242,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Uric Acid test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Uric Acid across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Uric Acid across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1253,7 +1253,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "vitamin-d",
     "title": "Vitamin D Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Vitamin D (25-OH Vitamin D) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9990. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Vitamin D (25-OH Vitamin D) in Bangalore",
     "subtitle": "Vitamin D evaluates 25-hydroxyvitamin d total with NABL Accredited precision. No fasting required.",
     "price": "990",
@@ -1294,7 +1294,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Vitamin D test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Vitamin D across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Vitamin D across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1305,7 +1305,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "thyroid-profile",
     "title": "Thyroid Profile Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Thyroid Profile (T3 T4 TSH) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Thyroid Profile (T3 T4 TSH) in Bangalore",
     "subtitle": "Thyroid Profile evaluates total t3, total t4 & tsh with NABL Accredited precision. No fasting required.",
     "price": "550",
@@ -1346,7 +1346,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Thyroid Profile test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Thyroid Profile across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Thyroid Profile across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1357,7 +1357,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "tsh",
     "title": "TSH Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book TSH (Thyroid Stimulating Hormone) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9300. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "TSH (Thyroid Stimulating Hormone) in Bangalore",
     "subtitle": "TSH evaluates 3rd gen ultra-sensitive tsh with NABL Accredited precision. No fasting required.",
     "price": "300",
@@ -1398,7 +1398,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book TSH test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for TSH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for TSH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1409,7 +1409,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "free-t3",
     "title": "Free T3 Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Free T3 (FT3) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9400. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Free T3 (FT3) in Bangalore",
     "subtitle": "Free T3 evaluates free triiodothyronine with NABL Accredited precision. No fasting required.",
     "price": "400",
@@ -1450,7 +1450,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Free T3 test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Free T3 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Free T3 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1461,7 +1461,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "free-t4",
     "title": "Free T4 Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Free T4 (FT4) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9400. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Free T4 (FT4) in Bangalore",
     "subtitle": "Free T4 evaluates free thyroxine with NABL Accredited precision. No fasting required.",
     "price": "400",
@@ -1502,7 +1502,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Free T4 test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Free T4 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Free T4 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1513,7 +1513,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "total-t3",
     "title": "Total T3 Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Total T3 (T3) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9250. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Total T3 (T3) in Bangalore",
     "subtitle": "Total T3 evaluates total triiodothyronine with NABL Accredited precision. No fasting required.",
     "price": "250",
@@ -1554,7 +1554,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Total T3 test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Total T3 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Total T3 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1565,7 +1565,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "total-t4",
     "title": "Total T4 Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Total T4 (T4) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9250. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Total T4 (T4) in Bangalore",
     "subtitle": "Total T4 evaluates total thyroxine with NABL Accredited precision. No fasting required.",
     "price": "250",
@@ -1606,7 +1606,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Total T4 test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Total T4 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Total T4 across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1617,7 +1617,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "anti-tpo-antibody",
     "title": "Anti-TPO Antibody Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Anti-TPO Antibody (Anti-TPO) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9900. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Anti-TPO Antibody (Anti-TPO) in Bangalore",
     "subtitle": "Anti-TPO Antibody evaluates thyroid peroxidase antibodies with NABL Accredited precision. No fasting required.",
     "price": "900",
@@ -1658,7 +1658,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Anti-TPO Antibody test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Anti-TPO Antibody across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Anti-TPO Antibody across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1669,7 +1669,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "thyroglobulin",
     "title": "Thyroglobulin Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Thyroglobulin (Tg) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b91200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Thyroglobulin (Tg) in Bangalore",
     "subtitle": "Thyroglobulin evaluates serum thyroglobulin with NABL Accredited precision. No fasting required.",
     "price": "1200",
@@ -1710,7 +1710,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Thyroglobulin test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Thyroglobulin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Thyroglobulin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1721,7 +1721,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "thyroglobulin-antibody",
     "title": "Thyroglobulin Antibody Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Thyroglobulin Antibody (Anti-Tg) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b91000. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Thyroglobulin Antibody (Anti-Tg) in Bangalore",
     "subtitle": "Thyroglobulin Antibody evaluates anti-thyroglobulin antibodies with NABL Accredited precision. No fasting required.",
     "price": "1000",
@@ -1762,7 +1762,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Thyroglobulin Antibody test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Thyroglobulin Antibody across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Thyroglobulin Antibody across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1773,7 +1773,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "psa-total",
     "title": "PSA \u2013 Total Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book PSA \u2013 Total (Total PSA) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9650. Avoid ejaculation for 48h prior.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "PSA \u2013 Total (Total PSA) in Bangalore",
     "subtitle": "PSA \u2013 Total evaluates prostate specific antigen total with NABL Accredited precision. Avoid ejaculation for 48h prior.",
     "price": "650",
@@ -1814,7 +1814,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book PSA \u2013 Total test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for PSA \u2013 Total across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for PSA \u2013 Total across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1825,7 +1825,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "psa-free",
     "title": "PSA \u2013 Free Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book PSA \u2013 Free (Free PSA) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9950. Avoid ejaculation for 48h prior.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "PSA \u2013 Free (Free PSA) in Bangalore",
     "subtitle": "PSA \u2013 Free evaluates free psa & free/total ratio with NABL Accredited precision. Avoid ejaculation for 48h prior.",
     "price": "950",
@@ -1866,7 +1866,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book PSA \u2013 Free test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for PSA \u2013 Free across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for PSA \u2013 Free across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1877,7 +1877,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "testosterone-total",
     "title": "Testosterone \u2013 Total Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Testosterone \u2013 Total (Total Testosterone) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9650. Morning collection recommended (8\u201310 AM).",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Testosterone \u2013 Total (Total Testosterone) in Bangalore",
     "subtitle": "Testosterone \u2013 Total evaluates total testosterone concentration with NABL Accredited precision. Morning collection recommended (8\u201310 AM).",
     "price": "650",
@@ -1918,7 +1918,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Testosterone \u2013 Total test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Testosterone \u2013 Total across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Testosterone \u2013 Total across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1929,7 +1929,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "testosterone-free",
     "title": "Testosterone \u2013 Free Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Testosterone \u2013 Free (Free Testosterone) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b91200. Morning collection recommended.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Testosterone \u2013 Free (Free Testosterone) in Bangalore",
     "subtitle": "Testosterone \u2013 Free evaluates free & bioavailable testosterone with NABL Accredited precision. Morning collection recommended.",
     "price": "1200",
@@ -1970,7 +1970,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Testosterone \u2013 Free test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Testosterone \u2013 Free across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Testosterone \u2013 Free across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -1981,7 +1981,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "estradioli",
     "title": "Estradiol Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Estradiol (E2) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9650. Specify phase of menstrual cycle.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Estradiol (E2) in Bangalore",
     "subtitle": "Estradiol evaluates serum estradiol (e2) with NABL Accredited precision. Specify phase of menstrual cycle.",
     "price": "650",
@@ -2022,7 +2022,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Estradiol test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Estradiol across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Estradiol across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2033,7 +2033,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "progesterone",
     "title": "Progesterone Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Progesterone (P4) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9650. Specify day of menstrual cycle.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Progesterone (P4) in Bangalore",
     "subtitle": "Progesterone evaluates serum progesterone with NABL Accredited precision. Specify day of menstrual cycle.",
     "price": "650",
@@ -2074,7 +2074,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Progesterone test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Progesterone across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Progesterone across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2085,7 +2085,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "fsh",
     "title": "FSH Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book FSH (Follicle Stimulating Hormone) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. Day 2\u20135 of cycle recommended.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "FSH (Follicle Stimulating Hormone) in Bangalore",
     "subtitle": "FSH evaluates serum fsh with NABL Accredited precision. Day 2\u20135 of cycle recommended.",
     "price": "550",
@@ -2126,7 +2126,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book FSH test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for FSH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for FSH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2137,7 +2137,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "lh",
     "title": "LH Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book LH (Luteinizing Hormone) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. Day 2\u20135 of cycle recommended.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "LH (Luteinizing Hormone) in Bangalore",
     "subtitle": "LH evaluates serum lh with NABL Accredited precision. Day 2\u20135 of cycle recommended.",
     "price": "550",
@@ -2178,7 +2178,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book LH test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for LH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for LH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2189,7 +2189,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "prolactin",
     "title": "Prolactin Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Prolactin (PRL) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. Rest 20 mins prior to blood draw.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Prolactin (PRL) in Bangalore",
     "subtitle": "Prolactin evaluates serum prolactin with NABL Accredited precision. Rest 20 mins prior to blood draw.",
     "price": "550",
@@ -2230,7 +2230,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Prolactin test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Prolactin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Prolactin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2241,7 +2241,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "cortisol",
     "title": "Cortisol Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Cortisol (Serum Cortisol) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9650. Specify time of blood draw (Diurnal peak).",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Cortisol (Serum Cortisol) in Bangalore",
     "subtitle": "Cortisol evaluates serum cortisol (8 am / 4 pm) with NABL Accredited precision. Specify time of blood draw (Diurnal peak).",
     "price": "650",
@@ -2282,7 +2282,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Cortisol test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Cortisol across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Cortisol across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2293,7 +2293,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "dhea-s",
     "title": "DHEA-S Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book DHEA-S (DHEA-Sulfate) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9850. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "DHEA-S (DHEA-Sulfate) in Bangalore",
     "subtitle": "DHEA-S evaluates dehydroepiandrosterone sulfate with NABL Accredited precision. No fasting required.",
     "price": "850",
@@ -2334,7 +2334,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book DHEA-S test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for DHEA-S across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for DHEA-S across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2345,7 +2345,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "amh",
     "title": "AMH Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book AMH (Anti-Mullerian Hormone) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b91800. Can be tested on any day of cycle.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "AMH (Anti-Mullerian Hormone) in Bangalore",
     "subtitle": "AMH evaluates serum amh (ovarian reserve) with NABL Accredited precision. Can be tested on any day of cycle.",
     "price": "1800",
@@ -2386,7 +2386,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book AMH test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for AMH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for AMH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2397,7 +2397,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "beta-hcg",
     "title": "\u03b2-hCG Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book \u03b2-hCG (Beta hCG) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "\u03b2-hCG (Beta hCG) in Bangalore",
     "subtitle": "\u03b2-hCG evaluates quantitative serum \u03b2-hcg with NABL Accredited precision. No fasting required.",
     "price": "550",
@@ -2438,7 +2438,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book \u03b2-hCG test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for \u03b2-hCG across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for \u03b2-hCG across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2449,7 +2449,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "insulin-post-prandial",
     "title": "Insulin \u2013 Post Prandial Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Insulin \u2013 Post Prandial (PP Insulin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9750. Blood drawn 2 hours after meal.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Insulin \u2013 Post Prandial (PP Insulin) in Bangalore",
     "subtitle": "Insulin \u2013 Post Prandial evaluates 2-hour post prandial serum insulin with NABL Accredited precision. Blood drawn 2 hours after meal.",
     "price": "750",
@@ -2490,7 +2490,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Insulin \u2013 Post Prandial test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Insulin \u2013 Post Prandial across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Insulin \u2013 Post Prandial across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2501,7 +2501,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "homa-ir",
     "title": "HOMA-IR Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book HOMA-IR (Insulin Resistance) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9900. 8\u201310 hours fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "HOMA-IR (Insulin Resistance) in Bangalore",
     "subtitle": "HOMA-IR evaluates homa-ir index (fasting glucose + fasting insulin) with NABL Accredited precision. 8\u201310 hours fasting required.",
     "price": "900",
@@ -2542,7 +2542,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book HOMA-IR test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for HOMA-IR across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for HOMA-IR across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2553,7 +2553,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "hs-crp",
     "title": "hs-CRP Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book hs-CRP (High-Sensitivity CRP) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9750. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "hs-CRP (High-Sensitivity CRP) in Bangalore",
     "subtitle": "hs-CRP evaluates high-sensitivity c-reactive protein with NABL Accredited precision. No fasting required.",
     "price": "750",
@@ -2594,7 +2594,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book hs-CRP test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for hs-CRP across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for hs-CRP across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2605,7 +2605,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "crp",
     "title": "CRP Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book CRP (C-Reactive Protein) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9500. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "CRP (C-Reactive Protein) in Bangalore",
     "subtitle": "CRP evaluates quantitative crp with NABL Accredited precision. No fasting required.",
     "price": "500",
@@ -2646,7 +2646,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book CRP test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for CRP across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for CRP across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2657,7 +2657,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "procalcitonin",
     "title": "Procalcitonin Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Procalcitonin (PCT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b92200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Procalcitonin (PCT) in Bangalore",
     "subtitle": "Procalcitonin evaluates serum procalcitonin (sepsis marker) with NABL Accredited precision. No fasting required.",
     "price": "2200",
@@ -2698,7 +2698,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Procalcitonin test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Procalcitonin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Procalcitonin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2709,7 +2709,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "d-dimer",
     "title": "D-Dimer Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book D-Dimer (D-Dimer) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b91200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "D-Dimer (D-Dimer) in Bangalore",
     "subtitle": "D-Dimer evaluates quantitative plasma d-dimer with NABL Accredited precision. No fasting required.",
     "price": "1200",
@@ -2750,7 +2750,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book D-Dimer test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for D-Dimer across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for D-Dimer across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2761,7 +2761,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "pt-inr",
     "title": "PT / INR Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book PT / INR (Prothrombin Time) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9400. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "PT / INR (Prothrombin Time) in Bangalore",
     "subtitle": "PT / INR evaluates prothrombin time & inr ratio with NABL Accredited precision. No fasting required.",
     "price": "400",
@@ -2802,7 +2802,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book PT / INR test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for PT / INR across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for PT / INR across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2813,7 +2813,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "aptt",
     "title": "aPTT Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book aPTT (Activated Partial Thromboplastin Time) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9500. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "aPTT (Activated Partial Thromboplastin Time) in Bangalore",
     "subtitle": "aPTT evaluates activated partial thromboplastin time with NABL Accredited precision. No fasting required.",
     "price": "500",
@@ -2854,7 +2854,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book aPTT test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for aPTT across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for aPTT across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2865,7 +2865,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "fibrinogen",
     "title": "Fibrinogen Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Fibrinogen (Plasma Fibrinogen) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9750. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Fibrinogen (Plasma Fibrinogen) in Bangalore",
     "subtitle": "Fibrinogen evaluates quantitative fibrinogen level with NABL Accredited precision. No fasting required.",
     "price": "750",
@@ -2906,7 +2906,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Fibrinogen test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Fibrinogen across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Fibrinogen across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2917,7 +2917,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "bleeding-time",
     "title": "Bleeding Time Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Bleeding Time (BT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. In-lab procedure.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Bleeding Time (BT) in Bangalore",
     "subtitle": "Bleeding Time evaluates standardised bleeding time with NABL Accredited precision. In-lab procedure.",
     "price": "200",
@@ -2958,7 +2958,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Bleeding Time test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Bleeding Time across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Bleeding Time across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -2969,7 +2969,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "clotting-time",
     "title": "Clotting Time Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Clotting Time (CT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. In-lab procedure.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Clotting Time (CT) in Bangalore",
     "subtitle": "Clotting Time evaluates whole blood clotting time with NABL Accredited precision. In-lab procedure.",
     "price": "200",
@@ -3010,7 +3010,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Clotting Time test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Clotting Time across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Clotting Time across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3021,7 +3021,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "blood-urea-nitrogen",
     "title": "Blood Urea Nitrogen Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Blood Urea Nitrogen (BUN) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Blood Urea Nitrogen (BUN) in Bangalore",
     "subtitle": "Blood Urea Nitrogen evaluates serum blood urea nitrogen with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3062,7 +3062,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Blood Urea Nitrogen test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Blood Urea Nitrogen across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Blood Urea Nitrogen across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3073,7 +3073,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "creatinine",
     "title": "Creatinine Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Creatinine (Serum Creatinine) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9250. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Creatinine (Serum Creatinine) in Bangalore",
     "subtitle": "Creatinine evaluates serum creatinine & egfr with NABL Accredited precision. No fasting required.",
     "price": "250",
@@ -3114,7 +3114,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Creatinine test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Creatinine across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Creatinine across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3125,7 +3125,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "egfr",
     "title": "eGFR Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book eGFR (Estimated GFR) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9300. Calculated from serum creatinine.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "eGFR (Estimated GFR) in Bangalore",
     "subtitle": "eGFR evaluates ckd-epi estimated gfr with NABL Accredited precision. Calculated from serum creatinine.",
     "price": "300",
@@ -3166,7 +3166,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book eGFR test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for eGFR across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for eGFR across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3177,7 +3177,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "sodium",
     "title": "Sodium Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Sodium (Serum Na+) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Sodium (Serum Na+) in Bangalore",
     "subtitle": "Sodium evaluates serum sodium concentration with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3218,7 +3218,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Sodium test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Sodium across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Sodium across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3229,7 +3229,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "potassium",
     "title": "Potassium Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Potassium (Serum K+) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Potassium (Serum K+) in Bangalore",
     "subtitle": "Potassium evaluates serum potassium concentration with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3270,7 +3270,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Potassium test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Potassium across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Potassium across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3281,7 +3281,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "chloride",
     "title": "Chloride Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Chloride (Serum Cl-) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Chloride (Serum Cl-) in Bangalore",
     "subtitle": "Chloride evaluates serum chloride concentration with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3322,7 +3322,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Chloride test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Chloride across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Chloride across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3333,7 +3333,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "bicarbonate",
     "title": "Bicarbonate Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Bicarbonate (Serum HCO3-) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9350. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Bicarbonate (Serum HCO3-) in Bangalore",
     "subtitle": "Bicarbonate evaluates serum bicarbonate / total co2 with NABL Accredited precision. No fasting required.",
     "price": "350",
@@ -3374,7 +3374,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Bicarbonate test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Bicarbonate across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Bicarbonate across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3385,7 +3385,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "sgpt-alt",
     "title": "SGPT / ALT Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book SGPT / ALT (ALT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "SGPT / ALT (ALT) in Bangalore",
     "subtitle": "SGPT / ALT evaluates serum glutamic pyruvic transaminase with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3426,7 +3426,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book SGPT / ALT test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for SGPT / ALT across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for SGPT / ALT across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3437,7 +3437,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "sgot-ast",
     "title": "SGOT / AST Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book SGOT / AST (AST) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "SGOT / AST (AST) in Bangalore",
     "subtitle": "SGOT / AST evaluates serum glutamic oxaloacetic transaminase with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3478,7 +3478,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book SGOT / AST test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for SGOT / AST across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for SGOT / AST across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3489,7 +3489,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "alkaline-phosphatase",
     "title": "Alkaline Phosphatase Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Alkaline Phosphatase (ALP) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9220. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Alkaline Phosphatase (ALP) in Bangalore",
     "subtitle": "Alkaline Phosphatase evaluates serum alkaline phosphatase with NABL Accredited precision. No fasting required.",
     "price": "220",
@@ -3530,7 +3530,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Alkaline Phosphatase test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Alkaline Phosphatase across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Alkaline Phosphatase across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3541,7 +3541,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "gamma-gt",
     "title": "Gamma GT Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Gamma GT (GGT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9350. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Gamma GT (GGT) in Bangalore",
     "subtitle": "Gamma GT evaluates gamma glutamyl transferase with NABL Accredited precision. No fasting required.",
     "price": "350",
@@ -3582,7 +3582,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Gamma GT test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Gamma GT across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Gamma GT across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3593,7 +3593,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "bilirubin-total",
     "title": "Bilirubin \u2013 Total Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Bilirubin \u2013 Total (Total Bilirubin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Bilirubin \u2013 Total (Total Bilirubin) in Bangalore",
     "subtitle": "Bilirubin \u2013 Total evaluates serum total bilirubin with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3634,7 +3634,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Bilirubin \u2013 Total test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Bilirubin \u2013 Total across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Bilirubin \u2013 Total across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3645,7 +3645,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "bilirubin-direct",
     "title": "Bilirubin \u2013 Direct Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Bilirubin \u2013 Direct (Conjugated Bilirubin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Bilirubin \u2013 Direct (Conjugated Bilirubin) in Bangalore",
     "subtitle": "Bilirubin \u2013 Direct evaluates serum direct bilirubin with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3686,7 +3686,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Bilirubin \u2013 Direct test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Bilirubin \u2013 Direct across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Bilirubin \u2013 Direct across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3697,7 +3697,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "bilirubin-indirect",
     "title": "Bilirubin \u2013 Indirect Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Bilirubin \u2013 Indirect (Unconjugated Bilirubin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Bilirubin \u2013 Indirect (Unconjugated Bilirubin) in Bangalore",
     "subtitle": "Bilirubin \u2013 Indirect evaluates calculated indirect bilirubin with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3738,7 +3738,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Bilirubin \u2013 Indirect test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Bilirubin \u2013 Indirect across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Bilirubin \u2013 Indirect across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3749,7 +3749,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "total-protein",
     "title": "Total Protein Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Total Protein (Total Protein) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Total Protein (Total Protein) in Bangalore",
     "subtitle": "Total Protein evaluates serum total protein & a/g ratio with NABL Accredited precision. No fasting required.",
     "price": "200",
@@ -3790,7 +3790,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Total Protein test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Total Protein across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Total Protein across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3801,7 +3801,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "albumin",
     "title": "Albumin Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Albumin (Serum Albumin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9180. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Albumin (Serum Albumin) in Bangalore",
     "subtitle": "Albumin evaluates serum albumin concentration with NABL Accredited precision. No fasting required.",
     "price": "180",
@@ -3842,7 +3842,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Albumin test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Albumin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Albumin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3853,7 +3853,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "globulin",
     "title": "Globulin Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Globulin (Serum Globulin) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9180. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Globulin (Serum Globulin) in Bangalore",
     "subtitle": "Globulin evaluates calculated serum globulin with NABL Accredited precision. No fasting required.",
     "price": "180",
@@ -3894,7 +3894,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Globulin test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Globulin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Globulin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3905,7 +3905,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "amylase",
     "title": "Amylase Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Amylase (Serum Amylase) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9450. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Amylase (Serum Amylase) in Bangalore",
     "subtitle": "Amylase evaluates serum amylase activity with NABL Accredited precision. No fasting required.",
     "price": "450",
@@ -3946,7 +3946,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Amylase test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Amylase across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Amylase across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -3957,7 +3957,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "lipase",
     "title": "Lipase Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Lipase (Serum Lipase) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Lipase (Serum Lipase) in Bangalore",
     "subtitle": "Lipase evaluates serum lipase activity with NABL Accredited precision. No fasting required.",
     "price": "550",
@@ -3998,7 +3998,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Lipase test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Lipase across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Lipase across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4009,7 +4009,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "ldh",
     "title": "LDH Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book LDH (Lactate Dehydrogenase) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9400. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "LDH (Lactate Dehydrogenase) in Bangalore",
     "subtitle": "LDH evaluates serum lactate dehydrogenase with NABL Accredited precision. No fasting required.",
     "price": "400",
@@ -4050,7 +4050,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book LDH test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for LDH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for LDH across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4061,7 +4061,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "ck-cpk",
     "title": "CK / CPK Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book CK / CPK (Creatine Kinase) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9450. Avoid strenuous exercise 24h prior.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "CK / CPK (Creatine Kinase) in Bangalore",
     "subtitle": "CK / CPK evaluates total creatine phosphokinase with NABL Accredited precision. Avoid strenuous exercise 24h prior.",
     "price": "450",
@@ -4102,7 +4102,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book CK / CPK test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for CK / CPK across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for CK / CPK across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4113,7 +4113,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "ck-mb",
     "title": "CK-MB Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book CK-MB (Creatine Kinase MB) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9600. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "CK-MB (Creatine Kinase MB) in Bangalore",
     "subtitle": "CK-MB evaluates creatine kinase mb isoenzyme with NABL Accredited precision. No fasting required.",
     "price": "600",
@@ -4154,7 +4154,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book CK-MB test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for CK-MB across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for CK-MB across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4165,7 +4165,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "troponin-i",
     "title": "Troponin I Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Troponin I (hs-cTnI) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b91100. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Troponin I (hs-cTnI) in Bangalore",
     "subtitle": "Troponin I evaluates high-sensitivity cardiac troponin i with NABL Accredited precision. No fasting required.",
     "price": "1100",
@@ -4206,7 +4206,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Troponin I test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Troponin I across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Troponin I across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4217,7 +4217,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "troponin-t",
     "title": "Troponin T Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Troponin T (hs-cTnT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b91200. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Troponin T (hs-cTnT) in Bangalore",
     "subtitle": "Troponin T evaluates high-sensitivity cardiac troponin t with NABL Accredited precision. No fasting required.",
     "price": "1200",
@@ -4258,7 +4258,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Troponin T test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Troponin T across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Troponin T across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4269,7 +4269,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "nt-probnp",
     "title": "NT-proBNP Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book NT-proBNP (NT-proBNP) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b92400. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "NT-proBNP (NT-proBNP) in Bangalore",
     "subtitle": "NT-proBNP evaluates n-terminal probnp (heart failure marker) with NABL Accredited precision. No fasting required.",
     "price": "2400",
@@ -4310,7 +4310,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book NT-proBNP test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for NT-proBNP across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for NT-proBNP across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4321,7 +4321,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "urine-routine-microscopy",
     "title": "Urine Routine & Microscopy Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Urine Routine & Microscopy (Urine Routine) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9200. Collect fresh mid-stream sample.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Urine Routine & Microscopy (Urine Routine) in Bangalore",
     "subtitle": "Urine Routine & Microscopy evaluates 18 physical, chemical & microscopic parameters with NABL Accredited precision. Collect fresh mid-stream sample.",
     "price": "200",
@@ -4362,7 +4362,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Urine Routine & Microscopy test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Urine Routine & Microscopy across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Urine Routine & Microscopy across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4373,7 +4373,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "urine-culture",
     "title": "Urine Culture Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Urine Culture (Urine C&S) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9650. Collect in sterile container prior to antibiotics.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Urine Culture (Urine C&S) in Bangalore",
     "subtitle": "Urine Culture evaluates bacterial culture & antibiotic sensitivity with NABL Accredited precision. Collect in sterile container prior to antibiotics.",
     "price": "650",
@@ -4414,7 +4414,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Urine Culture test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Urine Culture across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Urine Culture across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4425,7 +4425,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "urine-microalbumin",
     "title": "Urine Microalbumin Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Urine Microalbumin (Microalbuminuria) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. Morning first-void sample preferred.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Urine Microalbumin (Microalbuminuria) in Bangalore",
     "subtitle": "Urine Microalbumin evaluates urine microalbumin & albumin/creatinine ratio with NABL Accredited precision. Morning first-void sample preferred.",
     "price": "550",
@@ -4466,7 +4466,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Urine Microalbumin test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Urine Microalbumin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Urine Microalbumin across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4477,7 +4477,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "urine-protein-24-hour",
     "title": "Urine Protein \u2013 24 Hour Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Urine Protein \u2013 24 Hour (24h Urine Protein) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9500. Collect all urine passed over 24 hours.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Urine Protein \u2013 24 Hour (24h Urine Protein) in Bangalore",
     "subtitle": "Urine Protein \u2013 24 Hour evaluates total 24-hour urine protein excretion with NABL Accredited precision. Collect all urine passed over 24 hours.",
     "price": "500",
@@ -4518,7 +4518,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Urine Protein \u2013 24 Hour test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Urine Protein \u2013 24 Hour across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Urine Protein \u2013 24 Hour across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4529,7 +4529,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "stool-routine-examination",
     "title": "Stool Routine Examination Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Stool Routine Examination (Stool Routine) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9250. Collect in clean container.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Stool Routine Examination (Stool Routine) in Bangalore",
     "subtitle": "Stool Routine Examination evaluates physical, chemical & parasitic ova/cyst exam with NABL Accredited precision. Collect in clean container.",
     "price": "250",
@@ -4570,7 +4570,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Stool Routine Examination test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Stool Routine Examination across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Stool Routine Examination across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4581,7 +4581,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "stool-occult-blood",
     "title": "Stool Occult Blood Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Stool Occult Blood (FOBT) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9350. Avoid red meat 48h prior if non-immunochemical.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Stool Occult Blood (FOBT) in Bangalore",
     "subtitle": "Stool Occult Blood evaluates fecal occult blood test with NABL Accredited precision. Avoid red meat 48h prior if non-immunochemical.",
     "price": "350",
@@ -4622,7 +4622,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Stool Occult Blood test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Stool Occult Blood across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Stool Occult Blood across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4633,7 +4633,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "hbsag",
     "title": "HBsAg Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book HBsAg (Hepatitis B Surface Ag) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9450. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "HBsAg (Hepatitis B Surface Ag) in Bangalore",
     "subtitle": "HBsAg evaluates hepatitis b surface antigen (clia / rapid) with NABL Accredited precision. No fasting required.",
     "price": "450",
@@ -4674,7 +4674,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book HBsAg test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for HBsAg across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for HBsAg across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4685,7 +4685,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "anti-hcv",
     "title": "Anti-HCV Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Anti-HCV (Hepatitis C Ab) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Anti-HCV (Hepatitis C Ab) in Bangalore",
     "subtitle": "Anti-HCV evaluates hepatitis c total antibodies with NABL Accredited precision. No fasting required.",
     "price": "550",
@@ -4726,7 +4726,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Anti-HCV test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Anti-HCV across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Anti-HCV across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4737,7 +4737,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "hiv-1-2-antibody",
     "title": "HIV 1 & 2 Antibody Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book HIV 1 & 2 Antibody (HIV 4th Gen) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9500. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "HIV 1 & 2 Antibody (HIV 4th Gen) in Bangalore",
     "subtitle": "HIV 1 & 2 Antibody evaluates hiv 1 & 2 antibodies + p24 antigen with NABL Accredited precision. No fasting required.",
     "price": "500",
@@ -4778,7 +4778,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book HIV 1 & 2 Antibody test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for HIV 1 & 2 Antibody across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for HIV 1 & 2 Antibody across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4789,7 +4789,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "vdrl",
     "title": "VDRL Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book VDRL (Syphilis Screen) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9300. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "VDRL (Syphilis Screen) in Bangalore",
     "subtitle": "VDRL evaluates vdrl / rpr syphilis serology with NABL Accredited precision. No fasting required.",
     "price": "300",
@@ -4830,7 +4830,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book VDRL test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for VDRL across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for VDRL across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4841,7 +4841,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "widal-test",
     "title": "Widal Test Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Widal Test (Widal) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9300. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Widal Test (Widal) in Bangalore",
     "subtitle": "Widal Test evaluates salmonella typhi & paratyphi agglutination with NABL Accredited precision. No fasting required.",
     "price": "300",
@@ -4882,7 +4882,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Widal Test test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Widal Test across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Widal Test across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4893,7 +4893,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "dengue-ns1-antigen",
     "title": "Dengue NS1 Antigen Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Dengue NS1 Antigen (Dengue NS1) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9600. Test within 1\u20135 days of fever.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Dengue NS1 Antigen (Dengue NS1) in Bangalore",
     "subtitle": "Dengue NS1 Antigen evaluates dengue virus ns1 early antigen with NABL Accredited precision. Test within 1\u20135 days of fever.",
     "price": "600",
@@ -4934,7 +4934,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Dengue NS1 Antigen test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Dengue NS1 Antigen across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Dengue NS1 Antigen across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4945,7 +4945,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "dengue-igm-igg",
     "title": "Dengue IgM & IgG Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Dengue IgM & IgG (Dengue Serology) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9750. Test from day 5 of fever.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Dengue IgM & IgG (Dengue Serology) in Bangalore",
     "subtitle": "Dengue IgM & IgG evaluates dengue specific antibodies (igm & igg) with NABL Accredited precision. Test from day 5 of fever.",
     "price": "750",
@@ -4986,7 +4986,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Dengue IgM & IgG test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Dengue IgM & IgG across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Dengue IgM & IgG across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -4997,7 +4997,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "malaria-parasite",
     "title": "Malaria Parasite Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Malaria Parasite (MP Smear / Antigen) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9350. Collect during fever spike.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Malaria Parasite (MP Smear / Antigen) in Bangalore",
     "subtitle": "Malaria Parasite evaluates malaria rapid antigen & thick/thin smear with NABL Accredited precision. Collect during fever spike.",
     "price": "350",
@@ -5038,7 +5038,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Malaria Parasite test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Malaria Parasite across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Malaria Parasite across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -5049,7 +5049,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "typhoid-igm",
     "title": "Typhoid IgM Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Typhoid IgM (Typhidot IgM) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9550. Test from day 3\u20134 of fever.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Typhoid IgM (Typhidot IgM) in Bangalore",
     "subtitle": "Typhoid IgM evaluates salmonella typhi igm antibodies with NABL Accredited precision. Test from day 3\u20134 of fever.",
     "price": "550",
@@ -5090,7 +5090,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Typhoid IgM test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Typhoid IgM across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Typhoid IgM across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -5101,7 +5101,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "covid-19-rt-pcr",
     "title": "COVID-19 RT-PCR Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book COVID-19 RT-PCR (RT-PCR COVID) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b9800. No eating or drinking 30m prior.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "COVID-19 RT-PCR (RT-PCR COVID) in Bangalore",
     "subtitle": "COVID-19 RT-PCR evaluates sars-cov-2 real-time rt-pcr assay with NABL Accredited precision. No eating or drinking 30m prior.",
     "price": "800",
@@ -5142,7 +5142,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book COVID-19 RT-PCR test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for COVID-19 RT-PCR across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for COVID-19 RT-PCR across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",
@@ -5153,7 +5153,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
     "slug": "vitamin-b1-thiamine",
     "title": "Vitamin B1 (Thiamine) Test in Bangalore | Price, Normal Range & Home Collection | QXL",
     "metaDescription": "Book Vitamin B1 (Thiamine) (Thiamine B1) at home in Bangalore. NABL Accredited precision, same-day digital reports, starting at \u20b91800. No fasting required.",
-    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 FREE HOME COLLECTION",
+    "badge": "NABL Accredited lab (NABLM1126KA10694) \u00b7 HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Vitamin B1 (Thiamine) (Thiamine B1) in Bangalore",
     "subtitle": "Vitamin B1 (Thiamine) evaluates whole blood thiamine pyrophosphate (tpp) with NABL Accredited precision. No fasting required.",
     "price": "1800",
@@ -5194,7 +5194,7 @@ export const excel100TestsData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book Vitamin B1 (Thiamine) test at home in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection for Vitamin B1 (Thiamine) across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Vitamin B1 (Thiamine) across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, and Whitefield."
       }
     ],
     "doctorSlug": "dr-shantakumar-muruda",

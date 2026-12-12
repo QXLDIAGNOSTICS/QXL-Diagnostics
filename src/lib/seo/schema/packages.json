@@ -12,7 +12,7 @@
       "@id": "https://qxldiagnostics.com/packages#webpage",
       "url": "https://qxldiagnostics.com/packages",
       "name": "Health Checkup Packages in Bangalore | QXL Diagnostics",
-      "description": "Full body, diabetes, heart, arthritis and cancer-marker packages in Bengaluru from ₹1,770. Free home collection, doctor-reviewed reports, NABL lab.",
+      "description": "Full body, diabetes, heart, arthritis and cancer-marker packages in Bengaluru from ₹1,770. Home collection (free above ₹1,000), doctor-reviewed reports, NABL lab.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://qxldiagnostics.com/#website"

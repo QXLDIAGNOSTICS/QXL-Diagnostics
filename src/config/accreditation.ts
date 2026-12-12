@@ -32,7 +32,7 @@ export const ACCREDITATION_DETAILS = {
   validityReference: "Certificate NABLM1126KA10694 (in lieu of MC-6849), issued 23 November 2026, valid until 22 November 2030",
   northHubCertificateNumber: "MC-10025",
   northHubValidity: "Issued 2 April 2026, valid until 1 April 2030",
-  northHubAddress: "1st Floor, North City Specialities, Yelahanka New Town, Bengaluru, Karnataka",
+  northHubAddress: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka",
   verificationPortalUrl: "https://nablwp.qci.org.in/",
   primaryLabAddress: "3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060",
   governanceLead: "Dr. Shantakumar Muruda, MD (Biochemistry), Empaneled NABL Lead Assessor",

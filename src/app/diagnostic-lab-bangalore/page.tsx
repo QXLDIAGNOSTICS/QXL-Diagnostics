@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { requirePageMeta } from "@/lib/qxl/meta";
 import SeoLandingPage from "@/components/seo/SeoLandingPage";
 import { diagnosticLabBangalore } from "@/lib/seoPages/data/diagnosticLabBangalore";
 
 export const metadata: Metadata = {
-  title: "Doctor-Led Super Speciality Diagnostic Lab in Bangalore | QXL",
-  description: "QXL Diagnostics — doctor-led NABL Accredited diagnostic lab in Bangalore. 300+ tests, free home collection, same-day reports. Book online or call +91 9964 639 639.",
+  title: requirePageMeta("/diagnostic-lab-bangalore").title,
+  description: requirePageMeta("/diagnostic-lab-bangalore").description,
   alternates: {
     canonical: "https://qxldiagnostics.com/diagnostic-lab-bangalore",
   },

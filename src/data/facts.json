@@ -1,0 +1,218 @@
+{
+  "asOf": "2026-12-11",
+  "origin": "https://qxldiagnostics.com",
+  "brand": {
+    "name": "QXL Diagnostics",
+    "alternateNames": [
+      "QXL Diagnostics Super Speciality Lab",
+      "QXL"
+    ],
+    "legalName": "Qualitify Healthtech Private Limited",
+    "cin": "U85320KA2020PTC140145",
+    "launched": "2024-07",
+    "description": "Doctor-led, NABL-accredited (ISO 15189:2022) diagnostic laboratory in Bengaluru with labs in Kengeri and Yelahanka, six partner collection centres and home sample collection across Bengaluru.",
+    "logoUrl": "https://qxldiagnostics.com/images/qxl-logo-square.png",
+    "defaultImageUrl": "https://qxldiagnostics.com/images/banners/qxl_hero_1_1781507207090.png"
+  },
+  "contact": {
+    "phoneDisplay": "+91 9964 639 639",
+    "phoneE164": "+919964639639",
+    "whatsappE164": "919964639639",
+    "email": "info@qxldiagnostics.com"
+  },
+  "sameAs": [
+    "https://www.facebook.com/qxldiagnostics",
+    "https://www.instagram.com/qxldiagnostics",
+    "https://www.linkedin.com/company/qxl-diagnostics"
+  ],
+  "labs": [
+    {
+      "id": "kengeri",
+      "name": "QXL Diagnostics Super Speciality Lab, Kengeri (Main Laboratory)",
+      "shortName": "Kengeri Main Lab",
+      "path": "/locations/kengeri-main-lab",
+      "streetAddress": "3rd Floor, SLN Complex, Mysore Road, Kengeri",
+      "locality": "Bengaluru",
+      "region": "Karnataka",
+      "postalCode": "560060",
+      "country": "IN",
+      "geo": {
+        "lat": 12.9077,
+        "lng": 77.4824,
+        "confirm": true
+      },
+      "walkIn": {
+        "days": "Mo-Su",
+        "opens": "07:00",
+        "closes": "21:00"
+      },
+      "labProcessing247": true,
+      "googleBusinessProfileUrl": "",
+      "nabl": {
+        "certificate": "NABLM1126KA10694",
+        "replaces": "MC-6849",
+        "standard": "ISO 15189:2022",
+        "field": "Medical Testing",
+        "issued": "2026-11-23",
+        "validUntil": "2030-11-22"
+      }
+    },
+    {
+      "id": "yelahanka",
+      "name": "QXL Diagnostics Super Speciality Lab, North Hub (Yelahanka)",
+      "shortName": "Yelahanka North Hub",
+      "path": "/locations/yelahanka-north-hub",
+      "streetAddress": "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
+      "locality": "Bengaluru",
+      "region": "Karnataka",
+      "postalCode": "560064",
+      "country": "IN",
+      "geo": null,
+      "walkIn": {
+        "days": "Mo-Su",
+        "opens": "07:00",
+        "closes": "21:00"
+      },
+      "labProcessing247": false,
+      "googleBusinessProfileUrl": "https://share.google/RK3ZIaN0LWQ0HE8g5",
+      "nabl": {
+        "certificate": "MC-10025",
+        "replaces": null,
+        "standard": "ISO 15189:2022",
+        "field": "Medical Testing",
+        "issued": "2026-04-02",
+        "validUntil": "2030-04-01"
+      }
+    }
+  ],
+  "collectionCentres": [
+    {
+      "id": "nayandahalli",
+      "host": "Spandana Hospital",
+      "area": "Nayandahalli (Mysore Road)",
+      "postalCode": "560039",
+      "areaPath": "/locations/nayandahalli"
+    },
+    {
+      "id": "nagarabhavi",
+      "host": "Astrio Multispeciality Hospital",
+      "area": "Nagarabhavi",
+      "postalCode": "560072",
+      "areaPath": "/locations/nagarabhavi"
+    },
+    {
+      "id": "chandra-layout",
+      "host": "Nandi Diagnostics",
+      "area": "Chandra Layout",
+      "postalCode": "560040",
+      "areaPath": "/locations/chandra-layout"
+    },
+    {
+      "id": "yelahanka-old-town",
+      "host": "Shushrusha Hospital",
+      "area": "Yelahanka Old Town",
+      "postalCode": "560064",
+      "areaPath": "/locations/yelahanka-old-town"
+    },
+    {
+      "id": "sanjaynagar",
+      "host": "Nisarga Diagnostics",
+      "area": "Sanjaynagar",
+      "postalCode": "560094",
+      "areaPath": "/locations/sanjaynagar"
+    },
+    {
+      "id": "vidyaranyapura",
+      "host": "Dr. Abhi Kollur's Clinic",
+      "area": "Vidyaranyapura",
+      "postalCode": "560097",
+      "areaPath": "/locations/vidyaranyapura"
+    }
+  ],
+  "collectionCentreHours": {
+    "days": "Mo-Su",
+    "opens": "07:00",
+    "closes": "20:00"
+  },
+  "homeCollectionHubs": [
+    {
+      "id": "jayanagar",
+      "name": "Jayanagar hub",
+      "coverage": [
+        "Jayanagar",
+        "JP Nagar",
+        "Banashankari",
+        "South Bengaluru"
+      ]
+    },
+    {
+      "id": "indiranagar",
+      "name": "Indiranagar hub",
+      "coverage": [
+        "Indiranagar",
+        "HAL 2nd Stage",
+        "Domlur",
+        "Central Bengaluru"
+      ]
+    },
+    {
+      "id": "whitefield",
+      "name": "Whitefield hub",
+      "coverage": [
+        "Whitefield",
+        "ITPL",
+        "Kadugodi",
+        "Hope Farm",
+        "Brookefield",
+        "EPIP Zone"
+      ]
+    }
+  ],
+  "homeCollection": {
+    "days": "Mo-Su",
+    "opens": "06:00",
+    "closes": "21:00",
+    "fee": 0,
+    "freeAboveInr": 1000,
+    "freeCondition": "Free for orders above ₹1,000, anywhere in Bengaluru",
+    "slots": [
+      {
+        "id": "urgent",
+        "label": "Next 60 minutes (urgent)",
+        "urgent": true
+      },
+      {
+        "id": "06-08",
+        "label": "6:00 to 8:00 AM"
+      },
+      {
+        "id": "08-10",
+        "label": "8:00 to 10:00 AM"
+      },
+      {
+        "id": "10-12",
+        "label": "10:00 AM to 12:00 PM"
+      },
+      {
+        "id": "14-16",
+        "label": "2:00 to 4:00 PM"
+      },
+      {
+        "id": "16-18",
+        "label": "4:00 to 6:00 PM"
+      }
+    ]
+  },
+  "hivTestingPolicy": {
+    "minimumAge": 18,
+    "writtenConsent": true,
+    "preTestCounselling": "QXL doctor",
+    "postTestCounselling": "Government ICTC, with QXL doctor guidance",
+    "bookingInOwnName": true,
+    "naatPcrTurnaroundDays": "4–5"
+  },
+  "accreditationBody": {
+    "name": "National Accreditation Board for Testing and Calibration Laboratories (NABL)",
+    "url": "https://nabl-india.org"
+  }
+}

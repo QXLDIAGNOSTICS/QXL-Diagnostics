@@ -90,7 +90,7 @@ export const PatientBookingView: React.FC<PatientBookingViewProps> = ({
 
   // Cart Calculations
   const grossTotal = cartItems.reduce((sum, item) => sum + item.price, 0);
-  const collectionFee = grossTotal >= 1000 || grossTotal === 0 ? 0 : 150;
+  const collectionFee = grossTotal > 1000 || grossTotal === 0 ? 0 : 150;
   const grandTotal = grossTotal + collectionFee;
   const hasFasting = cartItems.some(i => i.fasting);
 

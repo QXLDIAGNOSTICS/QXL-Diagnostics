@@ -22,7 +22,7 @@ import { PACKAGE_MASTER } from '@/lib/packageMaster';
 export const metadata: Metadata = {
   title: "Full Body Health Checkup in Bangalore | Prices & Home Collection | QXL",
   description:
-    "Doctor-curated preventive full body health checkups in Bangalore. Compare Quick Fit (₹1,770), Q-Screen (₹1,999) & Q-Master Pro (₹4,600). NABL Accredited lab with free home sample collection.",
+    "Doctor-curated preventive full body health checkups in Bangalore. Compare Quick Fit (₹1,770), Q-Screen (₹1,999) & Q-Master Pro (₹4,600). NABL Accredited lab with home sample collection (free above ₹1,000).",
   alternates: {
     canonical: `${SITE_URL}/full-body-checkup-bangalore`,
   },

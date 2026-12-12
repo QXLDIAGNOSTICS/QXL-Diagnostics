@@ -11,10 +11,20 @@
 
 import { cmsStore } from './cmsStore';
 import { MAIN_LAB_ACCREDITATION } from './accreditationMaster';
+import { facts, formatAddress, labById } from './qxl/facts';
+
+// Address, hours and phone come from src/data/facts.json (one source of truth).
+const KENGERI = labById('kengeri');
+const YELAHANKA = labById('yelahanka');
+const clock = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+};
+const span = (h: { opens: string; closes: string }) => `${clock(h.opens)} – ${clock(h.closes)} (Mon–Sun)`;
 
 export const BUSINESS_NAME = "QXL Diagnostics";
 export const BUSINESS_LEGAL_NAME = "QXL Diagnostics Super Speciality Lab";
-export const BUSINESS_PARENT_COMPANY = "Qualitify Healthtech Pvt Ltd";
+export const BUSINESS_PARENT_COMPANY = facts.brand.legalName;
 
 export const SITE_URL = "https://qxldiagnostics.com";
 
@@ -62,15 +72,15 @@ export const ISO_STANDARD = CONFIG_ISO;
 export const BUSINESS_HOURS = {
   walkInHours: {
     kengeri: {
-      display: "Walk-in: 6:30 AM – 8:00 PM (Mon–Sun) | 24×7 Emergency & Central Lab Processing",
-      opens: "06:30",
-      closes: "20:00",
+      display: `Walk-in: ${span(KENGERI.walkIn)} | 24×7 Emergency & Central Lab Processing`,
+      opens: KENGERI.walkIn.opens,
+      closes: KENGERI.walkIn.closes,
       days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     },
     yelahanka: {
-      display: "Walk-in: 7:00 AM – 8:00 PM (Mon–Sun)",
-      opens: "07:00",
-      closes: "20:00",
+      display: `Walk-in: ${span(YELAHANKA.walkIn)}`,
+      opens: YELAHANKA.walkIn.opens,
+      closes: YELAHANKA.walkIn.closes,
       days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     },
   },
@@ -79,9 +89,9 @@ export const BUSINESS_HOURS = {
     hours: "24x7",
   },
   homeCollectionHours: {
-    display: "Doorstep Visits: 7:00 AM – 9:00 PM (Mon–Sun)",
-    opens: "07:00",
-    closes: "21:00",
+    display: `Doorstep Visits: ${span(facts.homeCollection)}`,
+    opens: facts.homeCollection.opens,
+    closes: facts.homeCollection.closes,
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
   },
   supportHours: {
@@ -91,27 +101,27 @@ export const BUSINESS_HOURS = {
 
   // Legacy mappings for backwards compatibility
   kengeri: {
-    display: "Walk-in: 6:30 AM – 8:00 PM (Mon–Sun) | 24×7 Emergency & Central Lab Processing",
-    opens: "06:30",
-    closes: "20:00",
-    sunOpens: "06:30",
-    sunCloses: "20:00",
+    display: `Walk-in: ${span(KENGERI.walkIn)} | 24×7 Emergency & Central Lab Processing`,
+    opens: KENGERI.walkIn.opens,
+    closes: KENGERI.walkIn.closes,
+    sunOpens: KENGERI.walkIn.opens,
+    sunCloses: KENGERI.walkIn.closes,
   },
   yelahanka: {
-    display: "Walk-in: 7:00 AM – 8:00 PM (Mon–Sun)",
-    opens: "07:00",
-    closes: "20:00",
-    sunOpens: "07:00",
-    sunCloses: "20:00",
+    display: `Walk-in: ${span(YELAHANKA.walkIn)}`,
+    opens: YELAHANKA.walkIn.opens,
+    closes: YELAHANKA.walkIn.closes,
+    sunOpens: YELAHANKA.walkIn.opens,
+    sunCloses: YELAHANKA.walkIn.closes,
   },
   phone_support: {
     display: "24×7 Online Booking & Phone Support (+91 9964 639 639)",
     hours: "24x7",
   },
   home_collection: {
-    display: "Doorstep Visits: 7:00 AM – 9:00 PM (Mon–Sun)",
-    opens: "07:00",
-    closes: "21:00",
+    display: `Doorstep Visits: ${span(facts.homeCollection)}`,
+    opens: facts.homeCollection.opens,
+    closes: facts.homeCollection.closes,
   },
   lab_processing: {
     display: "24×7 Central NABL Laboratory Sample Processing",
@@ -143,44 +153,42 @@ export const LOCATIONS: BusinessLocation[] = [
     slug: "kengeri-main-lab",
     name: "QXL Diagnostics — Kengeri Main Lab",
     shortName: "Kengeri Main Lab",
-    streetAddress: "3rd Floor, SLN Complex, Mysore Road, Kengeri",
+    streetAddress: KENGERI.streetAddress,
     addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
     postalCode: "560060",
     addressCountry: "IN",
-    displayAddress: "3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060",
+    displayAddress: formatAddress(KENGERI),
     phone: PHONE_DISPLAY,
     lat: 12.9113827,
     lng: 77.4850301,
     isNabl: true,
-    hours: "Walk-in: 6:30 AM – 8:00 PM (Mon–Sun) | 24×7 Emergency & Lab Processing",
+    hours: `Walk-in: ${span(KENGERI.walkIn)} | 24×7 Emergency & Lab Processing`,
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=QXL+Diagnostics+Kengeri+Bengaluru",
   },
   {
     slug: "yelahanka-north-hub",
     name: "QXL Diagnostics — Yelahanka North Hub",
     shortName: "Yelahanka North Hub",
-    streetAddress: "L Square, opposite RMZ Galleria Mall, Yelahanka",
+    streetAddress: YELAHANKA.streetAddress,
     addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
     postalCode: "560064",
     addressCountry: "IN",
-    displayAddress: "L Square, opposite RMZ Galleria Mall, Yelahanka, Bengaluru 560064",
+    displayAddress: formatAddress(YELAHANKA),
     phone: PHONE_DISPLAY,
     lat: 13.1007,
     lng: 77.5963,
     isNabl: true,
-    hours: "Walk-in: 7:00 AM – 8:00 PM (Mon–Sun)",
-    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=QXL+Diagnostics+Yelahanka+Bengaluru",
+    hours: `Walk-in: ${span(YELAHANKA.walkIn)}`,
+    googleMapsUrl: YELAHANKA.googleBusinessProfileUrl,
   },
 ];
 
 export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/qxldiagnostics",
   linkedin: "https://www.linkedin.com/company/qxl-diagnostics",
-  twitter: "https://twitter.com/qxldiagnostics",
   instagram: "https://www.instagram.com/qxldiagnostics",
-  youtube: "https://www.youtube.com/@qxldiagnostics",
 };
 
 /**

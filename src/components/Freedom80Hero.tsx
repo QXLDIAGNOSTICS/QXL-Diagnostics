@@ -66,7 +66,7 @@ export default function Freedom80Hero() {
                   </span>
                 </div>
                 <p className="text-[13px] font-bold text-slate-500 leading-relaxed">
-                  Market / Regular Value: ₹5,800 · Available at all Bengaluru centres & free home collection.
+                  Market / Regular Value: ₹5,800 · Available at all Bengaluru centres & home collection (free above ₹1,000).
                 </p>
               </div>
             </div>

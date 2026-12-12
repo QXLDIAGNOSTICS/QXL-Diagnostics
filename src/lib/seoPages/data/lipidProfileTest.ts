@@ -14,11 +14,11 @@ export const lipidProfileTest: SeoLandingData = {
     "Cholesterol has no symptoms until it becomes an event. A complete lipid profile at QXL Diagnostics measures LDL, HDL, triglycerides and total cholesterol — the numbers that decide your cardiovascular risk and your doctor's prevention plan.",
   aiOverviewTitle: "What does a lipid profile measure?",
   aiOverview:
-    "A lipid profile measures Total Cholesterol, LDL ('bad') cholesterol, HDL ('good') cholesterol, VLDL and Triglycerides, with calculated ratios like LDL/HDL and cholesterol/HDL. QXL Diagnostics processes lipid panels at its NABL Accredited (NABLM1126KA10694) Bengaluru laboratory — free home collection city-wide, same-day digital reports.",
+    "A lipid profile measures Total Cholesterol, LDL ('bad') cholesterol, HDL ('good') cholesterol, VLDL and Triglycerides, with calculated ratios like LDL/HDL and cholesterol/HDL. QXL Diagnostics processes lipid panels at its NABL Accredited (NABLM1126KA10694) Bengaluru laboratory — home collection (free above ₹1,000) city-wide, same-day digital reports.",
   aiOverviewPoints: [
     "LDL, HDL, Triglycerides & Ratios",
     "Heart-Risk Stratification",
-    "Free Home Collection in Bengaluru",
+    "Home Collection (free above ₹1,000) in Bengaluru",
     "Same-Day Digital Report",
   ],
   highlights: [
@@ -114,7 +114,7 @@ export const lipidProfileTest: SeoLandingData = {
   faqs: [
     {
       q: "What is the lipid profile test price in Bangalore?",
-      a: "At QXL Diagnostics, a Lipid Profile test in Bangalore costs ₹336 (MRP ₹600), including 8 parameters (Total Cholesterol, HDL, LDL, VLDL, Triglycerides, Non-HDL Cholesterol, TC/HDL ratio, LDL/HDL ratio) and same-day digital report with free home collection.",
+      a: "At QXL Diagnostics, a Lipid Profile test in Bangalore costs ₹336 (MRP ₹600), including 8 parameters (Total Cholesterol, HDL, LDL, VLDL, Triglycerides, Non-HDL Cholesterol, TC/HDL ratio, LDL/HDL ratio) and same-day digital report with home collection (free above ₹1,000).",
     },
     {
       q: "Is fasting required for a lipid profile?",

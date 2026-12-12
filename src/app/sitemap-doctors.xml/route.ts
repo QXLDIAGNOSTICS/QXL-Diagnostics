@@ -1,7 +1,4 @@
-import { SITE_CONTENT_DATETIME } from "@/lib/dateUtils";
-import { NextResponse } from 'next/server';
-
-const BASE_URL = 'https://qxldiagnostics.com';
+import { urlsetXml, xmlResponse, type SitemapEntry } from "@/lib/qxl/sitemap";
 
 const DOCTOR_PAGES = [
   '/doctors',
@@ -13,27 +10,9 @@ const DOCTOR_PAGES = [
   '/dr-suhas-b-n',
 ];
 
+// lastmod is left out: there is no reliable per-page change date for these pages, and one date
+// stamped on every URL makes search engines ignore the field.
 export async function GET() {
-  const lastmod = new Date(SITE_CONTENT_DATETIME).toISOString();
-
-  const urlsXml = DOCTOR_PAGES.map(
-    (path) => `  <url>
-    <loc>${BASE_URL}${path}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>`
-  ).join('\n');
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlsXml}
-</urlset>`;
-
-  return new NextResponse(xml, {
-    headers: {
-      'Content-Type': 'application/xml',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-    },
-  });
+  const entries: SitemapEntry[] = DOCTOR_PAGES.map((path) => ({ path }));
+  return xmlResponse(urlsetXml(entries));
 }

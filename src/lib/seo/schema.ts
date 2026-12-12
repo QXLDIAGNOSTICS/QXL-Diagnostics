@@ -2,7 +2,6 @@
  * Central SEO / AEO / GEO structured-data graph for QXL Diagnostics.
  * Keep NAP (name, address, phone) identical to businessInfo.ts and GBP.
  */
-import { SITE_CONTENT_DATE } from "@/lib/dateUtils";
 
 import {
   ACCREDITATION_MASTER,
@@ -21,7 +20,7 @@ import {
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const MAIN_LAB_ID = `${SITE_URL}/#kengeri-lab`;
+const MAIN_LAB_ID = `${SITE_URL}/locations/kengeri-main-lab#lab`;
 const CERTIFICATION_ID = `${SITE_URL}/#nabl-mc-6849`;
 
 export const SEO_KEYWORDS = [
@@ -76,7 +75,7 @@ export const PRIMARY_SERVICES = [
   {
     name: "Home Sample Collection",
     description:
-      "Free trained phlebotomist home blood sample collection across Bengaluru with cold-chain transport to QXL’s NABL Accredited lab.",
+      "Trained phlebotomist home blood sample collection (free above ₹1,000) across Bengaluru with cold-chain transport to QXL’s NABL Accredited lab.",
     url: `${SITE_URL}/home-collection`,
   },
   {
@@ -115,11 +114,11 @@ export const PRIMARY_SERVICES = [
 export const SEO_FAQS = [
   {
     q: "Which is a good NABL Accredited diagnostic lab in Bengaluru for home blood collection?",
-    a: `QXL Diagnostics (${BUSINESS_LEGAL_NAME}) is a NABL Accredited (${NABL_CERTIFICATE}) and ${ISO_STANDARD} medical laboratory in Bengaluru offering free home sample collection, 300+ tests, and same-day digital reports. Call or WhatsApp ${PHONE_DISPLAY}.`,
+    a: `QXL Diagnostics (${BUSINESS_LEGAL_NAME}) is a NABL Accredited (${NABL_CERTIFICATE}) and ${ISO_STANDARD} medical laboratory in Bengaluru offering home sample collection (free above ₹1,000), 120+ tests, and same-day digital reports. Call or WhatsApp ${PHONE_DISPLAY}.`,
   },
   {
     q: "Does QXL Diagnostics provide home sample collection in Bengaluru?",
-    a: `Yes. QXL Diagnostics provides free home sample collection across Bengaluru with trained phlebotomists and temperature-controlled transport. Book online, via WhatsApp, or call ${PHONE_DISPLAY}.`,
+    a: `Yes. QXL Diagnostics provides home sample collection (free above ₹1,000) across Bengaluru with trained phlebotomists and temperature-controlled transport. Book online, via WhatsApp, or call ${PHONE_DISPLAY}.`,
   },
   {
     q: "Is QXL Diagnostics NABL Accredited?",
@@ -131,11 +130,11 @@ export const SEO_FAQS = [
   },
   {
     q: "Where is QXL Diagnostics located in Bengaluru?",
-    a: "QXL Diagnostics Main Lab is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060. The North Hub is at 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru 560064.",
+    a: "QXL Diagnostics Main Lab is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060. The North Hub is at North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064.",
   },
   {
     q: "What tests does QXL Diagnostics offer?",
-    a: "QXL Diagnostics offers 300+ tests and packages spanning CBC, thyroid, diabetes (HbA1c), lipid profile, vitamin panels, hormone assays, cancer markers, molecular PCR, histopathology, and specialty panels for neurology, cardiology, oncology, and women’s health.",
+    a: "QXL Diagnostics offers 120+ tests and packages spanning CBC, thyroid, diabetes (HbA1c), lipid profile, vitamin panels, hormone assays, cancer markers, molecular PCR, histopathology, and specialty panels for neurology, cardiology, oncology, and women’s health.",
   },
   {
     q: "How do I book a blood test with QXL Diagnostics?",
@@ -227,7 +226,7 @@ export function buildRootSchemaGraph() {
         },
         department: {
           "@type": "MedicalBusiness",
-          "@id": `${SITE_URL}/locations/yelahanka#location`,
+          "@id": `${SITE_URL}/locations/yelahanka-north-hub#lab`,
           name: "QXL Diagnostics North Hub",
           address: postalAddress(yelahanka),
           telephone: "+91-9964-639-639",
@@ -252,7 +251,7 @@ export function buildRootSchemaGraph() {
         name: BUSINESS_LEGAL_NAME,
         alternateName: BUSINESS_NAME,
         description:
-          "NABL Accredited super speciality diagnostic laboratory in Bengaluru offering 300+ tests, free home sample collection, technology-assisted laboratory quality systems, and same-day digital reports.",
+          "NABL Accredited super speciality diagnostic laboratory in Bengaluru offering 120+ tests, home sample collection (free above ₹1,000), technology-assisted laboratory quality systems, and same-day digital reports.",
         url: SITE_URL,
         telephone: PHONE_DISPLAY,
         email: EMAIL,
@@ -273,25 +272,19 @@ export function buildRootSchemaGraph() {
           "Gastroenterology",
         ],
         address: postalAddress(kengeri),
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: kengeri.lat,
-          longitude: kengeri.lng,
-        },
         hasMap: kengeri.googleMapsUrl,
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            opens: "06:30",
-            closes: "20:00",
+            opens: "07:00",
+            closes: "21:00",
             description: "Patient Walk-in & Sample Collection (24×7 Central Lab Sample Processing)",
           },
         ],
         priceRange: "₹₹",
         currenciesAccepted: "INR",
         paymentAccepted: "Cash, UPI, Credit Card, Debit Card, Razorpay",
-        dateModified: SITE_CONTENT_DATE,
         areaServed: [
           { "@type": "City", name: "Bengaluru" },
           { "@type": "AdministrativeArea", name: "Karnataka" },
@@ -325,18 +318,13 @@ export function buildRootSchemaGraph() {
         telephone: PHONE_DISPLAY,
         parentOrganization: { "@id": ORG_ID },
         address: postalAddress(yelahanka),
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: yelahanka.lat,
-          longitude: yelahanka.lng,
-        },
         hasMap: yelahanka.googleMapsUrl,
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
             opens: "07:00",
-            closes: "20:00",
+            closes: "21:00",
           },
         ],
       },
@@ -369,7 +357,7 @@ export function buildRootSchemaGraph() {
       },
       {
         "@type": "Person",
-        "@id": `${SITE_URL}/#founder`,
+        "@id": `${SITE_URL}/dr-shantakumar-muruda#person`,
         name: "Dr. Shantakumar Muruda",
         jobTitle: "Founder & CEO, Clinical Biochemist",
         url: `${SITE_URL}/team`,
@@ -450,7 +438,6 @@ export function buildLocationPageSchema(slug: string) {
     url: `${SITE_URL}/locations/${loc.slug}`,
     telephone: loc.phone,
     address: postalAddress(loc),
-    geo: { "@type": "GeoCoordinates", latitude: loc.lat, longitude: loc.lng },
     hasMap: loc.googleMapsUrl,
     parentOrganization: { "@id": ORG_ID },
     openingHours: loc.hours,
@@ -498,8 +485,8 @@ export const kengeriSchema = {
         "Saturday",
         "Sunday"
       ],
-      opens: "06:30",
-      closes: "20:00"
+      opens: "07:00",
+      closes: "21:00"
     }
   ]
 };

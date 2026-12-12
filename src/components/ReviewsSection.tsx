@@ -211,48 +211,14 @@ export default function ReviewsSection({ decorativeHeading = false }: { decorati
 
   if (reviews.length === 0) return null;
 
-  const avgRating = 4.8;
-  const reviewCount = 22;
-
-  // Render individual Review + AggregateRating schema matching the
-  // testimonials actually shown below, for rich-result eligibility.
-  const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    name: "QXL Diagnostics",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      reviewCount: 22,
-    },
-    review: reviews.map((r) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.author_name },
-      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
-      reviewBody: r.content,
-    })),
-  };
-
   return (
     <section className="py-16 bg-white border-t border-gray-100">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
       <div className="max-w-[1260px] mx-auto px-4 w-full">
         <div className="text-center mb-10">
           <span className="inline-block bg-blue-50 text-[#2563eb] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest mb-2">
             Patient Reviews
           </span>
           <Heading className="text-[#0f2d5e] text-3xl font-extrabold mb-3">What Our Patients Say</Heading>
-          <div className="flex items-center justify-center gap-1.5">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <Star
-                key={i}
-                className={`w-5 h-5 ${i <= Math.round(avgRating) ? "fill-amber-400 text-amber-400" : "text-gray-300"}`}
-              />
-            ))}
-            <span className="text-slate-500 text-sm font-semibold ml-2">
-              4.9 out of 5
-            </span>
-          </div>
         </div>
 
         <style dangerouslySetInnerHTML={{ __html: `

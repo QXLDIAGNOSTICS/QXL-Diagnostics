@@ -906,7 +906,7 @@ export const PATIENT_GUIDE_PACKAGES: PackageItem[] = [
       "Other site-specific tests based on exposure"
     ],
     "fastingHours": "Fasting Instructions on Booking",
-    "tat": "Same-Day / Standard Clinical TAT",
+    "tat": "4–5 Days",
     "sampleType": "Blood / Specimen as per protocol"
   },
   {

@@ -66,7 +66,7 @@ export default function HairLossPage() {
         { q: "Why does hair fall out after illness or dengue?", a: "Telogen effluvium — diffuse shedding — commonly occurs 6–12 weeks after a major physical stress such as fever, infection, dengue, COVID-19, surgery or childbirth. The hair cycle is temporarily disrupted." },
         { q: "Does iron deficiency always show as low haemoglobin?", a: "No. Iron stores (measured by serum ferritin) can be depleted before haemoglobin falls to anaemic levels. This is why ferritin is often more useful than CBC alone in suspected iron-deficiency-related hair loss." },
       ],
-      clinicalNote: "QXL Diagnostics provides CBC, ferritin, iron studies, TSH, Vitamin D, Vitamin B12 and hormonal investigations with free home collection across Bengaluru. Test selection should follow your doctor's advice based on the pattern of hair loss and associated symptoms.",
+      clinicalNote: "QXL Diagnostics provides CBC, ferritin, iron studies, TSH, Vitamin D, Vitamin B12 and hormonal investigations with home collection (free above ₹1,000) across Bengaluru. Test selection should follow your doctor's advice based on the pattern of hair loss and associated symptoms.",
       relatedTopics: [
         { title: "Fatigue & Tiredness", url: "/health/fatigue-tiredness" },
         { title: "Skin Rash & Itching Causes", url: "/health/skin-rash-itching-causes" },

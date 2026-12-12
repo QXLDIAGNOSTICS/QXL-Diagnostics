@@ -48,7 +48,7 @@ export default function B2bReferenceLabPage() {
               Super-Speciality Reference Laboratory Partner for Bengaluru Hospitals &amp; Clinics
             </h1>
             <p className="text-blue-100 text-base md:text-lg mb-8 leading-relaxed font-medium">
-              Outsource specialized pathology, histopathology, molecular testing, and rare bio-assays to our NABL Accredited (NABLM1126KA10694) central laboratory in Kengeri, Mysuru Road.
+              Outsource specialized pathology, histopathology, molecular testing, and rare bio-assays to our NABL Accredited (NABLM1126KA10694) central laboratory in Kengeri, Mysore Road.
             </p>
             <div className="flex flex-wrap gap-4">
               <a href="#partner-form" className="bg-white text-[#0f2d5e] font-black px-7 py-3.5 rounded-full text-sm uppercase tracking-wider hover:bg-slate-100 transition-all shadow-lg">

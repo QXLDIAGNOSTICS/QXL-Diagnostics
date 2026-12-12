@@ -11,7 +11,7 @@ export const medicalReviewPanel: ArticleContent = {
   h1: "How QXL Doctors Review Our Sexual Health Content",
   eyebrow: "Editorial & Clinical Governance",
   answer:
-    "Every sexual-health page on qxldiagnostics.com is reviewed by a QXL doctor in the relevant specialty and approved by Dr. Shantakumar Muruda, MD (Medical Biochemistry), Founder & CEO. Content follows Koneman's Diagnostic Microbiology (7th edition), CDC STI guidelines and NACO national guidance. It was reviewed and approved on 4 December 2026 and is re-reviewed at least once a year.",
+    "Every sexual-health page on qxldiagnostics.com has a named QXL doctor as its clinical lead. When that doctor has reviewed the page and Dr. Shantakumar Muruda, MD (Medical Biochemistry), Founder & CEO, has approved it, the page says \"Medically reviewed by\" with the doctor's name and the date. Content follows Koneman's Diagnostic Microbiology (7th edition), CDC STI guidelines and NACO national guidance. Reviewed pages are re-reviewed at least once a year.",
   breadcrumb: [
     { name: "Sexual Health Hub", path: "/sexual-health" },
     { name: "Medical Review Panel", path: "/sexual-health/medical-review-panel" },
@@ -40,7 +40,7 @@ export const medicalReviewPanel: ArticleContent = {
         "A writer drafts the page from the reference texts below, in plain language.",
         "The specialty reviewer checks every medical statement: tests, samples, window periods, result meanings and next steps.",
         "Dr. Shantakumar Muruda gives final approval, and a signed review record (reviewer, page, date) is kept on file.",
-        "The page shows the reviewer, the approver and the review date. It is re-reviewed at least every 12 months, or sooner when guidelines or our test methods change.",
+        "The page then shows the reviewer, the approver and the review date. Until then it shows only its clinical lead. It is re-reviewed at least every 12 months, or sooner when guidelines or our test methods change.",
       ],
     },
     {

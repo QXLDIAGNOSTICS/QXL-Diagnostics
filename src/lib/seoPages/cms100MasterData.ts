@@ -5,7 +5,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "complete-blood-count",
     "title": "Complete Blood Count (CBC) Test in Bangalore | Price ₹260, Normal Range | QXL",
     "metaDescription": "Book Complete Blood Count (CBC) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹260. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Complete Blood Count (CBC) Test in Bangalore",
     "subtitle": "High-precision Complete Blood Count assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "260",
@@ -71,7 +71,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Complete Blood Count in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Complete Blood Count results?",
@@ -112,7 +112,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "hba1c",
     "title": "Haemoglobin A1c (HbA1c) Test in Bangalore | Price ₹270, Normal Range | QXL",
     "metaDescription": "Book Haemoglobin A1c (HbA1c) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹270. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Haemoglobin A1c (HbA1c) Test in Bangalore",
     "subtitle": "High-precision Haemoglobin A1c assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "270",
@@ -178,7 +178,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Haemoglobin A1c in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Haemoglobin A1c results?",
@@ -219,7 +219,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "fasting-blood-sugar",
     "title": "Fasting Plasma Glucose (Fasting Blood Sugar) Test in Bangalore | Price ₹280, Normal Range | QXL",
     "metaDescription": "Book Fasting Plasma Glucose (Fasting Blood Sugar) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹280. 8 to 10 hours overnight fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Fasting Plasma Glucose (Fasting Blood Sugar) Test in Bangalore",
     "subtitle": "High-precision Fasting Plasma Glucose assay accredited under ISO 15189:2022 standards. 8 to 10 hours overnight fasting required. Reports within 6 Hours.",
     "price": "280",
@@ -285,7 +285,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Fasting Plasma Glucose in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Fasting Plasma Glucose results?",
@@ -326,7 +326,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "post-prandial-blood-sugar",
     "title": "Postprandial Blood Glucose (PPBS) Test in Bangalore | Price ₹290, Normal Range | QXL",
     "metaDescription": "Book Postprandial Blood Glucose (PPBS) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹290. 8 to 10 hours overnight fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Postprandial Blood Glucose (PPBS) Test in Bangalore",
     "subtitle": "High-precision Postprandial Blood Glucose assay accredited under ISO 15189:2022 standards. 8 to 10 hours overnight fasting required. Reports within 6 Hours.",
     "price": "290",
@@ -392,7 +392,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Postprandial Blood Glucose in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Postprandial Blood Glucose results?",
@@ -433,7 +433,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "random-blood-sugar",
     "title": "Random Plasma Glucose (Random Blood Sugar) Test in Bangalore | Price ₹300, Normal Range | QXL",
     "metaDescription": "Book Random Plasma Glucose (Random Blood Sugar) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹300. 8 to 10 hours overnight fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Random Plasma Glucose (Random Blood Sugar) Test in Bangalore",
     "subtitle": "High-precision Random Plasma Glucose assay accredited under ISO 15189:2022 standards. 8 to 10 hours overnight fasting required. Reports within 6 Hours.",
     "price": "300",
@@ -499,7 +499,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Random Plasma Glucose in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Random Plasma Glucose results?",
@@ -540,7 +540,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "thyroid-profile",
     "title": "Thyroid Profile Total (T3, T4, TSH) Test in Bangalore | Price ₹350, Normal Range | QXL",
     "metaDescription": "Book Thyroid Profile Total (T3, T4, TSH) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹350. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Thyroid Profile Total (T3, T4, TSH) Test in Bangalore",
     "subtitle": "High-precision Thyroid Profile Total (T3, T4, TSH) assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "350",
@@ -606,7 +606,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Thyroid Profile Total (T3, T4, TSH) in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Thyroid Profile Total (T3, T4, TSH) results?",
@@ -647,7 +647,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "tsh",
     "title": "Thyroid-Stimulating Hormone (TSH) Test in Bangalore | Price ₹320, Normal Range | QXL",
     "metaDescription": "Book Thyroid-Stimulating Hormone (TSH) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹320. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Thyroid-Stimulating Hormone (TSH) Test in Bangalore",
     "subtitle": "High-precision Thyroid-Stimulating Hormone assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "320",
@@ -713,7 +713,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Thyroid-Stimulating Hormone in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Thyroid-Stimulating Hormone results?",
@@ -754,7 +754,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "free-t3",
     "title": "Free Triiodothyronine (FT3) Test in Bangalore | Price ₹330, Normal Range | QXL",
     "metaDescription": "Book Free Triiodothyronine (FT3) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹330. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Free Triiodothyronine (FT3) Test in Bangalore",
     "subtitle": "High-precision Free Triiodothyronine assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "330",
@@ -820,7 +820,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Free Triiodothyronine in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Free Triiodothyronine results?",
@@ -861,7 +861,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "free-t4",
     "title": "Free Thyroxine (FT4) Test in Bangalore | Price ₹340, Normal Range | QXL",
     "metaDescription": "Book Free Thyroxine (FT4) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹340. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Free Thyroxine (FT4) Test in Bangalore",
     "subtitle": "High-precision Free Thyroxine assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "340",
@@ -927,7 +927,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Free Thyroxine in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Free Thyroxine results?",
@@ -968,7 +968,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "lipid-profile",
     "title": "Lipid Profile (Lipid Profile) Test in Bangalore | Price ₹350, Normal Range | QXL",
     "metaDescription": "Book Lipid Profile (Lipid Profile) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹350. 8 to 10 hours overnight fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Lipid Profile (Lipid Profile) Test in Bangalore",
     "subtitle": "High-precision Lipid Profile assay accredited under ISO 15189:2022 standards. 8 to 10 hours overnight fasting required. Reports within 6 Hours.",
     "price": "350",
@@ -1034,7 +1034,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Lipid Profile in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Lipid Profile results?",
@@ -1075,7 +1075,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "liver-function-test",
     "title": "Liver Function Test Panel (Liver Function Test) Test in Bangalore | Price ₹360, Normal Range | QXL",
     "metaDescription": "Book Liver Function Test Panel (Liver Function Test) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹360. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Liver Function Test Panel (Liver Function Test) Test in Bangalore",
     "subtitle": "High-precision Liver Function Test Panel assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "360",
@@ -1141,7 +1141,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Liver Function Test Panel in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Liver Function Test Panel results?",
@@ -1182,7 +1182,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "kidney-function-test",
     "title": "Kidney Function Test Panel (Kidney Function Test) Test in Bangalore | Price ₹370, Normal Range | QXL",
     "metaDescription": "Book Kidney Function Test Panel (Kidney Function Test) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹370. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Kidney Function Test Panel (Kidney Function Test) Test in Bangalore",
     "subtitle": "High-precision Kidney Function Test Panel assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "370",
@@ -1248,7 +1248,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Kidney Function Test Panel in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Kidney Function Test Panel results?",
@@ -1289,7 +1289,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "creatinine",
     "title": "Creatinine with Estimated Glomerular Filtration Rate (Creatinine) Test in Bangalore | Price ₹380, Normal Range | QXL",
     "metaDescription": "Book Creatinine with Estimated Glomerular Filtration Rate (Creatinine) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹380. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Creatinine with Estimated Glomerular Filtration Rate (Creatinine) Test in Bangalore",
     "subtitle": "High-precision Creatinine with Estimated Glomerular Filtration Rate assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "380",
@@ -1355,7 +1355,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Creatinine with Estimated Glomerular Filtration Rate in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Creatinine with Estimated Glomerular Filtration Rate results?",
@@ -1396,7 +1396,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "uric-acid",
     "title": "Uric Acid (Uric Acid) Test in Bangalore | Price ₹390, Normal Range | QXL",
     "metaDescription": "Book Uric Acid (Uric Acid) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹390. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Uric Acid (Uric Acid) Test in Bangalore",
     "subtitle": "High-precision Uric Acid assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "390",
@@ -1462,7 +1462,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Uric Acid in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Uric Acid results?",
@@ -1503,7 +1503,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "crp",
     "title": "C-Reactive Protein (CRP) Test in Bangalore | Price ₹400, Normal Range | QXL",
     "metaDescription": "Book C-Reactive Protein (CRP) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹400. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "C-Reactive Protein (CRP) Test in Bangalore",
     "subtitle": "High-precision C-Reactive Protein assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "400",
@@ -1569,7 +1569,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for C-Reactive Protein in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with C-Reactive Protein results?",
@@ -1610,7 +1610,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "erythrocyte-sedimentation-rate",
     "title": "Erythrocyte Sedimentation Rate (ESR) Test in Bangalore | Price ₹410, Normal Range | QXL",
     "metaDescription": "Book Erythrocyte Sedimentation Rate (ESR) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹410. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Erythrocyte Sedimentation Rate (ESR) Test in Bangalore",
     "subtitle": "High-precision Erythrocyte Sedimentation Rate assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "410",
@@ -1676,7 +1676,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Erythrocyte Sedimentation Rate in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Erythrocyte Sedimentation Rate results?",
@@ -1717,7 +1717,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "vitamin-d",
     "title": "25-Hydroxy Vitamin D (Vitamin D) Test in Bangalore | Price ₹420, Normal Range | QXL",
     "metaDescription": "Book 25-Hydroxy Vitamin D (Vitamin D) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹420. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "25-Hydroxy Vitamin D (Vitamin D) Test in Bangalore",
     "subtitle": "High-precision 25-Hydroxy Vitamin D assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "420",
@@ -1783,7 +1783,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for 25-Hydroxy Vitamin D in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with 25-Hydroxy Vitamin D results?",
@@ -1824,7 +1824,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "vitamin-b12",
     "title": "Vitamin B12 (Vitamin B12) Test in Bangalore | Price ₹430, Normal Range | QXL",
     "metaDescription": "Book Vitamin B12 (Vitamin B12) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹430. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Vitamin B12 (Vitamin B12) Test in Bangalore",
     "subtitle": "High-precision Vitamin B12 assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "430",
@@ -1890,7 +1890,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Vitamin B12 in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Vitamin B12 results?",
@@ -1931,7 +1931,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ferritin",
     "title": "Ferritin (Ferritin) Test in Bangalore | Price ₹440, Normal Range | QXL",
     "metaDescription": "Book Ferritin (Ferritin) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹440. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Ferritin (Ferritin) Test in Bangalore",
     "subtitle": "High-precision Ferritin assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "440",
@@ -1997,7 +1997,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Ferritin in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Ferritin results?",
@@ -2038,7 +2038,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "iron-profile",
     "title": "Iron Profile (Iron Profile) Test in Bangalore | Price ₹450, Normal Range | QXL",
     "metaDescription": "Book Iron Profile (Iron Profile) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹450. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Iron Profile (Iron Profile) Test in Bangalore",
     "subtitle": "High-precision Iron Profile assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "450",
@@ -2104,7 +2104,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Iron Profile in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Iron Profile results?",
@@ -2145,7 +2145,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "calcium",
     "title": "Total Calcium (Calcium) Test in Bangalore | Price ₹460, Normal Range | QXL",
     "metaDescription": "Book Total Calcium (Calcium) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹460. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Total Calcium (Calcium) Test in Bangalore",
     "subtitle": "High-precision Total Calcium assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "460",
@@ -2211,7 +2211,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Total Calcium in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Total Calcium results?",
@@ -2252,7 +2252,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "magnesium",
     "title": "Magnesium (Magnesium) Test in Bangalore | Price ₹470, Normal Range | QXL",
     "metaDescription": "Book Magnesium (Magnesium) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹470. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Magnesium (Magnesium) Test in Bangalore",
     "subtitle": "High-precision Magnesium assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "470",
@@ -2318,7 +2318,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Magnesium in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Magnesium results?",
@@ -2359,7 +2359,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "electrolytes",
     "title": "Electrolyte Panel (Electrolytes) Test in Bangalore | Price ₹480, Normal Range | QXL",
     "metaDescription": "Book Electrolyte Panel (Electrolytes) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹480. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Electrolyte Panel (Electrolytes) Test in Bangalore",
     "subtitle": "High-precision Electrolyte Panel assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "480",
@@ -2425,7 +2425,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Electrolyte Panel in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Electrolyte Panel results?",
@@ -2466,7 +2466,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "urine-routine-microscopy",
     "title": "Urine Routine Examination (Urine Routine) Test in Bangalore | Price ₹490, Normal Range | QXL",
     "metaDescription": "Book Urine Routine Examination (Urine Routine) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹490. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Urine Routine Examination (Urine Routine) Test in Bangalore",
     "subtitle": "High-precision Urine Routine Examination assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "490",
@@ -2532,7 +2532,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Urine Routine Examination in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Urine Routine Examination results?",
@@ -2573,7 +2573,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "total-protein",
     "title": "Total Protein (Total Protein) Test in Bangalore | Price ₹500, Normal Range | QXL",
     "metaDescription": "Book Total Protein (Total Protein) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹500. No fasting required. 6 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Total Protein (Total Protein) Test in Bangalore",
     "subtitle": "High-precision Total Protein assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 6 Hours.",
     "price": "500",
@@ -2639,7 +2639,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Total Protein in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Total Protein results?",
@@ -2680,7 +2680,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "insulin-fasting",
     "title": "Insulin, Serum (Insulin) Test in Bangalore | Price ₹510, Normal Range | QXL",
     "metaDescription": "Book Insulin, Serum (Insulin) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹510. 8 to 10 hours overnight fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Insulin, Serum (Insulin) Test in Bangalore",
     "subtitle": "High-precision Insulin, Serum assay accredited under ISO 15189:2022 standards. 8 to 10 hours overnight fasting required. Reports within 12 Hours.",
     "price": "510",
@@ -2746,7 +2746,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Insulin, Serum in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Insulin, Serum results?",
@@ -2787,7 +2787,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "c-peptide",
     "title": "C-Peptide (C-peptide) Test in Bangalore | Price ₹520, Normal Range | QXL",
     "metaDescription": "Book C-Peptide (C-peptide) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹520. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "C-Peptide (C-peptide) Test in Bangalore",
     "subtitle": "High-precision C-Peptide assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "520",
@@ -2853,7 +2853,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for C-Peptide in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with C-Peptide results?",
@@ -2894,7 +2894,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "homa-ir",
     "title": "HOMA-IR Calculation (HOMA-IR) Test in Bangalore | Price ₹530, Normal Range | QXL",
     "metaDescription": "Book HOMA-IR Calculation (HOMA-IR) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹530. 8 to 10 hours overnight fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "HOMA-IR Calculation (HOMA-IR) Test in Bangalore",
     "subtitle": "High-precision HOMA-IR Calculation assay accredited under ISO 15189:2022 standards. 8 to 10 hours overnight fasting required. Reports within 12 Hours.",
     "price": "530",
@@ -2960,7 +2960,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for HOMA-IR Calculation in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with HOMA-IR Calculation results?",
@@ -3001,7 +3001,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "urine-microalbumin",
     "title": "Urine Albumin-Creatinine Ratio (Microalbumin) Test in Bangalore | Price ₹540, Normal Range | QXL",
     "metaDescription": "Book Urine Albumin-Creatinine Ratio (Microalbumin) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹540. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Urine Albumin-Creatinine Ratio (Microalbumin) Test in Bangalore",
     "subtitle": "High-precision Urine Albumin-Creatinine Ratio assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "540",
@@ -3067,7 +3067,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Urine Albumin-Creatinine Ratio in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Urine Albumin-Creatinine Ratio results?",
@@ -3108,7 +3108,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "apob-test",
     "title": "Apolipoprotein B (ApoB) Test in Bangalore | Price ₹550, Normal Range | QXL",
     "metaDescription": "Book Apolipoprotein B (ApoB) test at home in Bangalore. NABL Accredited precision, same-day reports, price ₹550. No fasting required. 12 Hours TAT.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Apolipoprotein B (ApoB) Test in Bangalore",
     "subtitle": "High-precision automated Apolipoprotein B immunoturbidimetric assay accredited under ISO 15189:2022 standards. No fasting required. Verified digital reports within 12 Hours.",
     "price": "550",
@@ -3193,7 +3193,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for ApoB in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with ApoB results?",
@@ -3224,7 +3224,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "lipoprotein-a-test",
     "title": "Lipoprotein(a) (Lp(a)) Test in Bangalore | Price ₹1,249, Normal Range | QXL",
     "metaDescription": "Book Lipoprotein(a) (Lp(a)) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1,249. 10–12 hrs fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Lipoprotein(a) (Lp(a)) Test in Bangalore",
     "subtitle": "High-precision Lipoprotein(a) assay accredited under ISO 15189:2022 standards. 10–12 hrs fasting required. Reports within 12 Hours.",
     "price": "1249",
@@ -3290,7 +3290,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Lipoprotein(a) in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Lipoprotein(a) results?",
@@ -3331,7 +3331,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "homocysteine-test",
     "title": "Homocysteine (Homocysteine) Test in Bangalore | Price ₹570, Normal Range | QXL",
     "metaDescription": "Book Homocysteine (Homocysteine) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹570. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Homocysteine (Homocysteine) Test in Bangalore",
     "subtitle": "High-precision Homocysteine assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "570",
@@ -3397,7 +3397,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Homocysteine in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Homocysteine results?",
@@ -3438,7 +3438,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "hs-crp",
     "title": "High-Sensitivity C-Reactive Protein (hs-CRP) Test in Bangalore | Price ₹580, Normal Range | QXL",
     "metaDescription": "Book High-Sensitivity C-Reactive Protein (hs-CRP) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹580. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "High-Sensitivity C-Reactive Protein (hs-CRP) Test in Bangalore",
     "subtitle": "High-precision High-Sensitivity C-Reactive Protein assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "580",
@@ -3504,7 +3504,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for High-Sensitivity C-Reactive Protein in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with High-Sensitivity C-Reactive Protein results?",
@@ -3545,7 +3545,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "testosterone-total",
     "title": "Total Testosterone (Testosterone) Test in Bangalore | Price ₹590, Normal Range | QXL",
     "metaDescription": "Book Total Testosterone (Testosterone) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹590. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Total Testosterone (Testosterone) Test in Bangalore",
     "subtitle": "High-precision Total Testosterone assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "590",
@@ -3611,7 +3611,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Total Testosterone in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Total Testosterone results?",
@@ -3652,7 +3652,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "testosterone-free",
     "title": "Free Testosterone (Free Testosterone) Test in Bangalore | Price ₹600, Normal Range | QXL",
     "metaDescription": "Book Free Testosterone (Free Testosterone) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹600. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Free Testosterone (Free Testosterone) Test in Bangalore",
     "subtitle": "High-precision Free Testosterone assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "600",
@@ -3718,7 +3718,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Free Testosterone in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Free Testosterone results?",
@@ -3759,7 +3759,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "prolactin",
     "title": "Prolactin (Prolactin) Test in Bangalore | Price ₹610, Normal Range | QXL",
     "metaDescription": "Book Prolactin (Prolactin) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹610. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Prolactin (Prolactin) Test in Bangalore",
     "subtitle": "High-precision Prolactin assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "610",
@@ -3825,7 +3825,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Prolactin in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Prolactin results?",
@@ -3866,7 +3866,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "lh",
     "title": "Luteinizing Hormone (LH) Test in Bangalore | Price ₹620, Normal Range | QXL",
     "metaDescription": "Book Luteinizing Hormone (LH) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹620. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Luteinizing Hormone (LH) Test in Bangalore",
     "subtitle": "High-precision Luteinizing Hormone assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "620",
@@ -3932,7 +3932,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Luteinizing Hormone in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Luteinizing Hormone results?",
@@ -3973,7 +3973,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "fsh",
     "title": "Follicle-Stimulating Hormone (FSH) Test in Bangalore | Price ₹630, Normal Range | QXL",
     "metaDescription": "Book Follicle-Stimulating Hormone (FSH) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹630. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Follicle-Stimulating Hormone (FSH) Test in Bangalore",
     "subtitle": "High-precision Follicle-Stimulating Hormone assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "630",
@@ -4039,7 +4039,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Follicle-Stimulating Hormone in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Follicle-Stimulating Hormone results?",
@@ -4080,7 +4080,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "estradioli",
     "title": "Estradiol (Estradiol) Test in Bangalore | Price ₹640, Normal Range | QXL",
     "metaDescription": "Book Estradiol (Estradiol) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹640. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Estradiol (Estradiol) Test in Bangalore",
     "subtitle": "High-precision Estradiol assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "640",
@@ -4146,7 +4146,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Estradiol in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Estradiol results?",
@@ -4187,7 +4187,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "progesterone",
     "title": "Progesterone (Progesterone) Test in Bangalore | Price ₹650, Normal Range | QXL",
     "metaDescription": "Book Progesterone (Progesterone) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹650. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Progesterone (Progesterone) Test in Bangalore",
     "subtitle": "High-precision Progesterone assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "650",
@@ -4253,7 +4253,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Progesterone in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Progesterone results?",
@@ -4294,7 +4294,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "amh",
     "title": "Anti-Müllerian Hormone (AMH) Test in Bangalore | Price ₹660, Normal Range | QXL",
     "metaDescription": "Book Anti-Müllerian Hormone (AMH) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹660. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Anti-Müllerian Hormone (AMH) Test in Bangalore",
     "subtitle": "High-precision Anti-Müllerian Hormone assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "660",
@@ -4360,7 +4360,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Anti-Müllerian Hormone in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Anti-Müllerian Hormone results?",
@@ -4401,7 +4401,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "cortisol",
     "title": "Cortisol (Cortisol) Test in Bangalore | Price ₹670, Normal Range | QXL",
     "metaDescription": "Book Cortisol (Cortisol) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹670. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Cortisol (Cortisol) Test in Bangalore",
     "subtitle": "High-precision Cortisol assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "670",
@@ -4467,7 +4467,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Cortisol in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Cortisol results?",
@@ -4508,7 +4508,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "dhea-s",
     "title": "Dehydroepiandrosterone Sulfate (DHEAS) Test in Bangalore | Price ₹680, Normal Range | QXL",
     "metaDescription": "Book Dehydroepiandrosterone Sulfate (DHEAS) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹680. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Dehydroepiandrosterone Sulfate (DHEAS) Test in Bangalore",
     "subtitle": "High-precision Dehydroepiandrosterone Sulfate assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "680",
@@ -4574,7 +4574,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Dehydroepiandrosterone Sulfate in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Dehydroepiandrosterone Sulfate results?",
@@ -4615,7 +4615,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "beta-hcg",
     "title": "Quantitative Beta Human Chorionic Gonadotropin (beta-hCG) Test in Bangalore | Price ₹690, Normal Range | QXL",
     "metaDescription": "Book Quantitative Beta Human Chorionic Gonadotropin (beta-hCG) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹690. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Quantitative Beta Human Chorionic Gonadotropin (beta-hCG) Test in Bangalore",
     "subtitle": "High-precision Quantitative Beta Human Chorionic Gonadotropin assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "690",
@@ -4681,7 +4681,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Quantitative Beta Human Chorionic Gonadotropin in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Quantitative Beta Human Chorionic Gonadotropin results?",
@@ -4722,7 +4722,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "double-marker-test",
     "title": "First-Trimester Double Marker Screen (Double Marker) Test in Bangalore | Price ₹700, Normal Range | QXL",
     "metaDescription": "Book First-Trimester Double Marker Screen (Double Marker) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹700. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "First-Trimester Double Marker Screen (Double Marker) Test in Bangalore",
     "subtitle": "High-precision First-Trimester Double Marker Screen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "700",
@@ -4788,7 +4788,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for First-Trimester Double Marker Screen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with First-Trimester Double Marker Screen results?",
@@ -4829,7 +4829,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "papp-a-test",
     "title": "Pregnancy-Associated Plasma Protein A (PAPP-A) Test in Bangalore | Price ₹710, Normal Range | QXL",
     "metaDescription": "Book Pregnancy-Associated Plasma Protein A (PAPP-A) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹710. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Pregnancy-Associated Plasma Protein A (PAPP-A) Test in Bangalore",
     "subtitle": "High-precision Pregnancy-Associated Plasma Protein A assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "710",
@@ -4895,7 +4895,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Pregnancy-Associated Plasma Protein A in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Pregnancy-Associated Plasma Protein A results?",
@@ -4936,7 +4936,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "free-beta-hcg-test",
     "title": "Free Beta Human Chorionic Gonadotropin (Free beta-hCG) Test in Bangalore | Price ₹720, Normal Range | QXL",
     "metaDescription": "Book Free Beta Human Chorionic Gonadotropin (Free beta-hCG) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹720. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Free Beta Human Chorionic Gonadotropin (Free beta-hCG) Test in Bangalore",
     "subtitle": "High-precision Free Beta Human Chorionic Gonadotropin assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "720",
@@ -5002,7 +5002,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Free Beta Human Chorionic Gonadotropin in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Free Beta Human Chorionic Gonadotropin results?",
@@ -5043,7 +5043,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "triple-marker-test",
     "title": "Second-Trimester Triple Marker Screen (Triple Marker) Test in Bangalore | Price ₹730, Normal Range | QXL",
     "metaDescription": "Book Second-Trimester Triple Marker Screen (Triple Marker) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹730. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Second-Trimester Triple Marker Screen (Triple Marker) Test in Bangalore",
     "subtitle": "High-precision Second-Trimester Triple Marker Screen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "730",
@@ -5109,7 +5109,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Second-Trimester Triple Marker Screen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Second-Trimester Triple Marker Screen results?",
@@ -5150,7 +5150,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "quadruple-marker-test",
     "title": "Second-Trimester Quadruple Marker Screen (Quadruple Marker) Test in Bangalore | Price ₹740, Normal Range | QXL",
     "metaDescription": "Book Second-Trimester Quadruple Marker Screen (Quadruple Marker) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹740. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Second-Trimester Quadruple Marker Screen (Quadruple Marker) Test in Bangalore",
     "subtitle": "High-precision Second-Trimester Quadruple Marker Screen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "740",
@@ -5216,7 +5216,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Second-Trimester Quadruple Marker Screen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Second-Trimester Quadruple Marker Screen results?",
@@ -5257,7 +5257,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ana-test",
     "title": "Antinuclear Antibody Screen (ANA) Test in Bangalore | Price ₹750, Normal Range | QXL",
     "metaDescription": "Book Antinuclear Antibody Screen (ANA) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹750. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Antinuclear Antibody Screen (ANA) Test in Bangalore",
     "subtitle": "High-precision Antinuclear Antibody Screen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "750",
@@ -5323,7 +5323,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Antinuclear Antibody Screen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Antinuclear Antibody Screen results?",
@@ -5364,7 +5364,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ana-profile",
     "title": "Antinuclear Antibody Profile (ANA Profile) Test in Bangalore | Price ₹760, Normal Range | QXL",
     "metaDescription": "Book Antinuclear Antibody Profile (ANA Profile) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹760. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Antinuclear Antibody Profile (ANA Profile) Test in Bangalore",
     "subtitle": "High-precision Antinuclear Antibody Profile assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "760",
@@ -5430,7 +5430,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Antinuclear Antibody Profile in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Antinuclear Antibody Profile results?",
@@ -5471,7 +5471,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ana-ifa-test",
     "title": "Antinuclear Antibody by HEp-2 Indirect Immunofluorescence (ANA IFA) Test in Bangalore | Price ₹770, Normal Range | QXL",
     "metaDescription": "Book Antinuclear Antibody by HEp-2 Indirect Immunofluorescence (ANA IFA) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹770. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Antinuclear Antibody by HEp-2 Indirect Immunofluorescence (ANA IFA) Test in Bangalore",
     "subtitle": "High-precision Antinuclear Antibody by HEp-2 Indirect Immunofluorescence assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "770",
@@ -5537,7 +5537,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Antinuclear Antibody by HEp-2 Indirect Immunofluorescence in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Antinuclear Antibody by HEp-2 Indirect Immunofluorescence results?",
@@ -5578,7 +5578,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "anti-dsdna-test",
     "title": "Anti-Double-Stranded DNA Antibody (Anti-dsDNA) Test in Bangalore | Price ₹780, Normal Range | QXL",
     "metaDescription": "Book Anti-Double-Stranded DNA Antibody (Anti-dsDNA) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹780. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Anti-Double-Stranded DNA Antibody (Anti-dsDNA) Test in Bangalore",
     "subtitle": "High-precision Anti-Double-Stranded DNA Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "780",
@@ -5644,7 +5644,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Anti-Double-Stranded DNA Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Anti-Double-Stranded DNA Antibody results?",
@@ -5685,7 +5685,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ena-profile-test",
     "title": "Extractable Nuclear Antigen Profile (ENA Profile) Test in Bangalore | Price ₹790, Normal Range | QXL",
     "metaDescription": "Book Extractable Nuclear Antigen Profile (ENA Profile) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹790. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Extractable Nuclear Antigen Profile (ENA Profile) Test in Bangalore",
     "subtitle": "High-precision Extractable Nuclear Antigen Profile assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "790",
@@ -5751,7 +5751,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Extractable Nuclear Antigen Profile in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Extractable Nuclear Antigen Profile results?",
@@ -5792,7 +5792,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "anti-ccp-test",
     "title": "Anti-Cyclic Citrullinated Peptide Antibody (Anti-CCP) Test in Bangalore | Price ₹800, Normal Range | QXL",
     "metaDescription": "Book Anti-Cyclic Citrullinated Peptide Antibody (Anti-CCP) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹800. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Anti-Cyclic Citrullinated Peptide Antibody (Anti-CCP) Test in Bangalore",
     "subtitle": "High-precision Anti-Cyclic Citrullinated Peptide Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "800",
@@ -5858,7 +5858,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Anti-Cyclic Citrullinated Peptide Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Anti-Cyclic Citrullinated Peptide Antibody results?",
@@ -5899,7 +5899,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "rheumatoid-factor-test",
     "title": "Rheumatoid Factor (Rheumatoid Factor) Test in Bangalore | Price ₹810, Normal Range | QXL",
     "metaDescription": "Book Rheumatoid Factor (Rheumatoid Factor) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹810. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Rheumatoid Factor (Rheumatoid Factor) Test in Bangalore",
     "subtitle": "High-precision Rheumatoid Factor assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "810",
@@ -5965,7 +5965,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Rheumatoid Factor in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Rheumatoid Factor results?",
@@ -6006,7 +6006,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "anca-test",
     "title": "Antineutrophil Cytoplasmic Antibodies by IFA (ANCA) Test in Bangalore | Price ₹820, Normal Range | QXL",
     "metaDescription": "Book Antineutrophil Cytoplasmic Antibodies by IFA (ANCA) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹820. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Antineutrophil Cytoplasmic Antibodies by IFA (ANCA) Test in Bangalore",
     "subtitle": "High-precision Antineutrophil Cytoplasmic Antibodies by IFA assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "820",
@@ -6072,7 +6072,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Antineutrophil Cytoplasmic Antibodies by IFA in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Antineutrophil Cytoplasmic Antibodies by IFA results?",
@@ -6113,7 +6113,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "pr3-test",
     "title": "Proteinase 3 Antibody (PR3) Test in Bangalore | Price ₹830, Normal Range | QXL",
     "metaDescription": "Book Proteinase 3 Antibody (PR3) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹830. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Proteinase 3 Antibody (PR3) Test in Bangalore",
     "subtitle": "High-precision Proteinase 3 Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "830",
@@ -6179,7 +6179,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Proteinase 3 Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Proteinase 3 Antibody results?",
@@ -6220,7 +6220,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "mpo-test",
     "title": "Myeloperoxidase Antibody (MPO) Test in Bangalore | Price ₹840, Normal Range | QXL",
     "metaDescription": "Book Myeloperoxidase Antibody (MPO) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹840. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Myeloperoxidase Antibody (MPO) Test in Bangalore",
     "subtitle": "High-precision Myeloperoxidase Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "840",
@@ -6286,7 +6286,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Myeloperoxidase Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Myeloperoxidase Antibody results?",
@@ -6327,7 +6327,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "c3-complement-test",
     "title": "Complement Component C3 (C3) Test in Bangalore | Price ₹850, Normal Range | QXL",
     "metaDescription": "Book Complement Component C3 (C3) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹850. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Complement Component C3 (C3) Test in Bangalore",
     "subtitle": "High-precision Complement Component C3 assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "850",
@@ -6393,7 +6393,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Complement Component C3 in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Complement Component C3 results?",
@@ -6434,7 +6434,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "c4-complement-test",
     "title": "Complement Component C4 (C4) Test in Bangalore | Price ₹860, Normal Range | QXL",
     "metaDescription": "Book Complement Component C4 (C4) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹860. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Complement Component C4 (C4) Test in Bangalore",
     "subtitle": "High-precision Complement Component C4 assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "860",
@@ -6500,7 +6500,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Complement Component C4 in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Complement Component C4 results?",
@@ -6541,7 +6541,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "total-ige-test",
     "title": "Total Immunoglobulin E (Total IgE) Test in Bangalore | Price ₹870, Normal Range | QXL",
     "metaDescription": "Book Total Immunoglobulin E (Total IgE) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹870. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Total Immunoglobulin E (Total IgE) Test in Bangalore",
     "subtitle": "High-precision Total Immunoglobulin E assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "870",
@@ -6607,7 +6607,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Total Immunoglobulin E in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Total Immunoglobulin E results?",
@@ -6648,7 +6648,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "specific-ige-test",
     "title": "Allergen-Specific Immunoglobulin E (Specific IgE) Test in Bangalore | Price ₹969, Normal Range | QXL",
     "metaDescription": "Book Allergen-Specific Immunoglobulin E (Specific IgE) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹969. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Allergen-Specific Immunoglobulin E (Specific IgE) Test in Bangalore",
     "subtitle": "High-precision Allergen-Specific Immunoglobulin E assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "969",
@@ -6714,7 +6714,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Allergen-Specific Immunoglobulin E in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Allergen-Specific Immunoglobulin E results?",
@@ -6755,7 +6755,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "allergy-profile-test",
     "title": "Allergy Profile (Allergy Profile) Test in Bangalore | Price ₹890, Normal Range | QXL",
     "metaDescription": "Book Allergy Profile (Allergy Profile) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹890. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Allergy Profile (Allergy Profile) Test in Bangalore",
     "subtitle": "High-precision Allergy Profile assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "890",
@@ -6821,7 +6821,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Allergy Profile in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Allergy Profile results?",
@@ -6862,7 +6862,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "food-intolerance-test",
     "title": "Food-Specific IgG Panel (Food Intolerance) (Food Intolerance Test) Test in Bangalore | Price ₹900, Normal Range | QXL",
     "metaDescription": "Book Food-Specific IgG Panel (Food Intolerance) (Food Intolerance Test) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹900. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Food-Specific IgG Panel (Food Intolerance) (Food Intolerance Test) Test in Bangalore",
     "subtitle": "High-precision Food-Specific IgG Panel (Food Intolerance) assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "900",
@@ -6928,7 +6928,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Food-Specific IgG Panel (Food Intolerance) in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Food-Specific IgG Panel (Food Intolerance) results?",
@@ -6969,7 +6969,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "psa-test",
     "title": "Total Prostate-Specific Antigen (PSA) Test in Bangalore | Price ₹910, Normal Range | QXL",
     "metaDescription": "Book Total Prostate-Specific Antigen (PSA) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹910. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Total Prostate-Specific Antigen (PSA) Test in Bangalore",
     "subtitle": "High-precision Total Prostate-Specific Antigen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "910",
@@ -7035,7 +7035,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Total Prostate-Specific Antigen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Total Prostate-Specific Antigen results?",
@@ -7076,7 +7076,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "free-psa",
     "title": "Free Prostate-Specific Antigen (Free PSA) Test in Bangalore | Price ₹920, Normal Range | QXL",
     "metaDescription": "Book Free Prostate-Specific Antigen (Free PSA) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹920. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Free Prostate-Specific Antigen (Free PSA) Test in Bangalore",
     "subtitle": "High-precision Free Prostate-Specific Antigen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "920",
@@ -7142,7 +7142,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Free Prostate-Specific Antigen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Free Prostate-Specific Antigen results?",
@@ -7183,7 +7183,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ca-125",
     "title": "Cancer Antigen 125 (CA-125) Test in Bangalore | Price ₹930, Normal Range | QXL",
     "metaDescription": "Book Cancer Antigen 125 (CA-125) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹930. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Cancer Antigen 125 (CA-125) Test in Bangalore",
     "subtitle": "High-precision Cancer Antigen 125 assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "930",
@@ -7249,7 +7249,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Cancer Antigen 125 in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Cancer Antigen 125 results?",
@@ -7290,7 +7290,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "cea",
     "title": "Carcinoembryonic Antigen (CEA) Test in Bangalore | Price ₹940, Normal Range | QXL",
     "metaDescription": "Book Carcinoembryonic Antigen (CEA) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹940. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Carcinoembryonic Antigen (CEA) Test in Bangalore",
     "subtitle": "High-precision Carcinoembryonic Antigen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "940",
@@ -7356,7 +7356,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Carcinoembryonic Antigen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Carcinoembryonic Antigen results?",
@@ -7397,7 +7397,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "afp",
     "title": "Alpha-Fetoprotein Tumour Marker (AFP) Test in Bangalore | Price ₹950, Normal Range | QXL",
     "metaDescription": "Book Alpha-Fetoprotein Tumour Marker (AFP) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹950. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Alpha-Fetoprotein Tumour Marker (AFP) Test in Bangalore",
     "subtitle": "High-precision Alpha-Fetoprotein Tumour Marker assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "950",
@@ -7463,7 +7463,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Alpha-Fetoprotein Tumour Marker in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Alpha-Fetoprotein Tumour Marker results?",
@@ -7504,7 +7504,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ca-19-9",
     "title": "Cancer Antigen 19-9 (CA 19-9) Test in Bangalore | Price ₹960, Normal Range | QXL",
     "metaDescription": "Book Cancer Antigen 19-9 (CA 19-9) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹960. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Cancer Antigen 19-9 (CA 19-9) Test in Bangalore",
     "subtitle": "High-precision Cancer Antigen 19-9 assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "960",
@@ -7570,7 +7570,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Cancer Antigen 19-9 in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Cancer Antigen 19-9 results?",
@@ -7611,7 +7611,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ca-15-3",
     "title": "Cancer Antigen 15-3 (CA 15-3) Test in Bangalore | Price ₹970, Normal Range | QXL",
     "metaDescription": "Book Cancer Antigen 15-3 (CA 15-3) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹970. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Cancer Antigen 15-3 (CA 15-3) Test in Bangalore",
     "subtitle": "High-precision Cancer Antigen 15-3 assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "970",
@@ -7677,7 +7677,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Cancer Antigen 15-3 in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Cancer Antigen 15-3 results?",
@@ -7718,7 +7718,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "beta-hcg-tumour-marker",
     "title": "Beta-hCG Tumour Marker (beta-hCG tumour marker) Test in Bangalore | Price ₹980, Normal Range | QXL",
     "metaDescription": "Book Beta-hCG Tumour Marker (beta-hCG tumour marker) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹980. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Beta-hCG Tumour Marker (beta-hCG tumour marker) Test in Bangalore",
     "subtitle": "High-precision Beta-hCG Tumour Marker assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "980",
@@ -7784,7 +7784,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Beta-hCG Tumour Marker in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Beta-hCG Tumour Marker results?",
@@ -7825,7 +7825,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "troponin-test",
     "title": "High-Sensitivity Cardiac Troponin (Troponin) Test in Bangalore | Price ₹990, Normal Range | QXL",
     "metaDescription": "Book High-Sensitivity Cardiac Troponin (Troponin) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹990. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "High-Sensitivity Cardiac Troponin (Troponin) Test in Bangalore",
     "subtitle": "High-precision High-Sensitivity Cardiac Troponin assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "990",
@@ -7891,7 +7891,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for High-Sensitivity Cardiac Troponin in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with High-Sensitivity Cardiac Troponin results?",
@@ -7932,7 +7932,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "nt-probnp",
     "title": "N-Terminal pro-B-Type Natriuretic Peptide (NT-proBNP) Test in Bangalore | Price ₹1000, Normal Range | QXL",
     "metaDescription": "Book N-Terminal pro-B-Type Natriuretic Peptide (NT-proBNP) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1000. No fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "N-Terminal pro-B-Type Natriuretic Peptide (NT-proBNP) Test in Bangalore",
     "subtitle": "High-precision N-Terminal pro-B-Type Natriuretic Peptide assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 12 Hours.",
     "price": "1000",
@@ -7998,7 +7998,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for N-Terminal pro-B-Type Natriuretic Peptide in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with N-Terminal pro-B-Type Natriuretic Peptide results?",
@@ -8039,7 +8039,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "ck-mb",
     "title": "Creatine Kinase-MB Mass (CK-MB) Test in Bangalore | Price ₹1010, Normal Range | QXL",
     "metaDescription": "Book Creatine Kinase-MB Mass (CK-MB) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1010. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Creatine Kinase-MB Mass (CK-MB) Test in Bangalore",
     "subtitle": "High-precision Creatine Kinase-MB Mass assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1010",
@@ -8105,7 +8105,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Creatine Kinase-MB Mass in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Creatine Kinase-MB Mass results?",
@@ -8146,7 +8146,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "apob-test",
     "title": "Apolipoprotein B (ApoB) Test in Bangalore | Price ₹550, Normal Range | QXL",
     "metaDescription": "Book Apolipoprotein B (ApoB) test at home in Bangalore. NABL Accredited precision, same-day reports, price ₹550. No fasting required. 12 Hours TAT.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Apolipoprotein B (ApoB) Test in Bangalore",
     "subtitle": "High-precision automated Apolipoprotein B immunoturbidimetric assay accredited under ISO 15189:2022 standards. No fasting required. Verified digital reports within 12 Hours.",
     "price": "550",
@@ -8245,7 +8245,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "lipoprotein-a",
     "title": "Lipoprotein(a) Test in Bangalore | Price ₹1,249, Normal Range | QXL",
     "metaDescription": "Book Lipoprotein(a) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1,249. 10–12 hrs fasting required. 12 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Lipoprotein(a) Test in Bangalore",
     "subtitle": "High-precision Lipoprotein(a) assay accredited under ISO 15189:2022 standards. 10–12 hrs fasting required. Reports within 12 Hours.",
     "price": "1249",
@@ -8311,7 +8311,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Lipoprotein(a) (Genomic Lipid) in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Lipoprotein(a) (Genomic Lipid) results?",
@@ -8352,7 +8352,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "spep",
     "title": "Serum Protein Electrophoresis (SPEP) Test in Bangalore | Price ₹1040, Normal Range | QXL",
     "metaDescription": "Book Serum Protein Electrophoresis (SPEP) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1040. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Serum Protein Electrophoresis (SPEP) Test in Bangalore",
     "subtitle": "High-precision Serum Protein Electrophoresis assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1040",
@@ -8418,7 +8418,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Serum Protein Electrophoresis in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Serum Protein Electrophoresis results?",
@@ -8459,7 +8459,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "immunofixation",
     "title": "Serum Immunofixation Electrophoresis (Immunofixation) Test in Bangalore | Price ₹1050, Normal Range | QXL",
     "metaDescription": "Book Serum Immunofixation Electrophoresis (Immunofixation) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1050. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Serum Immunofixation Electrophoresis (Immunofixation) Test in Bangalore",
     "subtitle": "High-precision Serum Immunofixation Electrophoresis assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1050",
@@ -8525,7 +8525,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Serum Immunofixation Electrophoresis in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Serum Immunofixation Electrophoresis results?",
@@ -8566,7 +8566,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "serum-free-light-chains",
     "title": "Serum Free Light Chains with Kappa/Lambda Ratio (Serum Free Light Chains) Test in Bangalore | Price ₹1060, Normal Range | QXL",
     "metaDescription": "Book Serum Free Light Chains with Kappa/Lambda Ratio (Serum Free Light Chains) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1060. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Serum Free Light Chains with Kappa/Lambda Ratio (Serum Free Light Chains) Test in Bangalore",
     "subtitle": "High-precision Serum Free Light Chains with Kappa/Lambda Ratio assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1060",
@@ -8632,7 +8632,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Serum Free Light Chains with Kappa/Lambda Ratio in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Serum Free Light Chains with Kappa/Lambda Ratio results?",
@@ -8673,7 +8673,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "urine-protein-electrophoresis",
     "title": "Urine Protein Electrophoresis (Urine Protein Electrophoresis) Test in Bangalore | Price ₹1070, Normal Range | QXL",
     "metaDescription": "Book Urine Protein Electrophoresis (Urine Protein Electrophoresis) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1070. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Urine Protein Electrophoresis (Urine Protein Electrophoresis) Test in Bangalore",
     "subtitle": "High-precision Urine Protein Electrophoresis assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1070",
@@ -8739,7 +8739,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Urine Protein Electrophoresis in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Urine Protein Electrophoresis results?",
@@ -8780,7 +8780,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "dengue-ns1-antigen",
     "title": "Dengue NS1 Antigen (Dengue NS1) Test in Bangalore | Price ₹1080, Normal Range | QXL",
     "metaDescription": "Book Dengue NS1 Antigen (Dengue NS1) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1080. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Dengue NS1 Antigen (Dengue NS1) Test in Bangalore",
     "subtitle": "High-precision Dengue NS1 Antigen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1080",
@@ -8846,7 +8846,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Dengue NS1 Antigen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Dengue NS1 Antigen results?",
@@ -8887,7 +8887,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "dengue-igm-igg",
     "title": "Dengue IgM and IgG Antibodies (Dengue IgM/IgG) Test in Bangalore | Price ₹1090, Normal Range | QXL",
     "metaDescription": "Book Dengue IgM and IgG Antibodies (Dengue IgM/IgG) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1090. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Dengue IgM and IgG Antibodies (Dengue IgM/IgG) Test in Bangalore",
     "subtitle": "High-precision Dengue IgM and IgG Antibodies assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1090",
@@ -8953,7 +8953,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Dengue IgM and IgG Antibodies in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Dengue IgM and IgG Antibodies results?",
@@ -8994,7 +8994,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "malaria-parasite",
     "title": "Malaria Parasite Detection (Malaria) Test in Bangalore | Price ₹1100, Normal Range | QXL",
     "metaDescription": "Book Malaria Parasite Detection (Malaria) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1100. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Malaria Parasite Detection (Malaria) Test in Bangalore",
     "subtitle": "High-precision Malaria Parasite Detection assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1100",
@@ -9060,7 +9060,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Malaria Parasite Detection in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Malaria Parasite Detection results?",
@@ -9101,7 +9101,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "widal-test",
     "title": "Typhoid Fever Diagnostic Testing (Typhoid) Test in Bangalore | Price ₹1110, Normal Range | QXL",
     "metaDescription": "Book Typhoid Fever Diagnostic Testing (Typhoid) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1110. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Typhoid Fever Diagnostic Testing (Typhoid) Test in Bangalore",
     "subtitle": "High-precision Typhoid Fever Diagnostic Testing assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1110",
@@ -9167,7 +9167,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Typhoid Fever Diagnostic Testing in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Typhoid Fever Diagnostic Testing results?",
@@ -9208,7 +9208,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "hbsag",
     "title": "Hepatitis B Surface Antigen (HBsAg) Test in Bangalore | Price ₹1120, Normal Range | QXL",
     "metaDescription": "Book Hepatitis B Surface Antigen (HBsAg) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1120. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Hepatitis B Surface Antigen (HBsAg) Test in Bangalore",
     "subtitle": "High-precision Hepatitis B Surface Antigen assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1120",
@@ -9274,7 +9274,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Hepatitis B Surface Antigen in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Hepatitis B Surface Antigen results?",
@@ -9315,7 +9315,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "anti-hcv",
     "title": "Hepatitis C Antibody (HCV) Test in Bangalore | Price ₹1130, Normal Range | QXL",
     "metaDescription": "Book Hepatitis C Antibody (HCV) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1130. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Hepatitis C Antibody (HCV) Test in Bangalore",
     "subtitle": "High-precision Hepatitis C Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1130",
@@ -9381,7 +9381,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Hepatitis C Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Hepatitis C Antibody results?",
@@ -9422,7 +9422,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "hiv-1-2-antibody",
     "title": "HIV-1/2 Antigen and Antibody Screening (HIV screening) Test in Bangalore | Price ₹1140, Normal Range | QXL",
     "metaDescription": "Book HIV-1/2 Antigen and Antibody Screening (HIV screening) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1140. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "HIV-1/2 Antigen and Antibody Screening (HIV screening) Test in Bangalore",
     "subtitle": "High-precision HIV-1/2 Antigen and Antibody Screening assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1140",
@@ -9488,7 +9488,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for HIV-1/2 Antigen and Antibody Screening in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with HIV-1/2 Antigen and Antibody Screening results?",
@@ -9529,7 +9529,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "h1n1-pcr-test",
     "title": "Influenza A(H1N1) RT-PCR (H1N1 PCR) Test in Bangalore | Price ₹1150, Normal Range | QXL",
     "metaDescription": "Book Influenza A(H1N1) RT-PCR (H1N1 PCR) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1150. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Influenza A(H1N1) RT-PCR (H1N1 PCR) Test in Bangalore",
     "subtitle": "High-precision Influenza A(H1N1) RT-PCR assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1150",
@@ -9595,7 +9595,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Influenza A(H1N1) RT-PCR in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Influenza A(H1N1) RT-PCR results?",
@@ -9636,7 +9636,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "aqp4-nmo-antibody",
     "title": "Aquaporin-4 IgG Antibody (AQP4/NMO) Test in Bangalore | Price ₹1160, Normal Range | QXL",
     "metaDescription": "Book Aquaporin-4 IgG Antibody (AQP4/NMO) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1160. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Aquaporin-4 IgG Antibody (AQP4/NMO) Test in Bangalore",
     "subtitle": "High-precision Aquaporin-4 IgG Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1160",
@@ -9702,7 +9702,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Aquaporin-4 IgG Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Aquaporin-4 IgG Antibody results?",
@@ -9743,7 +9743,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "mog-antibody",
     "title": "Myelin Oligodendrocyte Glycoprotein IgG1 Antibody (MOG Antibody) Test in Bangalore | Price ₹1170, Normal Range | QXL",
     "metaDescription": "Book Myelin Oligodendrocyte Glycoprotein IgG1 Antibody (MOG Antibody) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1170. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Myelin Oligodendrocyte Glycoprotein IgG1 Antibody (MOG Antibody) Test in Bangalore",
     "subtitle": "High-precision Myelin Oligodendrocyte Glycoprotein IgG1 Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1170",
@@ -9809,7 +9809,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Myelin Oligodendrocyte Glycoprotein IgG1 Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Myelin Oligodendrocyte Glycoprotein IgG1 Antibody results?",
@@ -9850,7 +9850,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "anti-nmda-receptor-antibody",
     "title": "N-Methyl-D-Aspartate Receptor Antibody (Anti-NMDA receptor antibody) Test in Bangalore | Price ₹1180, Normal Range | QXL",
     "metaDescription": "Book N-Methyl-D-Aspartate Receptor Antibody (Anti-NMDA receptor antibody) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1180. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "N-Methyl-D-Aspartate Receptor Antibody (Anti-NMDA receptor antibody) Test in Bangalore",
     "subtitle": "High-precision N-Methyl-D-Aspartate Receptor Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1180",
@@ -9916,7 +9916,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for N-Methyl-D-Aspartate Receptor Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with N-Methyl-D-Aspartate Receptor Antibody results?",
@@ -9957,7 +9957,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "paraneoplastic-panel",
     "title": "Paraneoplastic Neurologic Antibody Panel (Paraneoplastic panel) Test in Bangalore | Price ₹8,075, Normal Range | QXL",
     "metaDescription": "Book Paraneoplastic Neurologic Antibody Panel (Paraneoplastic panel) test at home in Bangalore. NABL Accredited precision, reports in 3–5 days, starting at ₹8,075. No fasting required.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Paraneoplastic Neurologic Antibody Panel (Paraneoplastic panel) Test in Bangalore",
     "subtitle": "High-precision Paraneoplastic Neurologic Antibody Panel assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 3–5 Days.",
     "price": "8075",
@@ -10023,7 +10023,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Paraneoplastic Neurologic Antibody Panel in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Paraneoplastic Neurologic Antibody Panel results?",
@@ -10130,7 +10130,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Autoimmune Encephalitis Antibody Panel in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Autoimmune Encephalitis Antibody Panel results?",
@@ -10171,7 +10171,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "oligoclonal-bands",
     "title": "Oligoclonal Bands, Paired CSF and Serum (Oligoclonal bands) Test in Bangalore | Price ₹1210, Normal Range | QXL",
     "metaDescription": "Book Oligoclonal Bands, Paired CSF and Serum (Oligoclonal bands) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1210. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Oligoclonal Bands, Paired CSF and Serum (Oligoclonal bands) Test in Bangalore",
     "subtitle": "High-precision Oligoclonal Bands, Paired CSF and Serum assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1210",
@@ -10237,7 +10237,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Oligoclonal Bands, Paired CSF and Serum in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Oligoclonal Bands, Paired CSF and Serum results?",
@@ -10278,7 +10278,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "coeliac-profile",
     "title": "Coeliac Disease Antibody Profile (Coeliac Profile) Test in Bangalore | Price ₹1220, Normal Range | QXL",
     "metaDescription": "Book Coeliac Disease Antibody Profile (Coeliac Profile) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1220. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Coeliac Disease Antibody Profile (Coeliac Profile) Test in Bangalore",
     "subtitle": "High-precision Coeliac Disease Antibody Profile assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1220",
@@ -10344,7 +10344,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Coeliac Disease Antibody Profile in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Coeliac Disease Antibody Profile results?",
@@ -10385,7 +10385,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "anti-tpo",
     "title": "Thyroid Peroxidase Antibody (Anti-TPO) Test in Bangalore | Price ₹1230, Normal Range | QXL",
     "metaDescription": "Book Thyroid Peroxidase Antibody (Anti-TPO) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1230. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Thyroid Peroxidase Antibody (Anti-TPO) Test in Bangalore",
     "subtitle": "High-precision Thyroid Peroxidase Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1230",
@@ -10451,7 +10451,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Thyroid Peroxidase Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Thyroid Peroxidase Antibody results?",
@@ -10492,7 +10492,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "thyroglobulin-antibody",
     "title": "Thyroglobulin Antibody (Thyroglobulin antibody) Test in Bangalore | Price ₹1240, Normal Range | QXL",
     "metaDescription": "Book Thyroglobulin Antibody (Thyroglobulin antibody) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1240. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Thyroglobulin Antibody (Thyroglobulin antibody) Test in Bangalore",
     "subtitle": "High-precision Thyroglobulin Antibody assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1240",
@@ -10558,7 +10558,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Thyroglobulin Antibody in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Thyroglobulin Antibody results?",
@@ -10599,7 +10599,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "flow-cytometry",
     "title": "Flow Cytometry Immunophenotyping (Flow Cytometry) Test in Bangalore | Price ₹1250, Normal Range | QXL",
     "metaDescription": "Book Flow Cytometry Immunophenotyping (Flow Cytometry) test at home in Bangalore. NABL Accredited precision, same-day reports, starting at ₹1250. No fasting required. 24 Hours.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "Flow Cytometry Immunophenotyping (Flow Cytometry) Test in Bangalore",
     "subtitle": "High-precision Flow Cytometry Immunophenotyping assay accredited under ISO 15189:2022 standards. No fasting required. Reports within 24 Hours.",
     "price": "1250",
@@ -10665,7 +10665,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       },
       {
         "question": "Can I book home sample collection for Flow Cytometry Immunophenotyping in Bangalore?",
-        "answer": "Yes! QXL Diagnostics provides free doorstep sample collection across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
+        "answer": "Yes! QXL Diagnostics provides doorstep sample collection (free above ₹1,000) across all major Bengaluru areas including Kengeri, RR Nagar, Yelahanka, Whitefield, Koramangala, and HSR Layout."
       },
       {
         "question": "What factors or medications can interfere with Flow Cytometry Immunophenotyping results?",
@@ -10706,7 +10706,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "1-25-dihydroxy-vitamin-d",
     "title": "1,25-Dihydroxy Vitamin D Test: Uses & Results | QXL",
     "metaDescription": "Learn why active vitamin D is tested, how to prepare, and what high or low calcitriol means in calcium disorders, kidney disease and childhood rickets.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "1,25-Dihydroxy Vitamin D Test in Bangalore",
     "subtitle": "Measures the active vitamin D hormone that helps regulate calcium and phosphate. Its production depends on kidney function and hormonal signals.",
     "price": "450",
@@ -10793,7 +10793,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "1-25-dihydroxy-vitamin-d",
     "title": "1,25-Dihydroxy Vitamin D Test: Uses & Results | QXL",
     "metaDescription": "Learn why active vitamin D is tested, how to prepare, and what high or low calcitriol means in calcium disorders, kidney disease and childhood rickets.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "1,25-Dihydroxy Vitamin D Test in Bangalore",
     "subtitle": "Measures the active vitamin D hormone that helps regulate calcium and phosphate. Its production depends on kidney function and hormonal signals.",
     "price": "450",
@@ -10880,7 +10880,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "1-25-dihydroxy-vitamin-d",
     "title": "1,25-Dihydroxy Vitamin D Test: Uses & Results | QXL",
     "metaDescription": "Learn why active vitamin D is tested, how to prepare, and what high or low calcitriol means in calcium disorders, kidney disease and childhood rickets.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "1,25-Dihydroxy Vitamin D Test in Bangalore",
     "subtitle": "Measures the active vitamin D hormone that helps regulate calcium and phosphate. Its production depends on kidney function and hormonal signals.",
     "price": "450",
@@ -10967,7 +10967,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "1-25-dihydroxy-vitamin-d",
     "title": "1,25-Dihydroxy Vitamin D Test: Uses & Results | QXL",
     "metaDescription": "Learn why active vitamin D is tested, how to prepare, and what high or low calcitriol means in calcium disorders, kidney disease and childhood rickets.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "1,25-Dihydroxy Vitamin D Test in Bangalore",
     "subtitle": "Measures the active vitamin D hormone that helps regulate calcium and phosphate. Its production depends on kidney function and hormonal signals.",
     "price": "450",
@@ -11054,7 +11054,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "17-alpha-hydroxyprogesterone",
     "title": "17-OHP Test: Preparation, CAH & Results | QXL",
     "metaDescription": "Understand the 17-hydroxyprogesterone test for congenital adrenal hyperplasia, morning and menstrual timing, raised results and newborn considerations.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "17-Alpha-Hydroxyprogesterone Test in Bangalore",
     "subtitle": "Measures a steroid precursor used in adrenal hormone production. It commonly accumulates when the 21-hydroxylase enzyme is deficient.",
     "price": "450",
@@ -11139,7 +11139,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "17-alpha-hydroxyprogesterone",
     "title": "17-OHP Test: Preparation, CAH & Results | QXL",
     "metaDescription": "Understand the 17-hydroxyprogesterone test for congenital adrenal hyperplasia, morning and menstrual timing, raised results and newborn considerations.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "17-Alpha-Hydroxyprogesterone Test in Bangalore",
     "subtitle": "Measures a steroid precursor used in adrenal hormone production. It commonly accumulates when the 21-hydroxylase enzyme is deficient.",
     "price": "450",
@@ -11224,7 +11224,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "17-alpha-hydroxyprogesterone",
     "title": "17-OHP Test: Preparation, CAH & Results | QXL",
     "metaDescription": "Understand the 17-hydroxyprogesterone test for congenital adrenal hyperplasia, morning and menstrual timing, raised results and newborn considerations.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "17-Alpha-Hydroxyprogesterone Test in Bangalore",
     "subtitle": "Measures a steroid precursor used in adrenal hormone production. It commonly accumulates when the 21-hydroxylase enzyme is deficient.",
     "price": "450",
@@ -11309,7 +11309,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "21-hydroxylase-antibodies-serum",
     "title": "21-Hydroxylase Antibody Test: Uses & Results | QXL",
     "metaDescription": "Learn how 21-hydroxylase antibodies help assess autoimmune adrenal disease, what positive and negative results mean, and how this differs from CAH testing.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "21-Hydroxylase Antibodies, Serum Test in Bangalore",
     "subtitle": "Detects antibodies directed against the adrenal enzyme 21-hydroxylase, which can indicate autoimmune damage affecting adrenal hormone production.",
     "price": "450",
@@ -11394,7 +11394,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "21-hydroxylase-antibodies-serum",
     "title": "21-Hydroxylase Antibody Test: Uses & Results | QXL",
     "metaDescription": "Learn how 21-hydroxylase antibodies help assess autoimmune adrenal disease, what positive and negative results mean, and how this differs from CAH testing.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "21-Hydroxylase Antibodies, Serum Test in Bangalore",
     "subtitle": "Detects antibodies directed against the adrenal enzyme 21-hydroxylase, which can indicate autoimmune damage affecting adrenal hormone production.",
     "price": "450",
@@ -11479,7 +11479,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "21-hydroxylase-antibodies-serum",
     "title": "21-Hydroxylase Antibody Test: Uses & Results | QXL",
     "metaDescription": "Learn how 21-hydroxylase antibodies help assess autoimmune adrenal disease, what positive and negative results mean, and how this differs from CAH testing.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "21-Hydroxylase Antibodies, Serum Test in Bangalore",
     "subtitle": "Detects antibodies directed against the adrenal enzyme 21-hydroxylase, which can indicate autoimmune damage affecting adrenal hormone production.",
     "price": "450",
@@ -11564,7 +11564,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-urea",
     "title": "24-Hour Urine Urea Test: Collection & Results | QXL",
     "metaDescription": "Understand 24-hour urine urea testing for protein intake and nitrogen balance, how to collect the sample, and why diet and kidney function affect results.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Urea Test in Bangalore",
     "subtitle": "Measures the amount of urea, a waste product of protein breakdown, passed in urine over a full day. Urea and urea nitrogen are related but use different reporting conventions.",
     "price": "450",
@@ -11648,7 +11648,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-urea",
     "title": "24-Hour Urine Urea Test: Collection & Results | QXL",
     "metaDescription": "Understand 24-hour urine urea testing for protein intake and nitrogen balance, how to collect the sample, and why diet and kidney function affect results.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Urea Test in Bangalore",
     "subtitle": "Measures the amount of urea, a waste product of protein breakdown, passed in urine over a full day. Urea and urea nitrogen are related but use different reporting conventions.",
     "price": "450",
@@ -11732,7 +11732,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-oxalate",
     "title": "24-Hour Urine Oxalate Test: Stone Risk & Prep | QXL",
     "metaDescription": "Learn how urine oxalate helps investigate calcium oxalate stones, why vitamin C and collection technique matter, and what raised results mean in children.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Oxalate Test in Bangalore",
     "subtitle": "Measures how much oxalate is lost in urine during a day. Oxalate can combine with calcium and contribute to calcium oxalate kidney stones.",
     "price": "450",
@@ -11817,7 +11817,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-oxalate",
     "title": "24-Hour Urine Oxalate Test: Stone Risk & Prep | QXL",
     "metaDescription": "Learn how urine oxalate helps investigate calcium oxalate stones, why vitamin C and collection technique matter, and what raised results mean in children.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Oxalate Test in Bangalore",
     "subtitle": "Measures how much oxalate is lost in urine during a day. Oxalate can combine with calcium and contribute to calcium oxalate kidney stones.",
     "price": "450",
@@ -11902,7 +11902,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-oxalate",
     "title": "24-Hour Urine Oxalate Test: Stone Risk & Prep | QXL",
     "metaDescription": "Learn how urine oxalate helps investigate calcium oxalate stones, why vitamin C and collection technique matter, and what raised results mean in children.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Oxalate Test in Bangalore",
     "subtitle": "Measures how much oxalate is lost in urine during a day. Oxalate can combine with calcium and contribute to calcium oxalate kidney stones.",
     "price": "450",
@@ -11987,7 +11987,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-protein-creatinine-ratio",
     "title": "24-Hour Urine Protein/Creatinine Ratio Test | QXL",
     "metaDescription": "Understand the timed urine protein/creatinine ratio, how it differs from daily protein loss, collection preparation and age-specific interpretation in children.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Protein/Creatinine Ratio Test in Bangalore",
     "subtitle": "Compares total protein with creatinine measured in the same timed urine collection. It is a ratio, not the same measurement as total protein excreted per day.",
     "price": "450",
@@ -12072,7 +12072,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-protein-creatinine-ratio",
     "title": "24-Hour Urine Protein/Creatinine Ratio Test | QXL",
     "metaDescription": "Understand the timed urine protein/creatinine ratio, how it differs from daily protein loss, collection preparation and age-specific interpretation in children.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Protein/Creatinine Ratio Test in Bangalore",
     "subtitle": "Compares total protein with creatinine measured in the same timed urine collection. It is a ratio, not the same measurement as total protein excreted per day.",
     "price": "450",
@@ -12157,7 +12157,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-protein-creatinine-ratio",
     "title": "24-Hour Urine Protein/Creatinine Ratio Test | QXL",
     "metaDescription": "Understand the timed urine protein/creatinine ratio, how it differs from daily protein loss, collection preparation and age-specific interpretation in children.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Protein/Creatinine Ratio Test in Bangalore",
     "subtitle": "Compares total protein with creatinine measured in the same timed urine collection. It is a ratio, not the same measurement as total protein excreted per day.",
     "price": "450",
@@ -12242,7 +12242,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-creatinine",
     "title": "24-Hour Urine Creatinine: Collection & Results | QXL",
     "metaDescription": "Learn why 24-hour urine creatinine checks collection completeness, how muscle mass affects results, and when a paired blood test is needed for clearance.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Creatinine Test in Bangalore",
     "subtitle": "Measures the creatinine passed in urine over 24 hours. Creatinine comes mainly from muscle metabolism, so daily excretion is influenced by body size and muscle mass.",
     "price": "450",
@@ -12327,7 +12327,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-creatinine",
     "title": "24-Hour Urine Creatinine: Collection & Results | QXL",
     "metaDescription": "Learn why 24-hour urine creatinine checks collection completeness, how muscle mass affects results, and when a paired blood test is needed for clearance.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Creatinine Test in Bangalore",
     "subtitle": "Measures the creatinine passed in urine over 24 hours. Creatinine comes mainly from muscle metabolism, so daily excretion is influenced by body size and muscle mass.",
     "price": "450",
@@ -12412,7 +12412,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-creatinine",
     "title": "24-Hour Urine Creatinine: Collection & Results | QXL",
     "metaDescription": "Learn why 24-hour urine creatinine checks collection completeness, how muscle mass affects results, and when a paired blood test is needed for clearance.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Creatinine Test in Bangalore",
     "subtitle": "Measures the creatinine passed in urine over 24 hours. Creatinine comes mainly from muscle metabolism, so daily excretion is influenced by body size and muscle mass.",
     "price": "450",
@@ -12497,7 +12497,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-glucose",
     "title": "24-Hour Urine Glucose Test: Uses & Results | QXL",
     "metaDescription": "Understand daily urine glucose measurement, why blood tests are usually preferred for diabetes, and how kidney handling, pregnancy and medicines affect results.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Glucose Test in Bangalore",
     "subtitle": "Measures glucose excreted in urine during a day. Glucose appears in urine when the filtered amount exceeds kidney reabsorption or when tubular reabsorption is reduced.",
     "price": "450",
@@ -12582,7 +12582,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-glucose",
     "title": "24-Hour Urine Glucose Test: Uses & Results | QXL",
     "metaDescription": "Understand daily urine glucose measurement, why blood tests are usually preferred for diabetes, and how kidney handling, pregnancy and medicines affect results.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Glucose Test in Bangalore",
     "subtitle": "Measures glucose excreted in urine during a day. Glucose appears in urine when the filtered amount exceeds kidney reabsorption or when tubular reabsorption is reduced.",
     "price": "450",
@@ -12667,7 +12667,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
     "slug": "24-hour-urine-glucose",
     "title": "24-Hour Urine Glucose Test: Uses & Results | QXL",
     "metaDescription": "Understand daily urine glucose measurement, why blood tests are usually preferred for diabetes, and how kidney handling, pregnancy and medicines affect results.",
-    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · FREE HOME COLLECTION",
+    "badge": "NABL ACCREDITED SUPER SPECIALITY LAB (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
     "h1Title": "24-Hour Urine Glucose Test in Bangalore",
     "subtitle": "Measures glucose excreted in urine during a day. Glucose appears in urine when the filtered amount exceeds kidney reabsorption or when tubular reabsorption is reduced.",
     "price": "450",

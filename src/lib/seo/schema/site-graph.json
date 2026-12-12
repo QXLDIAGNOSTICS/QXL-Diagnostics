@@ -11,7 +11,7 @@
       ],
       "url": "https://qxldiagnostics.com",
       "logo": "https://qxldiagnostics.com/REPLACE-WITH-LOGO-PATH.png",
-      "description": "Doctor-led, NABL-accredited (ISO 15189:2022) medical laboratory in Bengaluru offering routine and super-speciality tests, free home sample collection, B2B reference testing and hospital laboratory management.",
+      "description": "Doctor-led, NABL-accredited (ISO 15189:2022) medical laboratory in Bengaluru offering routine and super-speciality tests, home sample collection (free above ₹1,000), B2B reference testing and hospital laboratory management.",
       "telephone": "+919964639639",
       "email": "info@qxldiagnostics.com",
       "sameAs": [
@@ -116,7 +116,7 @@
       "parentOrganization": {
         "@id": "https://qxldiagnostics.com/#organization"
       },
-      "description": "QXL Diagnostics' main laboratory on Mysore Road, opposite Kengeri Bus Terminal. Walk-in sample collection 6:30 AM–8:00 PM daily; laboratory processing and emergency testing 24×7.",
+      "description": "QXL Diagnostics' main laboratory on Mysore Road, opposite Kengeri Bus Terminal. Walk-in sample collection 7:00 AM–9:00 PM daily; laboratory processing and emergency testing 24×7.",
       "telephone": "+919964639639",
       "email": "info@qxldiagnostics.com",
       "address": {
@@ -140,8 +140,8 @@
             "https://schema.org/Saturday",
             "https://schema.org/Sunday"
           ],
-          "opens": "06:30",
-          "closes": "20:00"
+          "opens": "07:00",
+          "closes": "21:00"
         }
       ],
       "hasCredential": {
@@ -217,12 +217,12 @@
       "parentOrganization": {
         "@id": "https://qxldiagnostics.com/#organization"
       },
-      "description": "QXL Diagnostics' North Hub in Yelahanka New Town. Walk-in sample collection 7:00 AM–8:00 PM daily.",
+      "description": "QXL Diagnostics' North Hub in Yelahanka. Walk-in sample collection 7:00 AM–9:00 PM daily.",
       "telephone": "+919964639639",
       "email": "info@qxldiagnostics.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "1st Floor, North City Specialities, Yelahanka New Town",
+        "streetAddress": "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
         "addressLocality": "Bengaluru",
         "addressRegion": "Karnataka",
         "postalCode": "560064",
@@ -242,7 +242,7 @@
             "https://schema.org/Sunday"
           ],
           "opens": "07:00",
-          "closes": "20:00"
+          "closes": "21:00"
         }
       ],
       "hasCredential": {
@@ -417,7 +417,7 @@
       "@id": "https://qxldiagnostics.com/#webpage",
       "url": "https://qxldiagnostics.com/",
       "name": "QXL Diagnostics | NABL Diagnostic Lab in Bengaluru",
-      "description": "Doctor-led NABL lab in Kengeri and Yelahanka. Free home blood collection across Bengaluru, 7 AM–9 PM. Most routine reports the same day.",
+      "description": "Doctor-led NABL lab in Kengeri and Yelahanka. Home blood collection (free above ₹1,000) across Bengaluru, 6 AM–9 PM. Most routine reports the same day.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://qxldiagnostics.com/#website"
@@ -461,7 +461,7 @@
           "name": "Is home sample collection free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Home collection is free within serviceable Bengaluru PIN codes, every day from 7 AM to 9 PM. Book online, call or WhatsApp +91 9964 639 639."
+            "text": "Yes. Home collection is free for orders above ₹1,000, anywhere in Bengaluru, every day from 6 AM to 9 PM. Smaller orders carry a collection charge, shown before you confirm. Book online, call or WhatsApp +91 9964 639 639."
           }
         },
         {

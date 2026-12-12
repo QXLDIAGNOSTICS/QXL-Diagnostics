@@ -8,6 +8,7 @@ import { QXL_STI_PACKAGES } from '@/lib/sexualHealthData';
 import StiPackageCard from '@/components/sexual-health/StiPackageCard';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 
 const pkg = QXL_STI_PACKAGES.find(p => p.code === 'QXL-STI-05')!;
 
@@ -107,6 +108,8 @@ export default function TripleStiPcrPackagePage() {
           </p>
         </section>
 
+        <HivTestingSafeguards variant="hiv" />
+        <HivTestingSafeguards variant="sti" />
         <MedicalReviewNotice path="/packages/triple-sti-pcr-screen" />
         <SexualHealthNav currentPath="/packages/triple-sti-pcr-screen" />
       </main>

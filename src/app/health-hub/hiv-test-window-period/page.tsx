@@ -17,6 +17,7 @@ import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator'
 import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
+import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
 
 export const metadata: Metadata = {
@@ -182,6 +183,7 @@ export default function HivTestWindowPeriodGuidePage() {
           </div>
         </section>
 
+        <HivTestingSafeguards variant="hiv" />
         <MedicalReviewNotice path="/health-hub/hiv-test-window-period" />
         <SexualHealthNav currentPath="/health-hub/hiv-test-window-period" />
       </main>

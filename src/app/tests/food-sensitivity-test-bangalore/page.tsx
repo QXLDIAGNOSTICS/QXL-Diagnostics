@@ -261,7 +261,7 @@ export default function FoodSensitivityTestPage() {
                   287 FOOD ANTIGEN PANEL
                 </span>
                 <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold px-3 py-1 rounded-full">
-                  Free Home Collection Included
+                  Home Collection (free above ₹1,000) Included
                 </span>
               </div>
 

@@ -4,7 +4,7 @@ export const vdrlRprReactiveResult: ArticleContent = {
   path: "/sexual-health/vdrl-rpr-reactive-result-meaning",
   metaTitle: "VDRL / RPR Reactive Meaning | Titre 1:2, 1:8 Explained | QXL",
   metaDescription:
-    "What a reactive VDRL or RPR and its titre (1:2, 1:8, 1:32) mean, how TPHA confirms syphilis, and false positives. Reviewed by QXL doctors.",
+    "What a reactive VDRL or RPR and its titre (1:2, 1:8, 1:32) mean, how TPHA confirms syphilis, and false positives. From the doctors at QXL Diagnostics.",
   h1: "VDRL or RPR Reactive: Understanding Your Syphilis Result",
   eyebrow: "Clinical Consultation & Results",
   answer:

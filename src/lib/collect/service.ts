@@ -225,7 +225,7 @@ export class CollectService {
     }
 
     // Free home collection for orders >= ₹1000, else ₹150 collection fee
-    const collectionFee = calculatedGross >= 1000 ? 0 : 150;
+    const collectionFee = calculatedGross > 1000 ? 0 : 150;
     const netPayable = calculatedGross + collectionFee;
 
     const dateSlug = payload.slot.slotDate.replace(/-/g, '');

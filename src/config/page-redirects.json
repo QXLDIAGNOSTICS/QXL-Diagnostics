@@ -1,0 +1,37 @@
+[
+  {
+    "source": "/qxl",
+    "destination": "/centers",
+    "reason": "Duplicate centre listing; /centers is the Find Nearest Centre page in the menu"
+  },
+  {
+    "source": "/qxl/northhub",
+    "destination": "/locations/yelahanka-north-hub",
+    "reason": "Same lab page, same H1"
+  },
+  {
+    "source": "/qxl/yelahanka",
+    "destination": "/locations/yelahanka-north-hub",
+    "reason": "Competing Yelahanka page"
+  },
+  {
+    "source": "/locations/yelahanka",
+    "destination": "/locations/yelahanka-north-hub",
+    "reason": "Area page for the locality the lab is in"
+  },
+  {
+    "source": "/locations/kengeri",
+    "destination": "/locations/kengeri-main-lab",
+    "reason": "Area page for the locality the lab is in"
+  },
+  {
+    "source": "/doctor-led-diagnostic-lab-bengaluru",
+    "destination": "/diagnostic-lab-bangalore",
+    "reason": "Same H1, 400-word page vs 1,400-word page"
+  },
+  {
+    "source": "/home-sample-collection",
+    "destination": "/home-blood-collection-bangalore",
+    "reason": "About 90 words and the homepage title tag"
+  }
+]

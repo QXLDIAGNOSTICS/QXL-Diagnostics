@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { requirePageMeta } from "@/lib/qxl/meta";
 import { enAlternates } from "@/content/kn/common";
 
 export const metadata: Metadata = {
-  title: "Find Nearest Diagnostic Centre in Bengaluru",
-  description:
-    "Locate the nearest QXL Diagnostics collection centre in Bengaluru. NABL Accredited labs with GPS-based distance sorting to find the closest centre to you.",
+  title: requirePageMeta("/centers").title,
+  description: requirePageMeta("/centers").description,
   alternates: enAlternates("/centers"),
   openGraph: {
     title: "Find Nearest Diagnostic Centre | QXL Diagnostics",

@@ -69,7 +69,6 @@ export function labNode(lab: Lab): JsonObject {
     email: ORG.email,
     image: ORG.logoUrl,
     address: { '@type': 'PostalAddress', ...lab.address },
-    geo: { '@type': 'GeoCoordinates', latitude: lab.geo.latitude, longitude: lab.geo.longitude },
     hasMap: `https://www.google.com/maps/place/?q=place_id:${lab.googlePlaceId}`,
     openingHoursSpecification: [hoursSpec(lab.walkInHours)],
     medicalSpecialty: ['https://schema.org/LaboratoryScience', 'https://schema.org/Pathology'],

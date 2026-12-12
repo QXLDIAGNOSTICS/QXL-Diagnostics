@@ -1,0 +1,770 @@
+[
+  {
+    "source": "/cbc-test",
+    "destination": "/cbc-test-bangalore",
+    "permanent": true,
+    "reason": "Duplicate URL for Complete Blood Count (CBC)"
+  },
+  {
+    "source": "/hba1c-test-bangalore",
+    "destination": "/hba1c",
+    "permanent": true,
+    "reason": "Duplicate URL for HbA1c (Glycated Haemoglobin)"
+  },
+  {
+    "source": "/hba1c-test",
+    "destination": "/hba1c",
+    "permanent": true,
+    "reason": "Duplicate URL for HbA1c (Glycated Haemoglobin)"
+  },
+  {
+    "source": "/fasting-blood-sugar-test-bangalore",
+    "destination": "/fasting-blood-sugar",
+    "permanent": true,
+    "reason": "Duplicate URL for Fasting Blood Sugar (Fasting Plasma Glucose)"
+  },
+  {
+    "source": "/fasting-plasma-glucose",
+    "destination": "/fasting-blood-sugar",
+    "permanent": true,
+    "reason": "Duplicate URL for Fasting Blood Sugar (Fasting Plasma Glucose)"
+  },
+  {
+    "source": "/postprandial-blood-glucose",
+    "destination": "/post-prandial-blood-sugar",
+    "permanent": true,
+    "reason": "Duplicate URL for Post-Prandial Blood Sugar"
+  },
+  {
+    "source": "/random-plasma-glucose",
+    "destination": "/random-blood-sugar",
+    "permanent": true,
+    "reason": "Duplicate URL for Random Blood Sugar"
+  },
+  {
+    "source": "/thyroid-test-bangalore",
+    "destination": "/thyroid-profile",
+    "permanent": true,
+    "reason": "Duplicate URL for Thyroid Profile Total (T3, T4, TSH)"
+  },
+  {
+    "source": "/thyroid-test",
+    "destination": "/thyroid-profile",
+    "permanent": true,
+    "reason": "Duplicate URL for Thyroid Profile Total (T3, T4, TSH)"
+  },
+  {
+    "source": "/tsh-test",
+    "destination": "/tsh",
+    "permanent": true,
+    "reason": "Duplicate URL for TSH (Thyroid-Stimulating Hormone)"
+  },
+  {
+    "source": "/free-triiodothyronine",
+    "destination": "/free-t3",
+    "permanent": true,
+    "reason": "Duplicate URL for Free T3 (FT3)"
+  },
+  {
+    "source": "/free-thyroxine",
+    "destination": "/free-t4",
+    "permanent": true,
+    "reason": "Duplicate URL for Free T4 (FT4)"
+  },
+  {
+    "source": "/thyroid-peroxidase-antibody",
+    "destination": "/anti-tpo",
+    "permanent": true,
+    "reason": "Duplicate URL for Anti-TPO (Thyroid Peroxidase) Antibody"
+  },
+  {
+    "source": "/lipid-profile-test-bangalore",
+    "destination": "/lipid-profile",
+    "permanent": true,
+    "reason": "Duplicate URL for Lipid Profile"
+  },
+  {
+    "source": "/lipid-profile-test",
+    "destination": "/lipid-profile",
+    "permanent": true,
+    "reason": "Duplicate URL for Lipid Profile"
+  },
+  {
+    "source": "/lipoprotein-a-test",
+    "destination": "/lipoprotein-a",
+    "permanent": true,
+    "reason": "Duplicate URL for Lipoprotein(a)"
+  },
+  {
+    "source": "/hscrp-test",
+    "destination": "/hs-crp",
+    "permanent": true,
+    "reason": "Duplicate URL for High-Sensitivity CRP (hs-CRP)"
+  },
+  {
+    "source": "/troponin-test",
+    "destination": "/high-sensitivity-troponin-test",
+    "permanent": true,
+    "reason": "Duplicate URL for High-Sensitivity Troponin"
+  },
+  {
+    "source": "/high-sensitivity-cardiac-troponin",
+    "destination": "/high-sensitivity-troponin-test",
+    "permanent": true,
+    "reason": "Duplicate URL for High-Sensitivity Troponin"
+  },
+  {
+    "source": "/creatine-kinase-mb-mass",
+    "destination": "/ck-mb",
+    "permanent": true,
+    "reason": "Duplicate URL for CK-MB (Creatine Kinase-MB Mass)"
+  },
+  {
+    "source": "/liver-function-test-bangalore",
+    "destination": "/liver-function-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Liver Function Test (LFT)"
+  },
+  {
+    "source": "/kidney-function-test-bangalore",
+    "destination": "/kidney-function-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Kidney Function Test (KFT)"
+  },
+  {
+    "source": "/creatinine-test",
+    "destination": "/creatinine",
+    "permanent": true,
+    "reason": "Duplicate URL for Creatinine with eGFR"
+  },
+  {
+    "source": "/urine-albumin-creatinine-ratio",
+    "destination": "/urine-microalbumin",
+    "permanent": true,
+    "reason": "Duplicate URL for Urine Albumin-Creatinine Ratio (Microalbumin)"
+  },
+  {
+    "source": "/timed-urinary-urea-excretion",
+    "destination": "/24-hour-urine-urea",
+    "permanent": true,
+    "reason": "Duplicate URL for 24-Hour Urine Urea"
+  },
+  {
+    "source": "/24-hour-urinary-oxalic-acid",
+    "destination": "/24-hour-urine-oxalate",
+    "permanent": true,
+    "reason": "Duplicate URL for 24-Hour Urine Oxalate"
+  },
+  {
+    "source": "/urinary-oxalate-excretion",
+    "destination": "/24-hour-urine-oxalate",
+    "permanent": true,
+    "reason": "Duplicate URL for 24-Hour Urine Oxalate"
+  },
+  {
+    "source": "/timed-urine-protein-to-creatinine-ratio",
+    "destination": "/24-hour-urine-protein-creatinine-ratio",
+    "permanent": true,
+    "reason": "Duplicate URL for Urine Protein-Creatinine Ratio"
+  },
+  {
+    "source": "/24-hour-urine-pcr",
+    "destination": "/24-hour-urine-protein-creatinine-ratio",
+    "permanent": true,
+    "reason": "Duplicate URL for Urine Protein-Creatinine Ratio"
+  },
+  {
+    "source": "/timed-urinary-creatinine",
+    "destination": "/24-hour-urine-creatinine",
+    "permanent": true,
+    "reason": "Duplicate URL for 24-Hour Urine Creatinine"
+  },
+  {
+    "source": "/daily-creatinine-excretion",
+    "destination": "/24-hour-urine-creatinine",
+    "permanent": true,
+    "reason": "Duplicate URL for 24-Hour Urine Creatinine"
+  },
+  {
+    "source": "/timed-urine-sugar",
+    "destination": "/24-hour-urine-glucose",
+    "permanent": true,
+    "reason": "Duplicate URL for 24-Hour Urine Glucose"
+  },
+  {
+    "source": "/24-hour-glycosuria-measurement",
+    "destination": "/24-hour-urine-glucose",
+    "permanent": true,
+    "reason": "Duplicate URL for 24-Hour Urine Glucose"
+  },
+  {
+    "source": "/uric-acid-test",
+    "destination": "/uric-acid",
+    "permanent": true,
+    "reason": "Duplicate URL for Uric Acid"
+  },
+  {
+    "source": "/crp-test",
+    "destination": "/crp",
+    "permanent": true,
+    "reason": "Duplicate URL for C-Reactive Protein (CRP)"
+  },
+  {
+    "source": "/total-calcium",
+    "destination": "/calcium",
+    "permanent": true,
+    "reason": "Duplicate URL for Calcium (Total)"
+  },
+  {
+    "source": "/magnesium-test",
+    "destination": "/magnesium",
+    "permanent": true,
+    "reason": "Duplicate URL for Magnesium"
+  },
+  {
+    "source": "/electrolyte-panel",
+    "destination": "/electrolytes",
+    "permanent": true,
+    "reason": "Duplicate URL for Electrolytes (Sodium, Potassium, Chloride)"
+  },
+  {
+    "source": "/total-protein-test",
+    "destination": "/total-protein",
+    "permanent": true,
+    "reason": "Duplicate URL for Total Protein"
+  },
+  {
+    "source": "/vitamin-d-test-bangalore",
+    "destination": "/vitamin-d",
+    "permanent": true,
+    "reason": "Duplicate URL for Vitamin D (25-Hydroxy)"
+  },
+  {
+    "source": "/vitamin-d-test",
+    "destination": "/vitamin-d",
+    "permanent": true,
+    "reason": "Duplicate URL for Vitamin D (25-Hydroxy)"
+  },
+  {
+    "source": "/vitamin-b12-test-bangalore",
+    "destination": "/vitamin-b12",
+    "permanent": true,
+    "reason": "Duplicate URL for Vitamin B12"
+  },
+  {
+    "source": "/vitamin-b12-test",
+    "destination": "/vitamin-b12",
+    "permanent": true,
+    "reason": "Duplicate URL for Vitamin B12"
+  },
+  {
+    "source": "/calcitriol",
+    "destination": "/1-25-dihydroxy-vitamin-d",
+    "permanent": true,
+    "reason": "Duplicate URL for 1,25-Dihydroxy Vitamin D (Calcitriol)"
+  },
+  {
+    "source": "/25-oh-2d",
+    "destination": "/1-25-dihydroxy-vitamin-d",
+    "permanent": true,
+    "reason": "Duplicate URL for 1,25-Dihydroxy Vitamin D (Calcitriol)"
+  },
+  {
+    "source": "/active-vitamin-d",
+    "destination": "/1-25-dihydroxy-vitamin-d",
+    "permanent": true,
+    "reason": "Duplicate URL for 1,25-Dihydroxy Vitamin D (Calcitriol)"
+  },
+  {
+    "source": "/insulin-serum",
+    "destination": "/insulin-fasting",
+    "permanent": true,
+    "reason": "Duplicate URL for Insulin (Fasting)"
+  },
+  {
+    "source": "/c-peptide-test",
+    "destination": "/c-peptide",
+    "permanent": true,
+    "reason": "Duplicate URL for C-Peptide"
+  },
+  {
+    "source": "/homa-ir-calculation",
+    "destination": "/homa-ir",
+    "permanent": true,
+    "reason": "Duplicate URL for HOMA-IR (Insulin Resistance)"
+  },
+  {
+    "source": "/total-testosterone",
+    "destination": "/testosterone-total",
+    "permanent": true,
+    "reason": "Duplicate URL for Testosterone (Total)"
+  },
+  {
+    "source": "/free-testosterone",
+    "destination": "/testosterone-free",
+    "permanent": true,
+    "reason": "Duplicate URL for Testosterone (Free)"
+  },
+  {
+    "source": "/prolactin-test",
+    "destination": "/prolactin",
+    "permanent": true,
+    "reason": "Duplicate URL for Prolactin"
+  },
+  {
+    "source": "/luteinizing-hormone",
+    "destination": "/lh",
+    "permanent": true,
+    "reason": "Duplicate URL for LH (Luteinizing Hormone)"
+  },
+  {
+    "source": "/follicle-stimulating-hormone",
+    "destination": "/fsh",
+    "permanent": true,
+    "reason": "Duplicate URL for FSH (Follicle-Stimulating Hormone)"
+  },
+  {
+    "source": "/estradioli",
+    "destination": "/estradiol-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Estradiol (E2)"
+  },
+  {
+    "source": "/progesterone-test",
+    "destination": "/progesterone",
+    "permanent": true,
+    "reason": "Duplicate URL for Progesterone"
+  },
+  {
+    "source": "/amh",
+    "destination": "/amh-test",
+    "permanent": true,
+    "reason": "Duplicate URL for AMH (Anti-Mullerian Hormone)"
+  },
+  {
+    "source": "/cortisol",
+    "destination": "/cortisol-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Cortisol"
+  },
+  {
+    "source": "/dhea-s",
+    "destination": "/dhea-s-test",
+    "permanent": true,
+    "reason": "Duplicate URL for DHEA-S"
+  },
+  {
+    "source": "/17-alpha-hydroxyprogesterone",
+    "destination": "/17-oh-progesterone-test",
+    "permanent": true,
+    "reason": "Duplicate URL for 17-Hydroxyprogesterone (17-OHP)"
+  },
+  {
+    "source": "/17-ohp",
+    "destination": "/17-oh-progesterone-test",
+    "permanent": true,
+    "reason": "Duplicate URL for 17-Hydroxyprogesterone (17-OHP)"
+  },
+  {
+    "source": "/17-hydroxyprogesterone",
+    "destination": "/17-oh-progesterone-test",
+    "permanent": true,
+    "reason": "Duplicate URL for 17-Hydroxyprogesterone (17-OHP)"
+  },
+  {
+    "source": "/21-oh-antibodies",
+    "destination": "/21-hydroxylase-antibodies-serum",
+    "permanent": true,
+    "reason": "Duplicate URL for 21-Hydroxylase (Adrenal) Antibodies"
+  },
+  {
+    "source": "/adrenal-21-hydroxylase-autoantibodies",
+    "destination": "/21-hydroxylase-antibodies-serum",
+    "permanent": true,
+    "reason": "Duplicate URL for 21-Hydroxylase (Adrenal) Antibodies"
+  },
+  {
+    "source": "/quantitative-beta-hcg",
+    "destination": "/beta-hcg",
+    "permanent": true,
+    "reason": "Duplicate URL for Beta-hCG (Quantitative)"
+  },
+  {
+    "source": "/first-trimester-double-marker-screen",
+    "destination": "/double-marker-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Double Marker Test (First Trimester)"
+  },
+  {
+    "source": "/pregnancy-associated-plasma-protein-a",
+    "destination": "/papp-a-test",
+    "permanent": true,
+    "reason": "Duplicate URL for PAPP-A"
+  },
+  {
+    "source": "/free-beta-hcg",
+    "destination": "/free-beta-hcg-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Free Beta-hCG"
+  },
+  {
+    "source": "/second-trimester-triple-marker-screen",
+    "destination": "/triple-marker-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Triple Marker Test (Second Trimester)"
+  },
+  {
+    "source": "/second-trimester-quadruple-marker-screen",
+    "destination": "/quadruple-marker-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Quadruple Marker Test (Second Trimester)"
+  },
+  {
+    "source": "/antinuclear-antibody-screen",
+    "destination": "/ana-test",
+    "permanent": true,
+    "reason": "Duplicate URL for ANA (Antinuclear Antibody) Screen"
+  },
+  {
+    "source": "/antinuclear-antibody-profile",
+    "destination": "/ana-profile",
+    "permanent": true,
+    "reason": "Duplicate URL for ANA Profile"
+  },
+  {
+    "source": "/ana-hep-2-ifa",
+    "destination": "/ana-ifa-test",
+    "permanent": true,
+    "reason": "Duplicate URL for ANA by HEp-2 Immunofluorescence"
+  },
+  {
+    "source": "/anti-double-stranded-dna-antibody",
+    "destination": "/anti-dsdna-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Anti-dsDNA Antibody"
+  },
+  {
+    "source": "/ena-profile-test",
+    "destination": "/ena-profile",
+    "permanent": true,
+    "reason": "Duplicate URL for ENA Profile"
+  },
+  {
+    "source": "/extractable-nuclear-antigen-profile",
+    "destination": "/ena-profile",
+    "permanent": true,
+    "reason": "Duplicate URL for ENA Profile"
+  },
+  {
+    "source": "/anti-cyclic-citrullinated-peptide-antibody",
+    "destination": "/anti-ccp-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Anti-CCP Antibody"
+  },
+  {
+    "source": "/rheumatoid-factor",
+    "destination": "/rheumatoid-factor-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Rheumatoid Factor"
+  },
+  {
+    "source": "/anca-test",
+    "destination": "/anca-pr3-mpo-test",
+    "permanent": true,
+    "reason": "Duplicate URL for ANCA with PR3 and MPO"
+  },
+  {
+    "source": "/antineutrophil-cytoplasmic-antibodies-ifa",
+    "destination": "/anca-pr3-mpo-test",
+    "permanent": true,
+    "reason": "Duplicate URL for ANCA with PR3 and MPO"
+  },
+  {
+    "source": "/proteinase-3-antibody",
+    "destination": "/pr3-test",
+    "permanent": true,
+    "reason": "Duplicate URL for PR3 (Proteinase 3) Antibody"
+  },
+  {
+    "source": "/myeloperoxidase-antibody",
+    "destination": "/mpo-test",
+    "permanent": true,
+    "reason": "Duplicate URL for MPO (Myeloperoxidase) Antibody"
+  },
+  {
+    "source": "/complement-component-c3",
+    "destination": "/c3-complement-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Complement C3"
+  },
+  {
+    "source": "/complement-component-c4",
+    "destination": "/c4-complement-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Complement C4"
+  },
+  {
+    "source": "/coeliac-profile",
+    "destination": "/ttg-iga-total-iga-celiac-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Coeliac Antibody Profile (tTG-IgA and Total IgA)"
+  },
+  {
+    "source": "/coeliac-disease-antibody-profile",
+    "destination": "/ttg-iga-total-iga-celiac-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Coeliac Antibody Profile (tTG-IgA and Total IgA)"
+  },
+  {
+    "source": "/total-immunoglobulin-e",
+    "destination": "/total-ige-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Total IgE"
+  },
+  {
+    "source": "/allergen-specific-immunoglobulin-e",
+    "destination": "/specific-ige-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Allergen-Specific IgE"
+  },
+  {
+    "source": "/allergy-profile",
+    "destination": "/allergy-profile-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Allergy Profile"
+  },
+  {
+    "source": "/food-intolerance-test",
+    "destination": "/tests/food-sensitivity-test-bangalore",
+    "permanent": true,
+    "reason": "Duplicate URL for Food-Specific IgG Panel (287 foods)"
+  },
+  {
+    "source": "/food-specific-igg-panel",
+    "destination": "/tests/food-sensitivity-test-bangalore",
+    "permanent": true,
+    "reason": "Duplicate URL for Food-Specific IgG Panel (287 foods)"
+  },
+  {
+    "source": "/total-prostate-specific-antigen",
+    "destination": "/psa-test",
+    "permanent": true,
+    "reason": "Duplicate URL for PSA (Total)"
+  },
+  {
+    "source": "/free-prostate-specific-antigen",
+    "destination": "/free-psa",
+    "permanent": true,
+    "reason": "Duplicate URL for PSA (Free)"
+  },
+  {
+    "source": "/ca-125",
+    "destination": "/ca-125-test",
+    "permanent": true,
+    "reason": "Duplicate URL for CA-125"
+  },
+  {
+    "source": "/cancer-antigen-125",
+    "destination": "/ca-125-test",
+    "permanent": true,
+    "reason": "Duplicate URL for CA-125"
+  },
+  {
+    "source": "/cea",
+    "destination": "/cea-test",
+    "permanent": true,
+    "reason": "Duplicate URL for CEA (Carcinoembryonic Antigen)"
+  },
+  {
+    "source": "/carcinoembryonic-antigen",
+    "destination": "/cea-test",
+    "permanent": true,
+    "reason": "Duplicate URL for CEA (Carcinoembryonic Antigen)"
+  },
+  {
+    "source": "/afp",
+    "destination": "/afp-test",
+    "permanent": true,
+    "reason": "Duplicate URL for AFP (Alpha-Fetoprotein)"
+  },
+  {
+    "source": "/alpha-fetoprotein-tumour-marker",
+    "destination": "/afp-test",
+    "permanent": true,
+    "reason": "Duplicate URL for AFP (Alpha-Fetoprotein)"
+  },
+  {
+    "source": "/cancer-antigen-19-9",
+    "destination": "/ca-19-9",
+    "permanent": true,
+    "reason": "Duplicate URL for CA 19-9"
+  },
+  {
+    "source": "/cancer-antigen-15-3",
+    "destination": "/ca-15-3",
+    "permanent": true,
+    "reason": "Duplicate URL for CA 15-3"
+  },
+  {
+    "source": "/esr-test",
+    "destination": "/erythrocyte-sedimentation-rate",
+    "permanent": true,
+    "reason": "Duplicate URL for ESR (Erythrocyte Sedimentation Rate)"
+  },
+  {
+    "source": "/iron-profile-test",
+    "destination": "/iron-profile",
+    "permanent": true,
+    "reason": "Duplicate URL for Iron Profile"
+  },
+  {
+    "source": "/serum-protein-electrophoresis",
+    "destination": "/spep",
+    "permanent": true,
+    "reason": "Duplicate URL for Serum Protein Electrophoresis (SPEP)"
+  },
+  {
+    "source": "/serum-immunofixation-electrophoresis",
+    "destination": "/immunofixation",
+    "permanent": true,
+    "reason": "Duplicate URL for Serum Immunofixation Electrophoresis"
+  },
+  {
+    "source": "/serum-free-light-chains-kappa-lambda-ratio",
+    "destination": "/serum-free-light-chains",
+    "permanent": true,
+    "reason": "Duplicate URL for Serum Free Light Chains (Kappa/Lambda Ratio)"
+  },
+  {
+    "source": "/flow-cytometry-immunophenotyping",
+    "destination": "/flow-cytometry",
+    "permanent": true,
+    "reason": "Duplicate URL for Flow Cytometry Immunophenotyping"
+  },
+  {
+    "source": "/urine-routine",
+    "destination": "/urine-routine-microscopy",
+    "permanent": true,
+    "reason": "Duplicate URL for Urine Routine and Microscopy"
+  },
+  {
+    "source": "/dengue-igm-and-igg-antibodies",
+    "destination": "/dengue-igm-igg",
+    "permanent": true,
+    "reason": "Duplicate URL for Dengue IgM and IgG"
+  },
+  {
+    "source": "/malaria-parasite-detection",
+    "destination": "/malaria-parasite",
+    "permanent": true,
+    "reason": "Duplicate URL for Malaria Parasite Test"
+  },
+  {
+    "source": "/hepatitis-c-antibody",
+    "destination": "/anti-hcv",
+    "permanent": true,
+    "reason": "Duplicate URL for Hepatitis C Antibody (Anti-HCV)"
+  },
+  {
+    "source": "/influenza-a-h1n1-rt-pcr",
+    "destination": "/h1n1-pcr-test",
+    "permanent": true,
+    "reason": "Duplicate URL for Influenza A (H1N1) RT-PCR"
+  },
+  {
+    "source": "/hiv-1-2-antigen-and-antibody-screening",
+    "destination": "/tests/hiv-4th-generation-test",
+    "permanent": true,
+    "reason": "Duplicate URL for HIV 1/2 Antigen and Antibody (4th Generation)"
+  },
+  {
+    "source": "/aquaporin-4-igg-antibody",
+    "destination": "/aqp4-nmo-antibody",
+    "permanent": true,
+    "reason": "Duplicate URL for Aquaporin-4 (NMO) Antibody"
+  },
+  {
+    "source": "/myelin-oligodendrocyte-glycoprotein-igg1-antibody",
+    "destination": "/mog-antibody",
+    "permanent": true,
+    "reason": "Duplicate URL for MOG Antibody"
+  },
+  {
+    "source": "/n-methyl-d-aspartate-receptor-antibody",
+    "destination": "/anti-nmda-receptor-antibody",
+    "permanent": true,
+    "reason": "Duplicate URL for Anti-NMDA Receptor Antibody"
+  },
+  {
+    "source": "/paraneoplastic-neurologic-antibody-panel",
+    "destination": "/paraneoplastic-panel",
+    "permanent": true,
+    "reason": "Duplicate URL for Paraneoplastic Neurologic Antibody Panel"
+  },
+  {
+    "source": "/autoimmune-encephalitis-antibody-panel",
+    "destination": "/autoimmune-encephalitis-panel",
+    "permanent": true,
+    "reason": "Duplicate URL for Autoimmune Encephalitis Antibody Panel"
+  },
+  {
+    "source": "/oligoclonal-bands-paired-csf-and-serum",
+    "destination": "/oligoclonal-bands",
+    "permanent": true,
+    "reason": "Duplicate URL for Oligoclonal Bands (Paired CSF and Serum)"
+  },
+  {
+    "source": "/qxl",
+    "destination": "/centers",
+    "permanent": true,
+    "reason": "Duplicate centre listing; /centers is the Find Nearest Centre page in the menu"
+  },
+  {
+    "source": "/qxl/northhub",
+    "destination": "/locations/yelahanka-north-hub",
+    "permanent": true,
+    "reason": "Same lab page, same H1"
+  },
+  {
+    "source": "/qxl/yelahanka",
+    "destination": "/locations/yelahanka-north-hub",
+    "permanent": true,
+    "reason": "Competing Yelahanka page"
+  },
+  {
+    "source": "/locations/yelahanka",
+    "destination": "/locations/yelahanka-north-hub",
+    "permanent": true,
+    "reason": "Area page for the locality the lab is in"
+  },
+  {
+    "source": "/locations/kengeri",
+    "destination": "/locations/kengeri-main-lab",
+    "permanent": true,
+    "reason": "Area page for the locality the lab is in"
+  },
+  {
+    "source": "/doctor-led-diagnostic-lab-bengaluru",
+    "destination": "/diagnostic-lab-bangalore",
+    "permanent": true,
+    "reason": "Same H1, 400-word page vs 1,400-word page"
+  },
+  {
+    "source": "/home-sample-collection",
+    "destination": "/home-blood-collection-bangalore",
+    "permanent": true,
+    "reason": "About 90 words and the homepage title tag"
+  },
+  {
+    "source": "/typhoid-test",
+    "destination": "/typhoid-fever-diagnostic-testing",
+    "permanent": true,
+    "reason": "Duplicate URL for Typhoid Fever Testing"
+  },
+  {
+    "source": "/hbsag",
+    "destination": "/hepatitis-b-surface-antigen",
+    "permanent": true,
+    "reason": "Duplicate URL for Hepatitis B Surface Antigen (HBsAg)"
+  }
+]

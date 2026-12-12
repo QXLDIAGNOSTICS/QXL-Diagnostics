@@ -236,7 +236,7 @@ export const DELIVERY_TASKS: DeliveryTask[] = [
     workstream: 'Quality & safety',
     url: 'https://qxldiagnostics.com/',
     task: 'Audit operational claims',
-    implementation: 'Verify 24x7, 6h TAT, same-day, free collection, 60-minute pickup, all localities, all reports consultant signed; qualify or remove inaccuracies.',
+    implementation: 'Verify 24x7, 6h TAT, same-day, collection (free above ₹1,000), 60-minute pickup, all localities, all reports consultant signed; qualify or remove inaccuracies.',
     acceptanceCriteria: 'Site-wide claim inventory signed by Operations, Quality and Commercial; no unsupported promise.',
     owner: 'Operations Lead',
     dependencies: 'SLA & serviceability matrix',

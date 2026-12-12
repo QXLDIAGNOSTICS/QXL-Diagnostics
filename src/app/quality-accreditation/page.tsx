@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { requirePageMeta } from "@/lib/qxl/meta";
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -22,8 +23,8 @@ import { ACCREDITATION_DETAILS, ACCREDITATION_SCOPE } from '@/config/accreditati
 import { allAccreditations } from '@/lib/accreditation';
 
 export const metadata: Metadata = {
-  title: "NABL Accredited Labs in Bengaluru (NABLM1126KA10694, MC-10025) | QXL Diagnostics",
-  description: "Two NABL-accredited QXL Diagnostics laboratories in Bengaluru: Kengeri NABLM1126KA10694 and North Hub, Yelahanka MC-10025. ISO 15189:2022 certificates, validity, addresses and how to verify scope.",
+  title: requirePageMeta("/quality-accreditation").title,
+  description: requirePageMeta("/quality-accreditation").description,
   keywords: ["NABL Accreditation NABLM1126KA10694", "ISO 15189:2022 laboratory bangalore", "Westgard IQC diagnostic lab", "sample traceability barcode", "critical value alert protocol"],
   alternates: { canonical: `${SITE_URL}/quality-accreditation` },
   openGraph: {
@@ -67,7 +68,7 @@ export default function QualityAccreditationPage() {
     },
     {
       q: "What is the NABL certificate number for QXL North Hub, Yelahanka?",
-      a: "MC-10025, issued on 2 April 2026 and valid until 1 April 2030, for the laboratory at 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru.",
+      a: "MC-10025, issued on 2 April 2026 and valid until 1 April 2030, for the laboratory at North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru.",
     },
     {
       q: "Are all QXL tests NABL accredited?",
@@ -284,7 +285,7 @@ export default function QualityAccreditationPage() {
           ))}
         </div>
         <p className="mt-4 text-[11px] text-slate-500 text-center">
-          Kengeri main lab: 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru. North Hub: 1st Floor, North City Specialities, Yelahanka New Town, Bengaluru. Legal entity: Qualitify Healthtech Private Limited.
+          Kengeri main lab: 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru. North Hub: North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru. Legal entity: Qualitify Healthtech Private Limited.
         </p>
       </section>
 

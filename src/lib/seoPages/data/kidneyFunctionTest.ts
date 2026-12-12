@@ -9,7 +9,7 @@ export const kidneyFunctionTest: SeoLandingData = {
   h1Lead: "Kidney Function Test (KFT) in Bangalore —",
   h1Highlight: "Protect the Organs That Silently Clean Your Blood",
   heroIntro:
-    "Kidney disease whispers for years, then shouts. A Kidney Function Test at QXL Diagnostics tracks creatinine, urea, uric acid and electrolytes — catching decline while there's still time to act. Free home collection across Bengaluru.",
+    "Kidney disease whispers for years, then shouts. A Kidney Function Test at QXL Diagnostics tracks creatinine, urea, uric acid and electrolytes — catching decline while there's still time to act. Home collection (free above ₹1,000) across Bengaluru.",
   aiOverviewTitle: "What does a KFT measure?",
   aiOverview:
     "A Kidney Function Test at QXL Diagnostics measures serum creatinine, blood urea, estimated GFR (eGFR), uric acid and electrolytes (sodium, potassium, chloride, bicarbonate). It screens and monitors chronic kidney disease, dehydration effects, hypertension- and diabetes-related damage — at our NABL Accredited Bengaluru laboratory with same-day reports.",
@@ -17,7 +17,7 @@ export const kidneyFunctionTest: SeoLandingData = {
     "Creatinine + Urea + eGFR",
     "Electrolyte Panel Included",
     "Diabetes & BP Damage Tracking",
-    "Free Home Collection in Bengaluru",
+    "Home Collection (free above ₹1,000) in Bengaluru",
   ],
   highlights: [
     {
@@ -112,7 +112,7 @@ export const kidneyFunctionTest: SeoLandingData = {
   faqs: [
     {
       q: "What is the KFT test price in Bangalore?",
-      a: "At QXL Diagnostics, a Kidney Function Test (KFT / RFT) in Bangalore costs ₹690 (MRP ₹1,000), including 10 parameters (creatinine, urea, eGFR, uric acid, electrolytes) and same-day report with free home collection. Individual serum creatinine is available at ₹220.",
+      a: "At QXL Diagnostics, a Kidney Function Test (KFT / RFT) in Bangalore costs ₹690 (MRP ₹1,000), including 10 parameters (creatinine, urea, eGFR, uric acid, electrolytes) and same-day report with home collection (free above ₹1,000). Individual serum creatinine is available at ₹220.",
     },
     {
       q: "Is fasting required for a kidney function test?",

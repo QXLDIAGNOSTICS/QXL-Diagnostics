@@ -24,12 +24,12 @@
       "parentOrganization": {
         "@id": "https://qxldiagnostics.com/#organization"
       },
-      "description": "QXL Diagnostics' North Hub in Yelahanka New Town. Walk-in sample collection 7:00 AM–8:00 PM daily.",
+      "description": "QXL Diagnostics' North Hub in Yelahanka. Walk-in sample collection 7:00 AM–9:00 PM daily.",
       "telephone": "+919964639639",
       "email": "info@qxldiagnostics.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "1st Floor, North City Specialities, Yelahanka New Town",
+        "streetAddress": "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
         "addressLocality": "Bengaluru",
         "addressRegion": "Karnataka",
         "postalCode": "560064",
@@ -49,7 +49,7 @@
             "https://schema.org/Sunday"
           ],
           "opens": "07:00",
-          "closes": "20:00"
+          "closes": "21:00"
         }
       ],
       "hasCredential": {
@@ -113,8 +113,8 @@
       "@type": "WebPage",
       "@id": "https://qxldiagnostics.com/locations/yelahanka-north-hub#webpage",
       "url": "https://qxldiagnostics.com/locations/yelahanka-north-hub",
-      "name": "Diagnostic Lab in Yelahanka New Town | QXL North Hub",
-      "description": "QXL North Hub, 1st Floor, North City Specialities, Yelahanka New Town. NABL MC-10025. Walk in 7 AM–8 PM daily, or book free home collection.",
+      "name": "Diagnostic Lab in Yelahanka | QXL North Hub",
+      "description": "QXL North Hub, North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka. NABL MC-10025. Walk in 7 AM–9 PM daily, or book home collection (free above ₹1,000).",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://qxldiagnostics.com/#website"
@@ -162,7 +162,7 @@
           "name": "Where is QXL's Yelahanka lab?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On the 1st floor of North City Specialities, Yelahanka New Town, Bengaluru 560064."
+            "text": "at North City Specialities L Square, opposite RMZ Galleria Mall, Yelahanka, Bengaluru 560064."
           }
         },
         {
@@ -178,7 +178,7 @@
           "name": "What are the timings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Walk-in 7 AM to 8 PM, Monday to Sunday. Home collection runs from 7 AM to 9 PM."
+            "text": "Walk-in 7 AM to 9 PM, Monday to Sunday. Home collection runs from 6 AM to 9 PM."
           }
         }
       ]

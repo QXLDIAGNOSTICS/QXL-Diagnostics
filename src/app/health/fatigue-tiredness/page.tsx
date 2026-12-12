@@ -80,7 +80,7 @@ export default function FatiguePage() {
           { q: "Can stress alone cause extreme tiredness?", a: "Yes. Chronic stress, anxiety and depression can cause profound fatigue. However, important medical causes should not be dismissed without appropriate assessment." },
           { q: "What is the difference between normal tiredness and medical fatigue?", a: "Normal tiredness is typically linked to a busy period and improves after rest, sleep or food. Medical fatigue persists despite adequate rest, may occur without obvious trigger, and may affect work, study or daily activity for weeks or months." },
         ],
-        clinicalNote: "If your doctor recommends blood investigations for persistent tiredness, tests such as CBC, ferritin/iron studies, blood glucose/HbA1c, TSH/free T4, Vitamin B12, Vitamin D, kidney and liver function tests may be considered depending on the clinical picture. QXL Diagnostics provides all these investigations with free home sample collection across Bengaluru.",
+        clinicalNote: "If your doctor recommends blood investigations for persistent tiredness, tests such as CBC, ferritin/iron studies, blood glucose/HbA1c, TSH/free T4, Vitamin B12, Vitamin D, kidney and liver function tests may be considered depending on the clinical picture. QXL Diagnostics provides all these investigations with home sample collection (free above ₹1,000) across Bengaluru.",
         relatedTopics: [
           { title: "Headache Causes", url: "/health/headache-causes" },
           { title: "Hair Loss: Why Is My Hair Falling?", url: "/health/hair-loss-causes" },

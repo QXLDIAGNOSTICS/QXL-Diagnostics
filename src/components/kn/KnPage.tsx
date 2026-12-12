@@ -310,7 +310,7 @@ function Section({ section }: { section: KnSection }) {
   );
 }
 
-export default function KnPage({ page }: { page: KnPageData }) {
+export default function KnPage({ page, children }: { page: KnPageData; children?: React.ReactNode }) {
   const { hero } = page;
   return (
     <article>
@@ -375,6 +375,7 @@ export default function KnPage({ page }: { page: KnPageData }) {
       {page.sections.map((s, i) => (
         <Section key={s.id ?? i} section={s} />
       ))}
+      {children}
     </article>
   );
 }

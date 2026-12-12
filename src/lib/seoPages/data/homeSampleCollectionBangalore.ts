@@ -4,16 +4,16 @@ export const homeSampleCollectionBangalore: SeoLandingData = {
   slug: "/home-sample-collection-bangalore",
   breadcrumbLabel: "Home Sample Collection Bangalore",
   pageType: "service",
-  heroBadge: "Free Home Collection Across Bengaluru | Trained Phlebotomy Specialists",
+  heroBadge: "Home Collection (free above ₹1,000) Across Bengaluru | Trained Phlebotomy Specialists",
   h1Lead: "Home Sample Collection in Bangalore —",
   h1Highlight: "Lab-Quality Testing From Your Living Room",
   heroIntro:
     "Skip the traffic and the waiting room. QXL Diagnostics sends trained phlebotomy specialists to your home anywhere in Bengaluru, collects your sample safely, and delivers NABL Accredited reports to your phone — often the same day.",
   aiOverviewTitle: "How does home sample collection work?",
   aiOverview:
-    "QXL Diagnostics offers free home sample collection across Bangalore. Book online or on WhatsApp (+91 9964 639 639), choose a time slot, and a trained phlebotomist arrives with sterile single-use equipment. Samples travel in cold-chain boxes to our NABL Accredited (NABLM1126KA10694) laboratory, with same-day digital reports for most routine tests.",
+    "QXL Diagnostics offers home sample collection (free above ₹1,000) across Bangalore. Book online or on WhatsApp (+91 9964 639 639), choose a time slot, and a trained phlebotomist arrives with sterile single-use equipment. Samples travel in cold-chain boxes to our NABL Accredited (NABLM1126KA10694) laboratory, with same-day digital reports for most routine tests.",
   aiOverviewPoints: [
-    "Free Collection Across All Bengaluru Localities",
+    "Collection (free above ₹1,000) Across All Bengaluru Localities",
     "Early-Morning Fasting Slots Available Daily",
     "Cold-Chain Transport to Our NABL Lab",
     "Reports on WhatsApp & Email",
@@ -37,7 +37,7 @@ export const homeSampleCollectionBangalore: SeoLandingData = {
     {
       icon: "calendarCheck",
       title: "Slots That Fit Your Day",
-      desc: "Early-morning fasting collections from around 6:30 AM plus evening slots — ideal for elderly parents, kids and busy schedules.",
+      desc: "Early-morning fasting collections from around 6:00 AM plus evening slots — ideal for elderly parents, kids and busy schedules.",
     },
   ],
   sections: [
@@ -125,7 +125,7 @@ export const homeSampleCollectionBangalore: SeoLandingData = {
     },
     {
       q: "What time slots are available for home blood collection?",
-      a: "Morning slots start from around 6:30 AM — ideal for fasting tests — with additional slots through the day until evening. Sunday morning collections are also available. Choose your slot during booking.",
+      a: "Morning slots start from around 6:00 AM — ideal for fasting tests — with additional slots through the day until evening. Sunday morning collections are also available. Choose your slot during booking.",
     },
     {
       q: "Can you collect samples from elderly or bedridden patients at home?",
@@ -141,7 +141,7 @@ export const homeSampleCollectionBangalore: SeoLandingData = {
     },
   ],
   relatedLinks: [
-    { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "300+ tests bookable with home collection" },
+    { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "120+ tests bookable with home collection" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "Complete screening, fully doable from home" },
     { label: "Health Checkup Packages", href: "/health-checkup-packages-bangalore", desc: "Curated packages for every age group" },
     { label: "HbA1c Test", href: "/hba1c-test", desc: "Diabetes monitoring without fasting" },

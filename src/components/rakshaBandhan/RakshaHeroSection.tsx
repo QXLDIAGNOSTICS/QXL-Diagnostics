@@ -83,7 +83,7 @@ export default function RakshaHeroSection({ onOpenBooking }: RakshaHeroSectionPr
                   <Clock className="w-4 h-4 text-[#2563EB]" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">Free Home Collection</div>
+                  <div className="text-xs font-bold text-slate-900">Home Collection (free above ₹1,000)</div>
                   <div className="text-[11px] text-slate-500">Across Bengaluru</div>
                 </div>
               </div>
@@ -183,7 +183,7 @@ export default function RakshaHeroSection({ onOpenBooking }: RakshaHeroSectionPr
                     <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-cyan-100 font-medium">
                       <div className="flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-teal-300" />
-                        <span>Free Doorstep Collection</span>
+                        <span>Doorstep Collection (free above ₹1,000)</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-amber-300" />

@@ -28,7 +28,7 @@ export const thyroidTest: SeoLandingData = {
     "The QXL thyroid profile measures TSH with Total T3 and Total T4 to help your doctor assess hypothyroidism and hyperthyroidism. A Free T3/Free T4 profile and Anti-TPO antibodies are available when your doctor needs them. Home collection across Bengaluru, same-day reports.",
   aiOverviewTitle: "What does a thyroid profile include?",
   aiOverview:
-    "QXL's standard thyroid profile in Bangalore (₹350) measures Thyroid Stimulating Hormone (TSH) plus Total T3 and Total T4. A Free thyroid profile (FT3, FT4, TSH; ₹750) and Anti-TPO antibodies for autoimmune thyroiditis (Hashimoto's/Graves') are available separately. Testing is done on chemiluminescence immunoassay platforms at our NABL Accredited laboratory, with free home sample collection across Bengaluru.",
+    "QXL's standard thyroid profile in Bangalore (₹350) measures Thyroid Stimulating Hormone (TSH) plus Total T3 and Total T4. A Free thyroid profile (FT3, FT4, TSH; ₹750) and Anti-TPO antibodies for autoimmune thyroiditis (Hashimoto's/Graves') are available separately. Testing is done on chemiluminescence immunoassay platforms at our NABL Accredited laboratory, with home sample collection (free above ₹1,000) across Bengaluru.",
   aiOverviewPoints: [
     "Total T3, Total T4 & TSH Profile",
     "Anti-TPO Antibody Available",

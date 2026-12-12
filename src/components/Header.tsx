@@ -8,7 +8,6 @@ import PrescriptionModal from './PrescriptionModal';
 import SmartSearchBar from './SmartSearchBar';
 import { motion, AnimatePresence } from 'framer-motion';
 import LanguageSwitcher from './LanguageSwitcher';
-import KnLogo from './kn/KnLogo';
 
 import { cmsStore } from '../lib/cmsStore';
 import { WHATSAPP_LINK, NABL_CERTIFICATE } from '../lib/businessInfo';
@@ -54,6 +53,7 @@ function useHeaderCountdown() {
 export default function Header() {
   const pathname = usePathname();
   const isKannada = pathname === '/kn' || !!pathname?.startsWith('/kn/');
+  const logoSrc = isKannada ? '/images/qxl-logo-kn.svg' : '/images/qxl-logo.svg';
   const { user } = useAuth();
   const countdown = useHeaderCountdown();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -81,7 +81,6 @@ export default function Header() {
     whatsappNumber: "+91 9964 639 639",
     navItems: [
       { label: "Home", href: "/", visible: true },
-      { label: "AI Assistant 🤖", href: "/#ai-assistant", visible: true },
       { label: "About Us", href: "/about", visible: true },
       { label: "Founder & Consultants", href: "/team", visible: true },
       { label: "Our Specialities", href: "/specialities", visible: true },
@@ -214,7 +213,7 @@ export default function Header() {
   // falls back to a static seed list only while the API hasn't loaded yet.
   const fallbackBranches = [
     { id: "loc-1", name: "Bangalore – QXL Diagnostics Super Speciality Reference Laboratory (NABL Accredited) (Kengeri)", city: "Bengaluru" },
-    { id: "loc-2", name: "Nayandahalli (Mysuru Road) – Spandana Hospital, Powered by QXL Diagnostics", city: "Bengaluru" },
+    { id: "loc-2", name: "Nayandahalli (Mysore Road) – Spandana Hospital, Powered by QXL Diagnostics", city: "Bengaluru" },
     { id: "loc-3", name: "Nagarabhavi – Astrio Multispeciality Hospital, Powered by QXL Diagnostics", city: "Bengaluru" },
     { id: "loc-4", name: "Chandra Layout – Nandi Diagnostics, Powered by QXL Diagnostics", city: "Bengaluru" },
     { id: "loc-5", name: "Yelahanka Old Town – Shushrusha Hospital, Powered by QXL Diagnostics", city: "Bengaluru" },
@@ -258,8 +257,8 @@ export default function Header() {
             {/* Logo & Location */}
             <div className="flex items-center">
               <Link href={isKannada ? "/kn" : "/"} className="flex-shrink-0 flex items-center">
-              {isKannada ? <KnLogo height={84} /> : <img
-                  src={optimizeCloudinaryUrl(settings.logoImage || FALLBACK_LOGO, { w: 340, h: 105, crop: "fit" })}
+              <img
+                  src={logoSrc}
                   alt={settings.siteName || "QXL Diagnostics"}
                   width={340}
                   height={105}
@@ -270,7 +269,7 @@ export default function Header() {
                     const fallbackSpan = e.currentTarget.parentElement?.querySelector('.logo-text-header') as HTMLElement;
                     if (fallbackSpan) fallbackSpan.classList.remove('hidden');
                   }}
-                />}
+                />
                 <span className="logo-text-header font-extrabold text-2xl text-[#0f2d5e] hidden">
                   {settings.logoText || "QXL"}
                 </span>
@@ -455,8 +454,8 @@ export default function Header() {
             </button>
 
             <Link href={isKannada ? "/kn" : "/"} className="flex items-center py-1 shrink-0">
-              {isKannada ? <KnLogo height={40} /> : <img
-                src={optimizeCloudinaryUrl(settings.logoImage || FALLBACK_LOGO, { w: 240, h: 70, crop: "fit" })}
+              <img
+                src={logoSrc}
                 alt={settings.siteName || "QXL Diagnostics"}
                 width={180}
                 height={48}
@@ -465,7 +464,7 @@ export default function Header() {
                 onError={(e) => {
                   e.currentTarget.src = FALLBACK_LOGO;
                 }}
-              />}
+              />
             </Link>
           </div>
 

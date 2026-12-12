@@ -4,18 +4,18 @@ export const healthCheckupPackagesBangalore: SeoLandingData = {
   slug: "/health-checkup-packages-bangalore",
   breadcrumbLabel: "Health Checkup Packages Bangalore",
   pageType: "service",
-  heroBadge: "Doctor-Curated Packages | Free Home Collection in Bengaluru",
+  heroBadge: "Doctor-Curated Packages | Home Collection (free above ₹1,000) in Bengaluru",
   h1Lead: "Health Checkup Packages in Bangalore —",
   h1Highlight: "Preventive Screening Designed by Doctors",
   heroIntro:
-    "From executive screenings to senior-citizen and women's health panels, QXL Diagnostics offers doctor-curated health checkup packages tested at our NABL Accredited Bengaluru laboratory — with free home collection and same-day digital reports.",
+    "From executive screenings to senior-citizen and women's health panels, QXL Diagnostics offers doctor-curated health checkup packages tested at our NABL Accredited Bengaluru laboratory — with home collection (free above ₹1,000) and same-day digital reports.",
   aiOverviewTitle: "Which package is right for you?",
   aiOverview:
-    "QXL Diagnostics Bangalore offers preventive health packages for every life stage: full body checkups, executive health checkups for working professionals, annual and comprehensive panels, senior citizen checkups, diabetes and heart risk profiles, and dedicated women's and men's packages. All are processed at our NABL Accredited (NABLM1126KA10694) laboratory with free home sample collection across Bengaluru.",
+    "QXL Diagnostics Bangalore offers preventive health packages for every life stage: full body checkups, executive health checkups for working professionals, annual and comprehensive panels, senior citizen checkups, diabetes and heart risk profiles, and dedicated women's and men's packages. All are processed at our NABL Accredited (NABLM1126KA10694) laboratory with home sample collection (free above ₹1,000) across Bengaluru.",
   aiOverviewPoints: [
     "Panels for Every Age & Risk Group",
     "NABL Accredited Lab Processing",
-    "Free Home Collection, City-Wide",
+    "Home Collection (free above ₹1,000), City-Wide",
     "Same-Day Digital Reports",
   ],
   highlights: [
@@ -82,7 +82,7 @@ export const healthCheckupPackagesBangalore: SeoLandingData = {
     title: "Every Package Includes",
     items: [
       {
-        title: "Free Home Collection",
+        title: "Home Collection (free above ₹1,000)",
         desc: "Doorstep sample collection anywhere in Bengaluru, including early-morning fasting slots.",
       },
       {
@@ -128,7 +128,7 @@ export const healthCheckupPackagesBangalore: SeoLandingData = {
     },
     {
       q: "Is home collection available for all packages?",
-      a: "Yes. Every health checkup package can be completed via free home sample collection anywhere in Bengaluru. Fasting-dependent panels are best scheduled in early-morning slots.",
+      a: "Yes. Every health checkup package can be completed via home sample collection (free above ₹1,000) anywhere in Bengaluru. Fasting-dependent panels are best scheduled in early-morning slots.",
     },
     {
       q: "How is a package better than booking individual tests?",

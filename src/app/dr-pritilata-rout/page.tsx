@@ -19,7 +19,7 @@ export default function DrPritilataRoutPage() {
   const physicianSchema = {
     "@context": "https://schema.org",
     "@type": "Physician",
-    "@id": `${SITE_URL}/dr-pritilata-rout#physician`,
+    "@id": `${SITE_URL}/dr-pritilata-rout#person`,
     "name": "Dr. Pritilata Rout",
     "jobTitle": "Senior Consultant Histopathologist & Cytopathologist",
     "medicalSpecialty": ["Pathology", "Histopathology", "Cytopathology", "Onco-Pathology"],

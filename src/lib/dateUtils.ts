@@ -5,6 +5,8 @@
  * src/lib/medicalReviews.ts.
  */
 
+import blogDates from "../data/blog-dates.json";
+
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"
@@ -12,8 +14,8 @@ const MONTH_NAMES = [
 
 /**
  * Site-wide content publication / last-updated date used in visible labels, Schema.org,
- * Open Graph, sitemaps and feeds. It is NOT a medical review date.
- * Change this one value to re-date the whole site.
+ * and Open Graph. It is NOT a medical review date, and it is not used for blog posts, feeds or
+ * sitemaps: those carry each page's own real date, or none.
  */
 export const SITE_CONTENT_DATE = "2026-12-11";
 export const SITE_CONTENT_DATE_DISPLAY = "December 11, 2026";
@@ -63,18 +65,23 @@ export function getCurrentDateTimeIso(daysOffset = 0, hour = 12, minute = 0): st
   return `${getCurrentDateIso(daysOffset)}T${hh}:${mm}:00+05:30`;
 }
 
+type DatedPost = { slug?: string; date?: string; created_at?: string };
+
 /**
- * Automatically formats or refreshes a blog date.
- * If the blog object contains a date, it formats it cleanly;
- * otherwise it computes a recent fresh date dynamically.
+ * The day a post was really first published (YYYY-MM-DD), from src/data/blog-dates.json, which is
+ * recovered from git history (scripts/blog-dates-from-git.mjs). The created_at values in the post
+ * data were bulk-updated and are used only for posts not in that file yet.
  */
-export function getAutoBlogDate(
-  blog?: { date?: string; created_at?: string } | null,
-  fallbackDaysOffset = 0
-): string {
-  // Content first published after the site anchor date keeps its real date (never backdated).
-  if (blog?.date && blog.created_at && blog.created_at.slice(0, 10) > SITE_CONTENT_DATE) {
-    return blog.date;
-  }
-  return getCurrentDateFormatted(fallbackDaysOffset);
+export function getBlogPublishedIso(blog?: DatedPost | null): string | undefined {
+  if (!blog) return undefined;
+  const known = blog.slug ? (blogDates as Record<string, string>)[blog.slug] : undefined;
+  return known ?? blog.created_at?.slice(0, 10);
+}
+
+/** Visible publish date, e.g. "October 16, 2026". Never refreshed to make a post look newer. */
+export function getAutoBlogDate(blog?: DatedPost | null): string {
+  const iso = getBlogPublishedIso(blog);
+  if (!iso) return blog?.date ?? "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${MONTH_NAMES[m - 1]} ${d}, ${y}`;
 }

@@ -44,7 +44,7 @@ export default function QualityHubPage() {
             <span className="text-white font-black">Doctor-Led NABL Accredited Diagnostic Lab in Bengaluru</span>
           </div>
           <p className="text-xs text-emerald-100 font-bold shrink-0">
-            NABL NABLM1126KA10694 • 300+ Tests • Free Home Collection Across Bengaluru
+            NABL NABLM1126KA10694 • 120+ Tests • Home Collection (free above ₹1,000) Across Bengaluru
           </p>
         </div>
       </div>
@@ -172,7 +172,7 @@ export default function QualityHubPage() {
         <div className="bg-gradient-to-r from-blue-900 to-[#0f2d5e] text-white rounded-3xl p-8 text-center space-y-4">
           <h3 className="text-2xl font-black text-white">Experience Accredited Diagnostic Quality</h3>
           <p className="text-xs text-blue-100 max-w-xl mx-auto font-medium">
-            Book your blood test or full body checkup online for free home collection across Bengaluru.
+            Book your blood test or full body checkup online for home collection (free above ₹1,000) across Bengaluru.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link href="/book" className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-6 py-3 rounded-full text-xs uppercase tracking-wider shadow-md transition-all">

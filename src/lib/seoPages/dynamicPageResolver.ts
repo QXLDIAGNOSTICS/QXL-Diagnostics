@@ -102,7 +102,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
     whyImportant: [
       "HEp-2 substrate IFA technology for pattern recognition.",
       "Pathologist-reviewed immunofluorescence traces.",
-      "Free home collection across Bengaluru with temperature-controlled transport."
+      "Home collection (free above ₹1,000) across Bengaluru with temperature-controlled transport."
     ],
     faqs: [
       { question: "What does a positive ANA test mean?", answer: "A positive ANA (titer ≥ 1:80) indicates immune system autoantibody production. It requires correlation with staining patterns and specific ENA panels to confirm autoimmune disease." },
@@ -166,7 +166,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
     whyImportant: [
       "Optimal window 11 to 13.6 weeks of gestation.",
       "Chemiluminescent immunoassay for precise MoM calculations.",
-      "Free doorstep sample collection across Bengaluru."
+      "Doorstep sample collection (free above ₹1,000) across Bengaluru."
     ],
     faqs: [
       { question: "When should the Double Marker test be done?", answer: "Between 11 weeks + 0 days and 13 weeks + 6 days of pregnancy." },
@@ -290,7 +290,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "Does CBC require fasting?", answer: "No, fasting is NOT required for a CBC blood draw." },
       { question: "When is a peripheral blood smear needed with a CBC?", answer: "A peripheral blood smear is performed when automated cell counters detect abnormal cell morphology, immature blood cells, or significant cell count abnormalities." },
       { question: "What does low haemoglobin mean?", answer: "Low haemoglobin (below 12 g/dL in women, 13 g/dL in men) indicates anaemia, which may result from iron deficiency, B12 deficiency, chronic disease, or blood loss." },
-      { question: "Can I book a CBC blood test at home in Bangalore?", answer: "Yes. QXL Diagnostics offers free home blood collection for CBC across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, Vijayanagar, and more." }
+      { question: "Can I book a CBC blood test at home in Bangalore?", answer: "Yes. QXL Diagnostics offers home blood collection (free above ₹1,000) for CBC across all Bengaluru localities including Kengeri, RR Nagar, Yelahanka, Nagarabhavi, Vijayanagar, and more." }
     ],
     category: "Haematology Diagnostics",
     clinicalSignificance: "The Complete Blood Count (CBC) is the most frequently ordered laboratory investigation worldwide and remains the first-line test for evaluating systemic health. Haemoglobin and red cell indices identify the type and severity of anaemia; white cell count and differential distinguish bacterial from viral infections; platelet count guides clinical decisions in fever workups and bleeding disorders. A single CBC drawn at QXL Diagnostics provides 26 data points reviewed by our consultant haematopathologist.",
@@ -339,7 +339,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "Do I need fasting for HbA1c?", answer: "No, fasting is NOT required for an HbA1c test. You can have it drawn at any time of the day." },
       { question: "What is a normal HbA1c level?", answer: "Below 5.7% is normal (non-diabetic). 5.7%–6.4% indicates prediabetes. HbA1c ≥6.5% is within the diagnostic range for diabetes. In the absence of unequivocal hyperglycaemia, diagnosis generally requires confirmatory abnormal testing according to clinical guidelines." },
       { question: "What is eAG and how does it relate to HbA1c?", answer: "eAG (estimated Average Glucose) is calculated from HbA1c. An HbA1c of 7% corresponds to an eAG of approximately 154 mg/dL." },
-      { question: "Can I book an HbA1c test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides free home collection for HbA1c across all Bengaluru areas. No fasting needed." }
+      { question: "Can I book an HbA1c test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides home collection (free above ₹1,000) for HbA1c across all Bengaluru areas. No fasting needed." }
     ],
     category: "Diabetes Diagnostics",
     clinicalSignificance: "HbA1c is the gold-standard marker for long-term glycaemic control. Unlike fasting blood glucose which reflects a single moment, HbA1c integrates glucose exposure over the preceding 60–90 days. It is recommended by WHO and the ADA for both diabetes diagnosis and monitoring. At QXL Diagnostics, HbA1c is measured on a validated ion-exchange HPLC platform — the same technology used in reference hospitals — ensuring interference-free results even in the presence of common haemoglobin variants prevalent in South India.",
@@ -384,7 +384,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "Do thyroid tests require fasting?", answer: "No fasting is required for thyroid tests. The sample can be collected at any time of day." },
       { question: "What does high TSH mean?", answer: "A TSH above 4.5 mIU/L typically indicates an underactive thyroid (hypothyroidism). Treatment and interpretation should be directed by your physician." },
       { question: "What does low TSH mean?", answer: "A TSH below 0.4 mIU/L may indicate an overactive thyroid (hyperthyroidism) or suppression from medications, and requires clinical review." },
-      { question: "Can I book a thyroid test at home in Bangalore?", answer: "Yes. QXL Diagnostics offers free home collection for the thyroid profile across all Bengaluru areas. No fasting required." }
+      { question: "Can I book a thyroid test at home in Bangalore?", answer: "Yes. QXL Diagnostics offers home collection (free above ₹1,000) for the thyroid profile across all Bengaluru areas. No fasting required." }
     ],
     category: "Endocrinology Diagnostics",
     clinicalSignificance: "The thyroid gland regulates metabolic rate, energy utilisation, cardiac rhythm, temperature homeostasis, and cognitive function. TSH from the pituitary gland is the most sensitive first-line indicator of thyroid dysfunction — even subtle TSH changes often precede clinical symptoms by months. QXL Diagnostics measures thyroid hormones on a third-generation TSH assay platform with functional sensitivity below 0.01 mIU/L, enabling detection of subclinical hyperthyroidism.",
@@ -429,7 +429,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "Do I need fasting for a Vitamin D test?", answer: "No, fasting is not required for a Vitamin D test." },
       { question: "What are the symptoms of Vitamin D deficiency?", answer: "Common symptoms include bone pain, muscle weakness, fatigue, frequent infections, and depression. Many people are deficient without obvious symptoms." },
       { question: "What is a normal Vitamin D level in India?", answer: "The ICMR/Endocrine Society defines: Deficient < 12 ng/mL, Insufficient 12–20 ng/mL, Sufficient 20–50 ng/mL, Optimal 40–60 ng/mL for most adults." },
-      { question: "Can I book a Vitamin D test at home in Bangalore?", answer: "Yes. QXL Diagnostics offers free home sample collection for the Vitamin D test across all Bengaluru localities." }
+      { question: "Can I book a Vitamin D test at home in Bangalore?", answer: "Yes. QXL Diagnostics offers home sample collection (free above ₹1,000) for the Vitamin D test across all Bengaluru localities." }
     ],
     category: "Vitamin & Nutritional Panels",
     clinicalSignificance: "Vitamin D deficiency is highly prevalent in urban India, including among people in sunny Bengaluru, due to indoor lifestyles, sun avoidance, and limited dietary sources. Beyond bone health, emerging evidence links adequate vitamin D to immune function, cardiovascular health, glucose metabolism, and mental well-being. Supplementation without testing can lead to under- or over-dosing — 25-OH Vitamin D testing provides the only objective guide to corrective dosage.",
@@ -471,7 +471,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "What causes Vitamin B12 deficiency?", answer: "Inadequate dietary intake (common in strict vegetarians), pernicious anaemia, or intestinal malabsorption conditions." },
       { question: "Can B12 deficiency cause numbness or tingling?", answer: "Yes, B12 is essential for myelin sheath integrity. Deficiency often manifests as peripheral neuropathy, tingling, or memory lapses." },
       { question: "Do I need to fast for a B12 test?", answer: "An 8-hour overnight fast is recommended for optimal serum accuracy." },
-      { question: "Can I book a B12 test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides free doorstep sample collection for Vitamin B12 across all Bengaluru localities." }
+      { question: "Can I book a B12 test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides doorstep sample collection (free above ₹1,000) for Vitamin B12 across all Bengaluru localities." }
     ],
     category: "Vitamin & Nutritional Panels",
     clinicalSignificance: "Vitamin B12 (cobalamin) is a critical co-factor for DNA synthesis and nerve myelin maintenance. Because plants do not synthesize cobalamin, B12 deficiency is widespread among urban populations in Bengaluru, particularly those following strict vegetarian diets. Left untreated, chronic deficiency leads to irreversible subacute combined degeneration of the spinal cord and megaloblastic anaemia. At QXL Diagnostics, B12 is measured using quantitative chemiluminescent immunoassay (CLIA).",
@@ -512,7 +512,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "What is LDL cholesterol?", answer: "LDL (Low-Density Lipoprotein) is often called 'bad' cholesterol. High LDL contributes to arterial plaque buildup, increasing the risk of heart attack and stroke." },
       { question: "What is HDL cholesterol?", answer: "HDL (High-Density Lipoprotein) is 'good' cholesterol that transports cholesterol from arteries back to the liver. Higher HDL is protective against cardiovascular disease." },
       { question: "What does a high triglycerides level mean?", answer: "High triglycerides (>150 mg/dL) are associated with metabolic syndrome, obesity, alcohol intake, uncontrolled diabetes, and increased cardiovascular risk." },
-      { question: "Can I book a lipid profile test at home in Bangalore?", answer: "Yes. QXL offers free home collection for the lipid profile with strict cold-chain transport. Ensure 10–12 hours of fasting before your phlebotomist arrives." }
+      { question: "Can I book a lipid profile test at home in Bangalore?", answer: "Yes. QXL offers home collection (free above ₹1,000) for the lipid profile with strict cold-chain transport. Ensure 10–12 hours of fasting before your phlebotomist arrives." }
     ],
     category: "Cardiovascular Health",
     clinicalSignificance: "Dyslipidaemia is a major modifiable cardiovascular risk factor. The lipid profile provides the foundation for ASCVD (atherosclerotic cardiovascular disease) risk stratification using total cholesterol, LDL, HDL, and triglycerides. At QXL Diagnostics, all lipid parameters are measured enzymatically on NABL-validated analysers, with LDL calculated using the Friedewald equation (when triglycerides <400 mg/dL) or direct measurement when indicated.",
@@ -561,7 +561,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "What does an LFT include?", answer: "Total Bilirubin, Direct Bilirubin, Indirect Bilirubin, SGOT (AST), SGPT (ALT), Alkaline Phosphatase (ALP), Gamma-GT (GGT), Total Protein, Albumin, Globulin, and A/G Ratio." },
       { question: "What does high SGPT/ALT mean?", answer: "Elevated SGPT indicates liver cell inflammation or injury, commonly caused by fatty liver (MASLD), alcohol, viral hepatitis, or hepatotoxic medications." },
       { question: "Do I need to fast for an LFT?", answer: "8 hours of overnight fasting is recommended for clear serum and accurate bilirubin/lipid parameters." },
-      { question: "Can I book an LFT test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides free home blood sample collection across all Bengaluru localities with same-day digital reports." }
+      { question: "Can I book an LFT test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides home blood sample collection (free above ₹1,000) across all Bengaluru localities with same-day digital reports." }
     ],
     category: "Hepatic Diagnostics",
     clinicalSignificance: "Liver Function Tests (LFT) evaluate hepatocellular integrity (SGOT/SGPT), cholestatic biliary function (ALP/GGT), and hepatic synthetic capacity (Albumin/Total Protein). Non-alcoholic fatty liver disease (NAFLD/MASLD) has become a primary public health issue in urban Bengaluru. Transaminase elevations often serve as the first subclinical sign of hepatic steatosis or early fibrosis. QXL Diagnostics processes all LFT samples on NABL-validated automated clinical chemistry platforms.",
@@ -608,7 +608,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "What parameters are included in a KFT?", answer: "Serum Creatinine, eGFR, Blood Urea Nitrogen (BUN), Serum Urea, Uric Acid, Sodium, Potassium, Chloride, Calcium, and Phosphorus." },
       { question: "What is eGFR and why is it important?", answer: "eGFR (estimated Glomerular Filtration Rate) calculates kidney filtering capacity based on creatinine, age, and sex. An eGFR above 90 is normal; below 60 indicates reduced kidney function." },
       { question: "Do I need to fast for a KFT?", answer: "No fasting is required, though adequate hydration before sample collection is recommended." },
-      { question: "Can I book a KFT test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides free doorstep collection for KFT across all Bengaluru localities." }
+      { question: "Can I book a KFT test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides doorstep collection (free above ₹1,000) for KFT across all Bengaluru localities." }
     ],
     category: "Renal Diagnostics",
     clinicalSignificance: "Kidney Function Tests (KFT) evaluate renal filtration, nitrogenous waste clearance, and electrolyte balance. Diabetic kidney disease (diabetic nephropathy) and hypertensive nephrosclerosis develop insidiously without early clinical symptoms. Routine monitoring of serum creatinine and eGFR allows early identification of chronic kidney disease (CKD). QXL Diagnostics calculates CKD-EPI eGFR automatically on all KFT reports.",
@@ -821,7 +821,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
       { question: "What does high CRP mean?", answer: "High CRP (C-Reactive Protein) indicates acute systemic inflammation in the body from bacterial infection, tissue injury, or autoimmune flares." },
       { question: "Is CRP different from hs-CRP?", answer: "Yes. Standard CRP measures higher inflammatory levels (>5 mg/L) for infections and autoimmune disease. High-sensitivity hs-CRP measures low baseline levels (0.5–5 mg/L) for cardiac risk." },
       { question: "Does CRP require fasting?", answer: "No fasting is required for a CRP blood test." },
-      { question: "Can I book a CRP test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides free doorstep collection for CRP with same-day digital reports." }
+      { question: "Can I book a CRP test at home in Bangalore?", answer: "Yes. QXL Diagnostics provides doorstep collection (free above ₹1,000) for CRP with same-day digital reports." }
     ],
     category: "Inflammatory & Infection Diagnostics",
     clinicalSignificance: "C-reactive protein (CRP) is an acute-phase reactant synthesized by the liver within 6 hours of an inflammatory stimulus, rising up to 1,000-fold during severe infection. Unlike ESR, CRP rises rapidly and falls quickly once inflammation resolves, making it an ideal real-time marker for monitoring response to antibiotic or anti-inflammatory treatment.",
@@ -1425,7 +1425,8 @@ const SIMPLE_SLUG_MAP: Record<string, string> = {
   "apolipoprotein-b": "apob-test",
   "apob-test-bangalore": "apob-test",
   "hiv": "hiv-test-bangalore",
-  "hbsag": "hepatitis-b-test-bangalore"
+  "hepatitis-b-surface-antigen": "hbsag",
+  "typhoid-fever-diagnostic-testing": "typhoid-test"
 };
 
 function syncWithMasterCatalogueData(data: DynamicPageData, cleanSlug: string): DynamicPageData {
@@ -1510,7 +1511,7 @@ export function getDynamicPageData(slug: string): DynamicPageData | null {
       slug: cleanSlug,
       title: explicitData.title || `${cleanSlug} | QXL Diagnostics`,
       metaDescription: explicitData.subtitle || `Book ${cleanSlug} in Bangalore with NABL Accredited precision and doorstep collection.`,
-      badge: "NABL Accredited lab (NABLM1126KA10694) · FREE HOME COLLECTION",
+      badge: "NABL Accredited lab (NABLM1126KA10694) · HOME COLLECTION (FREE above ₹1,000)",
       h1Title: explicitData.h1Title || cleanSlug.replace(/-/g, ' '),
       subtitle: explicitData.subtitle || "High accuracy diagnostic investigation performed by QXL Diagnostics.",
       price: explicitData.price || "499",
@@ -1535,7 +1536,7 @@ export function getDynamicPageData(slug: string): DynamicPageData | null {
         "Digital PDF report delivered directly to your WhatsApp & Email."
       ],
       faqs: explicitData.faqs || [
-        { question: "Is home collection available for this test?", answer: "Yes, free doorstep sample collection is available across Bengaluru." },
+        { question: "Is home collection available for this test?", answer: "Yes, doorstep sample collection (free above ₹1,000) is available across Bengaluru." },
         { question: "When will I receive my report?", answer: "Digital reports are delivered within 6 to 12 hours on the same day." }
       ],
       category: explicitData.category || "Diagnostic Services"
@@ -1551,7 +1552,7 @@ export function getDynamicPageData(slug: string): DynamicPageData | null {
         slug: cleanSlug,
         title: `${matchedTest.name} in Bangalore | Price, Fasting & Home Collection | QXL Diagnostics`,
         metaDescription: `Book ${matchedTest.name} at home in Bangalore. NABL Accredited lab, same-day reports, sterile sample collection. Starting at ₹${matchedTest.price}.`,
-        badge: "NABL Accredited lab · FREE HOME COLLECTION",
+        badge: "NABL Accredited lab · HOME COLLECTION (FREE above ₹1,000)",
         h1Title: `${matchedTest.name} in Bangalore`,
         subtitle: matchedTest.description,
         price: matchedTest.price,

@@ -132,7 +132,7 @@ export const nablAccreditedLabBangalore: SeoLandingData = {
   ],
   relatedLinks: [
     { label: "Diagnostic Lab Bangalore", href: "/diagnostic-lab-bangalore", desc: "Our full super-speciality service range" },
-    { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "300+ accredited tests, home collection" },
+    { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "120+ accredited tests, home collection" },
     { label: "Pathology Lab Bangalore", href: "/pathology-lab-bangalore", desc: "Consultant-reported histopathology & cytology" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "Preventive panels at an accredited lab" },
     { label: "Quality & Accreditation", href: "/quality-accreditation", desc: "More on our quality commitments" },
