@@ -10,7 +10,6 @@ export interface InvestigationItem {
   specimen: string;
   window: string;
   tat: string;
-  price: string;
   clinicalNote: string;
 }
 
@@ -96,7 +95,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood (Serum)",
         "window": "18\u201345 Days (Baseline at Day 0)",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "Detects both viral p24 antigen and host antibodies; key baseline and post-exposure milestone."
       },
       {
@@ -104,7 +102,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch urine or anatomical swab",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Gold standard molecular amplification; does not require bacterial viability."
       },
       {
@@ -112,7 +109,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood (Serum)",
         "window": "3\u20136 Weeks (Repeat at 90 Days)",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Non-treponemal RPR monitors disease activity; treponemal TPHA confirms diagnosis."
       },
       {
@@ -120,7 +116,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood (Serum)",
         "window": "30\u201360 Days",
         "tat": "12\u201324 Hours",
-        "price": "\u20b91,250",
         "clinicalNote": "Differentiates acute infection, past resolved exposure, and vaccine-induced immunity."
       }
     ],
@@ -226,7 +221,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "18\u201345 Days",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "ECLIA detects p24 antigen weeks before antibody seroconversion."
       },
       {
@@ -234,7 +228,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch urine or targeted swab",
         "window": "10\u201314 Days",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "High-sensitivity DNA amplification; reliable 2 weeks post-exposure."
       },
       {
@@ -242,7 +235,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3\u20136 Weeks",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Quantitative non-treponemal titer paired with treponemal confirmation."
       },
       {
@@ -250,7 +242,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "4\u20138 Weeks (30\u201360 Days)",
         "tat": "12\u201324 Hours",
-        "price": "\u20b91,250",
         "clinicalNote": "Measures HBsAg, Anti-HBs, and Total Anti-HBc for complete status."
       },
       {
@@ -258,7 +249,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "8\u201311 Weeks",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9850",
         "clinicalNote": "Antibody seroconversion window; reflex RNA PCR confirms active replication."
       }
     ],
@@ -361,7 +351,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood (Serum)",
         "window": "18\u201345 Days",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "NABL-accredited automated ECLIA analyzer with >99.7% sensitivity."
       },
       {
@@ -369,7 +358,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Plasma (EDTA)",
         "window": "10\u201333 Days",
         "tat": "48\u201372 Hours",
-        "price": "\u20b93,400",
         "clinicalNote": "Direct molecular detection of viral RNA; utilized for acute retroviral syndrome."
       },
       {
@@ -377,7 +365,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Serum & Whole Blood",
         "window": "Day 0 (Pre-PEP)",
         "tat": "6 Hours",
-        "price": "\u20b91,150",
         "clinicalNote": "Includes Serum Creatinine, eGFR, LFT, CBC, and HBsAg."
       }
     ],
@@ -445,7 +432,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Immediate (Day 0)",
         "tat": "4\u20136 Hours",
-        "price": "\u20b91,450",
         "clinicalNote": "Includes HIV 4th Gen Duo, Serum Creatinine, eGFR, LFT, and HBsAg."
       },
       {
@@ -453,7 +439,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood & Urine",
         "window": "Every 3 Months",
         "tat": "4–5 Days",
-        "price": "\u20b91,650",
         "clinicalNote": "HIV 4th Gen Duo, Serum Creatinine, Urine Protein/Creatinine Ratio, and STI NAAT screen."
       },
       {
@@ -461,7 +446,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3 Months Post-PEP",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "Venous 4th Gen ECLIA following completion of the 28-day regimen."
       }
     ],
@@ -527,7 +511,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Rectal Swab (Flocked/Dacron)",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Direct molecular detection from the rectal mucosa; highly sensitive."
       },
       {
@@ -535,7 +518,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Dry Swab or Transport Medium",
         "window": "Anytime post-window",
         "tat": "Standard",
-        "price": "Included",
         "clinicalNote": "Can be self-collected discretely or clinician-collected."
       },
       {
@@ -543,7 +525,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "18\u201345 Days",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "Detects viral p24 antigen and host antibodies."
       },
       {
@@ -551,7 +532,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3\u20136 Weeks",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Screens for primary rectal chancres and secondary systemic disease."
       }
     ],
@@ -622,7 +602,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Vaginal Swab (women) or First-catch Urine (men)",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "High-accuracy molecular amplification assay."
       },
       {
@@ -630,7 +609,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Vaginal Swab",
         "window": "Immediate upon symptoms",
         "tat": "24 Hours",
-        "price": "\u20b91,850",
         "clinicalNote": "Detects Bacterial Vaginosis (Amsel/Nugent), Candida species, and Trichomonas."
       },
       {
@@ -638,7 +616,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "18\u201345 Days",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "Automated ECLIA with same-day confidential results."
       },
       {
@@ -646,7 +623,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3\u20136 Weeks",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Screening titer paired with treponemal confirmation."
       }
     ],
@@ -708,7 +684,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch Urine & Venous Blood",
         "window": "Routine / Post-Window",
         "tat": "4–5 Days",
-        "price": "\u20b92,499",
         "clinicalNote": "Covers HIV 4th Gen Duo, Syphilis RPR/TPHA, Hepatitis B, and Chlamydia/Gonorrhea PCR."
       },
       {
@@ -716,7 +691,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch Urine or Swab",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b93,499",
         "clinicalNote": "Targeted PCR for Chlamydia trachomatis, Neisseria gonorrhoeae, and Trichomonas vaginalis."
       },
       {
@@ -724,7 +698,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "18\u201345 Days",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "Essential routine blood test detecting p24 antigen and HIV 1/2 antibodies."
       }
     ],
@@ -786,7 +759,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch Urine or Urethral Swab",
         "window": "Immediate upon symptoms",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Definitive molecular test differentiating Gonorrhea and Chlamydia."
       },
       {
@@ -794,7 +766,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch Urine",
         "window": "Immediate upon symptoms",
         "tat": "4–5 Days",
-        "price": "\u20b94,200",
         "clinicalNote": "Includes Mycoplasma genitalium, Ureaplasma urealyticum, and Trichomonas."
       },
       {
@@ -802,7 +773,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Urine",
         "window": "Immediate",
         "tat": "4 Hours",
-        "price": "\u20b9450",
         "clinicalNote": "Checks for pus cells (leukocytes) and intracellular Gram-negative diplococci."
       }
     ],
@@ -869,7 +839,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Skin Scraping / Swab",
         "window": "Immediate",
         "tat": "6 Hours",
-        "price": "\u20b9350",
         "clinicalNote": "Detects fungal hyphae and budding yeast cells instantly."
       },
       {
@@ -877,7 +846,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Lesion Swab or Venous Blood",
         "window": "Immediate for swab; 6\u201312 weeks for IgG",
         "tat": "4–5 Days",
-        "price": "\u20b91,450",
         "clinicalNote": "Identifies Herpes Simplex viral involvement."
       },
       {
@@ -885,7 +853,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Swab or Urine",
         "window": "Immediate",
         "tat": "24 Hours",
-        "price": "\u20b91,850",
         "clinicalNote": "Screens for Trichomonas, Candida, and bacterial causes."
       }
     ],
@@ -947,7 +914,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3\u20136 Weeks (or immediate with sore)",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Quantitative non-treponemal titer paired with treponemal confirmation."
       },
       {
@@ -955,7 +921,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Ulcer / Blister Fluid Swab",
         "window": "Active Lesion Stage (Days 1\u20133)",
         "tat": "4–5 Days",
-        "price": "\u20b91,850",
         "clinicalNote": "Gold standard molecular test for active herpes outbreaks."
       },
       {
@@ -963,7 +928,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Concurrent with ulcer",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "Genital ulcers dramatically increase susceptibility to HIV acquisition."
       }
     ],
@@ -1026,7 +990,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "High Vaginal Swab",
         "window": "Immediate upon symptoms",
         "tat": "24 Hours",
-        "price": "\u20b91,850",
         "clinicalNote": "Amsel criteria, clue cells, fungal KOH mount, Whiff test, and Trichomonas."
       },
       {
@@ -1034,7 +997,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Vaginal Swab or Cervical Swab",
         "window": "Immediate upon symptoms",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "High-sensitivity molecular DNA test for cervical pathogens."
       },
       {
@@ -1042,7 +1004,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Swab in Transport Medium",
         "window": "Immediate",
         "tat": "48\u201372 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Identifies bacterial species and antibiotic resistance patterns."
       }
     ],
@@ -1109,7 +1070,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Throat Swab (Flocked Swab)",
         "window": "10\u201314 Days",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Validated molecular assay for pharyngeal specimens."
       },
       {
@@ -1117,7 +1077,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Oral Ulcer Swab",
         "window": "Active Lesion Stage",
         "tat": "4–5 Days",
-        "price": "\u20b91,850",
         "clinicalNote": "Differentiates herpes simplex from aphthous ulcers."
       },
       {
@@ -1125,7 +1084,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3\u20136 Weeks",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Screens for primary oral chancres and secondary syphilis mucous patches."
       }
     ],
@@ -1188,7 +1146,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "18\u201345 Days (Definitive at 90 Days)",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "The gold standard objective test; puts an end to symptom guesswork."
       },
       {
@@ -1196,7 +1153,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Whole Blood (EDTA)",
         "window": "Immediate",
         "tat": "4 Hours",
-        "price": "\u20b9350",
         "clinicalNote": "Evaluates overall white blood cell counts, platelets, and systemic inflammation."
       },
       {
@@ -1204,7 +1160,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Blood & Urine",
         "window": "Post-Window",
         "tat": "24 Hours",
-        "price": "\u20b92,499",
         "clinicalNote": "Rules out Syphilis, Hepatitis B, and bacterial STIs that also cause worry."
       }
     ],
@@ -1267,7 +1222,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-Catch Urine (First 20\u201330 mL)",
         "window": "10\u201314 Days (Immediate with symptoms)",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Molecular assay detecting urethral STI pathogens."
       },
       {
@@ -1275,7 +1229,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Midstream Clean-Catch Urine",
         "window": "Immediate upon symptoms",
         "tat": "48 Hours",
-        "price": "\u20b9650",
         "clinicalNote": "Identifies coliform bacterial growth (e.g. E. coli, Klebsiella) and antibiotic sensitivities."
       },
       {
@@ -1283,7 +1236,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Urine",
         "window": "Immediate",
         "tat": "2 Hours",
-        "price": "\u20b9250",
         "clinicalNote": "Rapid check for pus cells, RBCs, nitrites, and leukocyte esterase."
       }
     ],
@@ -1345,7 +1297,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch urine or anatomical swab",
         "window": "10\u201314 Days",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Automated thermocycler molecular DNA amplification."
       },
       {
@@ -1353,7 +1304,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch urine or swab",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b93,499",
         "clinicalNote": "Expanded multiplex PCR covering the three primary non-viral pathogens."
       },
       {
@@ -1361,7 +1311,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Two Swabs",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b93,499",
         "clinicalNote": "Comprehensive extragenital screening for oral and anal exposures."
       }
     ],
@@ -1423,7 +1372,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood (Serum)",
         "window": "3\u20136 Weeks",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Includes quantitative RPR titer and definitive TPHA hemagglutination."
       },
       {
@@ -1431,7 +1379,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood (Serum)",
         "window": "3\u20136 Weeks",
         "tat": "6\u201312 Hours",
-        "price": "\u20b9450",
         "clinicalNote": "Reports exact endpoint dilution ratio for clinical treatment monitoring."
       },
       {
@@ -1439,7 +1386,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "2\u20134 Weeks",
         "tat": "6 Hours",
-        "price": "\u20b9650",
         "clinicalNote": "Automated high-sensitivity chemiluminescence treponemal screen."
       }
     ],
@@ -1502,7 +1448,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood (Serum)",
         "window": "30\u201360 Days",
         "tat": "12\u201324 Hours",
-        "price": "\u20b91,250",
         "clinicalNote": "Includes HBsAg, Anti-HBs quantitative titer, and Total Anti-HBc (IgG/IgM)."
       },
       {
@@ -1510,7 +1455,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Post-Vaccination (1\u20132 Months)",
         "tat": "6 Hours",
-        "price": "\u20b9650",
         "clinicalNote": "Confirms vaccine antibody levels (protective threshold: \u226510 mIU/mL)."
       },
       {
@@ -1518,7 +1462,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Plasma (EDTA)",
         "window": "Specialist-directed",
         "tat": "48\u201372 Hours",
-        "price": "\u20b92,950",
         "clinicalNote": "Measures exact viral load in IU/mL to guide antiviral therapy."
       }
     ],
@@ -1581,7 +1524,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood (Serum)",
         "window": "8\u201311 Weeks",
         "tat": "6\u201312 Hours",
-        "price": "\u20b9850",
         "clinicalNote": "Chemiluminescent microparticle immunoassay screening."
       },
       {
@@ -1589,7 +1531,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Plasma (EDTA)",
         "window": "2\u20134 Weeks (or post-antibody reactive)",
         "tat": "48\u201372 Hours",
-        "price": "\u20b93,400",
         "clinicalNote": "Measures active viral load in IU/mL to confirm ongoing infection."
       },
       {
@@ -1597,7 +1538,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Concurrent",
         "tat": "4 Hours",
-        "price": "\u20b9480",
         "clinicalNote": "Evaluates hepatic inflammation, SGOT/AST, SGPT/ALT, and bilirubin."
       }
     ],
@@ -1659,7 +1599,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Lesion Swab (Fluid/Base of Ulcer)",
         "window": "Active Outbreak (Days 1\u20133)",
         "tat": "4–5 Days",
-        "price": "\u20b91,850",
         "clinicalNote": "Molecular detection from active blister fluid; highest analytical sensitivity."
       },
       {
@@ -1667,7 +1606,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "12 Weeks (for past exposure)",
         "tat": "12\u201324 Hours",
-        "price": "\u20b91,450",
         "clinicalNote": "Distinguishes HSV-1 from HSV-2 glycoprotein G-specific IgG antibodies."
       }
     ],
@@ -1729,7 +1667,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Cervical Swab / Vaginal Swab / Anatomical Swab",
         "window": "Routine / Annual Screening",
         "tat": "4–5 Days",
-        "price": "\u20b92,800",
         "clinicalNote": "Specifically identifies HPV 16 and 18, with pooled high-risk group detection."
       },
       {
@@ -1737,7 +1674,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Cervical Sample in ThinPrep/SurePath",
         "window": "Routine Screening",
         "tat": "3\u20135 Days",
-        "price": "\u20b93,400",
         "clinicalNote": "Evaluates cellular morphology alongside oncogenic HPV viral DNA."
       }
     ],
@@ -1799,7 +1735,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch urine or vaginal swab",
         "window": "10\u201314 Days",
         "tat": "4–5 Days",
-        "price": "\u20b91,150",
         "clinicalNote": "High-accuracy DNA detection; independent of protozoan viability."
       },
       {
@@ -1807,7 +1742,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Urine or Swab",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b93,499",
         "clinicalNote": "Comprehensive single-test evaluation for all three common discharge pathogens."
       },
       {
@@ -1815,7 +1749,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Fresh Vaginal Swab",
         "window": "Immediate upon symptoms",
         "tat": "2 Hours",
-        "price": "\u20b9450",
         "clinicalNote": "Rapid in-lab direct visualization of motile flagellates."
       }
     ],
@@ -1877,7 +1810,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch Urine / Urethral Swab",
         "window": "Immediate upon persistent symptoms",
         "tat": "4–5 Days",
-        "price": "\u20b91,850",
         "clinicalNote": "High-specificity molecular amplification targeting MgPa gene."
       },
       {
@@ -1885,7 +1817,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch Urine",
         "window": "Immediate",
         "tat": "4–5 Days",
-        "price": "\u20b94,200",
         "clinicalNote": "Detects M. genitalium, M. hominis, U. urealyticum, U. parvum, Trichomonas, Chlamydia, Gonorrhea."
       },
       {
@@ -1893,7 +1824,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Urine / Ejaculate",
         "window": "Immediate",
         "tat": "48 Hours",
-        "price": "\u20b9850",
         "clinicalNote": "Evaluates conventional bacterial pathogens and antibiotic sensitivities."
       }
     ],
@@ -1955,7 +1885,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Urine / Swab",
         "window": "Immediate",
         "tat": "4–5 Days",
-        "price": "\u20b92,450",
         "clinicalNote": "Differentiates M. genitalium, M. hominis, U. urealyticum, and U. parvum."
       },
       {
@@ -1963,7 +1892,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Swab from Prepuce / Glans",
         "window": "Immediate",
         "tat": "48 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Identifies fungal species (Candida) and bacterial colonization."
       },
       {
@@ -1971,7 +1899,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Routine",
         "tat": "4 Hours",
-        "price": "\u20b9380",
         "clinicalNote": "Rules out underlying diabetes in patients with recurrent balanitis."
       }
     ],
@@ -2034,7 +1961,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Sterile Specimen Container / Transport Swab",
         "window": "Immediate",
         "tat": "Instant Dispatch",
-        "price": "Included",
         "clinicalNote": "Pre-packaged sterile Dacron/flocked swabs and molecular transport media."
       },
       {
@@ -2042,7 +1968,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Home Phlebotomy & Swab Assist",
         "window": "Book Slot (6:00 AM \u2013 9:00 PM)",
         "tat": "Same-Day",
-        "price": "Free (>\u20b9500)",
         "clinicalNote": "Certified phlebotomist with temperature-controlled cold-chain transport."
       }
     ],
@@ -2104,7 +2029,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Urine or Swab",
         "window": "3\u20134 Weeks Post-Antibiotics",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Confirms true bacterial clearance after non-viable DNA has cleared."
       },
       {
@@ -2112,7 +2036,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3, 6, and 12 Months Post-Penicillin",
         "tat": "12 Hours",
-        "price": "\u20b9450",
         "clinicalNote": "Monitors therapeutic decline in non-treponemal antibody titers."
       }
     ],
@@ -2174,7 +2097,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "First-catch Urine & Blood",
         "window": "Immediate",
         "tat": "48 Hours",
-        "price": "\u20b93,999",
         "clinicalNote": "Broad multiplex PCR (7 pathogens) plus complete blood serology."
       },
       {
@@ -2182,7 +2104,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Fractional Urine & Ejaculate",
         "window": "Immediate",
         "tat": "48\u201372 Hours",
-        "price": "\u20b91,250",
         "clinicalNote": "Excludes occult deep prostatic bacterial colonization."
       }
     ],
@@ -2244,7 +2165,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Report Review",
         "window": "Immediate Post-Report",
         "tat": "Same-Day",
-        "price": "Included",
         "clinicalNote": "Medical review and explanation of laboratory findings by qualified biochemists/pathologists."
       },
       {
@@ -2252,7 +2172,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood / Swab",
         "window": "Reflex upon reactive screen",
         "tat": "24\u201348 Hours",
-        "price": "Variable",
         "clinicalNote": "Secondary independent assay to rule out false-positive screening results."
       }
     ],
@@ -2317,7 +2236,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Blood & First-catch Urine (Dual Partner)",
         "window": "Pre-Wedding / Relationship Start",
         "tat": "4–5 Days",
-        "price": "\u20b94,800 (Couple)",
         "clinicalNote": "HIV 4th Gen Duo, Syphilis RPR/TPHA, Hepatitis B Triple, HCV, and Chlamydia/Gonorrhea PCR."
       },
       {
@@ -2325,7 +2243,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Whole Blood (EDTA)",
         "window": "Pre-Marital",
         "tat": "24 Hours",
-        "price": "\u20b91,600 (Couple)",
         "clinicalNote": "Complete Blood Count, HbA1c, and HPLC Hemoglobin Variant / Thalassemia Screen."
       }
     ],
@@ -2387,7 +2304,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood & Urine",
         "window": "Weeks 8\u201312 of Pregnancy",
         "tat": "24 Hours",
-        "price": "\u20b92,100",
         "clinicalNote": "Includes HIV 4th Gen Duo, Syphilis RPR/VDRL with TPHA, HBsAg, Anti-HCV, and Urine Culture."
       },
       {
@@ -2395,7 +2311,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Weeks 28\u201332 of Pregnancy",
         "tat": "12 Hours",
-        "price": "\u20b91,450",
         "clinicalNote": "Repeat HIV and Syphilis serology to catch third-trimester seroconversion."
       }
     ],
@@ -2457,7 +2372,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Vaginal Swab or First-catch Urine",
         "window": "Preconception / Post-Exposure",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Molecular assay detecting silent ascending pathogens."
       },
       {
@@ -2465,7 +2379,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Ejaculate (2\u20135 Days Abstinence)",
         "window": "Diagnostic",
         "tat": "24 Hours",
-        "price": "\u20b9550",
         "clinicalNote": "Evaluates sperm count, motility, morphology, and inflammatory pus cells (pyospermia)."
       },
       {
@@ -2473,7 +2386,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Any Cycle Day",
         "tat": "12 Hours",
-        "price": "\u20b91,650",
         "clinicalNote": "Evaluates quantitative egg reserve."
       }
     ],
@@ -2541,7 +2453,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Immediate (0\u201372 Hours)",
         "tat": "2\u20134 Hours",
-        "price": "\u20b91,450",
         "clinicalNote": "Expedited processing for HIV 4th Gen Duo, Serum Creatinine, eGFR, and HBsAg."
       },
       {
@@ -2549,7 +2460,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "Immediate",
         "tat": "2 Hours",
-        "price": "\u20b9550",
         "clinicalNote": "Immediate markers of acute systemic bacterial or inflammatory infection."
       }
     ],
@@ -2611,7 +2521,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Blood & Urine",
         "window": "Routine / Post-Window",
         "tat": "24 Hours",
-        "price": "\u20b93,499",
         "clinicalNote": "Comprehensive anonymized screening covering major viral and bacterial pathogens."
       },
       {
@@ -2619,7 +2528,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Home Blood & Urine Collection",
         "window": "Scheduled Slot",
         "tat": "Same-Day",
-        "price": "Free (>\u20b9500)",
         "clinicalNote": "Plain-clothes phlebotomy option with tamper-evident transport bags."
       }
     ],
@@ -2658,23 +2566,22 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
     "slug": "sti-test-cost-bangalore",
     "priority": "P0",
     "category": "Access, Pricing & Care",
-    "title": "STI Test Cost Bangalore | 2026 Transparent Price Catalogue | QXL",
-    "seoTitle": "STI Test Cost Bangalore | 2026 Transparent Price Catalogue | QXL",
-    "description": "Complete 2026 price list for STI testing in Bengaluru. Individual test costs (HIV \u20b9945, PCR \u20b91,999, Syphilis \u20b9750) and discounted comprehensive packages. No hidden fees.",
-    "h1": "STI Test Cost in Bangalore: Complete 2026 Price Catalogue",
-    "subtitle": "100% transparent diagnostic pricing. From individual automated assays to comprehensive multi-pathogen screening packages across our NABL-accredited Bangalore laboratories.",
-    "badge": "Pricing Transparency",
+    "title": "STI Test Cost Bangalore | Individual Tests & Packages | QXL",
+    "seoTitle": "STI Test Cost Bangalore | Individual Tests & Packages | QXL",
+    "description": "What STI and STD tests and panels involve in Bengaluru, from individual HIV, Syphilis, and PCR assays to comprehensive screening packages. Confirm current prices on request.",
+    "h1": "STI & STD Testing in Bangalore: Individual Tests & Packages",
+    "subtitle": "Guidance on selecting individual assays or comprehensive multi-pathogen screening packages across our NABL-accredited Bangalore laboratories. Confirm current prices at booking.",
+    "badge": "Test & Package Guide",
     "overview": [
-      "Diagnostic pricing should never be ambiguous or concealed behind vague inquiry forms. At QXL Diagnostics, we publish transparent, fixed prices for all individual tests and bundled sexual health profiles.",
-      "Whether you need an individual 4th-generation HIV Duo test, an extragenital throat swab NAAT, or an all-inclusive 10-pathogen screening package, our prices reflect high-throughput automation on advanced analyzers without inflated hospital markups.",
-      "Home sample collection is completely free across 60+ Bengaluru localities for bookings above \u20b9500, with zero hidden phlebotomy or processing surcharges."
+      "Diagnostic charges depend on the specific investigations, assay methodology (serology vs. molecular PCR/NAAT), and anatomical specimen sites selected. At QXL Diagnostics, we provide itemised quotations on request for all individual tests and bundled sexual health profiles.",
+      "Whether you need an individual 4th-generation HIV Duo test, an extragenital throat swab NAAT, or a comprehensive multi-pathogen screening package, our team confirms the exact current price before booking.",
+      "Home sample collection is available across 60+ Bengaluru localities (free for eligible orders above \u20b91,000); confirm collection charges and current test pricing when booking."
     ],
     "keyTakeaways": [
-      "HIV 4th Gen Duo (p24 Ag + Ab ECLIA): \u20b9945 (Same-day digital report).",
-      "Chlamydia & Gonorrhea Dual Real-Time PCR: \u20b91,999 (First-catch urine or swab).",
-      "Syphilis Dual Serology (RPR Titer + TPHA): \u20b9750.",
-      "Hepatitis B Triple Panel (HBsAg, Anti-HBs, Anti-HBc): \u20b91,250.",
-      "Zero home collection fees across Bengaluru for orders above \u20b9500."
+      "Individual targeted tests (such as 4th Gen HIV, Syphilis RPR + TPHA, or Chlamydia & Gonorrhea PCR) can be booked separately without a full panel.",
+      "Comprehensive multi-pathogen packages combine blood serology and urine or swab PCR based on exposure history.",
+      "Request an itemised quotation via WhatsApp or phone to confirm current prices before sample collection.",
+      "Discrete home sample collection across Bengaluru (free for eligible orders above \u20b91,000)."
     ],
     "investigations": [
       {
@@ -2682,7 +2589,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "18\u201345 Days",
         "tat": "6 Hours",
-        "price": "\u20b9945",
         "clinicalNote": "Chemiluminescent immunoassay under NABL NABLM1126KA10694."
       },
       {
@@ -2690,7 +2596,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3\u20136 Weeks",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Non-treponemal quantitative titer and treponemal confirmation."
       },
       {
@@ -2698,7 +2603,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Urine or Swab",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b91,999",
         "clinicalNote": "Automated molecular amplification assay."
       },
       {
@@ -2706,7 +2610,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "30\u201360 Days",
         "tat": "12\u201324 Hours",
-        "price": "\u20b91,250",
         "clinicalNote": "HBsAg, Anti-HBs, and Total Anti-HBc."
       },
       {
@@ -2714,30 +2617,28 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Blood & Urine",
         "window": "Comprehensive",
         "tat": "4–5 Days",
-        "price": "\u20b92,499",
-        "clinicalNote": "Covers HIV 4th Gen, Syphilis, HBV, and Chlamydia/Gonorrhea PCR (MRP \u20b94,900)."
+        "clinicalNote": "Covers HIV 4th Gen, Syphilis, HBV, and Chlamydia/Gonorrhea PCR."
       },
       {
         "name": "Triple STI PCR Screen",
         "specimen": "Urine or Swab",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b93,499",
         "clinicalNote": "Chlamydia, Gonorrhea, and Trichomonas molecular NAAT."
       }
     ],
     "faqs": [
       {
         "question": "Are there extra charges for home sample collection in Bangalore?",
-        "answer": "No. For all diagnostic orders above \u20b9500, home sample collection by our trained phlebotomy specialists is completely free across all mapped Bengaluru pin codes."
+        "answer": "Home sample collection by our trained phlebotomy specialists is free for eligible orders above \u20b91,000 across mapped Bengaluru pin codes. Confirm applicability when booking."
       },
       {
-        "question": "Why are molecular PCR tests more expensive than blood serology?",
-        "answer": "Molecular Real-Time PCR tests require sophisticated thermocyclers, specialized DNA extraction reagents, and controlled cleanroom environments to amplify microbial genetic sequences with 99.9% specificity."
+        "question": "Why are molecular PCR tests priced differently from blood serology?",
+        "answer": "Molecular Real-Time PCR tests require sophisticated thermocyclers, specialized DNA extraction reagents, and controlled cleanroom environments to amplify microbial genetic sequences with high specificity."
       },
       {
         "question": "Can I select only specific individual tests instead of a full package?",
-        "answer": "Yes! You can order any individual investigation (such as only an HIV 4th Gen Duo for \u20b9945 or only a Syphilis test for \u20b9750) based on your specific clinical needs."
+        "answer": "Yes! You can order any individual investigation (such as only an HIV 4th Gen Duo, only a Syphilis test, or only a 2-test Chlamydia & Gonorrhea PCR) based on your specific clinical needs. Contact our team for an itemised quote."
       }
     ],
     "clinicalReferences": [
@@ -2784,7 +2685,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood / Urine Assist",
         "window": "Book Slot Online / WhatsApp",
         "tat": "Prompt Dispatch",
-        "price": "Free (>\u20b9500)",
         "clinicalNote": "Certified phlebotomist, BD Vacutainer needle safety, cold-chain transport."
       },
       {
@@ -2792,7 +2692,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Vaginal / Rectal / Pharyngeal Swab",
         "window": "Delivered to Doorstep",
         "tat": "Immediate",
-        "price": "Included",
         "clinicalNote": "Pre-packaged transport tubes with simple visual collection instructions."
       }
     ],
@@ -2854,7 +2753,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Lesion Swab or Venous Blood",
         "window": "Immediate for sore; 12 weeks for IgG",
         "tat": "12\u201324 Hours",
-        "price": "\u20b91,450",
         "clinicalNote": "Evaluates oral and genital herpes exposure."
       },
       {
@@ -2862,7 +2760,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "3\u20136 Weeks",
         "tat": "12\u201324 Hours",
-        "price": "\u20b9750",
         "clinicalNote": "Screens for Treponema pallidum transmission from mucosal contact."
       }
     ],
@@ -2924,7 +2821,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Throat Swab + Rectal Swab + Urine/Blood",
         "window": "14 Days",
         "tat": "4–5 Days",
-        "price": "\u20b93,999",
         "clinicalNote": "Comprehensive dual NAAT across all three anatomical exposure sites."
       },
       {
@@ -2932,7 +2828,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood",
         "window": "18\u201345 Days",
         "tat": "6 Hours",
-        "price": "\u20b91,450",
         "clinicalNote": "Core serological panel detecting p24 Ag/Ab and active syphilis titers."
       },
       {
@@ -2940,7 +2835,6 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
         "specimen": "Venous Blood & Urine",
         "window": "Every 3 Months",
         "tat": "6 Hours",
-        "price": "\u20b91,650",
         "clinicalNote": "Renal safety monitoring, eGFR, LFT, and ongoing HIV negativity verification."
       }
     ],

@@ -2547,6 +2547,48 @@
   "reviewer": "pillai",
   "status": "pending"
  },
+ "/packages/q-advanced-arthritis-and-autoimmune-panel": {
+  "approver": "muruda",
+  "department": "Immunology and Autoimmunity",
+  "reviewedOn": "",
+  "reviewer": "suhas",
+  "status": "pending"
+ },
+ "/packages/q-hypertension-and-cardiovascular-risk-assessment-package": {
+  "approver": "muruda",
+  "department": "Cardiac and Metabolic Health",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/packages/q-master-health-pro-package": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/packages/q-oncoscreen-package": {
+  "approver": "muruda",
+  "department": "Histopathology and Oncology",
+  "reviewedOn": "",
+  "reviewer": "rout",
+  "status": "pending"
+ },
+ "/packages/q-screen-diabetes-package": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/packages/quick-fit-package": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
  "/packages/thyroid-health-check": {
   "approver": "muruda",
   "department": "Endocrinology",
@@ -2559,6 +2601,13 @@
   "department": "Sexual Health",
   "reviewedOn": "",
   "reviewer": "pillai",
+  "status": "pending"
+ },
+ "/packages/ultra-full-body-checkup": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
   "status": "pending"
  },
  "/packages/vaginal-infection-profile": {

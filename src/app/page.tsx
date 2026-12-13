@@ -994,6 +994,10 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen w-full">
+      {/* hreflang pair with /kn. A client page cannot export metadata; React moves these into <head>. */}
+      <link rel="alternate" hrefLang="en-IN" href="https://qxldiagnostics.com/" />
+      <link rel="alternate" hrefLang="kn-IN" href="https://qxldiagnostics.com/kn" />
+      <link rel="alternate" hrefLang="x-default" href="https://qxldiagnostics.com/" />
       {/* ── UNIFIED RESPONSIVE HOMEPAGE PATIENT JOURNEY ── */}
       <div className="flex flex-col w-full">
 
@@ -1086,9 +1090,6 @@ export default function Home() {
         {/* Single page H1 (audit P1): the primary entity + intent, in crawlable text. */}
         <h1 className="text-center text-[15px] sm:text-xl font-black text-[#0f2d5e] leading-snug px-2 my-2 sm:my-3">
           Doctor-led, NABL-accredited diagnostic lab in Bengaluru
-          <span className="block text-[11px] sm:text-sm font-semibold text-slate-500 mt-0.5">
-            Kengeri &amp; Yelahanka labs · Home sample collection (free above ₹1,000) · Same-day reports for most routine tests
-          </span>
         </h1>
 
         {/* ── 1. FIRST SLIDE: Lifestyle Health Story (With 10 Real-Data Slides) ── */}

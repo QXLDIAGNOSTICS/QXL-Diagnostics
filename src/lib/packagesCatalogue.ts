@@ -34,6 +34,8 @@ export interface PackageItem {
   keyTests?: string[];
   guideNumber?: string;
   detailedBreakdown?: PackageCategoryBreakdown[];
+  /** Set only when the package has its own published page (src/lib/qxl/packagePages.ts). */
+  pagePath?: string;
 }
 
 export const PREVENTIVE_PACKAGES: PackageItem[] = [

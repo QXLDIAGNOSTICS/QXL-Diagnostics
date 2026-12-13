@@ -105,7 +105,7 @@ export const PAGES: Record<string, PageCopy> = {
   "yelahanka": {
     path: "/locations/yelahanka-north-hub",
     title: "Diagnostic Lab in Yelahanka | QXL North Hub",
-    description: "QXL North Hub, North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka. NABL MC-10025. Walk in 7 AM–9 PM daily, or book home collection (free above ₹1,000).",
+    description: "QXL North Hub, North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka. NABL MC-10025. Walk in 7 AM–9 PM daily, or book home collection (free above ₹1,000).",
     h1: "QXL Diagnostics North Hub, Yelahanka",
     answer: "QXL Diagnostics' North Hub is at North City Specialities L Square, opposite RMZ Galleria Mall, Yelahanka, Bengaluru 560064. Walk in for blood tests from 7 AM to 9 PM, Monday to Sunday, or book home sample collection (free above ₹1,000) in north Bengaluru. The lab holds NABL certificate MC-10025 (ISO 15189:2022), valid until 1 April 2030.",
     faqs: [

@@ -44,7 +44,7 @@ export default function Footer() {
     contactPhone: "+91 9964 639 639",
     supportEmail: "info@qxldiagnostics.com",
     hqAddress: "3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru – 560 060",
-    northHubAddress: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560 064",
+    northHubAddress: "North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560 064",
     workingHours: `Walk-in: Kengeri 7 AM–9 PM (24×7 Lab Processing) · Yelahanka 7 AM–9 PM · Home Collection 6 AM–9 PM · 24×7 Support: +91 9964 639 639`,
     whatsappNumber: "+91 9964 639 639",
     copyrightText: `© ${year} QXL Diagnostics. All rights reserved.`,
@@ -250,7 +250,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-white text-xs font-bold mb-0.5">North Hub (Yelahanka)</p>
-                  <p className="text-slate-200 text-[11px] font-medium leading-relaxed">North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064</p>
+                  <p className="text-slate-200 text-[11px] font-medium leading-relaxed">North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064</p>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">

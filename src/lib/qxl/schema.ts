@@ -9,7 +9,7 @@
  * reviewedBy and lastReviewed are added only for pages a doctor has actually signed off
  * (status "approved" with a date in the review register).
  */
-import { absoluteUrl, facts, isPlaceholder, labById, ORIGIN, type Lab, type NablCertificate } from './facts';
+import { absoluteUrl, facts, isPlaceholder, labById, ORIGIN, type CollectionCentre, type Lab, type NablCertificate } from './facts';
 import { doctor, DOCTORS, splitCredentials, type DoctorId } from './doctors';
 import { getReviewRecord, isMedicallyReviewed, normalizePath } from './review';
 import { canonicalTestPath, testForPath } from './canonical';
@@ -151,6 +151,35 @@ export function labNode(labId: string): JsonLdNode {
   }
   if (!isPlaceholder(facts.brand.defaultImageUrl)) node.image = facts.brand.defaultImageUrl;
   return node;
+}
+
+/** Partner collection centre, on its locality page. Carries no NABL credential: testing happens at the labs. */
+export function collectionPointNode(c: CollectionCentre): JsonLdNode {
+  return {
+    '@type': 'MedicalBusiness',
+    '@id': `${absoluteUrl(c.areaPath)}#collection-point`,
+    name: `QXL Diagnostics Collection Centre, ${c.area}`,
+    description: `QXL Diagnostics sample collection centre at ${c.host}, ${c.area}. Samples are tested at QXL's NABL-accredited laboratories.`,
+    url: absoluteUrl(c.areaPath),
+    parentOrganization: { '@id': schemaIds.organization },
+    telephone: facts.contact.phoneE164,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: `${c.host}, ${c.area}`,
+      addressLocality: 'Bengaluru',
+      addressRegion: 'Karnataka',
+      postalCode: c.postalCode,
+      addressCountry: 'IN',
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: DAYS,
+        opens: facts.collectionCentreHours.opens,
+        closes: facts.collectionCentreHours.closes,
+      },
+    ],
+  };
 }
 
 export function doctorNode(id: DoctorId): JsonLdNode {

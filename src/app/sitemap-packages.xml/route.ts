@@ -1,4 +1,7 @@
 import { isSitemapEligible } from "@/lib/seo/sitemapExclusions";
+import { serverApi } from "@/lib/serverApi";
+import { isPublishablePackage, packagePath } from "@/lib/qxl/packagePages";
+import { getReviewRecord } from "@/lib/qxl/review";
 import { urlsetXml, xmlResponse, type SitemapEntry } from "@/lib/qxl/sitemap";
 
 const PACKAGE_PAGES = [
@@ -28,5 +31,10 @@ const PACKAGE_PAGES = [
 // stamped on every URL makes search engines ignore the field.
 export async function GET() {
   const entries: SitemapEntry[] = PACKAGE_PAGES.filter(isSitemapEligible).map((path) => ({ path }));
+  // CMS package pages go live on their sign-off date, so that date is a real lastmod.
+  for (const p of (await serverApi.packages.list()).filter(isPublishablePackage)) {
+    const path = packagePath(p.slug);
+    entries.push({ path, lastModified: getReviewRecord(path)?.reviewedOn });
+  }
   return xmlResponse(urlsetXml(entries));
 }

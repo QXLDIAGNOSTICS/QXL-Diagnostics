@@ -58,7 +58,6 @@ export default function ChlamydiaGonorrheaPcrPage() {
         "offers": {
           "@type": "Offer",
           "priceCurrency": "INR",
-          "price": "2200",
           "availability": "https://schema.org/InStock",
           "url": `${SITE_URL}/tests/chlamydia-gonorrhea-pcr`
         }

@@ -59,10 +59,11 @@
     },
     {
       "id": "yelahanka",
-      "name": "QXL Diagnostics Super Speciality Lab, North Hub (Yelahanka)",
+      "name": "QXL Diagnostics – Super Speciality Lab North Hub at North City Specialities, 1st Floor, Yelahanka New Town, Bengaluru — NABL MC-10025",
       "shortName": "Yelahanka North Hub",
       "path": "/locations/yelahanka-north-hub",
-      "streetAddress": "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
+      "streetAddress": "North City Specialities, 1st Floor, Yelahanka New Town",
+      "directionsNote": "L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka (pending map pin & entrance confirmation)",
       "locality": "Bengaluru",
       "region": "Karnataka",
       "postalCode": "560064",

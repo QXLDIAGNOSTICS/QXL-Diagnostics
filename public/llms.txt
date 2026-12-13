@@ -8,7 +8,7 @@ Facts as of 2026-12-11. If another page disagrees, this file and https://qxldiag
 
 - Legal entity: Qualitify Healthtech Private Limited (CIN U85320KA2020PTC140145). Brand: QXL Diagnostics. Launched July 2024.
 - Main laboratory: QXL Diagnostics Super Speciality Lab, Kengeri (Main Laboratory), 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru, Karnataka 560060. Walk-in 07:00-21:00 every day; laboratory processing runs 24x7.
-- North Hub: QXL Diagnostics Super Speciality Lab, North Hub (Yelahanka), North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064. Walk-in 07:00-21:00 every day.
+- North Hub: QXL Diagnostics Super Speciality Lab, North Hub (Yelahanka), North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064. Walk-in 07:00-21:00 every day.
 - NABL accreditation, Kengeri: certificate NABLM1126KA10694 (replaces MC-6849), issued 2026-11-23, valid until 2030-11-22.
 - NABL accreditation, Yelahanka: certificate MC-10025, issued 2026-04-02, valid until 2030-04-01.
 - Accreditation applies only to the tests in each laboratory's approved NABL scope.

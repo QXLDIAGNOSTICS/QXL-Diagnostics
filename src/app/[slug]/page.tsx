@@ -238,7 +238,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                 href={bookHref}
                 className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold px-8 py-3.5 rounded-full transition-all shadow-lg text-sm uppercase tracking-wide flex items-center gap-2"
               >
-                Book Test @ ₹{data.price} <ArrowRight className="w-4 h-4" />
+                {slug === "typhoid-fever-diagnostic-testing" ? `Book typhoid serology — ₹${data.price}` : `Book Test @ ₹${data.price}`} <ArrowRight className="w-4 h-4" />
               </Link>
               <a
                 href={WHATSAPP_LINK}
@@ -538,11 +538,20 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                   ? "Home collection for serum; clinical procedure for CSF"
                   : <HomeCollectionFee orderValueInr={priceInr} />}
               </p>
+              {slug === "typhoid-fever-diagnostic-testing" && (
+                <p className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-4">
+                  Covers serology (Typhidot IgM / Widal) on Serum (2 mL). Blood culture is a separate order.
+                </p>
+              )}
               <Link
                 href={bookHref}
                 className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold py-3.5 rounded-2xl text-center block text-sm uppercase tracking-wider shadow-md transition-all"
               >
-                {isSpecialistProcedure ? "Enquire / Book Test →" : "Book Home Collection →"}
+                {slug === "typhoid-fever-diagnostic-testing"
+                  ? `Book typhoid serology — ₹${data.price} →`
+                  : isSpecialistProcedure
+                  ? "Enquire / Book Test →"
+                  : "Book Home Collection →"}
               </Link>
               <a
                 href={`tel:${PHONE_DISPLAY}`}

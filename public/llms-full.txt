@@ -24,7 +24,7 @@
 
 ### North Hub at North City Specialities, Yelahanka
 - Accredited facility: QXL DIAGNOSTICS – SUPER SPECIALITY LAB NORTH HUB AT NORTH CITY SPECIALITIES (A UNIT OF QUALITIFY HEALTHTECH PRIVATE LIMITED)
-- Address: North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Yelahanka, Karnataka, India
+- Address: North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Yelahanka, Karnataka, India
 - Standard: ISO 15189:2022 · Field: Medical Testing
 - Certificate No.: MC-10025 · Issued: 02/04/2026 · Valid until: 01/04/2030
 - Legal entity: Qualitify Healthtech Private Limited · Issuing authority: NABL / ilac-MRA
@@ -81,7 +81,7 @@ Each certificate is valid for the Scope of Accreditation specified in its annexu
    - Canonical URL: https://qxldiagnostics.com/diagnostic-lab-kengeri
 
 2. **North Bengaluru Hub (Yelahanka)**
-   - Address: North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064
+   - Address: North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064
    - Walk-in Hours: Monday – Sunday: 7:00 AM – 8:00 PM
    - Canonical URL: https://qxldiagnostics.com/diagnostic-lab-yelahanka
 
@@ -146,15 +146,15 @@ Each certificate is valid for the Scope of Accreditation specified in its annexu
 - **Serum Calcium & Phosphorus**: ₹250 | 6 Hours | Plain Serum | Non-Fasting
 
 ### Sexual Health & Infectious Disease Assays
-- **HIV-1 & HIV-2 4th Generation Duo (p24 Antigen + Antibodies)**: ₹945 | 6 Hours | Serum | Non-Fasting | https://qxldiagnostics.com/tests/hiv-4th-generation-test
-- **Syphilis Dual Serology (RPR/VDRL + TPHA reflex)**: ₹750 | 8 Hours | Serum | Non-Fasting | https://qxldiagnostics.com/tests/syphilis-test
-- **Hepatitis B Triple Panel (HBsAg, Anti-HBs, Total Anti-HBc)**: ₹1,250 | 12 Hours | Serum | Non-Fasting | https://qxldiagnostics.com/sexual-health/hepatitis-b-triple-panel
-- **Hepatitis C Total Antibody (Anti-HCV ECLIA)**: ₹750 | 8 Hours | Serum | Non-Fasting | https://qxldiagnostics.com/sexual-health/hepatitis-c-testing
-- **Chlamydia trachomatis & Neisseria gonorrhoeae Dual PCR/NAAT**: ₹1,999 | 24 Hours | First-catch urine / Pharyngeal swab / Rectal swab | Non-Fasting | https://qxldiagnostics.com/tests/chlamydia-gonorrhea-pcr
-- **Genital Herpes HSV-1 & HSV-2 DNA PCR**: ₹2,500 | 24 Hours | Lesion swab / Mucosal swab | Active lesion collection | https://qxldiagnostics.com/tests/hsv-herpes-test
-- **High-Risk HPV DNA Screening (14 Genotypes with 16/18 differentiation)**: ₹2,800 | 48 Hours | Cervical brush in PreservCyt | Non-Fasting | https://qxldiagnostics.com/sexual-health/hpv-dna-testing
-- **Trichomonas vaginalis PCR/NAAT**: ₹1,400 | 24 Hours | First-catch urine / Vaginal swab | Non-Fasting | https://qxldiagnostics.com/sexual-health/trichomonas-testing
-- **Mycoplasma genitalium & Ureaplasma PCR**: ₹2,200 | 48 Hours | First-catch urine / Swab | Non-Fasting | https://qxldiagnostics.com/sexual-health/persistent-urethritis-testing
+- **HIV-1 & HIV-2 4th Generation Duo (p24 Antigen + Antibodies)**: Price confirmed on request | 6 Hours | Serum | Non-Fasting | https://qxldiagnostics.com/tests/hiv-4th-generation-test
+- **Syphilis Dual Serology (RPR/VDRL + TPHA reflex)**: Price confirmed on request | 8 Hours | Serum | Non-Fasting | https://qxldiagnostics.com/tests/syphilis-test
+- **Hepatitis B Triple Panel (HBsAg, Anti-HBs, Total Anti-HBc)**: Price confirmed on request | 12 Hours | Serum | Non-Fasting | https://qxldiagnostics.com/sexual-health/hepatitis-b-triple-panel
+- **Hepatitis C Total Antibody (Anti-HCV ECLIA)**: Price confirmed on request | 8 Hours | Serum | Non-Fasting | https://qxldiagnostics.com/sexual-health/hepatitis-c-testing
+- **Chlamydia trachomatis & Neisseria gonorrhoeae Dual PCR/NAAT**: Price confirmed on request | 24 Hours | First-catch urine / Pharyngeal swab / Rectal swab | Non-Fasting | https://qxldiagnostics.com/tests/chlamydia-gonorrhea-pcr
+- **Genital Herpes HSV-1 & HSV-2 DNA PCR**: Price confirmed on request | 24 Hours | Lesion swab / Mucosal swab | Active lesion collection | https://qxldiagnostics.com/tests/hsv-herpes-test
+- **High-Risk HPV DNA Screening (14 Genotypes with 16/18 differentiation)**: Price confirmed on request | 48 Hours | Cervical brush in PreservCyt | Non-Fasting | https://qxldiagnostics.com/sexual-health/hpv-dna-testing
+- **Trichomonas vaginalis PCR/NAAT**: Price confirmed on request | 24 Hours | First-catch urine / Vaginal swab | Non-Fasting | https://qxldiagnostics.com/sexual-health/trichomonas-testing
+- **Mycoplasma genitalium & Ureaplasma PCR**: Price confirmed on request | 48 Hours | First-catch urine / Swab | Non-Fasting | https://qxldiagnostics.com/sexual-health/persistent-urethritis-testing
 
 ---
 
@@ -206,7 +206,7 @@ All guides feature reviewed clinical content, CDC/WHO window periods, test selec
 32. `/sexual-health/sti-and-fertility` — Tubal factor infertility, pelvic inflammatory disease (PID), and epididymitis
 33. `/sexual-health/urgent-medical-support` — Immediate medical helpline for exposure under 72h or sexual assault
 34. `/sexual-health/confidential-sti-testing-bangalore` — Strict numeric barcoding, privacy policies, and discreet home collection
-35. `/sexual-health/sti-test-cost-bangalore` — Full transparent pricing breakdown for tests and packages
+35. `/sexual-health/sti-test-cost-bangalore` — Guidance on individual STI tests, packages, and requesting current pricing
 36. `/sexual-health/sti-home-sample-collection` — Discreet home phlebotomy in plain clothes across Bengaluru
 37. `/sexual-health/sti-risk-kissing-and-genital-contact` — Low vs high risk activities and non-penetrative contact
 38. `/sexual-health/inclusive-sexual-health-testing` — Non-judgmental, inclusive testing for all genders and orientations

@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = {
   title: "QXL Diagnostics — Yelahanka North Hub | NABL Accredited Laboratory",
   description:
-    "Visit QXL Diagnostics Yelahanka North Hub at North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru. NABL Accredited (MC-10025) pathology, blood tests, full body checkups & express sample processing.",
+    "Visit QXL Diagnostics Yelahanka North Hub at North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru. NABL Accredited (MC-10025) pathology, blood tests, full body checkups & express sample processing.",
   alternates: {
     canonical: "https://qxldiagnostics.com/qxl/northhub",
   },
@@ -54,7 +54,7 @@ export default function QXlNorthHubPage() {
     "email": "info@qxldiagnostics.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
+      "streetAddress": "North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
       "addressLocality": "Bengaluru",
       "addressRegion": "Karnataka",
       "postalCode": "560064",
@@ -119,7 +119,7 @@ export default function QXlNorthHubPage() {
   const faqs = [
     {
       q: "Where is QXL Diagnostics North Hub located?",
-      a: "Our North Hub is located on the North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064. It is easily accessible from Yelahanka New Town, Old Town, Sahakarnagar, and Hebbal.",
+      a: "Our North Hub is located on the North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064. It is easily accessible from Yelahanka New Town, Old Town, Sahakarnagar, and Hebbal.",
     },
     {
       q: "What are the walk-in and sample processing hours at North Hub?",
@@ -202,7 +202,7 @@ export default function QXlNorthHubPage() {
                     Location Address
                   </span>
                   <p className="font-semibold text-white leading-relaxed">
-                    North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064
+                    North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064
                   </p>
                 </div>
                 <div>
@@ -377,7 +377,7 @@ export default function QXlNorthHubPage() {
                         QXL Diagnostics North Hub
                       </strong>
                       <p className="leading-relaxed">
-                        North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064
+                        North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064
                       </p>
                     </div>
                   </div>

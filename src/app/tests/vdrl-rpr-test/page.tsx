@@ -56,7 +56,6 @@ export default function VdrlRprTestPage() {
         ],
         "offers": {
           "@type": "Offer",
-          "price": "350",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
           "url": `${SITE_URL}/tests/vdrl-rpr-test`

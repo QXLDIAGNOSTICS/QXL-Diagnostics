@@ -9134,9 +9134,9 @@ export const masterExtractedPagesData: Record<string, DynamicPageData> = {
     "oldPrice": "750",
     "discountPercent": "33% OFF",
     "parametersCount": "Test-Specific",
-    "sampleType": "Serum / EDTA Blood",
+    "sampleType": "Serum",
     "fastingRequired": "No special preparation required.",
-    "turnaroundTime": "Same Day (6\u201312 Hours)",
+    "turnaroundTime": "4 Hours",
     "category": "Infectious Diseases & Fever Workups",
     "overview": [
       "Typhoid is caused by Salmonella enterica serovar Typhi, and its diagnosis rests on isolating the organism. Blood culture is positive in roughly 60\u201380% of cases in the first week and is the only test that both confirms the diagnosis and provides antibiotic sensitivity, which matters greatly given the rise of drug-resistant and extensively drug-resistant typhoid in South Asia.",
@@ -9144,7 +9144,7 @@ export const masterExtractedPagesData: Record<string, DynamicPageData> = {
       "Typhidot detects IgM and IgG antibodies to a specific outer membrane protein and becomes positive earlier than Widal, from days 4 to 5. Typhidot IgM performs reasonably well, but IgG persists after past infection and vaccination, and neither replaces culture. QXL Diagnostics reports Widal with this interpretive context rather than as a standalone diagnosis."
     ],
     "whyImportant": [
-      "Evaluates key clinical parameters for Typhoid Test (Widal, Typhidot and Blood Culture).",
+      "Covers typhoid serology (Typhidot IgM / Widal) on a serum sample. Blood culture is a separate order.",
       "Conducted at NABL Accredited super speciality laboratory (NABLM1126KA10694).",
       "Digital PDF report delivered directly to your WhatsApp & Email."
     ],

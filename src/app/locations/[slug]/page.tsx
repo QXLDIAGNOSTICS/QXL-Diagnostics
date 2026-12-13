@@ -2,6 +2,8 @@ import { requirePageMeta } from "@/lib/qxl/meta";
 import { labPageGraph, schemaIds } from "@/lib/qxl/schema";
 import { JsonLd } from "@/components/qxl/JsonLd";
 import { NapBlock } from "@/components/qxl/NapBlock";
+import { CollectionPoint } from "@/components/qxl/CollectionPoint";
+import { collectionCentreForPath } from "@/lib/qxl/facts";
 import { isIndexableArea } from "@/lib/seo/areaTiers";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -288,6 +290,7 @@ export default async function CombinedLocationPage({ params }: Props) {
       }
     };
 
+    const collectionCentre = collectionCentreForPath(`/locations/${areaLoc.slug}`);
     const otherAreas = homeCollectionAreas
       .filter((a) => a.slug !== areaLoc.slug)
       .slice(0, 12);
@@ -327,6 +330,8 @@ export default async function CombinedLocationPage({ params }: Props) {
             {/* Left Main Content */}
             <div className="flex-1 space-y-8">
               
+              {collectionCentre && <CollectionPoint centre={collectionCentre} />}
+
               {/* Trust Badges Grid */}
               <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm">
                 <h2 className="text-2xl font-extrabold text-[#0f2d5e] mb-6 border-b border-gray-100 pb-4">

@@ -10,6 +10,7 @@ export const NON_CANONICAL_SITEMAP_PATHS = new Set<string>([
   "/home-collection", // -> /home-blood-collection-bangalore
   "/b2b-reference-lab", // -> /for-hospitals
   "/apob-test-bangalore", // -> /apob-test
+  "/apob", // -> /apob-test
   // No page renders (404)
   "/ferritin",
   "/annual-health-checkup",

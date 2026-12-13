@@ -54,7 +54,6 @@ export default function StdStiPanelPage() {
         "offers": {
           "@type": "Offer",
           "priceCurrency": "INR",
-          "price": "3999",
           "availability": "https://schema.org/InStock",
           "url": `${SITE_URL}/tests/std-sti-panel`
         }

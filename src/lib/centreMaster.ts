@@ -100,13 +100,13 @@ export const CENTRE_MASTER: Record<string, PhysicalCentre> = {
     type: "REGIONAL_PROCESSING_HUB",
     isPhysicalHub: true,
     address: {
-      building: "North City Specialities L Square, R D",
+      building: "North City Specialities L Square",
       street: "BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony",
       locality: "Yelahanka",
       city: "Bengaluru",
       state: "Karnataka",
       pincode: "560064",
-      fullFormatted: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064",
+      fullFormatted: "North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064",
       landmarks: "North City Specialities L Square, opposite RMZ Galleria Mall, Yelahanka",
     },
     geo: {

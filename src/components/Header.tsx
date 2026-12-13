@@ -391,12 +391,12 @@ export default function Header() {
                   )}
                 </div>
 
-                {/* Book a Test — liquid glass button */}
+                {/* Book a Test — primary button */}
                 <Link
                   href="/book"
-                  className="liquid-glass-btn-primary !h-10 !px-5 !py-0 !text-[11.5px] !tracking-wider whitespace-nowrap shadow-md flex items-center justify-center shrink-0 cursor-pointer"
+                  className="h-10 px-5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-[11.5px] font-black tracking-wider whitespace-nowrap shadow-xs transition-colors flex items-center justify-center shrink-0 cursor-pointer"
                 >
-                  <span className="!text-white font-black flex items-center gap-1.5 leading-none">
+                  <span className="text-white font-black flex items-center gap-1.5 leading-none">
                     <span>BOOK A TEST</span>
                     <span className="text-xs font-black">→</span>
                   </span>

@@ -30,7 +30,6 @@ import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
 import PepUrgentBanner from '@/components/sexual-health/PepUrgentBanner';
 import HivWindowCalculator from '@/components/sexual-health/HivWindowCalculator';
-import { SITE_CONTENT_DATE } from '@/lib/dateUtils';
 import { getMedicalReview } from '@/lib/medicalReviews';
 import { fitDescription } from "@/lib/seo/description";
 import { META_OVERRIDES } from "@/lib/seo/sexual-health-meta";
@@ -76,10 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     other: {
       "geo.region": "IN-KA",
       "geo.placename": "Bengaluru",
-      "geo.position": "12.9177;77.4835",
-      "ICBM": "12.9177, 77.4835",
       "dc.coverage": "Bengaluru, Karnataka, India",
-      "medical-reviewed-by": "Dr. Shantakumar Muruda, MD (Biochemistry)",
       "medical-reviewer-credentials": "MD Biochemistry, NABL Lead & Technical Assessor",
       ...(getMedicalReview(`/sexual-health/${slug}`) ? { "medical-review-date": getMedicalReview(`/sexual-health/${slug}`)!.reviewedOn } : {}),
       "nabl-accreditation": NABL_CERTIFICATE,
@@ -121,7 +117,6 @@ export default async function SexualHealthLandingPageDynamic({ params }: PagePro
         "name": page.h1,
         "description": page.description,
         "inLanguage": "en-IN",
-        "dateModified": SITE_CONTENT_DATE,
         ...(pageReview ? {
           "lastReviewed": pageReview.reviewedOn,
           "reviewedBy": {
@@ -441,7 +436,7 @@ export default async function SexualHealthLandingPageDynamic({ params }: PagePro
               </p>
               <div className="text-xs text-slate-400 space-y-1">
                 <div><strong>Kengeri Main Laboratory:</strong> 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060</div>
-                <div><strong>North Hub, Yelahanka:</strong> North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064</div>
+                <div><strong>North Hub, Yelahanka:</strong> North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064</div>
               </div>
             </div>
 

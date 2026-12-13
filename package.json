@@ -34,6 +34,8 @@
     "catalogue:parity": "npx tsx scripts/check-catalogue-parity.ts",
     "facts:check": "npx tsx scripts/check-entity-facts.ts",
     "seo:verify": "node scripts/verify-live.mjs",
+    "seo:bots": "bash scripts/check-bot-access.sh",
+    "packages:check": "npx tsx scripts/check-package-pages.ts",
     "seo:indexnow": "node scripts/indexnow-submit.mjs",
     "seo:redirects": "node scripts/generate-redirects.mjs",
     "seo:canonicals": "node scripts/check-test-canonicals.mjs"

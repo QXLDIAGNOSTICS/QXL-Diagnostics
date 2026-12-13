@@ -1,0 +1,20 @@
+# After each successful Vercel production deploy, sends IndexNow (Bing, Copilot, DuckDuckGo, Yahoo)
+# the URLs whose sitemap lastmod is within the last 2 days.
+name: indexnow
+on:
+  deployment_status:
+permissions:
+  contents: read
+jobs:
+  ping:
+    if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Submit changed URLs
+        env:
+          # Not a secret: IndexNow requires the key to be public, at /<key>.txt (public/ in this repo).
+          INDEXNOW_KEY: e4a088570dcea733a099cb9b58c33728
+        run: node scripts/indexnow.mjs --since 2d

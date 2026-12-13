@@ -103,6 +103,11 @@ export function labById(id: string): Lab {
   return lab;
 }
 
+/** The partner collection centre hosted in a locality, by its page path ("/locations/nayandahalli"). */
+export function collectionCentreForPath(path: string): CollectionCentre | undefined {
+  return facts.collectionCentres.find((c) => c.areaPath === path);
+}
+
 /** "3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru, Karnataka 560060" */
 export function formatAddress(lab: Pick<Lab, 'streetAddress' | 'locality' | 'region' | 'postalCode'>): string {
   return `${lab.streetAddress}, ${lab.locality}, ${lab.region} ${lab.postalCode}`;

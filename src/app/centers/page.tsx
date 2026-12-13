@@ -7,6 +7,16 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { api } from '../../lib/api';
 import { PHONE_DISPLAY, PHONE_E164, EMAIL, NABL_CERTIFICATE } from '@/lib/businessInfo';
+import { facts } from '@/lib/qxl/facts';
+
+/** The site page for a centre. Matched on the name because CMS slugs differ from the bundled ones. */
+function pageForCentre(name: string): string | null {
+  const partner = facts.collectionCentres.find((c) => name.includes(c.host));
+  if (partner) return partner.areaPath;
+  if (name.includes("Kengeri")) return "/locations/kengeri-main-lab";
+  if (name.includes("North City Specialities")) return "/locations/yelahanka-north-hub";
+  return null;
+}
 
 function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number) {
   const R = 6371; // km
@@ -61,11 +71,11 @@ const DEFAULT_CENTERS = [
   },
   {
     id: "center-2",
-    name: "QXL Diagnostics – Super Speciality Lab North Hub at North City Specialities, Yelahanka (NABL MC-10025)",
+    name: "QXL Diagnostics – Super Speciality Lab North Hub at North City Specialities, 1st Floor, Yelahanka New Town, Bengaluru — NABL MC-10025",
     slug: "yelahanka-galleria-mall",
     pincode: "560064",
     locality: "Yelahanka",
-    address: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064",
+    address: "North City Specialities, 1st Floor, Yelahanka New Town, Bengaluru – 560064",
     city: "Bengaluru",
     phone: PHONE_DISPLAY,
     hours: "Walk-in: 7:00 AM – 9:00 PM (Mon–Sun)",
@@ -440,6 +450,7 @@ export default function CentersPage() {
                 filteredCenters.map((center, idx) => {
                   const isSelected = selectedCenter && selectedCenter.id === center.id;
                   const isClosest = userCoords && idx === 0;
+                  const centrePage = pageForCentre(center.name);
                   const open = clock ? isOpenNow(center.hours || "", clock) : null;
                   
                   return (
@@ -485,7 +496,13 @@ export default function CentersPage() {
 
                         <h3 className="font-black text-[#0f2d5e] text-xs sm:text-sm mb-1.5 flex items-start gap-1.5 pr-28 leading-tight group-hover:text-[#2563EB] transition-colors">
                           <Shield className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                          <span>{center.name}</span>
+                          {centrePage ? (
+                            <Link href={centrePage} onClick={(e) => e.stopPropagation()} className="hover:underline">
+                              {center.name}
+                            </Link>
+                          ) : (
+                            <span>{center.name}</span>
+                          )}
                         </h3>
 
                         {center.distance !== null && (

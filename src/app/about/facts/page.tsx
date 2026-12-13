@@ -56,7 +56,7 @@ const LABS = [
   {
     label: "North Hub, Yelahanka",
     // Address exactly as on NABL certificate MC-10025.
-    address: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064",
+    address: "QXL Diagnostics – Super Speciality Lab North Hub at North City Specialities, 1st Floor, Yelahanka New Town, Bengaluru — NABL MC-10025",
     hours: BUSINESS_HOURS.walkInHours.yelahanka.display,
     cert: NORTH_HUB_ACCREDITATION,
   },

@@ -65,7 +65,7 @@ export const diagnosticLabBangalore: SeoLandingData = {
     {
       heading: "Two Centres Plus City-Wide Home Collection",
       paragraphs: [
-        "Visit us at our Kengeri Main Laboratory (3rd Floor, SLN Complex, Mysore Road, Bengaluru 560060) or our Yelahanka North Hub (North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064). If travelling isn't convenient, book a home visit (free above ₹1,000) — our phlebotomy team covers all major Bengaluru localities including Whitefield, Koramangala, Indiranagar, HSR Layout, Marathahalli, Electronic City, Hebbal and Manyata Tech Park.",
+        "Visit us at our Kengeri Main Laboratory (3rd Floor, SLN Complex, Mysore Road, Bengaluru 560060) or our Yelahanka North Hub (North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064). If travelling isn't convenient, book a home visit (free above ₹1,000) — our phlebotomy team covers all major Bengaluru localities including Whitefield, Koramangala, Indiranagar, HSR Layout, Marathahalli, Electronic City, Hebbal and Manyata Tech Park.",
       ],
     },
   ],
@@ -124,7 +124,7 @@ export const diagnosticLabBangalore: SeoLandingData = {
     },
     {
       q: "Where is QXL Diagnostics located in Bangalore?",
-      a: "Our Main Laboratory is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060 (Walk-in: 7:00 AM – 9:00 PM Mon–Sun, with 24×7 emergency & central lab processing). Our North Hub is at North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064 (Walk-in: 7:00 AM – 9:00 PM Mon–Sun). Doorstep home sample collection operates daily from 6:00 AM to 9:00 PM across Bengaluru.",
+      a: "Our Main Laboratory is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060 (Walk-in: 7:00 AM – 9:00 PM Mon–Sun, with 24×7 emergency & central lab processing). Our North Hub is at North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064 (Walk-in: 7:00 AM – 9:00 PM Mon–Sun). Doorstep home sample collection operates daily from 6:00 AM to 9:00 PM across Bengaluru.",
     },
     {
       q: "Do you offer home sample collection across Bangalore?",

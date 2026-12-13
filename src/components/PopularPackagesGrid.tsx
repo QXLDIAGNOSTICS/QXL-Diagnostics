@@ -292,7 +292,13 @@ export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: {
                             className="font-extrabold text-slate-900 text-lg leading-snug group-hover:text-[#2563eb] transition-colors"
                             title={pkg.name}
                           >
-                            {pkg.name}
+                            {pkg.pagePath ? (
+                              <Link href={pkg.pagePath} onClick={(e) => e.stopPropagation()} className="hover:underline">
+                                {pkg.name}
+                              </Link>
+                            ) : (
+                              pkg.name
+                            )}
                           </h3>
 
                           {/* Two Metadata Columns: Includes Parameters & Reports In */}

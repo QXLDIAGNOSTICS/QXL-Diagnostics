@@ -130,7 +130,7 @@ export const SEO_FAQS = [
   },
   {
     q: "Where is QXL Diagnostics located in Bengaluru?",
-    a: "QXL Diagnostics Main Lab is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060. The North Hub is at North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064.",
+    a: "QXL Diagnostics Main Lab is at 3rd Floor, SLN Complex, Mysore Road, Kengeri, Bengaluru 560060. The North Hub is at North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru 560064.",
   },
   {
     q: "What tests does QXL Diagnostics offer?",

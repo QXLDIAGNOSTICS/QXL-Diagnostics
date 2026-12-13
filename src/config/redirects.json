@@ -660,6 +660,18 @@
     "reason": "Duplicate URL for Malaria Parasite Test"
   },
   {
+    "source": "/typhoid-test",
+    "destination": "/typhoid-fever-diagnostic-testing",
+    "permanent": true,
+    "reason": "Duplicate URL for Typhoid Fever Testing"
+  },
+  {
+    "source": "/hbsag",
+    "destination": "/hepatitis-b-surface-antigen",
+    "permanent": true,
+    "reason": "Duplicate URL for Hepatitis B Surface Antigen (HBsAg)"
+  },
+  {
     "source": "/hepatitis-c-antibody",
     "destination": "/anti-hcv",
     "permanent": true,
@@ -754,17 +766,5 @@
     "destination": "/home-blood-collection-bangalore",
     "permanent": true,
     "reason": "About 90 words and the homepage title tag"
-  },
-  {
-    "source": "/typhoid-test",
-    "destination": "/typhoid-fever-diagnostic-testing",
-    "permanent": true,
-    "reason": "Duplicate URL for Typhoid Fever Testing"
-  },
-  {
-    "source": "/hbsag",
-    "destination": "/hepatitis-b-surface-antigen",
-    "permanent": true,
-    "reason": "Duplicate URL for Hepatitis B Surface Antigen (HBsAg)"
   }
 ]

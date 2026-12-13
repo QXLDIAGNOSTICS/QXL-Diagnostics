@@ -38,7 +38,7 @@ export const LOCATIONS: QxlLocation[] = [
     type: "service_hub",
     publicName: "QXL Diagnostics — North Bengaluru Phlebotomy Dispatch Hub",
     address: {
-      street: "North City Specialities L Square, R D, BB Rd, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
+      street: "North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka",
       locality: "Yelahanka",
       city: "Bengaluru",
       state: "Karnataka",
