@@ -40,7 +40,7 @@ export interface QueueVisit {
   id: string;
   reference: string;
   status: string;
-  payment_mode: "online" | "pay_on_visit";
+  payment_mode: "online" | "pay_on_visit" | "lab_billed";
   patient_name: string;
   patient_phone: string;
   pincode: string;
@@ -53,7 +53,20 @@ export interface QueueVisit {
   slot_label: string;
   tests: string[];
   total_paise: number;
+  source?: string;
+  referral_lab_id?: string | null;
+  referral_lab_name?: string | null;
   job: QueueJob | null;
+}
+
+/** Set on visits a partner lab referred to QXL. */
+export interface ReferralTag {
+  lab_id: string;
+  lab_name: string | null;
+  lab_phone: string | null;
+  contact_name: string | null;
+  mode: "pickup" | "dropoff";
+  lab_patient_ref: string | null;
 }
 
 export interface VisitDetail {
@@ -86,6 +99,7 @@ export interface VisitDetail {
   // Manual assignment: every active collector with their load that day.
   candidates: Candidate[];
   trip: Trip | null;
+  referral?: ReferralTag | null;
   visit_payments: { id: string; amount_paise: number; mode: string; reference: string | null; at: string; reconciled_at: string | null }[];
 }
 
@@ -187,6 +201,17 @@ export interface Collector {
   must_change_password?: boolean;
   password_changed_at?: string | null;
   locked?: boolean;
+}
+
+/** An admin-portal dispatcher login (no field profile). */
+export interface Dispatcher {
+  user_id: string;
+  name: string | null;
+  phone: string;
+  email: string | null;
+  account_active: boolean;
+  must_change_password: boolean;
+  locked: boolean;
 }
 
 export interface FieldStaffCreate {
@@ -337,6 +362,7 @@ export interface SpecimenView {
   decision_reason: string | null;
   decision_notes: string | null;
   visit: { id: string; reference: string; patient_name: string; patient_dob: string | null; patient_gender: string | null };
+  referral?: ReferralTag | null;
   tests: { booking_id: string; name: string; lab_status: string; lis_accession: string | null }[];
   manifest: { id: string; reference: string; status: string; seal_intact: boolean | null; temperature_note: string | null } | null;
   history: { event: string; from: string | null; to: string | null; at: string; actor_role: string | null; details: Record<string, unknown> | null }[];
@@ -411,6 +437,107 @@ export interface Metrics {
   };
 }
 
+export interface ReferralLab {
+  id: string;
+  name: string;
+  code: string;
+  contact_name: string | null;
+  phone: string | null;
+  email: string | null;
+  house: string;
+  street: string | null;
+  locality: string;
+  city: string;
+  pincode: string;
+  landmark: string | null;
+  lat: number | null;
+  lng: number | null;
+  discount_percent: number;
+  is_active: boolean;
+  notes: string | null;
+  created_at: string;
+  members: number;
+  orders_this_month: number;
+  billed_this_month_paise: number;
+}
+
+export type ReferralLabInput = Partial<
+  Pick<
+    ReferralLab,
+    | "name"
+    | "code"
+    | "contact_name"
+    | "phone"
+    | "email"
+    | "house"
+    | "street"
+    | "locality"
+    | "city"
+    | "pincode"
+    | "landmark"
+    | "lat"
+    | "lng"
+    | "discount_percent"
+    | "is_active"
+    | "notes"
+  >
+>;
+
+export interface ReferralMember {
+  user_id: string;
+  name: string | null;
+  phone: string | null;
+  email: string | null;
+  connected_at: string;
+}
+
+export interface ReferralOrder {
+  id: string;
+  reference: string;
+  status: string;
+  mode: "pickup" | "dropoff";
+  lab_id: string;
+  lab_name: string | null;
+  patient_name: string;
+  patient_phone: string;
+  lab_patient_ref: string | null;
+  slot_date: string;
+  slot_label: string;
+  tests: string[];
+  lab_statuses: string[];
+  billed_paise: number;
+  created_at: string;
+}
+
+export interface ReferralMonth {
+  lab: ReferralLab;
+  month: string;
+  orders: ReferralOrder[];
+  summary: { orders: number; tests: number; catalogue_paise: number; billed_paise: number; discount_paise: number };
+}
+
+export interface ReferralBilling {
+  month: string;
+  labs: { lab_id: string; name: string; code: string; discount_percent: number; orders: number; billed_paise: number }[];
+  total_billed_paise: number;
+  total_orders: number;
+}
+
+export interface Dropoff extends ReferralOrder {
+  patient_dob: string | null;
+  patient_gender: string | null;
+  notes: string | null;
+  bookings: { booking_id: string; name: string; lab_status: string }[];
+  tubes: { barcode: string; container_type: string; booking_ids: string[]; status: string }[];
+}
+
+export interface DropoffTube {
+  barcode: string;
+  container_type: string;
+  booking_ids: string[];
+  sample_type?: string;
+}
+
 export const collectApi = {
   visits: (params: { date?: string; status?: string; zone?: string; job_status?: string; q?: string; limit?: number; offset?: number }) =>
     get<{ items: QueueVisit[]; count: number }>(`/ops/visits${qs(params)}`),
@@ -445,6 +572,13 @@ export const collectApi = {
     post<{ temporary_password: string }>(`/ops/field-staff/${userId}/reset-password`),
   setFieldStatus: (userId: string, active: boolean, reason?: string) =>
     post<Collector>(`/ops/field-staff/${userId}/status`, { active, reason }),
+  dispatchers: () => get<Dispatcher[]>(`/ops/dispatchers`),
+  createDispatcher: (body: { name: string; phone: string; email: string }) =>
+    post<{ member: Dispatcher; temporary_password: string }>(`/ops/dispatchers`, body),
+  resetDispatcherPassword: (userId: string) =>
+    post<{ temporary_password: string }>(`/ops/dispatchers/${userId}/reset-password`),
+  setDispatcherStatus: (userId: string, active: boolean, reason?: string) =>
+    post<Dispatcher>(`/ops/dispatchers/${userId}/status`, { active, reason }),
   live: () => get<{ jobs: LiveJob[]; collectors: Collector[]; generated_at: string }>(`/ops/live`),
   alerts: () => get<Alert[]>(`/ops/alerts`),
   serviceAreas: () => get<ServiceArea[]>(`/ops/service-areas`),
@@ -490,6 +624,17 @@ export const collectApi = {
   releaseReport: (id: string) => post<LabReport>(`/lab/reports/${id}/release`),
   revokeReport: (id: string, reason: string) => post<LabReport>(`/lab/reports/${id}/revoke`, { reason }),
   previewReport: (id: string) => get<{ url: string }>(`/lab/reports/${id}/preview`),
+  referralLabs: (q?: string) => get<ReferralLab[]>(`/ops/referral-labs${qs({ q })}`),
+  createReferralLab: (body: ReferralLabInput) => post<ReferralLab>(`/ops/referral-labs`, body),
+  updateReferralLab: (id: string, body: ReferralLabInput) => patch<ReferralLab>(`/ops/referral-labs/${id}`, body),
+  regenerateReferralCode: (id: string) => post<ReferralLab>(`/ops/referral-labs/${id}/regenerate-code`),
+  referralMembers: (id: string) => get<ReferralMember[]>(`/ops/referral-labs/${id}/members`),
+  removeReferralMember: (id: string, userId: string) => del<void>(`/ops/referral-labs/${id}/members/${userId}`),
+  referralOrders: (id: string, month?: string) => get<ReferralMonth>(`/ops/referral-labs/${id}/orders${qs({ month })}`),
+  referralBilling: (month?: string) => get<ReferralBilling>(`/ops/referral-billing${qs({ month })}`),
+  dropoffs: (q?: string) => get<Dropoff[]>(`/lab/referral-dropoffs${qs({ q })}`),
+  registerDropoffTubes: (visitId: string, tubes: DropoffTube[]) =>
+    post<{ registered: string[]; complete: boolean; missing_tests: string[] }>(`/lab/referral-dropoffs/${visitId}/tubes`, { tubes }),
   lisTasks: (status?: string) => get<{ adapter: string; items: LisTask[] }>(`/lab/lis/tasks${qs({ status })}`),
   retryLisTask: (id: string) => post<{ id: string; status: string }>(`/lab/lis/tasks/${id}/retry`),
 };

@@ -39,6 +39,7 @@ import {
   type LucideIcon,
   MapPinned,
   CalendarClock,
+  Handshake,
 } from "lucide-react";
 import { useAuth } from "@/lib/useAuth";
 import { canAccessNav, hasPermission, type NavAccess, ROLE_LABELS } from "@/lib/roles";
@@ -61,6 +62,7 @@ const sidebarLinks: NavLink[] = [
   { name: "Field Team & Areas", href: "/collect/setup", icon: UsersRound, access: "staff", permission: "dispatch.manage" },
   { name: "Zones & Geofences", href: "/collect/zones", icon: MapPinned, access: "staff", permission: "dispatch.manage" },
   { name: "Slots & Limits", href: "/collect/slots", icon: CalendarClock, access: "staff", permission: "dispatch.manage" },
+  { name: "Referral Labs", href: "/collect/referral-labs", icon: Handshake, access: "staff", permission: "referral_labs.manage" },
   { name: "Lab Receiving", href: "/collect/lab", icon: ScanBarcode, access: "staff", permission: "lab.receive" },
   { name: "Lab Reports", href: "/collect/reports", icon: FileCheck2, access: "staff", permission: "lab.report" },
   { name: "Collect Dashboard", href: "/collect/metrics", icon: Gauge, access: "staff", permission: "collect.metrics" },

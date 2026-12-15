@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { UserCog, Search, Loader2, UserPlus, Shield } from "lucide-react";
 import { api, type AdminUser, type RoleRecord } from "@/lib/api";
 import { useAuth } from "@/lib/useAuth";
@@ -11,7 +12,10 @@ import {
   ROLE_FRONT_OFFICE,
   ROLE_LABELS,
   ROLE_SUPER_ADMIN,
+  TEAM_MANAGED_ROLES,
 } from "@/lib/roles";
+
+const TEAM_MANAGED_NOTE = "Collectors, couriers and dispatchers are set up in Field Team & Areas.";
 
 export default function UsersPage() {
   const { user } = useAuth();
@@ -26,6 +30,9 @@ export default function UsersPage() {
           .filter((r) => r.key !== ROLE_SUPER_ADMIN && (isSuperAdmin(user) || r.tier === "staff" || r.tier === "field"))
           .map((r) => r.key)
       : staticAllow;
+  // Field roles still appear (greyed out, listed last) so people know where they went.
+  const assignable = allowCreate.filter((r) => !TEAM_MANAGED_ROLES.has(r));
+  const roleOptions = [...assignable, ...allowCreate.filter((r) => TEAM_MANAGED_ROLES.has(r))];
   const roleLabels: Record<string, string> = {
     ...ROLE_LABELS,
     ...Object.fromEntries(roleDefs.map((r) => [r.key, r.label])),
@@ -40,7 +47,7 @@ export default function UsersPage() {
   const [newEmail, setNewEmail] = useState("");
   const [newPhone, setNewPhone] = useState("");
   const [newPassword, setNewPassword] = useState("");
-  const [newRole, setNewRole] = useState(allowCreate[0] || ROLE_FRONT_OFFICE);
+  const [newRole, setNewRole] = useState(assignable[0] || ROLE_FRONT_OFFICE);
 
   const refreshData = useCallback(async () => {
     setLoading(true);
@@ -71,20 +78,24 @@ export default function UsersPage() {
   }, [canManage]);
 
   useEffect(() => {
-    if (allowCreate.length && !allowCreate.includes(newRole)) {
-      setNewRole(allowCreate[0]);
+    if (assignable.length && !assignable.includes(newRole)) {
+      setNewRole(assignable[0]);
     }
-  }, [allowCreate, newRole]);
+  }, [assignable, newRole]);
 
   const handleRoleChange = async (usr: AdminUser, role: string) => {
-    if (!canManage || !allowCreate.includes(role)) return;
+    if (TEAM_MANAGED_ROLES.has(role)) {
+      setError(TEAM_MANAGED_NOTE);
+      return;
+    }
+    if (!canManage || !assignable.includes(role)) return;
     if (!confirm(`Set ${usr.name || usr.email || usr.phone} to "${roleLabels[role] || role}"?`)) return;
     setUpdatingId(usr.id);
     try {
       await api.admin.updateUserRole(usr.id, role);
       await refreshData();
-    } catch {
-      setError("Failed to update user role.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update user role.");
     } finally {
       setUpdatingId(null);
     }
@@ -108,7 +119,11 @@ export default function UsersPage() {
 
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canManage || !allowCreate.includes(newRole)) return;
+    if (TEAM_MANAGED_ROLES.has(newRole)) {
+      setError(TEAM_MANAGED_NOTE);
+      return;
+    }
+    if (!canManage || !assignable.includes(newRole)) return;
     setError(null);
     setCreating(true);
     try {
@@ -123,7 +138,7 @@ export default function UsersPage() {
       setNewEmail("");
       setNewPhone("");
       setNewPassword("");
-      setNewRole(allowCreate[0] || ROLE_FRONT_OFFICE);
+      setNewRole(assignable[0] || ROLE_FRONT_OFFICE);
       await refreshData();
     } catch (err) {
       setError(
@@ -171,7 +186,17 @@ export default function UsersPage() {
       </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-sm">{error}</div>
+        <div role="alert" className="p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-sm">
+          {error}
+          {error.includes("Field Team & Areas") && (
+            <>
+              {" "}
+              <Link href="/collect/setup" className="font-semibold underline">
+                Go to Field Team &amp; Areas
+              </Link>
+            </>
+          )}
+        </div>
       )}
 
       {allowCreate.length > 0 && (
@@ -219,9 +244,10 @@ export default function UsersPage() {
               onChange={(e) => setNewRole(e.target.value)}
               className="px-3 py-2.5 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-slate-900 dark:text-slate-100 text-sm font-medium"
             >
-              {allowCreate.map((r) => (
-                <option key={r} value={r}>
+              {roleOptions.map((r) => (
+                <option key={r} value={r} disabled={TEAM_MANAGED_ROLES.has(r)}>
                   {roleLabels[r] || r}
+                  {TEAM_MANAGED_ROLES.has(r) ? " (Field Team & Areas)" : ""}
                 </option>
               ))}
             </select>
@@ -238,6 +264,13 @@ export default function UsersPage() {
             Front Office, Staff, Reception, Marketing, and Sales accounts can open Appointments only.
             Administrators get the full CMS. Everyone signs in with just email/phone, password and
             an OTP — only the Super Admin is additionally asked for the secret key.
+          </p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Collectors, couriers and dispatchers are created in{" "}
+            <Link href="/collect/setup" className="font-semibold text-sky-700 hover:underline dark:text-sky-400">
+              Field Team &amp; Areas
+            </Link>
+            , where their field profile, shift and sign-in are set up together.
           </p>
         </form>
       )}
@@ -299,9 +332,17 @@ export default function UsersPage() {
                     <td className="px-4 py-3 text-right">
                       {usr.role === "super_admin" ? (
                         <span className="text-xs text-gray-400 dark:text-gray-500">Protected</span>
+                      ) : TEAM_MANAGED_ROLES.has(usr.role) ? (
+                        <Link
+                          href="/collect/setup"
+                          className="text-xs font-semibold text-sky-700 hover:underline dark:text-sky-400"
+                          title={TEAM_MANAGED_NOTE}
+                        >
+                          Manage in Field Team &amp; Areas
+                        </Link>
                       ) : (
                         <select
-                          disabled={updatingId === usr.id || allowCreate.length === 0}
+                          disabled={updatingId === usr.id || assignable.length === 0}
                           value={usr.role}
                           onChange={(e) => handleRoleChange(usr, e.target.value)}
                           className="text-xs font-medium px-2 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-slate-800 dark:text-slate-100 disabled:opacity-50"
@@ -309,9 +350,10 @@ export default function UsersPage() {
                           {!allowCreate.includes(usr.role) && (
                             <option value={usr.role}>{roleLabels[usr.role] || usr.role}</option>
                           )}
-                          {allowCreate.map((r) => (
-                            <option key={r} value={r}>
-                              {roleLabels[r]}
+                          {roleOptions.map((r) => (
+                            <option key={r} value={r} disabled={TEAM_MANAGED_ROLES.has(r)}>
+                              {roleLabels[r] || r}
+                              {TEAM_MANAGED_ROLES.has(r) ? " (Field Team & Areas)" : ""}
                             </option>
                           ))}
                         </select>

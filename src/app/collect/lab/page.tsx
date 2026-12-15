@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { CheckCircle2, Loader2, PackageCheck, PauseCircle, ScanBarcode, XCircle } from "lucide-react";
-import { collectApi, human, when, type ManifestView, type SpecimenView } from "@/lib/collectApi";
+import { CheckCircle2, Loader2, PackageCheck, PauseCircle, Plus, ScanBarcode, Trash2, XCircle } from "lucide-react";
+import { collectApi, human, when, type Dropoff, type ManifestView, type SpecimenView } from "@/lib/collectApi";
 import { btnCls, btnGhostCls, ErrorNote, errorText, inputCls, Panel, Pill } from "@/components/collect/ui";
 
 const specimenTone = (s: string) =>
@@ -15,11 +15,13 @@ export default function LabReceivingPage() {
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Lab receiving</h1>
         <p className="text-sm text-slate-500">
           Scan each tube to check it in, confirm the patient on the label, then accept, reject or hold it. Rejecting a
-          specimen opens a recollection for dispatch automatically.
+          specimen opens a recollection for dispatch automatically. Tubes a referral lab sends in itself are registered
+          under Referral drop-offs.
         </p>
       </div>
       <SpecimenDesk />
       <Manifests />
+      <Dropoffs />
     </div>
   );
 }
@@ -79,6 +81,8 @@ function SpecimenDesk() {
   const decide = (decision: "accept" | "reject" | "hold") =>
     act(async () => {
       const r = await collectApi.decide(specimen!.barcode, decision, reason || undefined, notes || undefined);
+      if (r.recollection_opened && specimen?.referral?.mode === "dropoff")
+        return `Specimen rejected — ${specimen.referral.lab_name ?? "the referring lab"} was asked to send a fresh sample.`;
       return r.recollection_opened ? "Specimen rejected — a recollection job was opened for dispatch." : `Specimen ${human(r.status).toLowerCase()}.`;
     });
 
@@ -129,6 +133,14 @@ function SpecimenDesk() {
               <div className="text-slate-600 dark:text-gray-300">
                 DOB {specimen.visit.patient_dob ?? "—"} · {human(specimen.visit.patient_gender) || "—"} · Visit {specimen.visit.reference}
               </div>
+              {specimen.referral && (
+                <div className="mt-1">
+                  <Pill tone="blue">
+                    Referral · {specimen.referral.lab_name}
+                    {specimen.referral.lab_patient_ref ? ` · lab ID ${specimen.referral.lab_patient_ref}` : ""}
+                  </Pill>
+                </div>
+              )}
             </div>
             <div>
               <span className="font-semibold">{specimen.container_type}</span>
@@ -391,5 +403,249 @@ function ManifestCheckIn({ manifest, onDone, onCancel }: { manifest: ManifestVie
         </>
       )}
     </div>
+  );
+}
+
+const CONTAINERS = ["EDTA", "SST", "Plain", "Fluoride", "Citrate", "Heparin", "Urine container", "Stool container", "Swab"];
+
+type TubeDraft = { barcode: string; container_type: string; booking_ids: string[] };
+
+const blankTube = (bookingIds: string[] = []): TubeDraft => ({ barcode: "", container_type: "", booking_ids: bookingIds });
+
+function Dropoffs() {
+  const [items, setItems] = useState<Dropoff[]>([]);
+  const [q, setQ] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+
+  const load = useCallback(async (term?: string) => {
+    setLoading(true);
+    try {
+      setItems(await collectApi.dropoffs(term));
+      setError(null);
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  return (
+    <Panel title={`Referral drop-offs awaiting samples (${items.length})`}>
+      <p className="mb-3 text-xs text-slate-500">
+        Orders a partner lab sent with &ldquo;We&rsquo;ll send the samples&rdquo;. When their tubes arrive, check the
+        patient on each label, scan it here and tick the tests in it. Registered tubes are received at once; accept or
+        reject them above as usual.
+      </p>
+      <form
+        className="mb-3 flex max-w-md gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          load(q || undefined);
+        }}
+      >
+        <input
+          className={`${inputCls} flex-1`}
+          placeholder="Reference, patient or lab patient ID"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          aria-label="Search drop-offs"
+        />
+        <button className={btnGhostCls} type="submit">
+          Search
+        </button>
+      </form>
+      <ErrorNote message={error} />
+      {note && <p className="mb-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">{note}</p>}
+      {loading && items.length === 0 ? (
+        <Loader2 className="mx-auto h-5 w-5 animate-spin text-slate-400" />
+      ) : items.length === 0 ? (
+        <p className="text-sm text-slate-500">{q ? "No drop-offs match that search." : "No referral samples expected."}</p>
+      ) : (
+        <ul className="divide-y divide-slate-100 text-sm dark:divide-gray-800">
+          {items.map((d) => {
+            const covered = new Set(d.tubes.flatMap((t) => t.booking_ids));
+            const waiting = d.bookings.filter((b) => !covered.has(b.booking_id));
+            return (
+              <li key={d.id} className="py-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-slate-900 dark:text-white">
+                      {d.patient_name}
+                      <span className="font-normal text-slate-500">
+                        {" "}
+                        · {d.patient_dob ?? "DOB —"} · {human(d.patient_gender) || "—"}
+                        {d.lab_patient_ref ? ` · lab ID ${d.lab_patient_ref}` : ""}
+                      </span>
+                    </div>
+                    <div className="text-xs text-slate-500">
+                      {d.reference} · from <b>{d.lab_name}</b> · expected by {d.slot_date}
+                    </div>
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {d.bookings.map((b) => (
+                        <Pill key={b.booking_id} tone={covered.has(b.booking_id) ? "green" : "amber"}>
+                          {b.name}
+                          {covered.has(b.booking_id) ? " ✓" : ""}
+                        </Pill>
+                      ))}
+                    </div>
+                    {d.tubes.length > 0 && (
+                      <div className="mt-1 text-xs text-slate-500">
+                        Tubes in: {d.tubes.map((t) => `${t.barcode} (${t.container_type}, ${human(t.status).toLowerCase()})`).join(", ")}
+                      </div>
+                    )}
+                    {d.notes && <div className="mt-1 text-xs text-slate-600 dark:text-gray-300">Note from the lab: {d.notes}</div>}
+                  </div>
+                  {open !== d.id && (
+                    <button className={btnCls} onClick={() => setOpen(d.id)}>
+                      <ScanBarcode className="h-4 w-4" /> Register tubes
+                    </button>
+                  )}
+                </div>
+                {open === d.id && (
+                  <RegisterTubes
+                    dropoff={d}
+                    waiting={waiting.map((b) => b.booking_id)}
+                    onCancel={() => setOpen(null)}
+                    onDone={(msg) => {
+                      setOpen(null);
+                      setNote(msg);
+                      load(q || undefined);
+                    }}
+                  />
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Panel>
+  );
+}
+
+function RegisterTubes({
+  dropoff,
+  waiting,
+  onCancel,
+  onDone,
+}: {
+  dropoff: Dropoff;
+  waiting: string[];
+  onCancel: () => void;
+  onDone: (message: string) => void;
+}) {
+  const [tubes, setTubes] = useState<TubeDraft[]>([blankTube(waiting.length === 1 ? waiting : [])]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const first = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    first.current?.focus();
+  }, []);
+
+  const update = (i: number, patch: Partial<TubeDraft>) => setTubes((ts) => ts.map((t, j) => (j === i ? { ...t, ...patch } : t)));
+
+  const toggleTest = (i: number, id: string) =>
+    update(i, {
+      booking_ids: tubes[i].booking_ids.includes(id) ? tubes[i].booking_ids.filter((x) => x !== id) : [...tubes[i].booking_ids, id],
+    });
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    const clean = tubes.map((t) => ({ ...t, barcode: t.barcode.trim().toUpperCase(), container_type: t.container_type.trim() }));
+    const bad = clean.findIndex((t) => !t.barcode || !t.container_type || t.booking_ids.length === 0);
+    if (bad >= 0) {
+      setError(`Tube ${bad + 1}: scan the label, choose the container and tick at least one test.`);
+      return;
+    }
+    setBusy(true);
+    try {
+      const r = await collectApi.registerDropoffTubes(dropoff.id, clean);
+      onDone(
+        r.complete
+          ? `${dropoff.reference}: all samples in (${r.registered.join(", ")}). Accept or reject them under Scan a specimen.`
+          : `${dropoff.reference}: registered ${r.registered.join(", ")}. Still waiting for ${r.missing_tests.join(", ")}.`,
+      );
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="mt-3 space-y-3 rounded-xl border border-slate-200 p-3 dark:border-gray-800">
+      <datalist id={`containers-${dropoff.id}`}>
+        {CONTAINERS.map((c) => (
+          <option key={c} value={c} />
+        ))}
+      </datalist>
+      {tubes.map((t, i) => (
+        <fieldset key={i} className="space-y-2 rounded-lg bg-slate-50 p-3 dark:bg-gray-800/50">
+          <legend className="sr-only">Tube {i + 1}</legend>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-slate-500">Tube {i + 1}</span>
+            <div className="relative">
+              <ScanBarcode className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
+              <input
+                ref={i === 0 ? first : undefined}
+                className={`${inputCls} w-56 pl-8 font-mono`}
+                placeholder="Scan the tube label"
+                value={t.barcode}
+                onChange={(e) => update(i, { barcode: e.target.value })}
+                aria-label={`Tube ${i + 1} barcode`}
+                autoComplete="off"
+              />
+            </div>
+            <input
+              className={`${inputCls} w-44`}
+              list={`containers-${dropoff.id}`}
+              placeholder="Container"
+              value={t.container_type}
+              onChange={(e) => update(i, { container_type: e.target.value })}
+              aria-label={`Tube ${i + 1} container`}
+            />
+            {tubes.length > 1 && (
+              <button
+                type="button"
+                className={btnGhostCls}
+                onClick={() => setTubes((ts) => ts.filter((_, j) => j !== i))}
+                aria-label={`Remove tube ${i + 1}`}
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {dropoff.bookings.map((b) => (
+              <label key={b.booking_id} className="inline-flex items-center gap-1.5 text-sm">
+                <input type="checkbox" checked={t.booking_ids.includes(b.booking_id)} onChange={() => toggleTest(i, b.booking_id)} />
+                {b.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <ErrorNote message={error} />
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className={btnGhostCls} onClick={() => setTubes((ts) => [...ts, blankTube()])}>
+          <Plus className="h-4 w-4" /> Another tube
+        </button>
+        <button className={btnCls} disabled={busy}>
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <PackageCheck className="h-4 w-4" />}
+          Register {tubes.length > 1 ? `${tubes.length} tubes` : "tube"}
+        </button>
+        <button type="button" className={btnGhostCls} onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
   );
 }

@@ -139,8 +139,17 @@ export default function DispatchPage() {
                         {v.reference}
                       </button>
                       <div>{v.patient_name}</div>
+                      {v.referral_lab_name && (
+                        <div className="mt-0.5">
+                          <Pill tone="blue">Referral pickup · {v.referral_lab_name}</Pill>
+                        </div>
+                      )}
                       <div className="text-xs text-slate-500">
-                        {v.payment_mode === "pay_on_visit" ? `Pay at visit ${rupees(v.total_paise)}` : human(v.status)}
+                        {v.payment_mode === "pay_on_visit"
+                          ? `Pay at visit ${rupees(v.total_paise)}`
+                          : v.payment_mode === "lab_billed"
+                            ? "Billed to the lab"
+                            : human(v.status)}
                       </div>
                     </td>
                     <td className="py-3 pr-3">
@@ -352,6 +361,18 @@ function VisitDrawer({
         <Loader2 className="mx-auto mt-10 h-6 w-6 animate-spin text-slate-400" />
       ) : (
         <div className="space-y-5 text-sm">
+          {visit.referral && (
+            <div className="rounded-lg bg-sky-50 px-3 py-2 text-sky-900 dark:bg-sky-950/40 dark:text-sky-200">
+              <b>Referred by {visit.referral.lab_name}</b>
+              {visit.referral.mode === "pickup" ? " · pick up the labelled tubes at the lab" : " · the lab sends the samples itself"}
+              {visit.referral.contact_name || visit.referral.lab_phone ? (
+                <div className="text-xs">
+                  Lab contact: {[visit.referral.contact_name, visit.referral.lab_phone].filter(Boolean).join(" · ")}
+                  {visit.referral.lab_patient_ref ? ` · lab patient ID ${visit.referral.lab_patient_ref}` : ""}
+                </div>
+              ) : null}
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-3">
             <Info label="Stage" value={human(visit.stage)} />
             <Info label="Slot" value={`${visit.slot_date} · ${visit.slot_label}`} />

@@ -7,8 +7,9 @@ import { api, type Center } from "@/lib/api";
 import { collectApi, human, rupees, type Collector, type FieldUser, type ServiceArea } from "@/lib/collectApi";
 import { btnCls, btnGhostCls, Drawer, ErrorNote, errorText, inputCls, Panel, Pill } from "@/components/collect/ui";
 import { CredentialsDialog, NewFieldStaffDrawer } from "@/components/collect/FieldStaff";
+import { DispatchersPanel } from "@/components/collect/Dispatchers";
 import { useAuth } from "@/lib/useAuth";
-import { hasPermission } from "@/lib/roles";
+import { hasPermission, isAdmin } from "@/lib/roles";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]; // index = Python weekday()
 
@@ -138,7 +139,7 @@ export default function CollectSetupPage() {
               {canManageLogins
                 ? "Add a person here: their QXL Collector login is created with a one-time temporary password you hand over in person. They set their own password at first sign-in and can reset it later with codes sent to their phone and email."
                 : "Ask an administrator to create logins for new collectors and couriers."}{" "}
-              Other staff accounts are on the{" "}
+              Dispatchers are added below; other staff accounts are on the{" "}
               <Link href="/users" className="font-semibold text-sky-700 hover:underline">
                 Users
               </Link>{" "}
@@ -237,6 +238,8 @@ export default function CollectSetupPage() {
           </>
         )}
       </Panel>
+
+      {isAdmin(user) && <DispatchersPanel currentUserId={user?.id} />}
 
       <Panel
         title={`Service areas (${areas.filter((a) => a.is_active).length} active PIN codes)`}

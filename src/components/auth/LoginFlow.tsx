@@ -24,6 +24,12 @@ const defaultInputClass =
 const defaultButtonClass =
   "block w-full bg-[#2563eb] text-white font-bold py-3.5 rounded-xl hover:bg-[#1d4ed8] transition-colors uppercase tracking-wider text-xs shadow-md text-center disabled:opacity-50 disabled:cursor-not-allowed";
 
+/** The server refused the sign-in code for good: a new sign-in is needed. */
+function isDeadChallenge(err: unknown): boolean {
+  if (!(err instanceof ApiError)) return false;
+  return /log in again|invalidated|already completed|no longer exists|disabled/i.test(err.message);
+}
+
 export default function LoginFlow({
   onComplete,
   loginVariant = "password_otp",
@@ -49,6 +55,9 @@ export default function LoginFlow({
   const [adminSecretKey, setAdminSecretKey] = useState("");
   const [resendCooldown, setResendCooldown] = useState(0);
   const [resending, setResending] = useState(false);
+  // The code can't be used any more (too many wrong tries, expired, or
+  // invalidated). Only then is "Start over" offered.
+  const [challengeDead, setChallengeDead] = useState(false);
   const otpInputRef = useRef<HTMLInputElement>(null);
   // Only the Super Admin account is asked for the secret key — the API tells
   // us per-login whether this identifier resolves to one, so front office /
@@ -101,6 +110,7 @@ export default function LoginFlow({
       }
       setChallenge(res);
       setOtpVerified(res.otp_verified);
+      setChallengeDead(false);
       setResendCooldown(30);
       setStep("verify");
     } catch (err) {
@@ -121,10 +131,12 @@ export default function LoginFlow({
           : await api.auth.login({ identifier, password });
       setChallenge(res);
       setOtpVerified(res.otp_verified);
+      setChallengeDead(false);
       setOtp("");
       setResendCooldown(30);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not resend the code");
+      if (isDeadChallenge(err)) setChallengeDead(true);
     } finally {
       setResending(false);
     }
@@ -147,6 +159,7 @@ export default function LoginFlow({
       }
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Invalid code");
+      if (isDeadChallenge(err)) setChallengeDead(true);
     } finally {
       setBusy(false);
     }
@@ -176,7 +189,7 @@ export default function LoginFlow({
           </li>
         </ul>
 
-        {!otpVerified && (
+        {!otpVerified && !challengeDead && (
           <form onSubmit={handleOtpSubmit} className="space-y-3">
             <input
               ref={otpInputRef}
@@ -221,21 +234,28 @@ export default function LoginFlow({
           </form>
         )}
 
-        {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+        {error && (
+          <p role="alert" className="text-xs text-red-600 dark:text-red-400">
+            {error}
+          </p>
+        )}
 
-        <button
-          type="button"
-          onClick={() => {
-            setStep("credentials");
-            setChallenge(null);
-            setOtp("");
-            setAdminSecretKey("");
-            setError(null);
-          }}
-          className="text-xs text-slate-400 dark:text-slate-500 underline block mx-auto"
-        >
-          Start over
-        </button>
+        {challengeDead && (
+          <button
+            type="button"
+            onClick={() => {
+              setStep("credentials");
+              setChallenge(null);
+              setChallengeDead(false);
+              setOtp("");
+              setAdminSecretKey("");
+              setError(null);
+            }}
+            className={primaryButtonClassName}
+          >
+            Start over
+          </button>
+        )}
       </div>
     );
   }

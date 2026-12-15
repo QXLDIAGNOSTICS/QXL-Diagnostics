@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Truck, Plus, Search, X, Check, MapPin, Calendar, Ban, Loader2 } from "lucide-react";
-import { api, type Booking, type HealthPackage, type TestCatalogItem } from "@/lib/api";
+import { api, ApiError, type Booking, type HealthPackage, type TestCatalogItem } from "@/lib/api";
 import PaginationBar from "@/components/admin/PaginationBar";
 
 const PAYMENT_STYLES: Record<string, string> = {
@@ -12,6 +12,9 @@ const PAYMENT_STYLES: Record<string, string> = {
   failed: "bg-red-50 text-red-700",
   refunded: "bg-gray-100 text-gray-600",
 };
+
+/** One package or test on the visit being scheduled. */
+type VisitItem = { kind: "package" | "test"; id: string; name: string; price: number | null };
 
 const STATUS_STYLES: Record<string, string> = {
   pending: "bg-orange-100 text-orange-700",
@@ -42,6 +45,11 @@ export default function HomeCollectionPage() {
   const [bookingType, setBookingType] = useState<"test" | "package">("package");
   const [selectedTestId, setSelectedTestId] = useState("");
   const [selectedPackageId, setSelectedPackageId] = useState("");
+  const [items, setItems] = useState<VisitItem[]>([]);
+  const [formError, setFormError] = useState<string | null>(null);
+  // Bookings already saved for these details, so pressing Save again after a
+  // partial failure only books what's still missing (never duplicates).
+  const savedRef = useRef<{ key: string; byItem: Record<string, string> }>({ key: "", byItem: {} });
   const [date, setDate] = useState("");
   const [time, setTime] = useState("09:00 AM");
 
@@ -88,39 +96,90 @@ export default function HomeCollectionPage() {
     setPhone("");
     setAddress("");
     setBookingType("package");
-    setSelectedPackageId(packages[0]?.id || "");
+    setSelectedPackageId("");
     setSelectedTestId("");
+    setItems([]);
+    setFormError(null);
+    savedRef.current = { key: "", byItem: {} };
     setDate(new Date().toISOString().split("T")[0]);
     setTime("09:00 AM");
     setIsModalOpen(true);
   };
 
+  /** The package or test currently picked in the dropdown, if any. */
+  const pickedItem = (): VisitItem | null => {
+    if (bookingType === "package") {
+      const p = packages.find((x) => x.id === selectedPackageId);
+      return p ? { kind: "package", id: p.id, name: p.name, price: p.price } : null;
+    }
+    const t = tests.find((x) => x.id === selectedTestId);
+    return t ? { kind: "test", id: t.id, name: t.name, price: t.price } : null;
+  };
+
+  const addPicked = () => {
+    const item = pickedItem();
+    if (!item) return;
+    setItems((cur) => (cur.some((i) => i.kind === item.kind && i.id === item.id) ? cur : [...cur, item]));
+    setSelectedPackageId("");
+    setSelectedTestId("");
+    setFormError(null);
+  };
+
+  const removeItem = (item: VisitItem) => setItems((cur) => cur.filter((i) => !(i.kind === item.kind && i.id === item.id)));
+
+  const total = items.reduce((sum, i) => sum + (i.price || 0), 0);
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !phone || !address || !date || !time) return;
-    if (bookingType === "package" && !selectedPackageId) return;
-    if (bookingType === "test" && !selectedTestId) return;
+    // Something picked but not yet added counts too.
+    const picked = pickedItem();
+    const toBook = picked && !items.some((i) => i.kind === picked.kind && i.id === picked.id) ? [...items, picked] : items;
+    if (toBook.length === 0) {
+      setFormError("Add at least one test or package.");
+      return;
+    }
+    if (toBook !== items) setItems(toBook);
 
     setSaving(true);
-    setError(null);
-    try {
-      await api.bookings.create({
-        patient_name: name,
-        patient_phone: phone,
-        package_id: bookingType === "package" ? selectedPackageId : null,
-        test_id: bookingType === "test" ? selectedTestId : null,
-        collection_type: "home",
-        collection_address: address,
-        preferred_date: date,
-        preferred_time: time,
-      });
-      setIsModalOpen(false);
-      await refreshData();
-    } catch {
-      setError("Failed to schedule collection — please choose a valid test/package.");
-    } finally {
-      setSaving(false);
+    setFormError(null);
+    const key = [name.trim(), phone.trim(), address.trim(), date, time.trim()].join("|");
+    if (savedRef.current.key !== key) savedRef.current = { key, byItem: {} };
+    const saved = savedRef.current.byItem;
+    const failures: string[] = [];
+    // One booking per item in the same slot: the backend treats several tests
+    // for the same phone in one slot as one appointment.
+    for (const item of toBook) {
+      const itemKey = `${item.kind}:${item.id}`;
+      if (saved[itemKey]) continue;
+      try {
+        const booking = await api.bookings.create({
+          patient_name: name,
+          patient_phone: phone,
+          package_id: item.kind === "package" ? item.id : null,
+          test_id: item.kind === "test" ? item.id : null,
+          collection_type: "home",
+          collection_address: address,
+          preferred_date: date,
+          preferred_time: time,
+        });
+        saved[itemKey] = booking.id;
+      } catch (err) {
+        failures.push(`${item.name}: ${err instanceof ApiError ? err.message : "couldn't be booked"}`);
+      }
     }
+    setSaving(false);
+    if (failures.length > 0) {
+      const done = toBook.length - failures.length;
+      setFormError(
+        `${done > 0 ? `${done} of ${toBook.length} booked. ` : ""}Not booked: ${failures.join(" · ")}. Fix it and press Save again; booked items won't be repeated.`
+      );
+      await refreshData();
+      return;
+    }
+    savedRef.current = { key: "", byItem: {} };
+    setIsModalOpen(false);
+    await refreshData();
   };
 
   const updateStatus = async (id: string, nextStatus: string) => {
@@ -290,7 +349,7 @@ export default function HomeCollectionPage() {
 
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full shadow-2xl border border-gray-150 dark:border-gray-800 overflow-hidden">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-150 dark:border-gray-800">
             <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
               <h3 className="text-base font-bold text-gray-900 dark:text-white">Schedule collection details</h3>
               <button onClick={() => setIsModalOpen(false)} className="p-2 text-gray-400 hover:text-gray-650 rounded-lg">
@@ -336,60 +395,95 @@ export default function HomeCollectionPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Booking Type</label>
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Tests and packages</label>
                 <div className="flex gap-2 mb-2">
+                  {(["package", "test"] as const).map((kind) => (
+                    <button
+                      key={kind}
+                      type="button"
+                      onClick={() => setBookingType(kind)}
+                      aria-pressed={bookingType === kind}
+                      className={`flex-1 px-3 py-2 text-xs font-bold rounded-lg cursor-pointer ${
+                        bookingType === kind
+                          ? "bg-sky-600 text-white"
+                          : "bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300"
+                      }`}
+                    >
+                      {kind === "package" ? "Health Package" : "Individual Test"}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex gap-2">
+                  {bookingType === "package" ? (
+                    <select
+                      aria-label="Package to add"
+                      value={selectedPackageId}
+                      onChange={(e) => setSelectedPackageId(e.target.value)}
+                      className="min-w-0 flex-1 px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none"
+                    >
+                      <option value="">Select a package…</option>
+                      {packages.map((p) => (
+                        <option key={p.id} value={p.id} disabled={items.some((i) => i.kind === "package" && i.id === p.id)}>
+                          {p.name} — ₹{p.price}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <select
+                      aria-label="Test to add"
+                      value={selectedTestId}
+                      onChange={(e) => setSelectedTestId(e.target.value)}
+                      className="min-w-0 flex-1 px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none"
+                    >
+                      <option value="">Select a test…</option>
+                      {tests.map((t) => (
+                        <option key={t.id} value={t.id} disabled={items.some((i) => i.kind === "test" && i.id === t.id)}>
+                          {t.name}
+                          {t.price ? ` — ₹${t.price}` : ""}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                   <button
                     type="button"
-                    onClick={() => setBookingType("package")}
-                    className={`flex-1 px-3 py-2 text-xs font-bold rounded-lg cursor-pointer ${
-                      bookingType === "package"
-                        ? "bg-sky-600 text-white"
-                        : "bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300"
-                    }`}
+                    onClick={addPicked}
+                    disabled={bookingType === "package" ? !selectedPackageId : !selectedTestId}
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-2 text-xs font-bold rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 disabled:opacity-50 dark:bg-sky-950/40 dark:text-sky-300 cursor-pointer disabled:cursor-not-allowed"
                   >
-                    Health Package
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setBookingType("test")}
-                    className={`flex-1 px-3 py-2 text-xs font-bold rounded-lg cursor-pointer ${
-                      bookingType === "test"
-                        ? "bg-sky-600 text-white"
-                        : "bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300"
-                    }`}
-                  >
-                    Individual Test
+                    <Plus className="w-3.5 h-3.5" />
+                    Add
                   </button>
                 </div>
-                {bookingType === "package" ? (
-                  <select
-                    required
-                    value={selectedPackageId}
-                    onChange={(e) => setSelectedPackageId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none"
-                  >
-                    <option value="">Select a package…</option>
-                    {packages.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name} — ₹{p.price}
-                      </option>
+                {items.length > 0 ? (
+                  <ul className="mt-3 divide-y divide-gray-100 dark:divide-gray-800 rounded-lg border border-gray-150 dark:border-gray-800">
+                    {items.map((item) => (
+                      <li key={`${item.kind}:${item.id}`} className="flex items-center gap-2 px-3 py-2 text-xs">
+                        <span className="rounded bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 text-[10px] font-bold text-gray-500 dark:text-gray-400">
+                          {item.kind === "package" ? "Package" : "Test"}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate font-semibold text-slate-800 dark:text-slate-100" title={item.name}>
+                          {item.name}
+                        </span>
+                        <span className="text-slate-600 dark:text-slate-300">{item.price ? `₹${item.price}` : "—"}</span>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(item)}
+                          aria-label={`Remove ${item.name}`}
+                          className="p-1 text-gray-400 hover:text-red-600 rounded cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </li>
                     ))}
-                  </select>
+                    <li className="flex justify-between px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+                      <span>
+                        {items.length} item{items.length === 1 ? "" : "s"}
+                      </span>
+                      <span>₹{total.toLocaleString("en-IN")}</span>
+                    </li>
+                  </ul>
                 ) : (
-                  <select
-                    required
-                    value={selectedTestId}
-                    onChange={(e) => setSelectedTestId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none"
-                  >
-                    <option value="">Select a test…</option>
-                    {tests.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name}
-                        {t.price ? ` — ₹${t.price}` : ""}
-                      </option>
-                    ))}
-                  </select>
+                  <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">Pick a package or test and press Add. Add as many as the patient needs.</p>
                 )}
               </div>
 
@@ -417,6 +511,12 @@ export default function HomeCollectionPage() {
                 </div>
               </div>
 
+              {formError && (
+                <p role="alert" className="rounded-lg bg-red-50 dark:bg-red-950/30 px-3 py-2 text-xs text-red-700 dark:text-red-300">
+                  {formError}
+                </p>
+              )}
+
               <div className="pt-4 flex justify-end gap-3 border-t border-gray-100 dark:border-gray-800">
                 <button
                   type="button"
@@ -431,7 +531,7 @@ export default function HomeCollectionPage() {
                   className="px-5 py-2 bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white rounded-lg text-xs font-medium shadow-sm cursor-pointer flex items-center gap-2"
                 >
                   {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  Save Schedule
+                  {items.length > 1 ? `Save ${items.length} bookings` : "Save Schedule"}
                 </button>
               </div>
             </form>

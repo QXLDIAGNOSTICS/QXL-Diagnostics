@@ -166,18 +166,21 @@ export function CredentialsDialog({
   login,
   password,
   onClose,
+  app = "QXL Collector",
 }: {
   name: string;
   login: string;
   password: string;
   onClose: () => void;
+  /** Where they sign in: the Collector app, or the admin portal for dispatchers. */
+  app?: string;
 }) {
   const [copied, setCopied] = useState(false);
   const [acknowledged, setAcknowledged] = useState(false);
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`QXL Collector login\nSign-in: ${login}\nTemporary password: ${password}`);
+      await navigator.clipboard.writeText(`${app} login\nSign-in: ${login}\nTemporary password: ${password}`);
       setCopied(true);
     } catch {
       setCopied(false);
@@ -207,7 +210,7 @@ export function CredentialsDialog({
           </div>
         </dl>
         <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-600 dark:text-slate-300">
-          <li>They open QXL Collector and sign in with these details.</li>
+          <li>They open {app} and sign in with these details.</li>
           <li>They enter the one-time code sent to their phone.</li>
           <li>They choose their own password. This one then stops working.</li>
         </ol>

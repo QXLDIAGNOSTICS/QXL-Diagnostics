@@ -18,6 +18,8 @@ export const ROLE_LAB_REPORTING = "lab_reporting";
 /** Field roles use the QXL Collector app only — they cannot open this panel. */
 export const FIELD_ROLES = new Set([ROLE_COLLECTOR, ROLE_COURIER]);
 export const OPS_ROLES = new Set([ROLE_DISPATCHER, ROLE_LAB_RECEIVING, ROLE_LAB_REPORTING]);
+/** Set up in Field Team & Areas, not on the Users page. */
+export const TEAM_MANAGED_ROLES = new Set([ROLE_COLLECTOR, ROLE_COURIER, ROLE_DISPATCHER]);
 
 /** Front-desk/departmental roles — same permissions as Front Office, distinct
  * labels only so admins can tag accounts by department. */
