@@ -264,7 +264,14 @@ class InboxScreen extends ConsumerWidget {
                           await ref.read(collectRepositoryProvider).markInboxRead([item.id]);
                           ref.invalidate(inboxProvider);
                         }
-                        if (item.visitId != null && context.mounted) await context.push('/visits/${item.visitId}');
+                        if (!context.mounted) return;
+                        if (item.visitId != null) {
+                          await context.push(Routes.visit(item.visitId!));
+                        } else if (item.referralId != null) {
+                          await context.push(Routes.referral(item.referralId!));
+                        } else if (item.kind == 'referral_connected') {
+                          await context.push(Routes.partnerLab);
+                        }
                       },
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,

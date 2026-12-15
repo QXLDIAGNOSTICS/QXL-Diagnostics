@@ -225,7 +225,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                   children: [
                     for (var i = 0; i < v.tests.length; i++) ...[
                       if (i > 0) const Divider(indent: 16, endIndent: 16),
-                      _TestRow(test: v.tests[i], sampleTaken: v.specimens.isNotEmpty),
+                      VisitTestRow(test: v.tests[i], sampleTaken: v.specimens.isNotEmpty),
                     ],
                   ],
                 ),
@@ -283,7 +283,7 @@ class _VisitScreenState extends ConsumerState<VisitScreen> {
                   ),
                 ),
               ),
-              if (v.timeline.isNotEmpty) _Timeline(entries: v.timeline),
+              if (v.timeline.isNotEmpty) VisitTimeline(entries: v.timeline),
               const SizedBox(height: 16),
               _Actions(visit: v, onCancel: () => _cancel(v), onReschedule: () => _reschedule(v)),
             ],
@@ -678,8 +678,8 @@ class _PayCard extends ConsumerWidget {
   }
 }
 
-class _TestRow extends StatelessWidget {
-  const _TestRow({required this.test, this.sampleTaken = false});
+class VisitTestRow extends StatelessWidget {
+  const VisitTestRow({super.key, required this.test, this.sampleTaken = false});
 
   final VisitTest test;
 
@@ -795,8 +795,8 @@ String _eventLabel(String event) => switch (event) {
   _ => titleCase(event.replaceAll('lab_', '')),
 };
 
-class _Timeline extends StatelessWidget {
-  const _Timeline({required this.entries});
+class VisitTimeline extends StatelessWidget {
+  const VisitTimeline({super.key, required this.entries});
 
   final List<TimelineEntry> entries;
 

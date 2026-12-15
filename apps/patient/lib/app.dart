@@ -7,6 +7,7 @@ import 'package:qxl_core/qxl_core.dart';
 
 import 'data/providers.dart';
 import 'features/auth/auth_controller.dart';
+import 'features/referral/referral_providers.dart';
 import 'features/visits/collect_providers.dart';
 import 'routing/router.dart';
 
@@ -33,6 +34,8 @@ class _QxlAppState extends ConsumerState<QxlApp> {
           ref.invalidate(inboxProvider);
           final visitId = data['visit_id'];
           if (visitId != null) refreshVisitData(ref, visitId);
+          final referralId = data['referral_id'];
+          if (referralId != null) refreshReferralData(ref, referralId);
         }),
       )
       ..add(push.tokenRefresh.listen(_register));
@@ -48,9 +51,12 @@ class _QxlAppState extends ConsumerState<QxlApp> {
 
   void _openFromNotification(Map<String, String> data) {
     final visitId = data['visit_id'];
+    final referralId = data['referral_id'];
     final router = ref.read(routerProvider);
     if (visitId != null) {
       router.push(Routes.visit(visitId));
+    } else if (referralId != null) {
+      router.push(Routes.referral(referralId));
     } else {
       router.push(Routes.inbox);
     }

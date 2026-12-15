@@ -30,6 +30,9 @@ import '../features/payment/payment_screen.dart';
 import '../features/prescriptions/prescription_detail_screen.dart';
 import '../features/prescriptions/prescriptions_screen.dart';
 import '../features/profiles/profiles_screen.dart';
+import '../features/referral/new_referral_screen.dart';
+import '../features/referral/partner_lab_screen.dart';
+import '../features/referral/referral_detail_screen.dart';
 import '../features/visits/home_visit_flow_screen.dart';
 import '../features/visits/visit_lists.dart';
 import '../features/visits/visit_screen.dart';
@@ -61,8 +64,11 @@ abstract final class Routes {
   static const addresses = '/addresses';
   static const reports = '/reports';
   static const inbox = '/inbox';
+  static const partnerLab = '/partner-lab';
+  static const referralNew = '/partner-lab/refer';
 
   static String visit(String id) => '/visits/$id';
+  static String referral(String id) => '/partner-lab/referrals/$id';
 
   static String test(String id) => '/tests/$id';
   static String package(String id) => '/packages/$id';
@@ -145,6 +151,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       page('/addresses/edit', (s) => AddressEditorScreen(existing: s.extra as SavedAddress?)),
       page(Routes.reports, (_) => const ReportsScreen()),
       page(Routes.inbox, (_) => const InboxScreen()),
+      page(Routes.partnerLab, (_) => const PartnerLabScreen()),
+      page(Routes.referralNew, (_) => const NewReferralScreen()),
+      page('/partner-lab/referrals/:id', (s) => ReferralDetailScreen(id: s.pathParameters['id']!)),
     ],
     errorBuilder: (context, state) => Scaffold(
       appBar: AppBar(),

@@ -7,6 +7,7 @@ import 'package:qxl_core/qxl_core.dart';
 import '../../data/providers.dart';
 import '../../routing/router.dart';
 import '../auth/auth_controller.dart';
+import '../referral/referral_providers.dart';
 
 class AccountScreen extends ConsumerWidget {
   const AccountScreen({super.key});
@@ -34,6 +35,7 @@ class AccountScreen extends ConsumerWidget {
     final user = auth.value;
     final settings = ref.watch(siteSettingsProvider).value;
     final config = ref.watch(appConfigProvider);
+    final partnerLab = user == null ? null : ref.watch(referralConnectionProvider).value;
 
     final initial = user == null || user.displayName.isEmpty ? '?' : user.displayName.characters.first.toUpperCase();
     return Scaffold(
@@ -186,6 +188,25 @@ class AccountScreen extends ConsumerWidget {
                     _Tile(LucideIcons.sparkles, 'QXL Assistant', () => context.push(Routes.assistant)),
                 ],
               ),
+              if (user != null)
+                _Group(
+                  title: 'Partner lab',
+                  tiles: [
+                    partnerLab?.connected == true && partnerLab!.lab != null
+                        ? _Tile(
+                            LucideIcons.flaskConical,
+                            partnerLab.lab!.name,
+                            () => context.push(Routes.partnerLab),
+                            subtitle: 'Connected to Partner Lab · referrals & reports',
+                          )
+                        : _Tile(
+                            LucideIcons.building2,
+                            'Add Referral Lab',
+                            () => context.push(Routes.partnerLab),
+                            subtitle: 'For labs that refer patients to QXL',
+                          ),
+                  ],
+                ),
               _Group(
                 title: 'Explore',
                 tiles: [
@@ -251,10 +272,11 @@ class AccountScreen extends ConsumerWidget {
 }
 
 class _Tile {
-  const _Tile(this.icon, this.label, this.onTap);
+  const _Tile(this.icon, this.label, this.onTap, {this.subtitle});
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final String? subtitle;
 }
 
 class _Group extends StatelessWidget {
@@ -294,6 +316,7 @@ class _Group extends StatelessWidget {
                     shape: const RoundedRectangleBorder(),
                     leading: IconTile(icon: tiles[i].icon, size: 38),
                     title: Text(tiles[i].label),
+                    subtitle: tiles[i].subtitle == null ? null : Text(tiles[i].subtitle!),
                     trailing: Icon(LucideIcons.chevronRight, color: context.colors.outline),
                     onTap: tiles[i].onTap,
                   ),

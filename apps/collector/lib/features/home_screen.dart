@@ -565,12 +565,13 @@ class JobCard extends StatelessWidget {
               ],
             ),
           ),
-          if (j.kind == 'recollection' || j.paymentMode == 'pay_on_visit' || j.isDelayed || j.lat == null) ...[
+          if (j.isReferral || j.kind == 'recollection' || j.paymentMode == 'pay_on_visit' || j.isDelayed || j.lat == null) ...[
             const SizedBox(height: 10),
             Wrap(
               spacing: 6,
               runSpacing: 6,
               children: [
+                if (j.isReferral) Tag('Lab pickup', color: context.colors.primary, icon: LucideIcons.flaskConical),
                 if (j.kind == 'recollection')
                   Tag('Recollection', color: context.colors.error, icon: LucideIcons.rotateCcw),
                 // Only while the visit is still to be done; after collection it's settled.

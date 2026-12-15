@@ -462,6 +462,9 @@ class InboxItem {
   final Map<String, String> data;
 
   String? get visitId => data['visit_id'];
+
+  /// Set on partner-lab messages about a referred patient.
+  String? get referralId => data['referral_id'];
 }
 
 /// Patient-facing labels for server stages / lab statuses.

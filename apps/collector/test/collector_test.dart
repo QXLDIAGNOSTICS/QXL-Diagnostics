@@ -101,6 +101,16 @@ void main() {
       expect(utf8.decode(raw, allowMalformed: true).contains('Asha'), isFalse);
     });
 
+    test('saving the same entry twice at once keeps the last value', () async {
+      // The job screen's refresh and a field action can cache the same job
+      // at the same moment.
+      final dir = await Directory.systemTemp.createTemp('qxl_store');
+      addTearDown(() => dir.delete(recursive: true));
+      final store = FileEncryptedStore(MemorySecureStore(), directory: dir);
+      await Future.wait([for (var i = 0; i < 8; i++) store.write('job_1', {'n': i})]);
+      expect(await store.read('job_1'), {'n': 7});
+    });
+
     test('wipe removes data and the key', () async {
       final dir = await Directory.systemTemp.createTemp('qxl_store');
       final keys = MemorySecureStore();

@@ -118,7 +118,7 @@ class JobActions {
   }) {
     final code = barcode.trim().toUpperCase();
     if (job.status != 'arrived') throw _rule('Mark arrival before collecting.');
-    if (!job.identityVerified) throw _rule('Verify the patient’s identity before collecting.');
+    if (job.needsIdentity) throw _rule('Verify the patient’s identity before collecting.');
     if (!barcodePattern.hasMatch(code)) throw _rule('That doesn’t look like a QXL specimen label. Scan again.');
     if (job.specimens.any((s) => s.barcode == code)) throw _rule('This label is already used on this visit.');
     if (bookingIds.isEmpty) throw _rule('Select the tests this tube is for.');
@@ -168,7 +168,7 @@ class JobActions {
       if (job.specimens.isNotEmpty) throw _rule('Void the scanned labels first, or record a partial collection.');
     } else {
       if (job.status != 'arrived') throw _rule('Mark arrival first.');
-      if (!job.identityVerified) throw _rule('Patient identity was not verified. Collection can’t be completed.');
+      if (job.needsIdentity) throw _rule('Patient identity was not verified. Collection can’t be completed.');
       if (job.specimens.isEmpty) throw _rule('Scan at least one specimen label.');
       if (outcome == 'collected' && job.uncovered.isNotEmpty) {
         throw _rule('Some tests have no specimen yet: ${job.uncovered.map((r) => r.name).join(', ')}');

@@ -99,6 +99,7 @@ class JobSummary {
     this.lng,
     this.isDelayed = false,
     this.visitStatus = 'confirmed',
+    this.isReferral = false,
   });
 
   factory JobSummary.fromJson(Json j) => JobSummary(
@@ -118,6 +119,7 @@ class JobSummary {
     lng: doubleOrNull(j['lng']),
     isDelayed: boolOr(j['is_delayed'], false),
     visitStatus: strOr(j['visit_status'], 'confirmed'),
+    isReferral: boolOr(j['is_referral'], false),
   );
 
   final String id;
@@ -136,6 +138,9 @@ class JobSummary {
   final double? lng;
   final bool isDelayed;
   final String visitStatus;
+
+  /// A pickup at a partner lab that referred the patient to QXL.
+  final bool isReferral;
 
   bool get isOpen => const {'assigned', 'acknowledged', 'en_route', 'arrived'}.contains(status);
 }
@@ -236,6 +241,18 @@ class JobDetail {
   String get paymentMode => strOr(json['payment_mode'], 'online');
   int get amountDuePaise => intOrNull(json['amount_due_paise']) ?? 0;
   bool get identityVerified => boolOr(json['identity_verified'], false);
+
+  /// Set when this is a pickup at a partner lab that referred the patient.
+  Json? get referral => json['referral'] is Map ? asJson(json['referral']) : null;
+  bool get isReferral => referral != null;
+  String? get referralLabName => str(referral?['lab_name']);
+  String? get referralLabPhone => str(referral?['lab_phone']);
+  String? get referralContact => str(referral?['contact_name']);
+  String? get labPatientRef => str(referral?['lab_patient_ref']);
+
+  /// The patient's identity must be checked at the door. Partner labs have
+  /// already identified their patients, so referral pickups skip it.
+  bool get needsIdentity => !isReferral && !identityVerified;
   List<CollectedSpecimen> get specimens => asJsonList(json['specimens']).map(CollectedSpecimen.fromJson).toList();
   List<String> get checklistKeys => stringList(json['checklist_keys']);
   bool get isDelayed => boolOr(json['is_delayed'], false);
@@ -258,7 +275,7 @@ class JobDetail {
   bool get isOpen => const {'assigned', 'acknowledged', 'en_route', 'arrived'}.contains(status);
 
   /// The patient can be called while the job is open.
-  bool get canCall => isOpen && (maskedCalls || patientPhone != null);
+  bool get canCall => isOpen && !isReferral && (maskedCalls || patientPhone != null);
 
   /// Tests without any specimen yet.
   List<Requirement> get uncovered {

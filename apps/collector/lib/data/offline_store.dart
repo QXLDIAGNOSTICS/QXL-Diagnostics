@@ -66,8 +66,29 @@ class FileEncryptedStore implements EncryptedStore {
     }
   }
 
+  /// The write still running for each entry. Writes to one entry run one at
+  /// a time: two at once would share the temp file, and the second rename
+  /// would fail (a job refresh and a field action often save the same job
+  /// together).
+  final Map<String, Future<void>> _writing = {};
+
   @override
-  Future<void> write(String name, Object? value) async {
+  Future<void> write(String name, Object? value) {
+    final before = _writing[name];
+    final run = before == null
+        ? _write(name, value)
+        : before.then((_) {}, onError: (Object _) {}).then((_) => _write(name, value));
+    _writing[name] = run;
+    // Forget it once it settles; its caller handles any error.
+    unawaited(
+      run.then((_) {}, onError: (Object _) {}).whenComplete(() {
+        if (identical(_writing[name], run)) _writing.remove(name);
+      }),
+    );
+    return run;
+  }
+
+  Future<void> _write(String name, Object? value) async {
     final file = _file(await _dir(), name);
     if (value == null) {
       if (file.existsSync()) await file.delete();

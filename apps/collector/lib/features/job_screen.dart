@@ -472,6 +472,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                         'Use NEW labels.',
                   ),
                 ),
+              if (job.isReferral) ...[const SizedBox(height: 12), _ReferralCard(job: job)],
               const SizedBox(height: 12),
               _PatientCard(job: job, onCall: () => _call(job)),
               const SizedBox(height: 12),
@@ -560,7 +561,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [button('I have arrived', LucideIcons.doorOpen, () => _arrive(job)), secondary],
       ),
-      'arrived' when !job.identityVerified => Column(
+      'arrived' when job.needsIdentity => Column(
         mainAxisSize: MainAxisSize.min,
         children: [button('Verify patient identity', LucideIcons.idCard, () => _verify(job)), secondary],
       ),
@@ -646,6 +647,52 @@ Future<String?> _pickReason(BuildContext context, String title, List<String> opt
   );
 }
 
+/// Pickup at a partner lab: who to ask for, and a direct line to the lab.
+class _ReferralCard extends StatelessWidget {
+  const _ReferralCard({required this.job});
+
+  final JobDetail job;
+
+  @override
+  Widget build(BuildContext context) {
+    final phone = job.referralLabPhone;
+    return Card(
+      color: context.colors.primaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            const IconTile(icon: LucideIcons.flaskConical, size: 48),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Referral pickup', style: context.text.labelLarge?.copyWith(color: context.colors.primary)),
+                  Text(job.referralLabName ?? 'Partner lab', style: context.text.titleMedium),
+                  Text(
+                    [
+                      if (job.referralContact != null) 'Ask for ${job.referralContact}',
+                      'Tubes are ready at the lab. No payment, no ID check.',
+                    ].join(' · '),
+                    style: context.text.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            if (phone != null && job.isOpen)
+              FrostIconButton(
+                icon: LucideIcons.phone,
+                tooltip: 'Call the lab',
+                onPressed: () => Launch.phone(context, phone),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _PatientCard extends StatelessWidget {
   const _PatientCard({required this.job, required this.onCall});
 
@@ -671,6 +718,7 @@ class _PatientCard extends StatelessWidget {
                       if (job.patientAge != null) '${job.patientAge} yrs',
                       if (job.patientGender != null) titleCase(job.patientGender!),
                       if (job.identityVerified) 'identity verified',
+                      if (job.labPatientRef != null) 'lab ID ${job.labPatientRef}',
                     ].join(' · '),
                     style: context.text.bodySmall,
                   ),
@@ -918,7 +966,12 @@ class _SpecimenSheetState extends State<_SpecimenSheet> {
           children: [
             Text('Label ${widget.barcode}', style: context.text.titleLarge),
             const SizedBox(height: 4),
-            Text('Stick this label on the tube in front of the patient before drawing.', style: context.text.bodySmall),
+            Text(
+              widget.job.isReferral
+                  ? 'Stick this label on the lab\'s tube for ${widget.job.patientName}. Check the name on the tube first.'
+                  : 'Stick this label on the tube in front of the patient before drawing.',
+              style: context.text.bodySmall,
+            ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               isExpanded: true,
@@ -1030,7 +1083,8 @@ class _CompleteScreenState extends State<_CompleteScreen> {
               onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(labelText: 'Why is it partial?'),
             ),
-          const SectionHeader(title: 'Aftercare checklist', padding: EdgeInsets.fromLTRB(0, 20, 0, 4)),
+          if (_checks.isNotEmpty)
+            const SectionHeader(title: 'Aftercare checklist', padding: EdgeInsets.fromLTRB(0, 20, 0, 4)),
           for (final key in _checks.keys)
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
