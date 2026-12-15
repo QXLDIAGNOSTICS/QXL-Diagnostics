@@ -49,7 +49,8 @@ async def list_visits(
     limit: int = 100,
     offset: int = 0,
 ) -> tuple[list[HomeVisit], int]:
-    query = select(HomeVisit)
+    # Lab drop-off referrals have no collector job; Lab Receiving handles them.
+    query = select(HomeVisit).where(HomeVisit.referral_mode.is_distinct_from("dropoff"))
     if day is not None:
         query = query.where(HomeVisit.slot_date == day)
     if status:
@@ -119,6 +120,8 @@ def queue_row(visit: HomeVisit, collectors: dict[uuid.UUID, CollectorProfile]) -
         "slot_label": visit.slot_label,
         "tests": [b.test_name for b in visit.bookings if b.status != "cancelled"],
         "total_paise": visit.total_paise,
+        "source": visit.source,
+        "referral_lab_id": visit.referral_lab_id,
         "job": None
         if job is None
         else {
@@ -734,6 +737,24 @@ async def open_recollection(
         raise ValidationError("This visit already has an open collection job.")
     if visit.status == "cancelled":
         raise ValidationError("The visit is cancelled.")
+    if visit.referral_mode == "dropoff":
+        # The referring lab sends a fresh tube itself; no collector job.
+        from app.services.collect import referrals
+
+        visit.status = "confirmed"
+        await record_event(
+            db,
+            entity_type="visit",
+            entity_id=visit.id,
+            visit_id=visit.id,
+            event="recollection_required",
+            actor=actor,
+            details={"reason": reason, "referral_dropoff": True},
+            patient_visible=True,
+        )
+        await referrals.notify_resample(db, visit, reason)
+        await db.commit()
+        return await load_visit(db, visit.id)
     visit.status = "confirmed"
     await _open_job(
         db, visit, actor=actor, kind="recollection", recollect_specimen_ids=specimen_ids
@@ -759,6 +780,10 @@ async def open_recollection(
         ),
         data={"visit_id": visit.id},
     )
+    if visit.referral_lab_id is not None:
+        from app.services.collect import referrals
+
+        await referrals.notify_resample(db, visit, reason)
     await db.commit()
     return await load_visit(db, visit.id)
 

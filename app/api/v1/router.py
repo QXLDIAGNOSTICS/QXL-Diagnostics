@@ -13,6 +13,7 @@ from app.api.v1.endpoints import (
     chat,
     collect_field,
     collect_ops,
+    collect_referral,
     collect_patient,
     content,
     files,
@@ -49,6 +50,7 @@ api_router.include_router(unsubscribe.router)
 api_router.include_router(collect_patient.router)
 api_router.include_router(collect_field.router)
 api_router.include_router(collect_ops.router)
+api_router.include_router(collect_referral.router)
 
 
 @api_router.get("/health", tags=["system"])

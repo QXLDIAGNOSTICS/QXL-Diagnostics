@@ -613,6 +613,8 @@ def _visit_payment_status(visit: HomeVisit) -> str:
         return "refunded"
     if visit.payment_mode == "pay_on_visit":
         return "pay_on_visit"
+    if visit.payment_mode == "lab_billed":
+        return "lab_billed"
     if "pending" in statuses:
         return "pending"
     if "failed" in statuses:

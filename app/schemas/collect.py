@@ -281,6 +281,14 @@ class FieldStaffIn(CollectorIn):
     employee_code: str = Field(min_length=2, max_length=20)
 
 
+class DispatcherIn(BaseModel):
+    """A new dispatcher: an admin-portal login (no field profile)."""
+
+    name: str = Field(min_length=2, max_length=120)
+    phone: str = Field(min_length=10, max_length=16)
+    email: str = Field(min_length=5, max_length=254)
+
+
 class FieldStaffStatusIn(BaseModel):
     active: bool
     reason: str | None = Field(default=None, max_length=300)
@@ -354,3 +362,83 @@ class RevokeIn(BaseModel):
 
 class ReconcileIn(BaseModel):
     payment_ids: list[uuid.UUID] = Field(min_length=1)
+
+
+# ── Referral labs ───────────────────────────────────────────────────────────
+
+
+class ReferralLabIn(BaseModel):
+    name: str = Field(min_length=2, max_length=160)
+    code: str | None = Field(default=None, max_length=16)
+    contact_name: str | None = Field(default=None, max_length=120)
+    phone: str | None = Field(default=None, max_length=20)
+    email: str | None = Field(default=None, max_length=254)
+    house: str = Field(min_length=1, max_length=200)
+    street: str | None = Field(default=None, max_length=200)
+    locality: str = Field(min_length=2, max_length=120)
+    city: str | None = Field(default="Bengaluru", max_length=60)
+    pincode: str = Field(min_length=6, max_length=6)
+    landmark: str | None = Field(default=None, max_length=200)
+    lat: float | None = None
+    lng: float | None = None
+    discount_percent: float = Field(default=0, ge=0, le=90)
+    notes: str | None = Field(default=None, max_length=2000)
+
+
+class ReferralLabPatch(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=160)
+    code: str | None = Field(default=None, max_length=16)
+    contact_name: str | None = Field(default=None, max_length=120)
+    phone: str | None = Field(default=None, max_length=20)
+    email: str | None = Field(default=None, max_length=254)
+    house: str | None = Field(default=None, min_length=1, max_length=200)
+    street: str | None = Field(default=None, max_length=200)
+    locality: str | None = Field(default=None, min_length=2, max_length=120)
+    city: str | None = Field(default=None, max_length=60)
+    pincode: str | None = Field(default=None, min_length=6, max_length=6)
+    landmark: str | None = Field(default=None, max_length=200)
+    lat: float | None = None
+    lng: float | None = None
+    discount_percent: float | None = Field(default=None, ge=0, le=90)
+    is_active: bool | None = None
+    notes: str | None = Field(default=None, max_length=2000)
+
+
+class ReferralConnectIn(BaseModel):
+    lab_id: uuid.UUID
+    code: str = Field(min_length=1, max_length=32)
+
+
+class ReferralQuoteIn(BaseModel):
+    items: list[VisitItem] = Field(min_length=1, max_length=20)
+
+
+class ReferralPatientIn(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    phone: str = Field(min_length=10, max_length=20)
+    date_of_birth: date | None = None
+    gender: str | None = Field(default=None, max_length=10)
+    lab_patient_ref: str | None = Field(default=None, max_length=60)
+
+
+class ReferralOrderIn(BaseModel):
+    patient: ReferralPatientIn
+    items: list[VisitItem] = Field(min_length=1, max_length=20)
+    mode: str = Field(pattern="^(pickup|dropoff)$")
+    slot_date: date
+    slot_label: str | None = Field(default=None, max_length=40)
+    consent_accepted: bool
+    notes: str | None = Field(default=None, max_length=1000)
+
+
+class DropoffTubeIn(BaseModel):
+    barcode: str = Field(min_length=6, max_length=40)
+    container_type: str = Field(min_length=1, max_length=40)
+    booking_ids: list[uuid.UUID] = Field(min_length=1)
+    sample_type: str | None = Field(default=None, max_length=60)
+    collected_at: datetime | None = None
+    observations: str | None = Field(default=None, max_length=500)
+
+
+class DropoffTubesIn(BaseModel):
+    tubes: list[DropoffTubeIn] = Field(min_length=1, max_length=30)

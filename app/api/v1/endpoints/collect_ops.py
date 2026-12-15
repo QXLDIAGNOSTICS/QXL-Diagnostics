@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from sqlalchemy import select
 
-from app.api.deps import DbSession, require_permission
+from app.api.deps import DbSession, require_permission, require_role
 from app.core.config import settings
 from app.core.exceptions import NotFoundError, ValidationError
 from app.models.collect import LabReport, TransportManifest, VisitPayment
@@ -19,6 +19,7 @@ from app.schemas.collect import (
     AssignIn,
     CollectorIn,
     DecisionIn,
+    DispatcherIn,
     FieldStaffIn,
     FieldStaffStatusIn,
     LabReceiveIn,
@@ -33,7 +34,17 @@ from app.schemas.collect import (
     ZoneIn,
 )
 from app.services import slot_rules
-from app.services.collect import custody, dispatch, lab, lis, metrics, team, trips, visits
+from app.services.collect import (
+    custody,
+    dispatch,
+    lab,
+    lis,
+    metrics,
+    referrals,
+    team,
+    trips,
+    visits,
+)
 from app.services.collect.common import now_utc, today_ist
 
 router = APIRouter(tags=["collect-ops"])
@@ -72,13 +83,20 @@ async def ops_visits(
     names = await dispatch.collector_names(
         db, {j.collector_id for v in rows for j in v.jobs if j.collector_id}
     )
-    return {"items": [dispatch.queue_row(v, names) for v in rows], "count": total}
+    labs = await referrals.lab_names(db, {v.referral_lab_id for v in rows if v.referral_lab_id})
+    items = []
+    for v in rows:
+        row = dispatch.queue_row(v, names)
+        row["referral_lab_name"] = labs.get(v.referral_lab_id) if v.referral_lab_id else None
+        items.append(row)
+    return {"items": items, "count": total}
 
 
 @router.get("/ops/visits/{visit_id}")
 async def ops_visit(visit_id: uuid.UUID, db: DbSession, user: User = Dispatcher) -> dict:
     visit = await visits.load_visit(db, visit_id)
     detail = await visits.visit_detail(db, visit, for_patient=False)
+    detail["referral"] = await referrals.referral_tag(db, visit)
     # Manual assignment: every active collector with their load that day.
     detail["candidates"] = (
         await dispatch.candidates(db, visit) if visit.status == "confirmed" else []
@@ -262,6 +280,39 @@ async def ops_field_status(
         for c in await dispatch.list_collectors(db, include_inactive=True)
         if c["user_id"] == user_id
     )
+
+
+# Dispatchers get admin-portal access, so only administrators manage them.
+AccountsAdmin = Depends(require_role("admin"))
+
+
+@router.get("/ops/dispatchers")
+async def ops_dispatchers(db: DbSession, user: User = AccountsAdmin) -> list[dict]:
+    return await team.list_dispatchers(db)
+
+
+@router.post("/ops/dispatchers", status_code=201)
+async def ops_create_dispatcher(
+    body: DispatcherIn, db: DbSession, user: User = AccountsAdmin
+) -> dict:
+    """Create a dispatcher login. The temporary password is returned once."""
+    member, temporary = await team.create_dispatcher(db, body.model_dump(), user)
+    return {"member": team.dispatcher_row(member), "temporary_password": temporary}
+
+
+@router.post("/ops/dispatchers/{user_id}/reset-password")
+async def ops_reset_dispatcher_password(
+    user_id: uuid.UUID, db: DbSession, user: User = AccountsAdmin
+) -> dict:
+    return {"temporary_password": await team.reset_dispatcher_password(db, user_id, user)}
+
+
+@router.post("/ops/dispatchers/{user_id}/status")
+async def ops_dispatcher_status(
+    user_id: uuid.UUID, body: FieldStaffStatusIn, db: DbSession, user: User = AccountsAdmin
+) -> dict:
+    member = await team.set_dispatcher_active(db, user_id, body.active, user, body.reason)
+    return team.dispatcher_row(member)
 
 
 @router.put("/ops/collectors/{user_id}")

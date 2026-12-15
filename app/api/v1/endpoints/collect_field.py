@@ -144,6 +144,7 @@ def _summary(job) -> dict:  # noqa: ANN001
         "payment_mode": v.payment_mode,
         "is_delayed": job.is_delayed,
         "visit_status": v.status,
+        "is_referral": v.referral_lab_id is not None,
     }
 
 

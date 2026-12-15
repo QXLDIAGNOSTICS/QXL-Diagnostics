@@ -15,6 +15,8 @@ from app.models.collect import (
     LisSyncTask,
     PatientAddress,
     PatientProfile,
+    ReferralLab,
+    ReferralLabMember,
     ReportAccessLog,
     ServiceArea,
     ServiceZone,
@@ -86,4 +88,6 @@ __all__ = [
     "DeviceToken",
     "InboxMessage",
     "LisSyncTask",
+    "ReferralLab",
+    "ReferralLabMember",
 ]

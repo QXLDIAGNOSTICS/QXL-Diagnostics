@@ -31,7 +31,9 @@ from app.db.base import Base, TimestampMixin, new_uuid
 
 PROFILE_RELATIONS = ("self", "spouse", "child", "parent", "sibling", "other")
 VISIT_STATUSES = ("pending_payment", "confirmed", "completed", "cancelled")
-PAYMENT_MODES = ("online", "pay_on_visit")
+PAYMENT_MODES = ("online", "pay_on_visit", "lab_billed")
+# How a referral lab's samples reach QXL: a QXL pickup, or the lab sends them.
+REFERRAL_MODES = ("pickup", "dropoff")
 JOB_STATUSES = (
     "unassigned",
     "assigned",
@@ -235,6 +237,61 @@ class CollectorProfile(Base, TimestampMixin):
     user: Mapped["User"] = relationship()  # noqa: F821
 
 
+class ReferralLab(Base, TimestampMixin):
+    """A partner laboratory that refers patients' samples to QXL. Its staff
+    connect to it in the QXL app with the lab's code."""
+
+    __tablename__ = "referral_labs"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=new_uuid)
+    name: Mapped[str] = mapped_column(String(160), nullable=False, index=True)
+    code: Mapped[str] = mapped_column(String(16), unique=True, nullable=False)
+    contact_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    email: Mapped[str | None] = mapped_column(String(254), nullable=True)
+    house: Mapped[str] = mapped_column(String(200), nullable=False)
+    street: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    locality: Mapped[str] = mapped_column(String(120), nullable=False)
+    city: Mapped[str] = mapped_column(String(60), default="Bengaluru", nullable=False)
+    pincode: Mapped[str] = mapped_column(String(6), nullable=False)
+    landmark: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    lat: Mapped[float | None] = mapped_column(Float, nullable=True)
+    lng: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Off catalogue price, for the lab's monthly bill (e.g. 15.00 = 15%).
+    discount_percent: Mapped[float] = mapped_column(Float, default=0, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class ReferralLabMember(Base):
+    """A QXL app account connected to a referral lab (one lab per account)."""
+
+    __tablename__ = "referral_lab_members"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=new_uuid)
+    lab_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("referral_labs.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+    )
+    connected_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
 class HomeVisit(Base, TimestampMixin):
     """One home-collection appointment for one patient profile (the order)."""
 
@@ -285,6 +342,21 @@ class HomeVisit(Base, TimestampMixin):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     cancel_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     reschedule_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    # Referred by a partner lab (source "referral"): billed to the lab, and the
+    # samples are either picked up by QXL or sent in by the lab.
+    referral_lab_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("referral_labs.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    referral_mode: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    referred_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    lab_patient_ref: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    # Catalogue total at booking; items_total_paise is what the lab is billed.
+    referral_catalogue_paise: Mapped[int | None] = mapped_column(Integer, nullable=True)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
     )
@@ -394,10 +466,11 @@ class Specimen(Base, TimestampMixin):
         nullable=False,
         index=True,
     )
-    job_id: Mapped[uuid.UUID] = mapped_column(
+    # None for tubes a referral lab sent in itself (registered at the lab).
+    job_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
         ForeignKey("collection_jobs.id", ondelete="CASCADE"),
-        nullable=False,
+        nullable=True,
         index=True,
     )
     booking_ids: Mapped[list] = mapped_column(

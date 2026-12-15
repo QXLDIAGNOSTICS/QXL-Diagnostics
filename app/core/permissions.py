@@ -28,6 +28,7 @@ PERMISSION_CATALOG: list[dict[str, str]] = [
     {"key": "lab.report", "label": "Record lab status, upload & release authorized reports", "group": "QXL Collect"},
     {"key": "field_team.manage", "label": "Create, reset & disable collector/courier login accounts", "group": "QXL Collect"},
     {"key": "collect.metrics", "label": "View collection & lab operations dashboard", "group": "QXL Collect"},
+    {"key": "referral_labs.manage", "label": "Onboard referral labs, their codes, discounts & billing", "group": "QXL Collect"},
     {"key": "field.collect", "label": "Collector app: perform home collections", "group": "QXL Collect"},
     {"key": "field.transport", "label": "Collector app: carry & hand over specimens (courier)", "group": "QXL Collect"},
     {"key": "users.manage", "label": "Manage staff user accounts", "group": "Administration"},

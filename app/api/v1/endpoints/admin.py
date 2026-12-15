@@ -47,11 +47,16 @@ async def update_user_role(
         )
     if body.role == R.ROLE_SUPER_ADMIN:
         raise PermissionDeniedError("super_admin cannot be assigned via API")
+    if body.role in R.TEAM_MANAGED_ROLES:
+        raise ValidationError(R.TEAM_MANAGED_MESSAGE)
 
     repo = UserRepository(db)
     target = await repo.get_by_id(user_id)
     if target is None:
         raise NotFoundError("User not found")
+    if target.role in R.FIELD_ROLES:
+        # Their field profile, jobs and login live in Field Team & Areas.
+        raise ValidationError(R.TEAM_MANAGED_MESSAGE)
     if target.id == current.id:
         raise ValidationError("You cannot change your own role")
     if target.role == R.ROLE_SUPER_ADMIN and not R.is_super_admin(current.role):
@@ -73,6 +78,8 @@ async def create_user(
         raise PermissionDeniedError(
             f"Your role ({current.role}) cannot create users with role '{body.role}'"
         )
+    if body.role in R.TEAM_MANAGED_ROLES:
+        raise ValidationError(R.TEAM_MANAGED_MESSAGE)
 
     repo = UserRepository(db)
     if await repo.get_by_email(body.email):

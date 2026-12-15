@@ -165,6 +165,14 @@ async def job_sharing_location(db: AsyncSession, collector: User) -> uuid.UUID |
     return None
 
 
+async def _referral_tag(db: AsyncSession, job: CollectionJob) -> dict | None:
+    if not is_referral_pickup(job):
+        return None
+    from app.services.collect import referrals
+
+    return await referrals.referral_tag(db, job.visit)
+
+
 async def job_detail(db: AsyncSession, job: CollectionJob) -> dict:
     v = job.visit
     specimens = list(
@@ -241,7 +249,8 @@ async def job_detail(db: AsyncSession, job: CollectionJob) -> dict:
             }
             for s in specimens
         ],
-        "checklist_keys": list(CHECKLIST_KEYS),
+        "checklist_keys": [] if is_referral_pickup(job) else list(CHECKLIST_KEYS),
+        "referral": await _referral_tag(db, job),
         "assigned_at": job.assigned_at,
         "acknowledged_at": job.acknowledged_at,
         "en_route_at": job.en_route_at,
@@ -551,9 +560,15 @@ async def verify_identity(
     return {"verified": True, "method": job.identity_method}
 
 
+def is_referral_pickup(job: CollectionJob) -> bool:
+    """Picking up a partner lab's labelled tubes: no patient to identify and
+    no aftercare, and nothing to collect in payment."""
+    return job.visit.referral_lab_id is not None
+
+
 async def add_specimen(db: AsyncSession, job: CollectionJob, actor: User, data: dict) -> Specimen:
     _require(job, {"arrived"}, "record specimens")
-    if job.identity_verified_at is None:
+    if job.identity_verified_at is None and not is_referral_pickup(job):
         raise ConflictError("Verify the patient's identity before collecting.")
     barcode = (data.get("barcode") or "").strip().upper()
     if not BARCODE_RE.match(barcode):
@@ -677,7 +692,7 @@ async def complete(db: AsyncSession, job: CollectionJob, actor: User, data: dict
             )
     else:
         _require(job, {"arrived"}, "complete collection")
-        if job.identity_verified_at is None:
+        if job.identity_verified_at is None and not is_referral_pickup(job):
             raise ConflictError("Patient identity was not verified. Collection can't be completed.")
         if not specimens:
             raise ValidationError("Scan at least one specimen label.")
@@ -690,11 +705,12 @@ async def complete(db: AsyncSession, job: CollectionJob, actor: User, data: dict
             )
         if outcome == "partially_collected" and not reason:
             raise ValidationError("Explain why the collection is partial.")
-        checklist = data.get("checklist") or {}
-        missing = [k for k in CHECKLIST_KEYS if checklist.get(k) is not True]
-        if missing:
-            raise ValidationError("Complete the aftercare checklist before closing the job.")
-        job.checklist = {**(job.checklist or {}), **{k: True for k in CHECKLIST_KEYS}}
+        if not is_referral_pickup(job):
+            checklist = data.get("checklist") or {}
+            missing = [k for k in CHECKLIST_KEYS if checklist.get(k) is not True]
+            if missing:
+                raise ValidationError("Complete the aftercare checklist before closing the job.")
+            job.checklist = {**(job.checklist or {}), **{k: True for k in CHECKLIST_KEYS}}
         due = await amount_due_paise(db, v)
         if due > 0:
             payment = data.get("payment") or {}

@@ -71,7 +71,13 @@ async def specimen_view(db: AsyncSession, specimen: Specimen) -> dict:
     manifest = (
         await db.get(TransportManifest, specimen.manifest_id) if specimen.manifest_id else None
     )
+    referral = None
+    if visit.referral_lab_id is not None:
+        from app.services.collect import referrals
+
+        referral = await referrals.referral_tag(db, visit)
     return {
+        "referral": referral,
         "barcode": specimen.barcode,
         "status": specimen.status,
         "container_type": specimen.container_type,
@@ -478,6 +484,10 @@ async def release_report(db: AsyncSession, report_id: uuid.UUID, actor: User) ->
         body=f"{visit.reference}: open the QXL app to view it securely.",
         data={"visit_id": visit.id, "report_id": report.id},
     )
+    if visit.referral_lab_id is not None:
+        from app.services.collect import referrals
+
+        await referrals.notify_report_released(db, visit, title)
     await db.commit()
     await _email_report_ready(visit, title)
     return report

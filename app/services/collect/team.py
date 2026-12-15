@@ -11,7 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import NotFoundError, ValidationError
-from app.core.roles import FIELD_ROLES
+from app.core.roles import FIELD_ROLES, ROLE_DISPATCHER
 from app.core.security import normalize_phone_number
 from app.models.collect import CollectionJob, CollectorProfile, HomeVisit
 from app.models.user import User
@@ -191,3 +191,110 @@ def account_state(user: User | None) -> dict:
         "password_changed_at": user.password_changed_at,
         "locked": locked,
     }
+
+
+# --- Dispatcher accounts (admin portal) ------------------------------------
+# Dispatchers sign in to the admin portal, not the Collector app, so they get
+# a login only: no field profile, never offered as a collector.
+
+
+async def _dispatcher(db: AsyncSession, user_id: uuid.UUID) -> User:
+    user = await db.get(User, user_id)
+    if user is None or user.role != ROLE_DISPATCHER:
+        raise NotFoundError("Dispatcher not found")
+    return user
+
+
+def dispatcher_row(user: User) -> dict:
+    return {"user_id": user.id, "name": user.name, "phone": user.phone, **account_state(user)}
+
+
+async def list_dispatchers(db: AsyncSession) -> list[dict]:
+    rows = (
+        (await db.execute(select(User).where(User.role == ROLE_DISPATCHER).order_by(User.name)))
+        .scalars()
+        .all()
+    )
+    return [dispatcher_row(u) for u in rows]
+
+
+async def create_dispatcher(db: AsyncSession, data: dict, actor: User) -> tuple[User, str]:
+    name = (data.get("name") or "").strip()
+    if len(name) < 2:
+        raise ValidationError("Enter the person's full name")
+    try:
+        phone = normalize_phone_number(data["phone"])
+    except ValueError as exc:
+        raise ValidationError("Enter a valid mobile number") from exc
+    email = (data.get("email") or "").strip().lower()
+    if not email or "@" not in email:
+        raise ValidationError(
+            "An email address is required — the second password-reset code goes there"
+        )
+    repo = UserRepository(db)
+    if await repo.get_by_phone(phone):
+        raise ValidationError("An account with this mobile number already exists")
+    if await repo.get_by_email(email):
+        raise ValidationError("An account with this email already exists")
+    user = User(
+        phone=phone,
+        email=email,
+        name=name,
+        role=ROLE_DISPATCHER,
+        is_active=True,
+        is_phone_verified=False,
+        is_email_verified=False,
+    )
+    db.add(user)
+    await db.flush()
+    temporary = await account_service.issue_temporary_password(db, user)
+    await record_event(
+        db,
+        entity_type="user",
+        entity_id=user.id,
+        visit_id=None,
+        event="dispatcher_account_created",
+        to_status="active",
+        actor=actor,
+    )
+    await db.commit()
+    return user, temporary
+
+
+async def reset_dispatcher_password(db: AsyncSession, user_id: uuid.UUID, actor: User) -> str:
+    user = await _dispatcher(db, user_id)
+    if not user.is_active:
+        raise ValidationError("Enable the account before issuing a new password")
+    temporary = await account_service.issue_temporary_password(db, user)
+    await record_event(
+        db,
+        entity_type="user",
+        entity_id=user.id,
+        visit_id=None,
+        event="temporary_password_issued",
+        actor=actor,
+    )
+    await db.commit()
+    return temporary
+
+
+async def set_dispatcher_active(
+    db: AsyncSession, user_id: uuid.UUID, active: bool, actor: User, reason: str | None
+) -> User:
+    user = await _dispatcher(db, user_id)
+    if user.id == actor.id:
+        raise ValidationError("You cannot disable your own account")
+    if not active:
+        await account_service.revoke_all_sessions(db, user.id)
+    user.is_active = active
+    await record_event(
+        db,
+        entity_type="user",
+        entity_id=user.id,
+        visit_id=None,
+        event="dispatcher_account_enabled" if active else "dispatcher_account_disabled",
+        actor=actor,
+        details={"reason": reason, "at": datetime.now(UTC).isoformat()},
+    )
+    await db.commit()
+    return user

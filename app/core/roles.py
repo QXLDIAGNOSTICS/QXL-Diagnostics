@@ -35,6 +35,11 @@ ROLE_LAB_REPORTING = "lab_reporting"
 
 FIELD_ROLES: frozenset[str] = frozenset({ROLE_COLLECTOR, ROLE_COURIER})
 OPS_ROLES: frozenset[str] = frozenset({ROLE_DISPATCHER, ROLE_LAB_RECEIVING, ROLE_LAB_REPORTING})
+# Accounts created and managed in Field Team & Areas, not on the Users page.
+TEAM_MANAGED_ROLES: frozenset[str] = FIELD_ROLES | {ROLE_DISPATCHER}
+TEAM_MANAGED_MESSAGE = (
+    "Collectors, couriers and dispatchers are set up in Field Team & Areas, not here."
+)
 
 # All front-desk/departmental staff roles (same permission tier as front_office).
 FRONT_DESK_ROLES: frozenset[str] = frozenset(
