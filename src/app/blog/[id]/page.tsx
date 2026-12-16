@@ -12,6 +12,9 @@ import {
   ChevronRight,
   Sparkles,
   BookOpen,
+  HelpCircle,
+  Phone,
+  Home,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -26,6 +29,8 @@ import DoctorReviewerCard from "@/components/blog/DoctorReviewerCard";
 import BlogSidebar from "@/components/blog/BlogSidebar";
 import ClientBlogFallback from "@/components/ClientBlogFallback";
 import { fitDescription } from "@/lib/seo/description";
+import { DOCTORS } from "@/lib/qxl/doctors";
+import { facts, formatHours, telUrl, whatsappUrl } from "@/lib/qxl/facts";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -33,6 +38,28 @@ const pickDates = (o: { datePublished?: string; dateModified?: string }) => ({
   datePublished: o.datePublished,
   dateModified: o.dateModified,
 });
+
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** "2026-12-16" or "2026-12-16T09:00:00+05:30" -> "December 16, 2026" (no time-zone shift). */
+function formatIsoDay(iso?: string): string | undefined {
+  const m = iso ? /^(\d{4})-(\d{2})-(\d{2})/.exec(iso) : null;
+  if (!m) return undefined;
+  return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
+}
+
+/** The QXL doctor a byline names, so schema can point to the doctor's profile page (E-E-A-T). */
+function doctorFor(name?: string) {
+  if (!name) return undefined;
+  const lower = name.toLowerCase();
+  return Object.values(DOCTORS).find((d) => lower.includes(d.name.toLowerCase().replace(/^dr\.?\s*/, "")));
+}
+
+/** True when the article body already has its own FAQ heading, so the FAQ block is not shown twice. */
+const hasFaqHeading = (markdown = "") => /^#{2,4}\s.*(faq|frequently asked)/im.test(markdown);
 
 export function generateStaticParams() {
   return defaultBlogs.map((b: any) => ({ id: b.slug }));
@@ -174,6 +201,28 @@ export default async function SingleBlogPage({ params }: Props) {
   const blogReview = (blog as any).review_pending ? undefined : getMedicalReview(`/blog/${blog.slug}`);
   const publishedIso = getBlogPublishedIso(blog as any);
   const modifiedIso = (blog as any).updated_at || publishedIso;
+  const updatedDisplay =
+    (blog as any).updated_at && (blog as any).updated_at.slice(0, 10) !== publishedIso
+      ? formatIsoDay((blog as any).updated_at)
+      : undefined;
+  const faqs: { question: string; answer: string }[] = ((blog as any).faqs || []).filter(
+    (f: any) => f && f.question && f.answer
+  );
+  // FAQ structured data must describe questions readers can see, so the stored FAQs are rendered.
+  const showFaqSection = faqs.length > 0 && !hasFaqHeading(blog.content);
+  const authorDoctor = doctorFor(blog.author);
+  const authorNode = authorDoctor
+    ? {
+      "@type": "Person",
+      "@id": `${SITE}${authorDoctor.path}#person`,
+      name: authorDoctor.name,
+      url: `${SITE}${authorDoctor.path}`,
+      jobTitle: authorDoctor.role,
+      worksFor: { "@id": `${SITE}/#organization` },
+    }
+    : /qxl|team/i.test(blog.author || "")
+      ? { "@type": "Organization", "@id": `${SITE}/#organization`, name: "QXL Diagnostics", url: SITE }
+      : { "@type": "Person", name: blog.author, url: SITE };
   const articleImage =
     (blog as any).image ||
     "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150388/Assets-QXL/legacy-assets/image/slide_womens_wellness.jpg";
@@ -208,7 +257,12 @@ export default async function SingleBlogPage({ params }: Props) {
         : {};
       const types: string[] = ([] as string[]).concat(node["@type"] || []);
       if (types.includes("BlogPosting") || types.includes("Article")) {
-        return { ...articleSignals, ...node, ...pickDates(articleSignals) };
+        const embeddedAuthor = node.author && !Array.isArray(node.author) ? node.author : undefined;
+        const authorFix =
+          embeddedAuthor && embeddedAuthor["@type"] === "Person" && doctorFor(embeddedAuthor.name)
+            ? { author: { ...embeddedAuthor, url: `${SITE}${doctorFor(embeddedAuthor.name)!.path}` } }
+            : {};
+        return { ...articleSignals, ...node, ...authorFix, ...pickDates(articleSignals) };
       }
       if (types.includes("MedicalWebPage")) {
         return {
@@ -221,7 +275,17 @@ export default async function SingleBlogPage({ params }: Props) {
       }
       return node;
     });
-    return { ...schema, "@graph": graph };
+    const faqNode = {
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    };
+    const hasFaqNode = graph.some((n: any) => ([] as string[]).concat(n["@type"] || []).includes("FAQPage"));
+    return { ...schema, "@graph": showFaqSection && !hasFaqNode ? [...graph, faqNode] : graph };
   };
 
   const jsonLd = (blog as any).custom_schema ? enrichGraph((blog as any).custom_schema) : {
@@ -235,7 +299,7 @@ export default async function SingleBlogPage({ params }: Props) {
         headline: blog.title,
         description: blog.excerpt,
         ...articleSignals,
-        author: { "@type": "Person", name: blog.author, url: SITE },
+        author: authorNode,
         ...(blogReview ? { reviewedBy: { ...reviewerPerson, name: blogReview.reviewerName, url: `${SITE}/${blogReview.reviewerSlug}` }, lastReviewed: blogReview.reviewedOn } : {}),
         about: { "@type": "MedicalEntity", name: category },
         publisher: {
@@ -258,12 +322,12 @@ export default async function SingleBlogPage({ params }: Props) {
           { "@type": "ListItem", position: 3, name: blog.title, item: pageUrl },
         ],
       },
-      ...((blog as any).faqs && (blog as any).faqs.length > 0
+      ...(faqs.length > 0
         ? [
           {
             "@type": "FAQPage",
             "@id": `${pageUrl}#faq`,
-            mainEntity: (blog as any).faqs.map((faq: { question: string; answer: string }) => ({
+            mainEntity: faqs.map((faq) => ({
               "@type": "Question",
               name: faq.question,
               acceptedAnswer: {
@@ -358,8 +422,18 @@ export default async function SingleBlogPage({ params }: Props) {
               <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 font-semibold border-t border-slate-150 pt-4">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-4 h-4 text-blue-600" />
-                  <span>{displayDate}</span>
+                  <span>
+                    Published <time dateTime={publishedIso}>{displayDate}</time>
+                  </span>
                 </div>
+                {updatedDisplay && (
+                  <div className="flex items-center gap-1.5 text-emerald-700">
+                    <Calendar className="w-4 h-4 text-emerald-600" />
+                    <span>
+                      Updated <time dateTime={(blog as any).updated_at.slice(0, 10)}>{updatedDisplay}</time>
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-blue-600" />
                   <span>{readTime}</span>
@@ -684,6 +758,77 @@ export default async function SingleBlogPage({ params }: Props) {
                   {blog.content}
                 </ReactMarkdown>
               </div>
+
+              {/* Visible FAQs (the same questions as the FAQPage structured data) */}
+              {showFaqSection && (
+                <section
+                  id="faq"
+                  aria-label="Frequently asked questions"
+                  className="mt-12 not-prose rounded-3xl border border-slate-200 bg-slate-50/60 p-6 sm:p-8"
+                >
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0d2e42] mb-5 flex items-center gap-2 tracking-tight">
+                    <HelpCircle className="w-6 h-6 text-blue-600" /> Frequently asked questions
+                  </h2>
+                  <div className="space-y-5">
+                    {faqs.map((faq) => (
+                      <div key={faq.question} className="bg-white rounded-2xl border border-slate-200 p-5">
+                        <h3 className="text-base font-bold text-slate-900 mb-2">{faq.question}</h3>
+                        <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Local facts block (GEO): where and how to get tested, from src/data/facts.json */}
+              <section
+                aria-label="Getting tested at QXL Diagnostics in Bengaluru"
+                className="mt-10 not-prose rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50/80 to-white p-6 sm:p-8"
+              >
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#0d2e42] mb-4 flex items-center gap-2 tracking-tight">
+                  <MapPin className="w-5 h-5 text-blue-600" /> Getting tested at QXL Diagnostics, Bengaluru
+                </h2>
+                <ul className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                  {facts.labs.map((lab) => (
+                    <li key={lab.id} className="flex gap-2">
+                      <Building2 className="w-4 h-4 mt-0.5 text-blue-600 shrink-0" />
+                      <span>
+                        <Link href={lab.path} className="font-bold text-blue-700 hover:underline">
+                          {lab.shortName}
+                        </Link>
+                        {" "}({lab.streetAddress}, Bengaluru {lab.postalCode}): NABL certificate {lab.nabl.certificate}
+                        {" "}(ISO 15189:2022). Walk-in {formatHours(lab.walkIn)}.
+                      </span>
+                    </li>
+                  ))}
+                  <li className="flex gap-2">
+                    <Home className="w-4 h-4 mt-0.5 text-blue-600 shrink-0" />
+                    <span>
+                      <Link href="/home-blood-collection-bangalore" className="font-bold text-blue-700 hover:underline">
+                        Home sample collection
+                      </Link>{" "}
+                      {formatHours(facts.homeCollection)}. {facts.homeCollection.freeCondition}.
+                    </span>
+                  </li>
+                  <li className="flex gap-2">
+                    <Phone className="w-4 h-4 mt-0.5 text-blue-600 shrink-0" />
+                    <span>
+                      Call <a href={telUrl()} className="font-bold text-blue-700 hover:underline">{facts.contact.phoneDisplay}</a>{" "}
+                      or <a href={whatsappUrl()} className="font-bold text-blue-700 hover:underline">WhatsApp</a>.{" "}
+                      Accreditation covers the tests in each laboratory&apos;s approved NABL scope; prices and
+                      preparation are confirmed at booking.
+                    </span>
+                  </li>
+                </ul>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link href="/book" className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700">
+                    Book a test <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link href="/centers" className="inline-flex items-center gap-1.5 rounded-full border border-blue-300 bg-white px-5 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50">
+                    Find a centre
+                  </Link>
+                </div>
+              </section>
 
               {/* Medical Disclaimer Callout */}
               <div className="mt-12 bg-amber-50/90 border border-amber-200 rounded-2xl p-6 shadow-xs not-prose">

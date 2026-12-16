@@ -165,6 +165,20 @@ Each medical page names its clinical reviewer. Pages show "Medically reviewed by
 - [Autoimmune Encephalitis Antibody Panel](https://qxldiagnostics.com/autoimmune-encephalitis-panel)
 - [Oligoclonal Bands (Paired CSF and Serum)](https://qxldiagnostics.com/oligoclonal-bands)
 
+## Patient guides
+
+- [How to read a blood test report: reference ranges, H/L flags and units](https://qxldiagnostics.com/blog/how-to-read-blood-test-report-reference-ranges-flags)
+- [How to choose a diagnostic lab in Bengaluru: 10-point checklist](https://qxldiagnostics.com/blog/how-to-choose-diagnostic-lab-bengaluru-checklist)
+- [Iron deficiency and anaemia: ferritin, iron profile and CBC](https://qxldiagnostics.com/blog/iron-deficiency-anaemia-ferritin-iron-profile-test)
+- [Urine routine vs urine culture for UTI](https://qxldiagnostics.com/blog/urine-routine-vs-urine-culture-uti-test)
+- [Winter cough, cold and fever: when a flu, RSV or COVID test helps](https://qxldiagnostics.com/blog/winter-cough-cold-fever-flu-rsv-covid-test-bengaluru)
+- [Full body checkup in Bangalore: what tests you actually need](https://qxldiagnostics.com/blog/full-body-checkup-bangalore-guide)
+- [Blood test fasting guidelines](https://qxldiagnostics.com/blog/blood-test-fasting-guidelines-bangalore)
+- [15 important blood tests everyone should know](https://qxldiagnostics.com/blog/15-important-blood-tests-everyone-should-know-bangalore)
+- [What NABL accreditation (ISO 15189) means for patients](https://qxldiagnostics.com/blog/what-is-nabl-accreditation-iso-15189-patient-guide)
+- [Nipah virus: symptoms, testing and prevention](https://qxldiagnostics.com/blog/nipah-virus-symptoms-diagnosis-prevention)
+- [All articles](https://qxldiagnostics.com/blog) and [RSS feed](https://qxldiagnostics.com/blog/feed.xml)
+
 ## Sexual health
 
 - [Confidential STD, STI and HIV testing in Bengaluru](https://qxldiagnostics.com/sexual-health)

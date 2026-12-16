@@ -2,6 +2,7 @@ import { tenDiscoverabilityBlogs } from "./seoBlogsData";
 import { qxlSeriesBlogs } from "./qxlSeriesBlogsData";
 import { qxlSpecialityBlogs } from "./qxlSpecialityBlogsData";
 import { qxlPublicationPackBlogs } from "./qxlPublicationPacksData";
+import { qxlDecember2026Blogs } from "./qxlDecember2026BlogsData";
 
 export interface BlogPost {
   id: string;
@@ -22,6 +23,10 @@ export interface BlogPost {
   author: string;
   date?: string;
   created_at?: string;
+  /** ISO date-time of the last substantive content change. Set only when the article text really
+   * changes; it drives dateModified, og:modified_time, the sitemap lastmod and the visible
+   * "Updated" label. Never bump it to make a post look fresher. */
+  updated_at?: string;
   image?: string;
   image_width?: number;
   image_height?: number;
@@ -56,6 +61,7 @@ export const defaultBlogs: BlogPost[] = [
     image_height: 675,
     image_alt: "Nipah Virus Public Health Awareness Guide by QXL Diagnostics",
   },
+  ...qxlDecember2026Blogs,
   ...qxlPublicationPackBlogs,
   ...qxlSeriesBlogs,
   ...qxlSpecialityBlogs,

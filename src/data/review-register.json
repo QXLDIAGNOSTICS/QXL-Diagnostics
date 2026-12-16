@@ -825,6 +825,20 @@
   "reviewer": "muruda",
   "status": "pending"
  },
+ "/blog/how-to-choose-diagnostic-lab-bengaluru-checklist": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/how-to-read-blood-test-report-reference-ranges-flags": {
+  "approver": "muruda",
+  "department": "Laboratory Medicine",
+  "reviewedOn": "",
+  "reviewer": "muruda",
+  "status": "pending"
+ },
  "/blog/hs-crp-bengaluru": {
   "approver": "muruda",
   "department": "Cardiac and Metabolic Health",
@@ -837,6 +851,13 @@
   "department": "Endocrinology",
   "reviewedOn": "",
   "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/iron-deficiency-anaemia-ferritin-iron-profile-test": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "",
+  "reviewer": "naveen",
   "status": "pending"
  },
  "/blog/jaundice-dark-urine-pale-stools-pancreas-liver": {
@@ -1203,6 +1224,13 @@
   "reviewer": "muruda",
   "status": "pending"
  },
+ "/blog/urine-routine-vs-urine-culture-uti-test": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
+  "status": "pending"
+ },
  "/blog/vitamin-b12-deficiency-memory-loss-brain-fog-nerve-damage": {
   "approver": "muruda",
   "department": "Nutrition and Vitamins",
@@ -1243,6 +1271,13 @@
   "department": "Laboratory Medicine",
   "reviewedOn": "",
   "reviewer": "muruda",
+  "status": "pending"
+ },
+ "/blog/winter-cough-cold-fever-flu-rsv-covid-test-bengaluru": {
+  "approver": "muruda",
+  "department": "Microbiology and Infectious Diseases",
+  "reviewedOn": "",
+  "reviewer": "pillai",
   "status": "pending"
  },
  "/blog/your-liver-works-in-silence-simple-blood-test": {
