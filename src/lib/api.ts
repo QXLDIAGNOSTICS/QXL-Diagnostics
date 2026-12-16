@@ -164,6 +164,8 @@ export interface Booking {
   report_url: string | null;
   amount_paise: number | null;
   payment_status: string;
+  /** Set when the booking belongs to a QXL Collect home visit (run from Dispatch). */
+  visit_id?: string | null;
   checked_in_at?: string | null;
   in_progress_at?: string | null;
   completed_at?: string | null;

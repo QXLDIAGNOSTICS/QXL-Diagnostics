@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { CircleDot, Hexagon, Loader2, MousePointerClick, Plus, Save, Trash2, Undo2 } from "lucide-react";
 import { api, request, type Center } from "@/lib/api";
-import { collectApi, rupees, type ServiceZone } from "@/lib/collectApi";
+import { collectApi, rupees, type ServiceZone, feeRuleText, type FeeRule } from "@/lib/collectApi";
 import { btnCls, btnGhostCls, ErrorNote, errorText, inputCls, Panel, Pill } from "@/components/collect/ui";
 import type { LatLng, OtherFence } from "@/components/collect/ZoneMap";
 
@@ -69,14 +69,20 @@ export default function ZonesPage() {
   const [testing, setTesting] = useState(false);
   const [testPin, setTestPin] = useState("");
   const [test, setTest] = useState<{ point: LatLng; ok: boolean; text: string } | null>(null);
+  const [feeRule, setFeeRule] = useState<FeeRule | null>(null);
 
   const load = useCallback(async (selectId?: string) => {
     setLoading(true);
     setError(null);
     try {
-      const [z, c] = await Promise.all([collectApi.zones(), api.centers.list().catch(() => [] as Center[])]);
+      const [z, c, f] = await Promise.all([
+        collectApi.zones(),
+        api.centers.list().catch(() => [] as Center[]),
+        collectApi.feeRule().catch(() => null),
+      ]);
       setZones(z);
       setCenters(c);
+      setFeeRule(f);
       const pick = z.find((x) => x.id === selectId) || null;
       if (pick) setDraft(toDraft(pick));
     } catch (e) {
@@ -248,7 +254,7 @@ export default function ZonesPage() {
               </label>
               <label className="text-sm">
                 <span className="mb-1 block font-medium text-slate-700 dark:text-gray-300">Collection fee (₹)</span>
-                <input className={`${inputCls} w-full`} inputMode="decimal" value={draft.fee} onChange={(e) => update({ fee: e.target.value })} placeholder="Site default" />
+                <input className={`${inputCls} w-full`} inputMode="decimal" value={draft.fee} onChange={(e) => update({ fee: e.target.value })} placeholder={feeRule ? `Site default: ${rupees(feeRule.default_fee_paise)}` : "Site default"} />
               </label>
               <label className="text-sm">
                 <span className="mb-1 block font-medium text-slate-700 dark:text-gray-300">Lab for samples</span>
@@ -348,9 +354,13 @@ export default function ZonesPage() {
                 <textarea className={`${inputCls} w-full`} rows={2} value={draft.notes} onChange={(e) => update({ notes: e.target.value })} />
               </label>
             </div>
-            {draft.fee.trim() !== "" && Number(draft.fee) >= 0 && (
+            {draft.fee.trim() !== "" && Number(draft.fee) >= 0 ? (
               <p className="mt-2 text-xs text-slate-500">Patients in this zone pay {rupees(Math.round(Number(draft.fee) * 100))} for home collection unless a PIN code sets its own fee.</p>
-            )}
+            ) : feeRule ? (
+              <p className="mt-2 text-xs text-slate-500">
+                No fee set for this zone, so the site default applies: {feeRuleText(feeRule)}. Enter 0 to make home collection free here.
+              </p>
+            ) : null}
           </Panel>
         ) : (
           <Panel title="Select a zone">

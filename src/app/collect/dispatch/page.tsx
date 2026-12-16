@@ -17,6 +17,15 @@ export default function DispatchPage() {
   const [error, setError] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
 
+  // Deep link from Home Collections: /collect/dispatch?visit=<id>&date=<yyyy-mm-dd>
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const visit = params.get("visit");
+    const day = params.get("date");
+    if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) setDate(day);
+    if (visit) setOpenId(visit);
+  }, []);
+
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);

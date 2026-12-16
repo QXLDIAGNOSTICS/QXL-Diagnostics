@@ -238,6 +238,12 @@ export interface FieldUser {
   has_profile: boolean;
 }
 
+/** Site-wide home collection fee used when neither the PIN code nor its zone sets one. */
+export interface FeeRule {
+  default_fee_paise: number;
+  free_above_paise: number | null;
+}
+
 export interface ServiceZone {
   id: string;
   code: string;
@@ -584,6 +590,7 @@ export const collectApi = {
   serviceAreas: () => get<ServiceArea[]>(`/ops/service-areas`),
   saveServiceArea: (body: Omit<ServiceArea, "id">) => put<ServiceArea>(`/ops/service-areas`, body),
   disableServiceArea: (pincode: string) => del<void>(`/ops/service-areas/${pincode}`),
+  feeRule: () => get<FeeRule>(`/ops/fee-rule`),
   zones: () => get<ServiceZone[]>(`/ops/zones`),
   createZone: (body: ZoneInput) => post<ServiceZone>(`/ops/zones`, body),
   updateZone: (id: string, body: ZoneInput) => patch<ServiceZone>(`/ops/zones/${id}`, body),
@@ -638,6 +645,12 @@ export const collectApi = {
   lisTasks: (status?: string) => get<{ adapter: string; items: LisTask[] }>(`/lab/lis/tasks${qs({ status })}`),
   retryLisTask: (id: string) => post<{ id: string; status: string }>(`/lab/lis/tasks/${id}/retry`),
 };
+
+/** "₹150 for orders under ₹499 (free from ₹499)" — the site default in words. */
+export const feeRuleText = (rule: FeeRule) =>
+  rule.default_fee_paise <= 0
+    ? "free"
+    : `${rupees(rule.default_fee_paise)} for orders under ${rupees(rule.free_above_paise ?? 0)} (free from ${rupees(rule.free_above_paise ?? 0)})`;
 
 export const rupees = (paise: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: paise % 100 ? 2 : 0 }).format(

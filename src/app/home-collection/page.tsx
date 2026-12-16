@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import Link from "next/link";
 import { Truck, Plus, Search, X, Check, MapPin, Calendar, Ban, Loader2 } from "lucide-react";
 import { api, ApiError, type Booking, type HealthPackage, type TestCatalogItem } from "@/lib/api";
 import PaginationBar from "@/components/admin/PaginationBar";
@@ -11,7 +12,14 @@ const PAYMENT_STYLES: Record<string, string> = {
   pending: "bg-amber-50 text-amber-700",
   failed: "bg-red-50 text-red-700",
   refunded: "bg-gray-100 text-gray-600",
+  pay_on_visit: "bg-amber-50 text-amber-700",
+  lab_billed: "bg-sky-50 text-sky-700",
 };
+
+/** Payment still owed before the booking can be marked completed (the
+ * backend refuses it otherwise). Lab-billed referrals are invoiced to the lab. */
+const paymentOwed = (b: Booking) =>
+  !!b.amount_paise && b.payment_status !== "paid" && b.payment_status !== "lab_billed";
 
 /** One package or test on the visit being scheduled. */
 type VisitItem = { kind: "package" | "test"; id: string; name: string; price: number | null };
@@ -182,12 +190,23 @@ export default function HomeCollectionPage() {
     await refreshData();
   };
 
-  const updateStatus = async (id: string, nextStatus: string) => {
+  const updateStatus = async (hc: Booking, nextStatus: string) => {
+    if (nextStatus === "completed" && paymentOwed(hc)) {
+      setError(
+        `${hc.patient_name}'s collection can't be marked completed while payment is ${(hc.payment_status || "unpaid").replace(/_/g, " ")}. Collect the payment first.`
+      );
+      return;
+    }
+    setError(null);
     try {
-      await api.bookings.updateStatus(id, nextStatus);
+      await api.bookings.updateStatus(hc.id, nextStatus);
       await refreshData();
-    } catch {
-      setError("Failed to update collection status.");
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : `Couldn't mark ${hc.patient_name}'s collection as ${nextStatus}. Check your connection and try again.`
+      );
     }
   };
 
@@ -215,8 +234,19 @@ export default function HomeCollectionPage() {
       </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-sm">
-          {error}
+        <div
+          role="alert"
+          className="p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-sm flex items-start justify-between gap-3"
+        >
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            className="shrink-0 p-0.5 rounded hover:bg-red-100 dark:hover:bg-red-900/40 cursor-pointer"
+            aria-label="Dismiss"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
       )}
 
@@ -290,7 +320,7 @@ export default function HomeCollectionPage() {
                           PAYMENT_STYLES[hc.payment_status] || "bg-gray-100 text-gray-700"
                         }`}
                       >
-                        {hc.payment_status || "unpaid"}
+                        {(hc.payment_status || "unpaid").replace(/_/g, " ")}
                       </span>
                       {hc.amount_paise ? (
                         <div className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mt-1">
@@ -312,18 +342,34 @@ export default function HomeCollectionPage() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right flex items-center justify-end gap-1.5 mt-1.5">
-                      {hc.status !== "completed" && hc.status !== "cancelled" && (
+                      {hc.visit_id && hc.status !== "completed" && hc.status !== "cancelled" && (
+                        // Collect visits move through the collector app and Dispatch;
+                        // completing or cancelling them here would skip those steps.
+                        <Link
+                          href={`/collect/dispatch?visit=${hc.visit_id}${hc.preferred_date ? `&date=${hc.preferred_date}` : ""}`}
+                          className="px-2 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-50 dark:text-sky-400 dark:hover:bg-sky-950/30 rounded-md"
+                          title="This visit is run from Dispatch"
+                        >
+                          Open in Dispatch
+                        </Link>
+                      )}
+                      {!hc.visit_id && hc.status !== "completed" && hc.status !== "cancelled" && (
                         <button
-                          onClick={() => updateStatus(hc.id, "completed")}
-                          className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-md cursor-pointer"
-                          title="Complete collection"
+                          onClick={() => updateStatus(hc, "completed")}
+                          disabled={paymentOwed(hc)}
+                          className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-md cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                          title={
+                            paymentOwed(hc)
+                              ? `Collect payment before completing (payment is ${(hc.payment_status || "unpaid").replace(/_/g, " ")})`
+                              : "Complete collection"
+                          }
                         >
                           <Check className="w-4 h-4" />
                         </button>
                       )}
-                      {hc.status !== "completed" && hc.status !== "cancelled" && (
+                      {!hc.visit_id && hc.status !== "completed" && hc.status !== "cancelled" && (
                         <button
-                          onClick={() => updateStatus(hc.id, "cancelled")}
+                          onClick={() => updateStatus(hc, "cancelled")}
                           className="p-1.5 text-slate-400 hover:text-red-650 hover:bg-red-50 rounded-md cursor-pointer"
                           title="Cancel collection"
                         >

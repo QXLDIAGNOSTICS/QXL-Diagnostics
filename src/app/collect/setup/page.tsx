@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { KeyRound, Loader2, Pencil, Plus, Power, Save, UserPlus } from "lucide-react";
 import { api, type Center } from "@/lib/api";
-import { collectApi, human, rupees, type Collector, type FieldUser, type ServiceArea } from "@/lib/collectApi";
+import { collectApi, human, rupees, type Collector, type FieldUser, type ServiceArea, feeRuleText, type FeeRule } from "@/lib/collectApi";
 import { btnCls, btnGhostCls, Drawer, ErrorNote, errorText, inputCls, Panel, Pill } from "@/components/collect/ui";
 import { CredentialsDialog, NewFieldStaffDrawer } from "@/components/collect/FieldStaff";
 import { DispatchersPanel } from "@/components/collect/Dispatchers";
@@ -27,17 +27,20 @@ export default function CollectSetupPage() {
   const [creating, setCreating] = useState(false);
   const [credentials, setCredentials] = useState<{ name: string; login: string; password: string } | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [feeRule, setFeeRule] = useState<FeeRule | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const [c, f, a, centres] = await Promise.all([
+      const [c, f, a, centres, rule] = await Promise.all([
         collectApi.collectors(true),
         collectApi.fieldUsers(),
         collectApi.serviceAreas(),
         api.centers.list().catch(() => [] as Center[]),
+        collectApi.feeRule().catch(() => null),
       ]);
+      setFeeRule(rule);
       setCollectors(c);
       setFieldUsers(f);
       setAreas(a);
@@ -263,6 +266,11 @@ export default function CollectSetupPage() {
             }}
           />
         )}
+        {feeRule && (
+          <p className="mb-3 text-xs text-slate-500">
+            Home collection fee: a PIN code&apos;s own fee, else its zone&apos;s fee (Zones page), else the site default: {feeRuleText(feeRule)}.
+          </p>
+        )}
         {areas.length === 0 ? (
           <p className="text-sm text-slate-500">
             No PIN codes yet — patients cannot book home collection until at least one is added.
@@ -287,7 +295,7 @@ export default function CollectSetupPage() {
                     <td className="py-2 pr-3 font-semibold">{a.pincode}</td>
                     <td className="py-2 pr-3">{a.locality || "—"}</td>
                     <td className="py-2 pr-3">{a.zone}</td>
-                    <td className="py-2 pr-3">{a.collection_fee_paise == null ? "Default rule" : rupees(a.collection_fee_paise)}</td>
+                    <td className="py-2 pr-3">{a.collection_fee_paise == null ? "Zone or site default" : rupees(a.collection_fee_paise)}</td>
                     <td className="py-2 pr-3">{centreName(a.lab_center_id)}</td>
                     <td className="py-2 pr-3">{a.is_active ? <Pill tone="green">Active</Pill> : <Pill>Disabled</Pill>}</td>
                     <td className="py-2">
