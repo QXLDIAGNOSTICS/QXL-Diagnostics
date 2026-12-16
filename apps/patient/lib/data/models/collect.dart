@@ -108,19 +108,45 @@ class SavedAddress {
 
 @immutable
 class ServiceCheck {
-  const ServiceCheck({required this.pincode, required this.serviceable, this.locality, this.collectionFeePaise});
+  const ServiceCheck({
+    required this.pincode,
+    required this.serviceable,
+    this.locality,
+    this.collectionFeePaise,
+    this.defaultFeePaise,
+    this.freeAbovePaise,
+  });
 
   factory ServiceCheck.fromJson(Json j) => ServiceCheck(
     pincode: strOr(j['pincode'], ''),
     serviceable: boolOr(j['serviceable'], false),
     locality: str(j['locality']),
     collectionFeePaise: intOrNull(j['collection_fee_paise']),
+    defaultFeePaise: intOrNull(j['default_fee_paise']),
+    freeAbovePaise: intOrNull(j['free_collection_above_paise']),
   );
 
   final String pincode;
   final bool serviceable;
   final String? locality;
+
+  /// The fee this area or its zone sets, or null when the site default applies.
   final int? collectionFeePaise;
+
+  /// The site default fee and the order total from which it is waived.
+  final int? defaultFeePaise;
+  final int? freeAbovePaise;
+
+  /// The home collection fee for an order of [itemsPaise], the same rule the
+  /// server charges; null when the server didn't say.
+  int? feeFor(int itemsPaise) {
+    if (collectionFeePaise != null) return collectionFeePaise! < 0 ? 0 : collectionFeePaise;
+    final fee = defaultFeePaise;
+    if (fee == null) return null;
+    if (fee <= 0) return 0;
+    final freeAbove = freeAbovePaise;
+    return freeAbove != null && itemsPaise >= freeAbove ? 0 : fee;
+  }
 }
 
 @immutable

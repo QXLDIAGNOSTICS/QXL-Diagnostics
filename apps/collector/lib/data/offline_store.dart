@@ -351,4 +351,12 @@ class JobCache {
   }
 
   Future<void> saveJob(Json job) => _store.write('job_${job['id']}', job);
+
+  /// The signed-in collector's last profile, so the app can open without signal.
+  Future<Json?> profile() async {
+    final raw = await _store.read('profile');
+    return raw is Map ? asJson(raw) : null;
+  }
+
+  Future<void> saveProfile(Json me) => _store.write('profile', me);
 }

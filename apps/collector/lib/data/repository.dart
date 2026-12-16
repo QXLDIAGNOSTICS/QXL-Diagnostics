@@ -54,7 +54,26 @@ class CollectorRepository {
 
   Future<void> logout() => _api.post('/auth/logout', decode: (_) {});
 
-  Future<CollectorMe> profile() => _api.get('/collector/me', decode: (j) => CollectorMe.fromJson(asJson(j)));
+  Future<CollectorMe> profile() async {
+    final json = await _api.get('/collector/me', decode: asJson);
+    final me = CollectorMe.fromJson(json);
+    try {
+      await _cache.saveProfile(json);
+    } catch (_) {
+      // Only a convenience for starting offline.
+    }
+    return me;
+  }
+
+  /// The profile saved the last time it loaded, or null.
+  Future<CollectorMe?> cachedProfile() async {
+    try {
+      final json = await _cache.profile();
+      return json == null ? null : CollectorMe.fromJson(json);
+    } catch (_) {
+      return null;
+    }
+  }
 
   Future<bool> setDuty(bool onDuty) =>
       _api.post('/collector/me/duty', body: {'on_duty': onDuty}, decode: (j) => boolOr(asJson(j)['on_duty'], onDuty));

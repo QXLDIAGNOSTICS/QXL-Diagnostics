@@ -88,6 +88,13 @@ class SessionController extends AsyncNotifier<CollectorMe?> {
           message: 'This account isn’t set up for the Collector app.',
         );
       }
+      // No signal or the server is briefly down: the sign-in still holds, so
+      // open with the profile saved on this phone instead of the login
+      // screen. The home screen refreshes it every 30 seconds.
+      if (e.kind == ApiErrorKind.offline || e.kind == ApiErrorKind.timeout || e.kind == ApiErrorKind.server) {
+        final cached = await repo.cachedProfile();
+        if (cached != null && session.hasSession) return cached;
+      }
       rethrow;
     }
   }

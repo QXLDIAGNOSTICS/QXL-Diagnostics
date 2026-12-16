@@ -28,7 +28,32 @@ class ApiClient {
          ),
        ) {
     if (adapter != null) _dio.httpClientAdapter = adapter;
-    _dio.interceptors.add(SessionCookieInterceptor(session));
+    // A bare client (no interceptors) for asking the server whether a
+    // session still exists after a 401.
+    final probe = Dio(_dio.options.copyWith());
+    if (adapter != null) probe.httpClientAdapter = adapter;
+    _dio.interceptors.add(SessionCookieInterceptor(session, isSessionGone: (token) => sessionGone(probe, token)));
+  }
+
+  /// Asks `GET /auth/me` whether [token] is still a live session.
+  ///
+  /// `true` only when the server answers that it isn't (`200 null` or 401).
+  /// A network failure or server error is not proof of anything, so it
+  /// returns `false` and the session is kept.
+  static Future<bool> sessionGone(Dio probe, String token) async {
+    try {
+      final r = await probe.get<Object?>(
+        '/auth/me',
+        options: Options(
+          headers: {'Cookie': '${ApiContract.sessionCookieName}=$token'},
+          validateStatus: (_) => true,
+        ),
+      );
+      if (r.statusCode == 401) return true;
+      return r.statusCode == 200 && r.data == null;
+    } catch (_) {
+      return false;
+    }
   }
 
   final Dio _dio;
@@ -214,16 +239,23 @@ Stream<String> parseServerSentEvents(Stream<String> chunks) async* {
 
 /// Replays the stored session cookie and captures new/cleared ones.
 class SessionCookieInterceptor extends Interceptor {
-  SessionCookieInterceptor(this._session);
+  SessionCookieInterceptor(this._session, {this.isSessionGone});
 
   final SessionStore _session;
+
+  /// Confirms a 401 really means the session is gone. Without it every 401
+  /// signs the user out.
+  final Future<bool> Function(String token)? isSessionGone;
+
+  /// One check per token, shared by requests that fail together.
+  final Map<String, Future<bool>> _checks = {};
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final token = _session.token;
     if (token != null && token.isNotEmpty) {
       options.headers['Cookie'] = '${ApiContract.sessionCookieName}=$token';
-      options.extra['qxl.sentSession'] = true;
+      options.extra['qxl.sentSession'] = token;
     }
     handler.next(options);
   }
@@ -239,13 +271,29 @@ class SessionCookieInterceptor extends Interceptor {
     final response = err.response;
     if (response != null) {
       await _capture(response.headers);
-      // The server rejected the cookie we sent (expired, idle-timed-out or
-      // revoked): drop it so the app falls back to the signed-out state.
-      if (response.statusCode == 401 && err.requestOptions.extra['qxl.sentSession'] == true) {
-        await _session.clear();
+      // The server may have rejected the cookie we sent (expired, idle or
+      // revoked). But 401 also answers a wrong code or password, or a failed
+      // payment check, while the session is fine: only forget the session
+      // when the server confirms it's gone, and only if it is still the one
+      // this request carried (not a newer sign-in).
+      final sent = err.requestOptions.extra['qxl.sentSession'];
+      if (response.statusCode == 401 && sent is String && sent == _session.token && await _gone(sent)) {
+        if (_session.token == sent) await _session.clear();
       }
     }
     handler.next(err);
+  }
+
+  Future<bool> _gone(String token) {
+    final check = isSessionGone;
+    if (check == null) return Future.value(true);
+    return _checks.putIfAbsent(
+      token,
+      // A block body: returning the removed future would make it wait on itself.
+      () => check(token).whenComplete(() {
+        _checks.remove(token);
+      }),
+    );
   }
 
   Future<void> _capture(Headers headers) async {

@@ -154,7 +154,8 @@ class _HomeVisitFlowScreenState extends ConsumerState<HomeVisitFlowScreen> {
         day: _day,
         slot: _slot!.label,
         paymentMode: _paymentMode,
-        feeHint: _service?.collectionFeePaise,
+        fee: _service?.feeFor(items.fold(0, (s, i) => s + i.priceRupees) * 100),
+        freeAbovePaise: _service?.collectionFeePaise == null ? _service?.freeAbovePaise : null,
       ),
     );
     if (confirmed == true) await _submit(items);
@@ -561,7 +562,8 @@ class _ReviewSheet extends StatelessWidget {
     required this.day,
     required this.slot,
     required this.paymentMode,
-    this.feeHint,
+    this.fee,
+    this.freeAbovePaise,
   });
 
   final List<CartItem> items;
@@ -570,7 +572,12 @@ class _ReviewSheet extends StatelessWidget {
   final DateTime day;
   final String slot;
   final String paymentMode;
-  final int? feeHint;
+
+  /// Home collection fee in paise (null when not known yet).
+  final int? fee;
+
+  /// Orders from this total (paise) collect free under the site rule.
+  final int? freeAbovePaise;
 
   @override
   Widget build(BuildContext context) {
@@ -605,20 +612,42 @@ class _ReviewSheet extends StatelessWidget {
                 ],
               ),
             ),
-          const SizedBox(height: 6),
-          Row(
-            children: [
-              Expanded(child: Text('Tests total', style: context.text.titleSmall)),
-              Text(formatRupees(total), style: context.text.titleSmall),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            feeHint != null && feeHint! > 0
-                ? 'A home collection fee of ${formatPaise(feeHint!)} applies. The final amount is confirmed next.'
-                : 'Any home collection fee is confirmed by QXL on the next screen.',
-            style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
-          ),
+          if (fee != null) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                children: [
+                  const Expanded(child: Text('Home collection fee')),
+                  Text(fee! > 0 ? formatPaise(fee!) : 'Free'),
+                ],
+              ),
+            ),
+            if (fee! > 0 && freeAbovePaise != null && freeAbovePaise! > 0)
+              Text(
+                'Free on orders of ${formatPaise(freeAbovePaise!)} or more.',
+                style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+              ),
+            const Divider(height: 20),
+            Row(
+              children: [
+                Expanded(child: Text('Total', style: context.text.titleSmall)),
+                Text(formatPaise(total * 100 + fee!), style: context.text.titleSmall),
+              ],
+            ),
+          ] else ...[
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Expanded(child: Text('Tests total', style: context.text.titleSmall)),
+                Text(formatRupees(total), style: context.text.titleSmall),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Any home collection fee is confirmed by QXL on the next screen.',
+              style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+            ),
+          ],
           const SizedBox(height: 20),
           FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Confirm booking')),
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Make changes')),

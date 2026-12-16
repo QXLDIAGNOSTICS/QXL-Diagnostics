@@ -201,8 +201,11 @@ void main() {
     testWidgets('an expired session returns the user to the signed-out state', (tester) async {
       final session = SessionStore(MemorySecureStore());
       await session.save('valid');
+      var meCalls = 0;
       api
-        ..on('GET /auth/me', (_) => FakeResponse.json(userJson()))
+        // Valid at start-up, then expired: the app's check after the 401s
+        // finds the session gone.
+        ..on('GET /auth/me', (_) => FakeResponse.json(meCalls++ == 0 ? userJson() : null))
         ..on('GET /bookings/me', (_) => FakeResponse.error(401, 'unauthorized', 'Session expired or revoked'))
         ..on('GET /home-visits', (_) => FakeResponse.error(401, 'unauthorized', 'Session expired or revoked'));
       final container = await pumpApp(tester, api, session: session);

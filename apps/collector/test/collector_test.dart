@@ -3,10 +3,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qxl_collector/data/job_actions.dart';
 import 'package:qxl_collector/data/models.dart';
 import 'package:qxl_collector/data/offline_store.dart';
+import 'package:qxl_collector/data/providers.dart';
 import 'package:qxl_collector/data/repository.dart';
 import 'package:qxl_core/qxl_core.dart';
 
@@ -399,6 +401,70 @@ void main() {
       expect((backend.requests.last.data as Map)['email_code'], '33334444');
       await repo.changePassword('TempPass12', 'Field2026x');
       expect(backend.requests.last.path, endsWith('/auth/password/change'));
+    });
+  });
+
+  group('Staying signed in', () {
+    final me = {'user_id': 'u-1', 'role': 'collector', 'name': 'Ravi', 'on_duty': true};
+
+    ProviderContainer containerFor(SessionStore session, EncryptedStore store) {
+      final client = ApiClient(baseUrl: 'https://api.test/api/v1', session: session, adapter: backend);
+      final container = ProviderContainer(
+        retry: (_, _) => null, // as in the app
+        overrides: [
+          sessionStoreProvider.overrideWithValue(session),
+          encryptedStoreProvider.overrideWithValue(store),
+          apiClientProvider.overrideWithValue(client),
+        ],
+      );
+      addTearDown(container.dispose);
+      return container;
+    }
+
+    test('opening the app without signal keeps the collector signed in', () async {
+      final session = SessionStore(MemorySecureStore());
+      await session.save('live');
+      final store = MemoryEncryptedStore();
+      backend.routes['GET /collector/me'] = (_) => (200, me);
+      expect((await containerFor(session, store).read(sessionProvider.future))?.name, 'Ravi');
+
+      // Next morning, no signal: the saved profile opens the app.
+      backend.offline = true;
+      final offline = await containerFor(session, store).read(sessionProvider.future);
+      expect(offline?.userId, 'u-1');
+      expect(session.token, 'live');
+    });
+
+    test('without a saved profile an offline start still reports the problem', () async {
+      final session = SessionStore(MemorySecureStore());
+      await session.save('live');
+      backend.offline = true;
+      await expectLater(
+        containerFor(session, MemoryEncryptedStore()).read(sessionProvider.future),
+        throwsA(isA<ApiException>().having((e) => e.kind, 'kind', ApiErrorKind.offline)),
+      );
+      expect(session.token, 'live');
+    });
+
+    test('a wrong reset code while signed in does not sign the collector out', () async {
+      final session = SessionStore(MemorySecureStore());
+      await session.save('live');
+      backend.routes['POST /auth/password/reset'] = (_) => (
+        401,
+        {
+          'error': {'code': 'unauthorized', 'message': 'Incorrect or expired code'},
+        },
+      );
+      backend.routes['GET /auth/me'] = (_) => (200, {'id': 'u-1', 'role': 'collector', 'name': 'Ravi'});
+      final repo = CollectorRepository(
+        ApiClient(baseUrl: 'https://api.test/api/v1', session: session, adapter: backend),
+        JobCache(MemoryEncryptedStore()),
+      );
+      await expectLater(
+        repo.resetPassword(resetId: 'r-1', phoneCode: '00000000', emailCode: null, newPassword: 'Field2026x'),
+        throwsA(isA<ApiException>().having((e) => e.message, 'message', 'Incorrect or expired code')),
+      );
+      expect(session.token, 'live');
     });
   });
 }

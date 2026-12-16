@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qxl_core/qxl_core.dart';
+import 'package:qxl_mobile/data/models/collect.dart';
 import 'package:qxl_mobile/features/cart/cart_controller.dart';
 import 'package:qxl_mobile/routing/router.dart';
 
@@ -94,6 +95,50 @@ void main() {
         }),
       )
       ..on('GET /home-visits/v-1', (_) => FakeResponse.json(visitJson()));
+  });
+
+  test('the home collection fee follows the server rule', () {
+    const site = ServiceCheck(pincode: '560040', serviceable: true, defaultFeePaise: 15000, freeAbovePaise: 49900);
+    expect(site.feeFor(100), 15000); // ₹1 offer → ₹150 fee
+    expect(site.feeFor(49900), 0); // free from ₹499
+    const zoneFree = ServiceCheck(pincode: '560040', serviceable: true, collectionFeePaise: 0);
+    expect(zoneFree.feeFor(100), 0);
+    const zoneFee = ServiceCheck(pincode: '560040', serviceable: true, collectionFeePaise: 9900);
+    expect(zoneFee.feeFor(90000), 9900);
+    const unknown = ServiceCheck(pincode: '560040', serviceable: true);
+    expect(unknown.feeFor(100), isNull);
+  });
+
+  testWidgets('the review shows the home collection fee and the total before booking', (tester) async {
+    tester.view.physicalSize = const Size(1080, 5200);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    api.on(
+      'GET /service-areas/check',
+      (_) => FakeResponse.json({
+        'pincode': '560040',
+        'serviceable': true,
+        'collection_fee_paise': null,
+        'default_fee_paise': 15000,
+        'free_collection_above_paise': 49900,
+      }),
+    );
+    final cart = MemoryCartStorage()
+      ..value = '[{"kind":"package","id":"p-9","name":"Spidy Offer","price":1,"home":true}]';
+    final container = await pumpApp(tester, api, session: session, cart: cart);
+    unawaited(routerOf(container).push(Routes.homeVisit));
+    await settle(tester, frames: 20);
+
+    await tester.tap(find.text('8:00 AM - 10:00 AM'));
+    await tester.tap(find.text('Pay at collection'));
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.tap(find.text('Review booking'));
+    await settle(tester);
+
+    expect(find.text('Home collection fee'), findsOneWidget);
+    expect(find.text('₹150'), findsOneWidget);
+    expect(find.text('₹151'), findsOneWidget);
+    expect(find.text('Free on orders of ₹499 or more.'), findsOneWidget);
   });
 
   testWidgets('books a home collection once, with consent, and opens the visit', (tester) async {

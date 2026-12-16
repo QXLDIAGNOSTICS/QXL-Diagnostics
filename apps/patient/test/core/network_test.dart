@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qxl_core/qxl_core.dart';
 
@@ -104,7 +106,10 @@ void main() {
 
     test('clears the session when the server rejects the cookie', () async {
       await session.save('stale');
-      api.on('GET /bookings/me', (_) => FakeResponse.error(401, 'unauthorized', 'Session expired or revoked'));
+      api
+        ..on('GET /bookings/me', (_) => FakeResponse.error(401, 'unauthorized', 'Session expired or revoked'))
+        // The check the app makes before signing out: the server no longer knows it.
+        ..on('GET /auth/me', (_) => FakeResponse.json(null));
       final signedOut = expectLater(session.changes, emits(false));
 
       await expectLater(
@@ -113,6 +118,64 @@ void main() {
       );
       await signedOut;
       expect(session.hasSession, isFalse);
+      expect(api.requests.last.headers['Cookie'], 'qxl_session=stale');
+    });
+
+    test('keeps the session when a 401 is about a wrong code, not the session', () async {
+      await session.save('live');
+      api
+        ..on('POST /account/delete/confirm', (_) => FakeResponse.error(401, 'unauthorized', 'Incorrect or expired code'))
+        ..on('GET /auth/me', (_) => FakeResponse.json(userJson()));
+
+      await expectLater(
+        client.post('/account/delete/confirm', body: {'code': '000000'}, decode: (j) => j),
+        throwsA(isA<ApiException>().having((e) => e.message, 'message', 'Incorrect or expired code')),
+      );
+      expect(session.token, 'live');
+    });
+
+    test('keeps the session when the check itself fails', () async {
+      await session.save('live');
+      api
+        ..on('POST /payments/verify', (_) => FakeResponse.error(401, 'unauthorized', 'Invalid payment signature'))
+        ..on('GET /auth/me', (_) => FakeResponse.error(503, 'unavailable', 'Try again'));
+
+      await expectLater(client.post('/payments/verify', body: {}, decode: (j) => j), throwsA(isA<ApiException>()));
+      expect(session.token, 'live');
+    });
+
+    test('checks once for requests that fail together', () async {
+      await session.save('stale');
+      api
+        ..on('GET /bookings/me', (_) => FakeResponse.error(401, 'unauthorized', 'Session expired or revoked'))
+        ..on('GET /home-visits', (_) => FakeResponse.error(401, 'unauthorized', 'Session expired or revoked'))
+        ..on('GET /auth/me', (_) => FakeResponse.json(null));
+
+      await Future.wait([
+        client.get('/bookings/me', decode: (j) => j).then((_) {}, onError: (_) {}),
+        client.get('/home-visits', decode: (j) => j).then((_) {}, onError: (_) {}),
+      ]);
+      expect(session.hasSession, isFalse);
+      expect(api.count('GET /auth/me'), 1);
+    });
+
+    test('a late 401 for an old session does not sign out a newer one', () async {
+      await session.save('old');
+      final sent = Completer<void>();
+      final reply = Completer<FakeResponse>();
+      api
+        ..on('GET /bookings/me', (_) {
+          sent.complete();
+          return reply.future;
+        })
+        ..on('GET /auth/me', (_) => FakeResponse.json(null));
+
+      final pending = client.get('/bookings/me', decode: (j) => j).then((_) {}, onError: (_) {});
+      await sent.future; // carried 'old'
+      await session.save('new');
+      reply.complete(FakeResponse.error(401, 'unauthorized', 'Session expired or revoked'));
+      await pending;
+      expect(session.token, 'new');
     });
 
     test('does not attach a cookie for guests', () async {
