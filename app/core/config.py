@@ -56,6 +56,12 @@ class Settings(BaseSettings):
     # ceiling hasn't been reached yet. Refreshed (slides forward) on each
     # authenticated request.
     SESSION_IDLE_TIMEOUT_HOURS: int = 24
+    # Patients signed in through the QXL patient app (User-Agent "QXLMobile")
+    # stay signed in longer, like other health apps: the token sits in the
+    # phone's keystore and a 24-hour idle limit signed people out between
+    # visits. Staff, collectors and the website keep the limits above.
+    PATIENT_APP_SESSION_TTL_DAYS: int = 90
+    PATIENT_APP_IDLE_TIMEOUT_DAYS: int = 30
     PASSWORD_MIN_LENGTH: int = 8
     LOGIN_LOCKOUT_THRESHOLD: int = 5
     LOGIN_LOCKOUT_MINUTES: int = 15

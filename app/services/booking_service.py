@@ -605,7 +605,8 @@ def _require_paid_if_owed(booking: Booking, *, next_status: str) -> None:
         return
     if not booking.amount_paise:
         return
-    if booking.payment_status == "paid":
+    if booking.payment_status in ("paid", "lab_billed"):
+        # Lab-billed referral orders are invoiced to the partner lab monthly.
         return
     raise ValidationError(
         f"Cannot mark this booking as '{next_status}' while payment is "

@@ -340,6 +340,18 @@ async def ops_alerts(db: DbSession, user: User = Dispatcher) -> list[dict]:
 # ── Zones (geofences), slot limits and the slot board ─────────────────────
 
 
+@router.get("/ops/fee-rule")
+async def ops_fee_rule(user: User = Dispatcher) -> dict:
+    """The site-wide home collection fee that applies wherever a zone or PIN
+    sets no fee of its own (server settings HOME_COLLECTION_FEE and
+    HOME_COLLECTION_FREE_ABOVE), so the admin can show where it comes from."""
+    fee = max(0, settings.HOME_COLLECTION_FEE) * 100
+    return {
+        "default_fee_paise": fee,
+        "free_above_paise": settings.HOME_COLLECTION_FREE_ABOVE * 100 if fee else None,
+    }
+
+
 @router.get("/ops/zones")
 async def ops_zones(db: DbSession, user: User = Dispatcher) -> list[dict]:
     return await slot_rules.list_zones(db)

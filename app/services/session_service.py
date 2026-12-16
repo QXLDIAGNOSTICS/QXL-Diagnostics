@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy.ext.asyncio import AsyncSession as DbAsyncSession
 
+from app.core import roles as R
 from app.core.config import settings
 from app.core.security import hash_opaque_value
 from app.models.session import Session
@@ -16,6 +17,20 @@ from app.repositories.user_repository import UserRepository
 
 def _hash_token(raw_token: str) -> str:
     return hash_opaque_value(raw_token)
+
+
+PATIENT_APP_USER_AGENT = "QXLMobile"
+
+
+def _is_patient_app(user: User, user_agent: str | None) -> bool:
+    """A patient signed in through the QXL patient app (not the website)."""
+    return user.role == R.ROLE_PATIENT and (user_agent or "").startswith(PATIENT_APP_USER_AGENT)
+
+
+def _idle_limit(user: User, session: Session) -> timedelta:
+    if _is_patient_app(user, session.user_agent):
+        return timedelta(days=settings.PATIENT_APP_IDLE_TIMEOUT_DAYS)
+    return timedelta(hours=settings.SESSION_IDLE_TIMEOUT_HOURS)
 
 
 async def create_session(
@@ -32,7 +47,12 @@ async def create_session(
     device/browser signs the account out everywhere else.
     """
     raw_token = secrets.token_urlsafe(32)
-    expires_at = datetime.now(timezone.utc) + timedelta(days=settings.SESSION_TTL_DAYS)
+    ttl_days = (
+        settings.PATIENT_APP_SESSION_TTL_DAYS
+        if _is_patient_app(user, user_agent)
+        else settings.SESSION_TTL_DAYS
+    )
+    expires_at = datetime.now(timezone.utc) + timedelta(days=ttl_days)
     repo = SessionRepository(db)
     await repo.revoke_all_for_user(user.id)
     session = await repo.create(
@@ -55,23 +75,22 @@ async def get_user_by_token(db: DbAsyncSession, raw_token: str) -> User | None:
     now = datetime.now(timezone.utc)
     if session.expires_at < now:
         return None
-    # Idle timeout: independent of the absolute SESSION_TTL_DAYS ceiling, a
-    # session unused for SESSION_IDLE_TIMEOUT_HOURS is treated as expired and
-    # the user must log in again.
-    last_activity = session.last_seen_at or session.created_at
-    idle_cutoff = now - timedelta(hours=settings.SESSION_IDLE_TIMEOUT_HOURS)
-    if last_activity < idle_cutoff:
-        await repo.revoke(session)
-        await db.commit()
-        return None
-    # Slide the idle window forward for this request and persist immediately
-    # (this request may not otherwise call db.commit()).
     user = await UserRepository(db).get_by_id(session.user_id)
     if user is None or not user.is_active:
         # Disabled accounts lose access immediately, not at session expiry.
         await repo.revoke(session)
         await db.commit()
         return None
+    # Idle timeout: independent of the absolute expiry, a session unused for
+    # SESSION_IDLE_TIMEOUT_HOURS (PATIENT_APP_IDLE_TIMEOUT_DAYS for the patient
+    # app) is treated as expired and the user must log in again.
+    last_activity = session.last_seen_at or session.created_at
+    if last_activity < now - _idle_limit(user, session):
+        await repo.revoke(session)
+        await db.commit()
+        return None
+    # Slide the idle window forward for this request and persist immediately
+    # (this request may not otherwise call db.commit()).
     await repo.touch(session)
     await db.commit()
     return user

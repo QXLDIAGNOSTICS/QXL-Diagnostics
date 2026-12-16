@@ -107,7 +107,7 @@ async def booking_notifications_feed(
     can_manage_appts = await R.has_permission_async(db, user.role, "appointments.manage")
 
     new_rows = await repo.list_created_after(cutoff, limit=limit)
-    paid_rows = await repo.list_payment_updated_after(cutoff, limit=limit)
+    paid_events = await repo.list_payment_events_after(cutoff, limit=limit)
 
     # Appointment alerts → appointments staff only (never admin-tier).
     if is_admin:
@@ -119,11 +119,11 @@ async def booking_notifications_feed(
 
     # Payment alerts → admins see all; appointments staff see their own.
     if is_admin:
-        pass  # keep all paid_rows
+        pass  # keep all payment events
     elif can_manage_appts:
-        paid_rows = [b for b in paid_rows if b.assigned_to_id in (None, user.id)]
+        paid_events = [(b, at) for b, at in paid_events if b.assigned_to_id in (None, user.id)]
     else:
-        paid_rows = []
+        paid_events = []
 
     def _aware(dt: datetime) -> datetime:
         return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
@@ -135,7 +135,7 @@ async def booking_notifications_feed(
         return item
 
     items = [_feed_item(row, "new_booking", row.created_at) for row in new_rows]
-    items += [_feed_item(row, "payment", row.updated_at) for row in paid_rows]
+    items += [_feed_item(row, "payment", at) for row, at in paid_events]
     items.sort(key=lambda it: it.event_at or it.created_at, reverse=True)
 
     return BookingFeed(items=items[:limit], server_time=datetime.now(timezone.utc))

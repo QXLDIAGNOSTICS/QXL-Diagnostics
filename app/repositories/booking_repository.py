@@ -85,30 +85,93 @@ class BookingRepository:
         )
         return rows
 
-    async def list_payment_updated_after(self, since: datetime, limit: int = 20) -> list[Booking]:
-        """Bookings whose ``updated_at`` moved past ``since`` AND are
-        currently paid/failed — feeds the admin "payment done" bell alert
-        (webhook or client-verified payments both touch ``updated_at``).
-        Unlike ``created_at``, ``updated_at`` is a timezone-aware column, so
-        ``since`` is compared as-is (must be tz-aware)."""
+    async def list_payment_events_after(
+        self, since: datetime, limit: int = 20
+    ) -> list[tuple[Booking, datetime]]:
+        """Bookings paid (or whose online payment failed) after ``since``, with
+        when it happened — for the admin "payment received" alert.
+
+        Read from the payment records themselves (Razorpay payments and cash
+        or UPI taken at a home visit), not from the booking's ``updated_at``:
+        completing, rescheduling or collecting a paid booking also moves that,
+        and used to announce the same payment again.
+        """
+        from app.models.collect import VisitPayment
+        from app.models.payment import Payment
+
         if since.tzinfo is None:
             since = since.replace(tzinfo=timezone.utc)
-        rows = list(
+        happened: dict[uuid.UUID, datetime] = {}
+
+        def note(booking_id: object, at: datetime | None) -> None:
+            if at is None:
+                return
+            try:
+                bid = (
+                    booking_id
+                    if isinstance(booking_id, uuid.UUID)
+                    else uuid.UUID(str(booking_id))
+                )
+            except ValueError:
+                return
+            at = at if at.tzinfo is not None else at.replace(tzinfo=timezone.utc)
+            if bid not in happened or at > happened[bid]:
+                happened[bid] = at
+
+        online = await self.db.execute(
+            select(Payment.booking_id, Payment.extra_booking_ids, Payment.paid_at)
+            .where(Payment.status == "paid", Payment.paid_at > since)
+            .order_by(Payment.paid_at.desc())
+            .limit(limit * 3)
+        )
+        for booking_id, extra_ids, paid_at in online.all():
+            for bid in [booking_id, *(extra_ids or [])]:
+                note(bid, paid_at)
+
+        # Payment records carry no failure time: a failed booking still uses
+        # its own last update, as before.
+        failed = await self.db.execute(
+            select(Booking.id, Booking.updated_at)
+            .where(Booking.payment_status == "failed", Booking.updated_at > since)
+            .order_by(Booking.updated_at.desc())
+            .limit(limit)
+        )
+        for bid, updated_at in failed.all():
+            note(bid, updated_at)
+
+        since_naive = since.astimezone(timezone.utc).replace(tzinfo=None)
+        at_visit = dict(
             (
                 await self.db.execute(
-                    select(Booking)
-                    .options(selectinload(Booking.assigned_staff))
-                    .where(
-                        Booking.updated_at > since,
-                        Booking.payment_status.in_(["paid", "failed"]),
-                    )
-                    .order_by(Booking.updated_at.desc())
-                    .limit(limit)
+                    select(VisitPayment.visit_id, VisitPayment.created_at)
+                    # created_at is naive UTC (TimestampMixin).
+                    .where(VisitPayment.created_at > since_naive)
+                    .order_by(VisitPayment.created_at.desc())
+                    .limit(limit * 3)
                 )
-            ).scalars().all()
+            ).all()
         )
-        return rows
+        if at_visit:
+            visit_bookings = await self.db.execute(
+                select(Booking.id, Booking.visit_id).where(Booking.visit_id.in_(list(at_visit)))
+            )
+            for bid, visit_id in visit_bookings.all():
+                note(bid, at_visit[visit_id])
 
+        if not happened:
+            return []
+        rows = (
+            await self.db.execute(
+                select(Booking)
+                .options(selectinload(Booking.assigned_staff))
+                .where(
+                    Booking.id.in_(list(happened)),
+                    Booking.payment_status.in_(["paid", "failed"]),
+                )
+            )
+        ).scalars().all()
+        events = sorted(((b, happened[b.id]) for b in rows), key=lambda e: e[1], reverse=True)
+        return events[:limit]
     async def list_unpaid_older_than(self, cutoff: datetime, limit: int = 500) -> list[Booking]:
         """Bookings with money outstanding, created before ``cutoff`` — feeds
         the ``payment_reminder`` automation rule. Naive-UTC comparison, same
