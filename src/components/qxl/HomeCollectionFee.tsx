@@ -27,13 +27,17 @@ export function HomeCollectionFee({ compact = false, orderValueInr }: HomeCollec
     note = compact ? '*' : ` (${lowerFirst(hc.freeCondition)})`;
   } else if (orderValueInr === undefined) {
     label = `FREE above ${inr(min)}`;
-    note = compact ? '*' : ', anywhere in Bengaluru';
+    note = compact ? '*' : hc.chargeInr ? `, anywhere in Bengaluru (${inr(hc.chargeInr)} on smaller orders)` : ', anywhere in Bengaluru';
   } else if (orderValueInr > min) {
     label = 'FREE';
     note = compact ? '*' : '';
   } else {
     label = `Free above ${inr(min)}`;
-    note = compact ? '*' : '. A collection charge applies to this order and is shown before you confirm';
+    note = compact
+      ? '*'
+      : hc.chargeInr
+        ? `. A ${inr(hc.chargeInr)} collection charge applies to this order`
+        : '. A collection charge applies to this order and is shown before you confirm';
   }
   return (
     <span className="qxl-fee">
@@ -46,8 +50,9 @@ export function HomeCollectionFee({ compact = false, orderValueInr }: HomeCollec
 
 /** Footnote to print once on the page when HomeCollectionFee is used with compact. */
 export function HomeCollectionFeeFootnote() {
-  const min = facts.homeCollection.freeAboveInr;
-  const extra = min === undefined ? '' : ` Smaller orders carry a collection charge, shown before you confirm.`;
+  const { freeAboveInr: min, chargeInr } = facts.homeCollection;
+  const extra =
+    min === undefined ? '' : chargeInr ? ` Orders of ${inr(min)} or less carry a ${inr(chargeInr)} collection charge.` : ` Smaller orders carry a collection charge, shown before you confirm.`;
   return (
     <p className="qxl-fee__footnote">
       * {facts.homeCollection.freeCondition}.{extra}

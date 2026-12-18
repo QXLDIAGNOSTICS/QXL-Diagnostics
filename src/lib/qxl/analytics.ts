@@ -10,6 +10,8 @@ export type QxlEvent =
   | { event: 'whatsapp_click'; placement: string }
   | { event: 'call_click'; placement: string }
   | { event: 'pincode_check'; serviceable: boolean }
+  // Locality service-page CTAs. Only the area slug and the action: never tests, phone numbers or form values.
+  | { event: 'service_cta_click'; locality: string; action: 'book' | 'call' | 'whatsapp' }
   | { event: 'qxl_page_context'; sensitive_page: boolean; page_path: string };
 
 type DataLayerWindow = Window & {

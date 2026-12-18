@@ -71,7 +71,8 @@ export interface Facts {
   collectionCentreHours: OpeningHours;
   homeCollectionHubs: { id: string; name: string; coverage: string[] }[];
   /** fee is the charge when collection is free; freeAboveInr is the order value it must exceed. */
-  homeCollection: OpeningHours & { fee: number; freeAboveInr?: number; freeCondition: string; slots: CollectionSlot[] };
+  /** chargeInr: the collection charge on orders of freeAboveInr or less (as applied at checkout). */
+  homeCollection: OpeningHours & { fee: number; freeAboveInr?: number; chargeInr?: number; freeCondition: string; slots: CollectionSlot[] };
   hivTestingPolicy: {
     minimumAge: number;
     writtenConsent: boolean;

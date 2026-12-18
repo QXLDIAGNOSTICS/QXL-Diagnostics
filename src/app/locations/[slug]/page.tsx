@@ -1,9 +1,10 @@
 import { requirePageMeta } from "@/lib/qxl/meta";
-import { labPageGraph, schemaIds } from "@/lib/qxl/schema";
+import { breadcrumbNode, faqNode, graph, homeCollectionServiceNode, labPageGraph, schemaIds } from "@/lib/qxl/schema";
 import { JsonLd } from "@/components/qxl/JsonLd";
 import { NapBlock } from "@/components/qxl/NapBlock";
 import { CollectionPoint } from "@/components/qxl/CollectionPoint";
-import { collectionCentreForPath } from "@/lib/qxl/facts";
+import { collectionCentreForPath, facts, formatHours, labById, telUrl, whatsappUrl } from "@/lib/qxl/facts";
+import { LOCALITY_SERVICE_PAGES } from "@/content/locality-service-pages";
 import { isIndexableArea } from "@/lib/seo/areaTiers";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -102,17 +103,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // 2. Check if home collection area
   const areaLoc = homeCollectionAreas.find((loc) => loc.slug === slug);
   if (areaLoc) {
-    const title = AREA_TITLE_OVERRIDES[areaLoc.slug] ?? `Blood Test at Home in ${areaLoc.name}, Bengaluru | QXL`;
+    const svc = LOCALITY_SERVICE_PAGES[areaLoc.slug];
+    const title = svc?.title ?? AREA_TITLE_OVERRIDES[areaLoc.slug] ?? `Blood Test at Home in ${areaLoc.name}, Bengaluru | QXL`;
     return {
       title: { absolute: title },
-      description: fitDescription(`Book blood test with home collection (free above ₹1,000) in ${areaLoc.name}, Bengaluru. NABL Accredited lab, CBC, HbA1c, thyroid, lipid & full body checkup packages with same-day reports.`),
+      description: svc?.description ?? fitDescription(`Book blood test with home collection (free above ₹1,000) in ${areaLoc.name}, Bengaluru. NABL Accredited lab, CBC, HbA1c, thyroid, lipid & full body checkup packages with same-day reports.`),
       alternates: {
         canonical: `https://qxldiagnostics.com/locations/${slug}`,
       },
       ...(isIndexableArea(slug) ? {} : { robots: { index: false, follow: true } }),
       openGraph: {
         title,
-        description: `Home sample collection (free above ₹1,000) in ${areaLoc.name}, Bengaluru. NABL Accredited lab, same-day reports.`,
+        description: svc?.description ?? `Home sample collection (free above ₹1,000) in ${areaLoc.name}, Bengaluru. NABL Accredited lab, same-day reports.`,
         url: `https://qxldiagnostics.com/locations/${slug}`,
         locale: "en_IN",
         type: "website",
@@ -270,6 +272,34 @@ export default async function CombinedLocationPage({ params }: Props) {
   // 2. Render home collection area if matches
   const areaLoc = homeCollectionAreas.find((loc) => loc.slug === slug);
   if (areaLoc) {
+    const svc = LOCALITY_SERVICE_PAGES[areaLoc.slug];
+    const areaPath = `/locations/${areaLoc.slug}`;
+    const kengeriNabl = labById("kengeri").nabl;
+    const answerText = (a: string) =>
+      a.replace("{kengeriCertificate}", kengeriNabl.certificate).replace("{standard}", kengeriNabl.standard);
+    const freeAbove = `₹${(facts.homeCollection.freeAboveInr ?? 1000).toLocaleString("en-IN")}`;
+    const collectionHours = formatHours(facts.homeCollection).replace(/:00/g, "").replace(/, every day$/, "");
+    const pinList = areaLoc.pincodes.length > 1
+      ? `${areaLoc.pincodes.slice(0, -1).join(", ")} and ${areaLoc.pincodes[areaLoc.pincodes.length - 1]}`
+      : areaLoc.pincodes[0];
+    const cta = (action: "book" | "call" | "whatsapp") =>
+      svc ? { "data-qxl-action": action, "data-qxl-locality": areaLoc.slug } : {};
+    const serviceSchema = svc
+      ? graph([
+          homeCollectionServiceNode({
+            path: areaPath,
+            name: svc.h1,
+            areaServed: [`${areaLoc.name}, Bengaluru, Karnataka, India`],
+          }),
+          breadcrumbNode(areaPath, [
+            { name: "Home", path: "/" },
+            { name: "Locations", path: "/locations" },
+            { name: areaLoc.name, path: areaPath },
+          ]),
+          // Same questions and answers as the visible "Before your home visit" section.
+          faqNode(areaPath, svc.questions.map((item) => ({ question: item.q, answer: answerText(item.a) }))),
+        ])
+      : null;
     const serviceAreaSchema = {
       "@context": "https://schema.org",
       "@type": "Service",
@@ -297,11 +327,42 @@ export default async function CombinedLocationPage({ params }: Props) {
 
     return (
       <div className="bg-[#f8fafc] min-h-screen pb-20">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceAreaSchema) }} />
+        {serviceSchema ? (
+          <JsonLd data={serviceSchema} />
+        ) : (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceAreaSchema) }} />
+        )}
         
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-[#0d2e42] via-[#164263] to-[#0f2d5e] text-white py-12 lg:py-16 border-b border-sky-900">
           <div className="max-w-[1260px] mx-auto px-4 w-full">
+            {svc ? (
+            <section aria-labelledby={`${areaLoc.slug}-home-collection`} className="max-w-3xl">
+              <span className="inline-block bg-[#FF9933] text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
+                Home collection · {areaLoc.name}
+              </span>
+              <h1 id={`${areaLoc.slug}-home-collection`} className="text-3xl md:text-5xl font-extrabold mb-4 leading-tight !text-white drop-shadow-sm" style={{ color: '#ffffff' }}>
+                {svc.h1}
+              </h1>
+              <p className="text-blue-100 font-medium text-sm md:text-base leading-relaxed mb-3">
+                {svc.intro} QXL offers doorstep collection daily from <strong className="text-white">{collectionHours}</strong> in serviceable parts of <strong className="text-white">{pinList}</strong>. Confirm your address, test and available slot before the visit.
+              </p>
+              <p className="text-blue-100 font-medium text-sm md:text-base leading-relaxed mb-6">
+                Home collection is free for orders <strong className="text-white">above {freeAbove}</strong>. For orders of {freeAbove} or less, check the collection charge before confirming.
+              </p>
+              <nav aria-label={`Book a ${areaLoc.name} home collection`} className="flex flex-wrap items-center gap-3">
+                <Link href="/book" {...cta("book")} className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold px-8 py-3.5 rounded-full transition-all shadow-lg text-sm min-h-[44px] inline-flex items-center focus-visible:ring-4 focus-visible:ring-blue-300">
+                  Book home collection
+                </Link>
+                <a href={whatsappUrl(svc.whatsappMessage)} {...cta("whatsapp")} data-placement="locality_hero" target="_blank" rel="noopener noreferrer" className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-7 py-3.5 rounded-full transition-all shadow-md text-sm min-h-[44px] inline-flex items-center gap-2 focus-visible:ring-4 focus-visible:ring-emerald-300">
+                  Check a slot on WhatsApp
+                </a>
+                <a href={telUrl()} {...cta("call")} data-placement="locality_hero" className="bg-white/10 border border-white/40 hover:bg-white/20 text-white font-extrabold px-7 py-3.5 rounded-full text-sm min-h-[44px] inline-flex items-center gap-2 focus-visible:ring-4 focus-visible:ring-white/50">
+                  <Phone className="w-4 h-4" /> Call {facts.contact.phoneDisplay}
+                </a>
+              </nav>
+            </section>
+            ) : (
             <div className="max-w-3xl">
               <span className="inline-block bg-[#FF9933] text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
                 HOME COLLECTION (FREE above ₹1,000) · {areaLoc.name.toUpperCase()}
@@ -321,6 +382,7 @@ export default async function CombinedLocationPage({ params }: Props) {
                 </a>
               </div>
             </div>
+            )}
           </div>
         </section>
 
@@ -421,8 +483,55 @@ export default async function CombinedLocationPage({ params }: Props) {
                 </div>
               </div>
 
+              {/* Before your home visit (approved locality copy) */}
+              {svc && (
+                <section aria-labelledby="before-visit" className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm">
+                  <h2 id="before-visit" className="text-2xl font-extrabold text-[#0f2d5e] mb-4">Before your home visit</h2>
+                  <div className="space-y-4">
+                    {svc.questions.map((item) => (
+                      <div key={item.q}>
+                        <h3 className="font-extrabold text-slate-800 text-base mb-1">{item.q}</h3>
+                        <p className="text-slate-600 text-sm leading-relaxed">
+                          {answerText(item.a)}
+                          {item.link && (
+                            <>
+                              {" "}
+                              <Link href={item.link.href} className="text-[#2563eb] font-bold underline">
+                                {item.link.label}
+                              </Link>
+                              .
+                            </>
+                          )}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Routine tests: approved test links for service pages */}
+              {svc && (
+                <section aria-labelledby="which-test" className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm">
+                  <h2 id="which-test" className="text-xl font-extrabold text-[#0f2d5e] mb-2">{svc.testsHeading}</h2>
+                  <p className="text-slate-600 text-sm mb-4">{svc.testsIntro}</p>
+                  <ul className="flex flex-wrap gap-2.5">
+                    {svc.tests.map((t) => (
+                      <li key={t.href}>
+                        <Link
+                          href={t.href}
+                          className="bg-slate-50 border border-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-blue-50 hover:border-blue-300 hover:text-[#2563eb] transition-all inline-flex items-center gap-1.5 min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#2563eb]"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                          {t.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               {/* Popular Routine Tests */}
-              {areaLoc.popularTests && areaLoc.popularTests.length > 0 && (
+              {!svc && areaLoc.popularTests && areaLoc.popularTests.length > 0 && (
                 <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm">
                   <h2 className="text-xl font-extrabold text-[#0f2d5e] mb-4">
                     Popular Routine Blood Tests in {areaLoc.name}
@@ -486,25 +595,25 @@ export default async function CombinedLocationPage({ params }: Props) {
 
                   <div>
                     <span className="text-[10px] text-[#0284c7] uppercase font-extrabold tracking-wider block mb-1">Doorstep Hours</span>
-                    <span className="font-bold text-sm text-slate-700">6:00 AM – 9:00 PM (Mon–Sun)</span>
+                    <span className="font-bold text-sm text-slate-700">{formatHours(facts.homeCollection)}</span>
                   </div>
 
-                  <div>
+                  {!svc && <div>
                     <span className="text-[10px] text-[#0284c7] uppercase font-extrabold tracking-wider block mb-1">Laboratory Processing</span>
                     <p className="font-semibold text-xs text-slate-700 leading-relaxed">
                       Home collection available in {areaLoc.name}. Samples are processed at the appropriate QXL laboratory facility based on the investigation and specimen requirements.
                     </p>
-                  </div>
+                  </div>}
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-blue-200/80">
-                  <a href="tel:+919964639639" className="flex items-center gap-3 text-[#0B2545] hover:text-[#0284c7] transition-colors">
+                  <a href={telUrl()} {...cta("call")} data-placement="locality_sidebar" className="flex items-center gap-3 text-[#0B2545] hover:text-[#0284c7] transition-colors">
                     <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-[#2563EB]">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div>
                       <span className="text-[10px] uppercase font-bold tracking-wider block">Helpline Booking</span>
-                      <span className="font-extrabold text-base">+91 9964 639 639</span>
+                      <span className="font-extrabold text-base">{facts.contact.phoneDisplay}</span>
                     </div>
                   </a>
                 </div>

@@ -1,6 +1,6 @@
 import { isSitemapEligible } from "@/lib/seo/sitemapExclusions";
 import { resultSitemapEntries } from "@/lib/qxl-health/sitemap";
-import { urlsetXml, xmlResponse, type SitemapEntry } from "@/lib/qxl/sitemap";
+import { pageChangedOn, urlsetXml, xmlResponse, type SitemapEntry } from "@/lib/qxl/sitemap";
 
 // Paths owned by a more specific sitemap (blogs, knowledge, locations, packages, b2b,
 // tests, health). Listed once there to keep each URL in exactly one sitemap.
@@ -60,11 +60,11 @@ const STATIC_URLS = [
   '/terms',
 ];
 
-// lastmod is left out: there is no reliable per-page change date for these pages, and one date
-// stamped on every URL makes search engines ignore the field.
+// lastmod only where src/data/page-changes.json records a real content change; one date stamped
+// on every URL makes search engines ignore the field.
 export async function GET() {
   const entries: SitemapEntry[] = [
-    ...STATIC_URLS.filter((path) => isSitemapEligible(path) && !OWNED_BY_SPECIFIC_SITEMAP.has(path)).map((path) => ({ path })),
+    ...STATIC_URLS.filter((path) => isSitemapEligible(path) && !OWNED_BY_SPECIFIC_SITEMAP.has(path)).map((path) => ({ path, lastModified: pageChangedOn(path) })),
     ...resultSitemapEntries().map((e) => ({ path: e.url, lastModified: e.lastModified })),
   ];
   return xmlResponse(urlsetXml(entries));

@@ -3,13 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Phone, CheckCircle2, ShieldCheck, Activity, Clock, ArrowRight, Beaker, Calendar, AlertCircle } from "lucide-react";
 import { getDynamicPageData } from "@/lib/seoPages/dynamicPageResolver";
-import { PHONE_DISPLAY, WHATSAPP_LINK, NABL_CERTIFICATE, ISO_STANDARD, SITE_URL } from "@/lib/businessInfo";
+import { PHONE_DISPLAY, NABL_CERTIFICATE, ISO_STANDARD, SITE_URL } from "@/lib/businessInfo";
 import { getTestInternalLinks } from "@/lib/seo/internalLinks";
 import { alternatesFor } from "@/lib/qxl/alternates";
 import { testForPath } from "@/lib/qxl/canonical";
 import { pageMeta } from "@/lib/qxl/meta";
 import { testPageGraph } from "@/lib/qxl/schema";
-import { includesHivTest } from "@/lib/qxl/sensitive";
+import { includesHivTest, isSensitivePath } from "@/lib/qxl/sensitive";
+import { whatsappUrl } from "@/lib/qxl/facts";
+import { homeCollectionAreas } from "@/lib/locationsData";
 import { JsonLd } from "@/components/qxl/JsonLd";
 import { HomeCollectionFee } from "@/components/qxl/HomeCollectionFee";
 import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
@@ -89,6 +91,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Test-page sidebar: labs plus areas with their own page. Every slug is checked against the area list at build time. */
+const SIDEBAR_AREAS: [string, string][] = (
+  [
+    ["Kengeri", "kengeri-main-lab"],
+    ["Yelahanka", "yelahanka-north-hub"],
+    ["Jayanagar", "jayanagar"],
+    ["RR Nagar", "rajarajeshwari-nagar"],
+    ["Nagarabhavi", "nagarabhavi"],
+    ["Vijayanagar", "vijayanagar"],
+    ["Rajajinagar", "rajajinagar"],
+    ["JP Nagar", "jp-nagar"],
+  ] as [string, string][]
+).filter(([, slug]) => slug.endsWith("-lab") || slug.endsWith("-hub") || homeCollectionAreas.some((a) => a.slug === slug));
+const AREA_PAGE_COUNT = homeCollectionAreas.filter((a) => a.slug !== "bengaluru").length;
+
 export default async function DynamicSlugTestPage({ params }: Props) {
   const { slug } = await params;
 
@@ -147,6 +164,13 @@ export default async function DynamicSlugTestPage({ params }: Props) {
   const testName = testForPath(path)?.name ?? data.h1Title;
   const priceInr = Number(String(data.price).replace(/[^\d.]/g, "")) || undefined;
   const mrpInr = Number(String(data.oldPrice).replace(/[^\d.]/g, "")) || undefined;
+  // Strike through the MRP only when it is genuinely higher than the price charged.
+  const hasDiscount = !!(priceInr && mrpInr && mrpInr > priceInr);
+  // Prefilled so the booking desk sees which test and page the patient came from. Sexual-health
+  // pages stay discreet: the message names no test or page, because it sits in the patient's chat history.
+  const whatsappHref = isSensitivePath(path)
+    ? whatsappUrl("Hello QXL, I would like to book a test. (src: web)")
+    : whatsappUrl(`Hello QXL, I would like to book ${testName}${priceInr ? ` (₹${priceInr.toLocaleString("en-IN")})` : ""}. (src: web/${slug})`);
   const bookHref = `/book?test=${encodeURIComponent(slug)}`;
   const hasHiv = includesHivTest(path);
 
@@ -241,7 +265,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                 {slug === "typhoid-fever-diagnostic-testing" ? `Book typhoid serology — ₹${data.price}` : `Book Test @ ₹${data.price}`} <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href={WHATSAPP_LINK}
+                href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
                 className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-7 py-3.5 rounded-full transition-all shadow-md text-sm flex items-center gap-2"
@@ -303,8 +327,8 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="text-3xl font-black text-emerald-600">₹{data.price}</span>
-                  <span className="text-sm text-slate-400 line-through">₹{data.oldPrice}</span>
-                  <span className="bg-emerald-100 text-emerald-800 text-xs font-black px-2.5 py-1 rounded-full">{data.discountPercent}</span>
+                  {hasDiscount && <span className="text-sm text-slate-400 line-through">₹{data.oldPrice}</span>}
+                  {hasDiscount && <span className="bg-emerald-100 text-emerald-800 text-xs font-black px-2.5 py-1 rounded-full">{data.discountPercent}</span>}
                 </div>
               </div>
 
@@ -528,8 +552,8 @@ export default async function DynamicSlugTestPage({ params }: Props) {
             <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm">
               <div className="flex items-baseline gap-2 mb-1">
                 <span className="text-3xl font-black text-emerald-600">₹{data.price}</span>
-                <span className="text-sm text-slate-400 line-through">₹{data.oldPrice}</span>
-                <span className="text-xs bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-full">{data.discountPercent}</span>
+                {hasDiscount && <span className="text-sm text-slate-400 line-through">₹{data.oldPrice}</span>}
+                {hasDiscount && <span className="text-xs bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-full">{data.discountPercent}</span>}
               </div>
               <p className="text-xs text-slate-500 font-medium mb-4">
                 {isSpecialistProcedure
@@ -637,7 +661,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
             <div className="bg-white border border-gray-200 rounded-3xl p-5 shadow-sm">
               <h3 className="text-sm font-extrabold text-[#0f2d5e] mb-3">Home Collection Locations</h3>
               <div className="grid grid-cols-2 gap-1.5 text-xs font-semibold text-[#2563eb]">
-                {[["Kengeri", "kengeri-main-lab"], ["RR Nagar", "rr-nagar"], ["Nagarabhavi", "nagarabhavi"], ["Vijayanagar", "vijayanagar"], ["Yelahanka", "yelahanka-north-hub"], ["Rajajinagar", "rajajinagar"]].map(([area, areaSlug]) => (
+                {SIDEBAR_AREAS.map(([area, areaSlug]) => (
                   <Link
                     key={area}
                     href={`/locations/${areaSlug}`}
@@ -648,7 +672,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                 ))}
               </div>
               <Link href="/locations" className="block text-center text-xs font-extrabold text-[#2563eb] mt-3 hover:underline">
-                View all 40+ Bengaluru areas →
+                View all {AREA_PAGE_COUNT} Bengaluru areas →
               </Link>
             </div>
 
@@ -663,8 +687,8 @@ export default async function DynamicSlugTestPage({ params }: Props) {
           <p className="text-[10px] text-slate-500 font-medium truncate">{data.h1Title}</p>
           <div className="flex items-baseline gap-1.5">
             <span className="text-lg font-black text-emerald-600">₹{data.price}</span>
-            <span className="text-[11px] text-slate-400 line-through">₹{data.oldPrice}</span>
-            <span className="text-[9px] bg-emerald-100 text-emerald-800 font-black px-1.5 py-0.5 rounded-full">{data.discountPercent}</span>
+            {hasDiscount && <span className="text-[11px] text-slate-400 line-through">₹{data.oldPrice}</span>}
+            {hasDiscount && <span className="text-[9px] bg-emerald-100 text-emerald-800 font-black px-1.5 py-0.5 rounded-full">{data.discountPercent}</span>}
           </div>
         </div>
         <Link
@@ -674,7 +698,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
           Book Now →
         </Link>
         <a
-          href={WHATSAPP_LINK}
+          href={whatsappHref}
           target="_blank"
           rel="noreferrer"
           className="flex-shrink-0 bg-emerald-600 text-white font-extrabold p-2.5 rounded-xl shadow-md active:scale-95 transition-transform"

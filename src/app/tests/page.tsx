@@ -365,7 +365,7 @@ export default function TestsPage() {
                   <div>
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-base font-black text-[#0f2d5e]">₹{test.price}</span>
-                      <span className="text-[11px] text-slate-400 line-through font-semibold">₹{test.mrp}</span>
+                      {test.mrp > test.price && <span className="text-[11px] text-slate-400 line-through font-semibold">₹{test.mrp}</span>}
                     </div>
                     {getCollectionBadge(test)}
                   </div>

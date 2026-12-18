@@ -11,24 +11,37 @@ export default function CallbackModal() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
   useEffect(() => {
-    // Only show if the modal has not been shown in this session
-    if (typeof window !== "undefined") {
-      const hasBeenShown = sessionStorage.getItem("qxl_callback_shown");
-      if (hasBeenShown) return;
-    }
+    // Show at most once per session, and never while the visitor is busy (for example right
+    // after adding a test): only on exit intent (desktop) or after 60 seconds without activity.
+    if (typeof window === "undefined" || sessionStorage.getItem("qxl_callback_shown")) return;
 
-    const handleScroll = () => {
-      if (window.scrollY > 400) {
-        setOpen(true);
-        sessionStorage.setItem("qxl_callback_shown", "true");
-        window.removeEventListener("scroll", handleScroll);
-      }
+    const IDLE_MS = 60_000;
+    let idleTimer: number | undefined;
+
+    const show = () => {
+      if (sessionStorage.getItem("qxl_callback_shown")) return;
+      sessionStorage.setItem("qxl_callback_shown", "true");
+      setOpen(true);
+      cleanup();
+    };
+    const resetIdle = () => {
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(show, IDLE_MS);
+    };
+    const onMouseOut = (e: MouseEvent) => {
+      if (!e.relatedTarget && e.clientY <= 0) show();
+    };
+    const activity = ["scroll", "click", "keydown", "touchstart", "mousemove"] as const;
+    const cleanup = () => {
+      window.clearTimeout(idleTimer);
+      activity.forEach((ev) => window.removeEventListener(ev, resetIdle));
+      document.removeEventListener("mouseout", onMouseOut);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    activity.forEach((ev) => window.addEventListener(ev, resetIdle, { passive: true }));
+    document.addEventListener("mouseout", onMouseOut);
+    resetIdle();
+    return cleanup;
   }, []);
 
   const handleClose = () => setOpen(false);
@@ -164,7 +177,7 @@ export default function CallbackModal() {
                     <input
                       type="tel"
                       required
-                      placeholder="9964 639 639"
+                      placeholder="10-digit mobile number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                       className="flex-1 bg-transparent text-xs text-slate-800 placeholder-slate-400 focus:outline-none font-medium"

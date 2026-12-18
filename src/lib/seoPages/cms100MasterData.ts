@@ -45,7 +45,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -152,7 +152,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -259,7 +259,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -366,7 +366,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -473,7 +473,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -580,7 +580,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -687,7 +687,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -794,7 +794,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -901,7 +901,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1008,7 +1008,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1115,7 +1115,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1222,7 +1222,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1329,7 +1329,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1436,7 +1436,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1543,7 +1543,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1650,7 +1650,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1757,7 +1757,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1864,7 +1864,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -1971,7 +1971,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2078,7 +2078,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2185,7 +2185,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2292,7 +2292,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2399,7 +2399,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2506,7 +2506,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2613,7 +2613,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 6 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2720,7 +2720,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2827,7 +2827,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -2934,7 +2934,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -3041,7 +3041,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -3264,7 +3264,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -3371,7 +3371,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -3478,7 +3478,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -3585,7 +3585,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -3692,7 +3692,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -3799,7 +3799,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -3906,7 +3906,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4013,7 +4013,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4120,7 +4120,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4227,7 +4227,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4334,7 +4334,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4441,7 +4441,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4548,7 +4548,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4655,7 +4655,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4762,7 +4762,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4869,7 +4869,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -4976,7 +4976,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5083,7 +5083,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5190,7 +5190,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5297,7 +5297,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5404,7 +5404,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5511,7 +5511,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5618,7 +5618,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5725,7 +5725,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5832,7 +5832,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -5939,7 +5939,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6046,7 +6046,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6153,7 +6153,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6260,7 +6260,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6367,7 +6367,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6474,7 +6474,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6581,7 +6581,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6688,7 +6688,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6795,7 +6795,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -6902,7 +6902,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7009,7 +7009,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7116,7 +7116,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7223,7 +7223,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7330,7 +7330,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7437,7 +7437,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7544,7 +7544,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7651,7 +7651,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7758,7 +7758,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7865,7 +7865,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -7972,7 +7972,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 12 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -8079,7 +8079,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -8285,7 +8285,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -8392,7 +8392,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -8499,7 +8499,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -8606,7 +8606,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -8713,7 +8713,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -8820,7 +8820,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -8927,7 +8927,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9034,7 +9034,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9141,7 +9141,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9248,7 +9248,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9355,7 +9355,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9462,7 +9462,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9569,7 +9569,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9676,7 +9676,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9783,7 +9783,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9890,7 +9890,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -9997,7 +9997,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -10104,7 +10104,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -10211,7 +10211,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -10318,7 +10318,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -10425,7 +10425,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -10532,7 +10532,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -10639,7 +10639,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Turnaround Time (TAT): Digital PDF report delivered within 24 Hours.",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
       "Technology: Automated Chemiluminescence / Spectrophotometry / High-Resolution Flow Analysis.",
-      "Home Collection: Available 7 days a week from 6:00 AM across 40+ Bengaluru areas.",
+      "Home Collection: Available 7 days a week from 6:00 AM across 60+ Bengaluru areas.",
       "Quality Assurance: Dual-level daily internal quality control (IQC) and EQAS validation."
     ],
     "faqs": [
@@ -10730,7 +10730,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: No universal fasting requirement applies; follow the selected laboratory assay instructions. Report vitamin D, calcitriol, calcium and other supplements, and continue prescribed treatment unless instructed otherwise.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -10817,7 +10817,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: No universal fasting requirement applies; follow the selected laboratory assay instructions. Report vitamin D, calcitriol, calcium and other supplements, and continue prescribed treatment unless instructed otherwise.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -10904,7 +10904,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: No universal fasting requirement applies; follow the selected laboratory assay instructions. Report vitamin D, calcitriol, calcium and other supplements, and continue prescribed treatment unless instructed otherwise.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -10991,7 +10991,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: No universal fasting requirement applies; follow the selected laboratory assay instructions. Report vitamin D, calcitriol, calcium and other supplements, and continue prescribed treatment unless instructed otherwise.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11078,7 +11078,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: For a baseline androgen-excess investigation, collection is usually early morning and, in menstruating patients, during the early follicular phase. Record steroid treatment and collection time. Follow the endocrinologist timing plan for treatment monitoring or stimulation testing.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11163,7 +11163,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: For a baseline androgen-excess investigation, collection is usually early morning and, in menstruating patients, during the early follicular phase. Record steroid treatment and collection time. Follow the endocrinologist timing plan for treatment monitoring or stimulation testing.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11248,7 +11248,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: For a baseline androgen-excess investigation, collection is usually early morning and, in menstruating patients, during the early follicular phase. Record steroid treatment and collection time. Follow the endocrinologist timing plan for treatment monitoring or stimulation testing.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11333,7 +11333,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Fasting is not generally central to this antibody test. Tell the clinician about steroid replacement and immunosuppressive medicines. Continue prescribed treatment; cortisol or stimulation testing ordered at the same visit may have separate timing instructions.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11418,7 +11418,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Fasting is not generally central to this antibody test. Tell the clinician about steroid replacement and immunosuppressive medicines. Continue prescribed treatment; cortisol or stimulation testing ordered at the same visit may have separate timing instructions.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11503,7 +11503,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Fasting is not generally central to this antibody test. Tell the clinician about steroid replacement and immunosuppressive medicines. Continue prescribed treatment; cortisol or stimulation testing ordered at the same visit may have separate timing instructions.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11588,7 +11588,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: A day-long fast is not required. Maintain the diet and fluid intake prescribed by your clinician and document any protein supplements or nutrition support. Do not deliberately increase protein to alter the result. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11672,7 +11672,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: A day-long fast is not required. Maintain the diet and fluid intake prescribed by your clinician and document any protein supplements or nutrition support. Do not deliberately increase protein to alter the result. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11756,7 +11756,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Do not fast for the collection. Follow the prescribed stone-investigation diet plan and report vitamin C supplements and bowel or bariatric surgery. Any restriction of high-dose vitamin C should follow the clinician or laboratory instructions. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11841,7 +11841,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Do not fast for the collection. Follow the prescribed stone-investigation diet plan and report vitamin C supplements and bowel or bariatric surgery. Any restriction of high-dose vitamin C should follow the clinician or laboratory instructions. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -11926,7 +11926,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Do not fast for the collection. Follow the prescribed stone-investigation diet plan and report vitamin C supplements and bowel or bariatric surgery. Any restriction of high-dose vitamin C should follow the clinician or laboratory instructions. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12011,7 +12011,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: No full-day fast is needed. Follow normal prescribed fluid intake, avoid unusual strenuous exercise, and tell the laboratory about fever, urinary symptoms or menstrual contamination. Do not shorten a requested timed collection. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12096,7 +12096,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: No full-day fast is needed. Follow normal prescribed fluid intake, avoid unusual strenuous exercise, and tell the laboratory about fever, urinary symptoms or menstrual contamination. Do not shorten a requested timed collection. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12181,7 +12181,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: No full-day fast is needed. Follow normal prescribed fluid intake, avoid unusual strenuous exercise, and tell the laboratory about fever, urinary symptoms or menstrual contamination. Do not shorten a requested timed collection. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12266,7 +12266,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Avoid changing your usual diet solely for the test and report creatine supplements or an unusually heavy meat intake. Do not undertake unusual strenuous exercise. Follow the clinician instructions if a paired blood sample is required. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12351,7 +12351,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Avoid changing your usual diet solely for the test and report creatine supplements or an unusually heavy meat intake. Do not undertake unusual strenuous exercise. Follow the clinician instructions if a paired blood sample is required. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12436,7 +12436,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Avoid changing your usual diet solely for the test and report creatine supplements or an unusually heavy meat intake. Do not undertake unusual strenuous exercise. Follow the clinician instructions if a paired blood sample is required. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12521,7 +12521,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Do not fast throughout the 24-hour collection. Follow your usual prescribed diet and diabetes treatment unless your clinician directs otherwise. Report medicines that increase urinary glucose, including SGLT2 inhibitors. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12606,7 +12606,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Do not fast throughout the 24-hour collection. Follow your usual prescribed diet and diabetes treatment unless your clinician directs otherwise. Report medicines that increase urinary glucose, including SGLT2 inhibitors. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {
@@ -12691,7 +12691,7 @@ export const cms100MasterData: Record<string, DynamicPageData> = {
       "Patient Preparation: Do not fast throughout the 24-hour collection. Follow your usual prescribed diet and diabetes treatment unless your clinician directs otherwise. Report medicines that increase urinary glucose, including SGLT2 inhibitors. Use the laboratory-supplied container. Empty your bladder at the start and discard that urine, record the time, then collect every void for the next 24 hours, including the final void at the same time the next day. Follow the laboratory storage instructions and report any missed or spilled urine. Do not add your own preservative.",
       "Certification: NABL Accredited Super Speciality Laboratory (NABLM1126KA10694).",
       "Medical Reviewer: Dr. Shantakumar Muruda, MD (Biochemistry), NABL Lead Assessor.",
-      "Home Collection: Available 7 days a week across 40+ Bengaluru areas."
+      "Home Collection: Available 7 days a week across 60+ Bengaluru areas."
     ],
     "faqs": [
       {

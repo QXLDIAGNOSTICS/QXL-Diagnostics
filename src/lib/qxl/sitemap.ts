@@ -7,6 +7,7 @@
  *  - an empty child sitemap is left out of the index.
  */
 import { absoluteUrl } from './facts';
+import pageChanges from '../../data/page-changes.json';
 import { isRedirectSource, resolveRedirect } from './canonical';
 import { normalizePath } from './review';
 
@@ -98,4 +99,11 @@ export function xmlResponse(xml: string): Response {
       'Cache-Control': 'public, max-age=3600, s-maxage=3600',
     },
   });
+}
+
+
+/** Last real content change for a path (src/data/page-changes.json), or undefined. */
+export function pageChangedOn(path: string): string | undefined {
+  const v = (pageChanges as Record<string, string>)[path];
+  return path.startsWith('/') && v ? v : undefined;
 }

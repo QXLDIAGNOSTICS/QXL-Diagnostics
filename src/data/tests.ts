@@ -377,8 +377,8 @@ export const TESTS: DiagnosticTest[] = [
     preparationText: "Morning collection recommended. Take morning thyroid medication after draw.",
     tatDisplay: "6–12 Hours (Same Day)",
     parameterIds: ["total_t3", "total_t4", "tsh_level"],
-    sellingPrice: 400,
-    mrp: 650,
+    sellingPrice: 350,
+    mrp: 550,
     methodology: "Chemiluminescent Immunoassay (CLIA)",
     reviewerId: "dr-shantakumar-muruda",
     active: true

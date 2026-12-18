@@ -84,6 +84,38 @@ export interface DynamicPageData {
 
 
 const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
+  "shbg-test": {
+    title: "SHBG Test in Bangalore | Sex Hormone Binding Globulin | QXL",
+    h1Title: "Sex Hormone Binding Globulin (SHBG) Test in Bangalore",
+    subtitle: "Measures SHBG, the protein that carries testosterone and oestradiol in the blood. Doctors use it with total testosterone to judge how much hormone is freely available to the body.",
+    price: "2730",
+    oldPrice: "2730",
+    discountPercent: "",
+    parametersCount: "1 Parameter",
+    sampleType: "Serum",
+    fastingRequired: "No fasting required. A morning sample is preferred when it is ordered with testosterone.",
+    turnaroundTime: "24 Hours",
+    overview: [
+      "Sex Hormone Binding Globulin (SHBG) is a protein made mainly by the liver. It binds testosterone and oestradiol, so only a small fraction of these hormones circulates freely.",
+      "Because SHBG changes how much hormone is available, doctors often read it together with total testosterone to calculate free or bioavailable testosterone."
+    ],
+    parametersList: ["Sex Hormone Binding Globulin (SHBG), serum"],
+    whyImportant: [
+      "Helps interpret a total testosterone result that does not match symptoms.",
+      "Used in the work-up of PCOS, androgen excess, low testosterone and some thyroid and liver conditions.",
+      "Home collection (free above ₹1,000) across Bengaluru."
+    ],
+    faqs: [
+      { question: "Why would my doctor order SHBG with testosterone?", answer: "SHBG binds testosterone. Knowing both values lets your doctor estimate how much testosterone is free and active, which can differ from what total testosterone alone suggests." },
+      { question: "Do I need to fast for the SHBG test?", answer: "No fasting is needed. If it is ordered with testosterone, a morning sample is usually preferred. Follow your doctor's instructions." },
+      { question: "What can change SHBG levels?", answer: "Levels can be affected by age, body weight, insulin resistance, thyroid hormone levels, liver function, pregnancy and some medicines, including oral contraceptives. Your doctor interprets the result alongside these factors." }
+    ],
+    category: "Hormones",
+    whenToTest: ["Symptoms of low testosterone", "Irregular periods or suspected PCOS", "Excess facial or body hair", "Total testosterone result that does not fit symptoms"],
+    doctorSlug: "dr-shantakumar-muruda",
+    doctorName: "Dr. Shantakumar Muruda",
+    doctorQuals: "MD Biochemistry"
+  },
   "ana-test-bangalore": {
     title: "ANA Profile Test in Bangalore | Autoimmune IFA Screen | QXL",
     h1Title: "ANA Profile Test (HEp-2 IFA) in Bangalore",

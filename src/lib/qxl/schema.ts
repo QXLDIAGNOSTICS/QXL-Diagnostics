@@ -392,3 +392,43 @@ export function catalogueItem(i: MedicalTestInput, position: number): JsonLdNode
   void _id;
   return { '@type': 'ListItem', position, item: rest };
 }
+
+export interface HomeCollectionServiceInput {
+  /** Page path, e.g. "/locations/jayanagar". The node id is `${url}#home-collection`. */
+  path: string;
+  name: string;
+  /** Plain place names. Service areas only: never turn one into a clinic, address or map pin. */
+  areaServed: string[];
+}
+
+/**
+ * Home sample collection as a Service. Provider, phone and hours come from facts.json, the same
+ * records the visible page uses. References the site-wide Organization node rather than redefining it.
+ */
+export function homeCollectionServiceNode(i: HomeCollectionServiceInput): JsonLdNode {
+  const url = absoluteUrl(normalizePath(i.path));
+  return {
+    '@type': 'Service',
+    '@id': `${url}#home-collection`,
+    name: i.name,
+    url,
+    serviceType: 'Home blood sample collection',
+    provider: { '@id': schemaIds.organization },
+    areaServed: i.areaServed.map((name) => ({ '@type': 'Place', name })),
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: DAYS,
+      opens: facts.homeCollection.opens,
+      closes: facts.homeCollection.closes,
+    },
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: absoluteUrl('/book'),
+      servicePhone: {
+        '@type': 'ContactPoint',
+        telephone: facts.contact.phoneE164,
+        contactType: 'Bookings',
+      },
+    },
+  };
+}

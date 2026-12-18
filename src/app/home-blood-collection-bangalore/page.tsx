@@ -9,6 +9,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileTrustBadges from '@/components/MobileTrustBadges';
 import HomeCollectionClientForm from './HomeCollectionClientForm';
+import { homeCollectionAreas } from '@/lib/locationsData';
 
 const SITE_URL = "https://qxldiagnostics.com";
 
@@ -198,6 +199,29 @@ export default function HomeBloodCollectionPage() {
           </div>
         </section>
       </div>
+
+      {/* Locality pages (mobile and desktop) */}
+      <section aria-labelledby="locality-pages" className="py-10 max-w-[1200px] mx-auto px-4">
+        <h2 id="locality-pages" className="text-2xl font-extrabold text-[#0f2d5e] mb-2">Home collection by area</h2>
+        <p className="text-sm text-slate-600 mb-4">
+          Find your locality for PIN codes, hours and booking.{" "}
+          <Link href="/locations" className="text-[#2563eb] font-bold underline">See every area we cover</Link>.
+        </p>
+        <ul className="flex flex-wrap gap-2">
+          {homeCollectionAreas
+            .filter((a) => a.slug !== "bengaluru")
+            .map((a) => (
+              <li key={a.slug}>
+                <Link
+                  href={`/locations/${a.slug}`}
+                  className="inline-flex items-center min-h-[40px] bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl hover:border-blue-300 hover:text-[#2563eb] focus-visible:ring-2 focus-visible:ring-[#2563eb]"
+                >
+                  {a.slug === "jayanagar" ? "Home sample collection in Jayanagar, Bengaluru" : a.name}
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </section>
     </main>
   );
 }

@@ -259,7 +259,20 @@ const ADDR_PRESETS = [
 
 const SLOTS = ["6:00 – 8:00 AM", "8:00 – 10:00 AM", "10:00 AM – 12:00 PM", "12:00 – 2:00 PM", "2:00 – 4:00 PM", "4:00 – 6:00 PM", "6:00 – 9:00 PM"];
 const NOW_SLOT = "Next 60 Minutes (Urgent)";
-const COLLECT_FEE = 150;
+/** When each SLOTS entry ends, in minutes after midnight IST. */
+const SLOT_END_MIN = [8 * 60, 10 * 60, 12 * 60, 14 * 60, 16 * 60, 18 * 60, 21 * 60];
+/** A same-day slot is offered only if at least this many minutes of it are still ahead. */
+const SLOT_LEAD_MIN = 60;
+/** Urgent collection must finish inside home-collection hours (06:00–21:00). */
+const URGENT_FROM_MIN = 6 * 60;
+const URGENT_UNTIL_MIN = 20 * 60;
+/** Current time in Bengaluru, in minutes after midnight, whatever the device's time zone. */
+function istMinutesNow(): number {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  return get("hour") * 60 + get("minute");
+}
+const COLLECT_FEE = facts.homeCollection.chargeInr ?? 150;
 /** Home collection is free only when the order is above this amount (facts.json). */
 const FREE_ABOVE = facts.homeCollection.freeAboveInr ?? 1000;
 const GENDERS = ["Female", "Male", "Other"];
@@ -320,7 +333,9 @@ export default function BookPage() {
   const [addrIndex, setAddrIndex] = useState(0);
   const [customAddress, setCustomAddress] = useState("");
   const [dateIndex, setDateIndex] = useState(0);
-  const [slot, setSlot] = useState(NOW_SLOT);
+  const [slot, setSlot] = useState(SLOTS[0]);
+  /** IST minutes since midnight, set after mount so server and client render the same HTML. */
+  const [nowMin, setNowMin] = useState<number | null>(null);
 
   const [patientName, setPatientName] = useState("");
   const [patientPhone, setPatientPhone] = useState("");
@@ -650,7 +665,32 @@ export default function BookPage() {
 
   const handlePincode = (pin: string, ok: boolean) => setPincode(ok ? pin : "");
 
-  const getSlotsForDate = (idx: number) => (idx === 0 ? [NOW_SLOT, ...SLOTS] : SLOTS);
+  // Today shows only slots that are still ahead; "Urgent" is offered last, never pre-selected.
+  const getSlotsForDate = (idx: number): string[] => {
+    if (idx !== 0 || nowMin === null) return SLOTS;
+    const future = SLOTS.filter((_, k) => SLOT_END_MIN[k] - SLOT_LEAD_MIN > nowMin);
+    const urgentOk = nowMin >= URGENT_FROM_MIN && nowMin <= URGENT_UNTIL_MIN;
+    return urgentOk ? [...future, NOW_SLOT] : future;
+  };
+
+  useEffect(() => {
+    const tick = () => setNowMin(istMinutesNow());
+    tick();
+    const id = window.setInterval(tick, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // After the last slot of the day, move to tomorrow. Keep the chosen slot valid for the chosen day.
+  useEffect(() => {
+    if (nowMin === null) return;
+    if (dateIndex === 0 && getSlotsForDate(0).every((s) => s === NOW_SLOT)) {
+      setDateIndex(1);
+      return;
+    }
+    const available = getSlotsForDate(dateIndex).filter((s) => s !== NOW_SLOT);
+    if (!getSlotsForDate(dateIndex).includes(slot)) setSlot(available[0] ?? SLOTS[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nowMin, dateIndex]);
 
   const handleBookSubmit = async (consent: ConsentState) => {
     if (!canPay) {

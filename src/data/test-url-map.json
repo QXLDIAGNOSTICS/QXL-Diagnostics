@@ -433,6 +433,17 @@
   "reviewer": "muruda"
  },
  {
+  "key": "shbg",
+  "name": "Sex Hormone Binding Globulin (SHBG)",
+  "canonical": "/shbg-test",
+  "aliases": [
+   "/shbg",
+   "/sex-hormone-binding-globulin"
+  ],
+  "department": "Endocrinology",
+  "reviewer": "muruda"
+ },
+ {
   "key": "prolactin",
   "name": "Prolactin",
   "canonical": "/prolactin",

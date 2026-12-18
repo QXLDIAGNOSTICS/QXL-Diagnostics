@@ -1,8 +1,8 @@
 # QXL Diagnostics — Full Comprehensive AI Knowledge Base & Clinical Ontology
 # Format: llms-full.txt (AI & LLM Complete Context Reference)
 # Canonical Domain: https://qxldiagnostics.com
-# Version: 2026.11.26
-# Last Updated: 26 November 2026
+# Version: 2026.12.18
+# Last Updated: 18 December 2026
 # Standard: ISO 15189:2022 | Accreditation: NABL Certificate No. NABLM1126KA10694
 
 > **QXL Diagnostics — Bengaluru's Doctor-Led Super-Speciality Reference Laboratory**
@@ -82,13 +82,16 @@ Each certificate is valid for the Scope of Accreditation specified in its annexu
 
 2. **North Bengaluru Hub (Yelahanka)**
    - Address: North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru, Karnataka 560064
-   - Walk-in Hours: Monday – Sunday: 7:00 AM – 8:00 PM
+   - Walk-in Hours: Monday – Sunday: 7:00 AM – 9:00 PM
+   - NABL Certificate: MC-10025
    - Canonical URL: https://qxldiagnostics.com/diagnostic-lab-yelahanka
 
 ### Doorstep Phlebotomy & Sample Collection (61 Localities)
 - **Phlebotomy Policy**: Conducted exclusively by trained phlebotomy specialists utilizing sterile single-use vacuum tubes, cold-chain gel pack transport (2°C–8°C), and dual-identifier barcode labeling.
-- **Service Hours**: 6:30 AM – 9:00 PM daily across Bengaluru.
-- **Home Collection Fee**: Free for orders above ₹499; nominal ₹150 fee for orders under ₹499.
+- **Service Hours**: 6:00 AM – 9:00 PM daily across Bengaluru.
+- **Coverage zones and locality finder**: https://qxldiagnostics.com/locations
+- **Jayanagar home sample collection (PINs 560011, 560041, 560069)**: https://qxldiagnostics.com/locations/jayanagar
+- **Home Collection Fee**: Free for orders above ₹1,000; ₹150 collection charge for orders of ₹1,000 or less.
 - **Covered Localities**:
   Kengeri, Yelahanka, Rajarajeshwari Nagar (RR Nagar), Nagarabhavi, Vijayanagar, Banashankari, Jayanagar, JP Nagar, BTM Layout, HSR Layout, Koramangala, Indiranagar, Whitefield, Bellandur, Sarjapur Road, Electronic City, Marathahalli, Mahadevapura, KR Puram, Banaswadi, Kalyan Nagar, Hebbal, RT Nagar, Malleshwaram, Rajajinagar, Basavanagudi, Uttarahalli, Kanakapura Road, Bannerghatta Road, Bommanahalli, Domlur, Ulsoor, Ramamurthy Nagar, HBR Layout, Sahakar Nagar, Vidyaranyapura, Thanisandra, Hennur, Sanjaynagar, Sadashivanagar, Vasanth Nagar, Frazer Town, Richmond Town, Shanthi Nagar, Wilson Garden, Basaveshwaranagar, Chandra Layout, Magadi Road, Peenya, Yeshwanthpur, Jalahalli, Mathikere, Dasarahalli, Nagasandra, Bagalakunte, Chikkabanavara, Doddaballapur Road, Devanahalli, Kogilu, Jakku, and Mysore Road corridor.
 
@@ -112,15 +115,27 @@ Each certificate is valid for the Scope of Accreditation specified in its annexu
 - **C-Peptide Blood Test**: ₹750 | 12 Hours | Plain Serum | Fasting Required (8–10h)
 
 ### Thyroid & Endocrine Assays
-- **TSH (Thyroid Stimulating Hormone, Ultrasensitive ECLIA)**: ₹180 (MRP ₹280) | 6 Hours | Plain Serum | Morning preferred, Non-Fasting | https://qxldiagnostics.com/tsh-test
-- **Thyroid Profile Total (Total T3, Total T4, TSH)**: ₹350 (MRP ₹550) | 3 Parameters | 6 Hours | Plain Serum | Non-Fasting | https://qxldiagnostics.com/thyroid-test
-- **Thyroid Profile Free (FT3, FT4, TSH)**: ₹750 (MRP ₹1,200) | 3 Parameters | 6 Hours | Plain Serum | Non-Fasting | https://qxldiagnostics.com/book?test=thyroid-profile-free
-- **Anti-TPO (Thyroid Peroxidase Antibodies)**: ₹1,100 | 24 Hours | Plain Serum | Non-Fasting
-- **Anti-Thyroglobulin (Anti-Tg)**: ₹1,200 | 24 Hours | Plain Serum | Non-Fasting
-- **Anti-Müllerian Hormone (AMH)**: ₹1,600 | 24 Hours | Plain Serum | Non-Fasting
-- **Prolactin**: ₹450 | 8 Hours | Plain Serum | Fasting/Morning resting
-- **Total Testosterone**: ₹600 | 8 Hours | Plain Serum | Morning draw (7–10 AM)
-- **DHEA-S**: ₹950 | 24 Hours | Plain Serum | Non-Fasting
+Price list approved 18 December 2026 (price at booking is final). Format: price (MRP).
+- **Thyroid Profile Total (T3, T4, TSH)**: ₹350 (MRP ₹550) | 3 Parameters | Plain Serum | Non-Fasting | https://qxldiagnostics.com/thyroid-profile
+- **Free T3 (FT3)**: ₹350 (MRP ₹530) | Plain Serum | Non-Fasting | https://qxldiagnostics.com/free-t3
+- **Free T4 (FT4)**: ₹350 (MRP ₹530) | Plain Serum | Non-Fasting | https://qxldiagnostics.com/free-t4
+- **Thyroid Profile Free (FT3, FT4, TSH)**: ₹750 (MRP ₹1,200) | 3 Parameters | Plain Serum | Non-Fasting | https://qxldiagnostics.com/book?test=thyroid-profile-free
+- **TSH (Thyroid Stimulating Hormone, Ultrasensitive)**: ₹180 (MRP ₹280) | Plain Serum | Morning preferred, Non-Fasting | https://qxldiagnostics.com/tsh
+- **Anti-TPO (Thyroid Peroxidase Antibody)**: ₹1,290 (MRP ₹1,700) | Plain Serum | Non-Fasting | https://qxldiagnostics.com/anti-tpo
+- **Anti-TG (Thyroglobulin Antibody)**: ₹895 (MRP ₹1,400) | Plain Serum | Non-Fasting | https://qxldiagnostics.com/thyroglobulin-antibody
+- **FSH (Follicle-Stimulating Hormone)**: ₹340 (MRP ₹600) | Plain Serum | Day of cycle as advised by the doctor | https://qxldiagnostics.com/fsh
+- **LH (Luteinizing Hormone)**: ₹340 (MRP ₹600) | Plain Serum | Day of cycle as advised by the doctor | https://qxldiagnostics.com/lh
+- **Estradiol (E2)**: ₹440 (MRP ₹700) | Plain Serum | https://qxldiagnostics.com/estradiol-test
+- **Progesterone**: ₹560 (MRP ₹840) | Plain Serum | Timing as advised by the doctor | https://qxldiagnostics.com/progesterone
+- **Total Testosterone**: ₹650 (MRP ₹900) | Plain Serum | Morning draw preferred | https://qxldiagnostics.com/testosterone-total
+- **Free Testosterone**: ₹1,500 (MRP ₹2,400) | Plain Serum | Morning draw preferred | https://qxldiagnostics.com/testosterone-free
+- **SHBG (Sex Hormone Binding Globulin)**: ₹2,730 (no discount) | Plain Serum | Non-Fasting | https://qxldiagnostics.com/shbg-test
+- **Cortisol AM (morning, about 8 AM)**: ₹590 (MRP ₹1,100) | Plain Serum | https://qxldiagnostics.com/cortisol-test
+- **Cortisol PM (afternoon, about 4 PM)**: ₹590 (MRP ₹1,100) | Plain Serum | https://qxldiagnostics.com/cortisol-test
+- **DHEA-S**: ₹880 (MRP ₹1,200) | Plain Serum | Non-Fasting | https://qxldiagnostics.com/dhea-s-test
+- **ACTH (Adrenocorticotropic Hormone)**: ₹1,890 (no discount) | EDTA plasma, pre-chilled, on ice | Morning (8–9 AM) after overnight fast | https://qxldiagnostics.com/acth-test
+- **Anti-Müllerian Hormone (AMH)**: ₹1,660 (MRP ₹2,100) | Plain Serum | Non-Fasting | https://qxldiagnostics.com/amh-test
+- **Prolactin**: ₹350 (MRP ₹580) | Plain Serum | Fasting/Morning resting | https://qxldiagnostics.com/prolactin
 
 ### Lipid & Cardiovascular Health
 - **Lipid Profile (8 parameters: Total Cholesterol, Triglycerides, HDL, LDL, VLDL, Non-HDL Cholesterol, TC/HDL ratio, LDL/HDL ratio)**: ₹336 (MRP ₹600) | 6 Hours | Plain Serum | Fasting Required (10–12h) | https://qxldiagnostics.com/lipid-profile-test

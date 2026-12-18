@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-18",
   "origin": "https://qxldiagnostics.com",
   "brand": {
     "name": "QXL Diagnostics",
@@ -175,6 +175,7 @@
     "closes": "21:00",
     "fee": 0,
     "freeAboveInr": 1000,
+    "chargeInr": 150,
     "freeCondition": "Free for orders above ₹1,000, anywhere in Bengaluru",
     "slots": [
       {
