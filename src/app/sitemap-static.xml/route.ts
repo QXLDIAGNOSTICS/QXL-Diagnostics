@@ -58,6 +58,10 @@ const STATIC_URLS = [
   '/news/qxl-diagnostics-60-hospital-laboratory-partnerships-2028',
   '/privacy-policy',
   '/terms',
+  '/faq',
+  '/payment-terms',
+  '/refund-and-cancellation-policy',
+  '/editorial-policy',
 ];
 
 // lastmod only where src/data/page-changes.json records a real content change; one date stamped

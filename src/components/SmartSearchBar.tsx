@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   Search,
   FileText,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 import { parseCartItems, addItemToCart } from "@/lib/cart";
 import { motion, AnimatePresence } from "framer-motion";
+import { searchTests, type SearchHit } from "@/lib/search/testSearch";
 
 interface SmartSearchBarProps {
   placeholder?: string;
@@ -38,271 +40,22 @@ interface TestMatch {
 
 const POPULAR_SEARCHES = ["CBC", "Thyroid", "HbA1c", "Vitamin D", "Lipid Profile"];
 
-// Comprehensive Medical Ontology Catalog with Abbreviations, Synonyms, Symptoms & Patient Terms
-const INTELLIGENT_CATALOG: TestMatch[] = [
-  {
-    name: "Complete Blood Count (CBC) / Complete Hemogram",
-    category: "Hematology",
-    price: 250,
-    oldPrice: 350,
-    fasting: "No Fasting",
-    tat: "6 Hours",
-    parameters: "26 Parameters",
-    keywords: [
-      "cbc", "cbp", "hemogram", "haemogram", "heamogram", "complete hemogram", "complete haemogram", "blood count", "wbc", "rbc", "platelet", "platelets",
-      "hemoglobin", "haemoglobin", "hb", "anemia", "infection", "fever", "weakness", "blood test", "esr", "differential count"
-    ],
-  },
-  {
-    name: "HbA1c (Glycated Hemoglobin) - 3 Month Average Sugar",
-    category: "Diabetes Care",
-    price: 380,
-    oldPrice: 720,
-    fasting: "No Fasting",
-    tat: "6 Hours",
-    parameters: "3 Parameters",
-    keywords: [
-      "hba1c", "hba1", "a1c", "glycated hemoglobin", "glycosylated hemoglobin", "sugar", "sugar test", "glucose",
-      "diabetes", "diabetic", "3 month sugar", "dibetes", "suger", "insulin"
-    ],
-  },
-  {
-    name: "Fasting Blood Sugar (FBS)",
-    category: "Diabetes Care",
-    price: 35,
-    oldPrice: 70,
-    fasting: "Fasting 8-10 hrs",
-    tat: "6 Hours",
-    parameters: "Single Parameter",
-    keywords: [
-      "fbs", "fasting sugar", "sugar test", "sugar", "glucose", "fasting blood glucose", "diabetes", "dibetes", "fasting"
-    ],
-  },
-  {
-    name: "Post Prandial Blood Sugar (PPBS)",
-    category: "Diabetes Care",
-    price: 35,
-    oldPrice: 70,
-    fasting: "Post Meals 2 hrs",
-    tat: "6 Hours",
-    parameters: "Single Parameter",
-    keywords: [
-      "ppbs", "pp sugar", "post meals sugar", "sugar test", "sugar", "glucose", "diabetes", "pp"
-    ],
-  },
-  {
-    name: "Thyroid Profile Total (T3, T4, TSH)",
-    category: "Endocrinology",
-    price: 350,
-    oldPrice: 550,
-    fasting: "No Fasting",
-    tat: "6 Hours",
-    parameters: "3 Parameters",
-    keywords: [
-      "thyroid", "tft", "tsh", "t3", "t4", "thyroxin", "thyrod", "thyriod", "throid", "weight gain", "weight loss",
-      "hair fall", "hypothyroid", "hyperthyroid", "thyroid test", "tsh test"
-    ],
-  },
-  {
-    name: "Liver Function Test (LFT) - 11 Parameters",
-    category: "Gastroenterology",
-    price: 799,
-    oldPrice: 1600,
-    fasting: "Fasting 8 hrs",
-    tat: "Same Day",
-    parameters: "11 Parameters",
-    keywords: [
-      "lft", "liver", "liver test", "liver function", "sgot", "sgpt", "bilirubin", "jaundice", "fatty liver",
-      "leaver", "alcohol", "transaminase", "alkaline phosphatase", "yellow eyes"
-    ],
-  },
-  {
-    name: "Kidney Function Test (KFT) / Renal Profile",
-    category: "Nephrology",
-    price: 799,
-    oldPrice: 1700,
-    fasting: "No Fasting",
-    tat: "Same Day",
-    parameters: "12 Parameters",
-    keywords: [
-      "kft", "rft", "kidney", "kidney test", "kidny", "renal", "creatinine", "creatnine", "creatinin", "urea", "uric acid", "swelling", "bun",
-      "egfr"
-    ],
-  },
-  {
-    name: "Vitamin D (25-OH Hydroxy Vitamin D3)",
-    category: "Vitamins & Minerals",
-    price: 410,
-    oldPrice: 1300,
-    fasting: "No Fasting",
-    tat: "Same Day",
-    parameters: "Single Parameter",
-    keywords: [
-      "vitamin d", "vitamin d3", "vit d", "vit d3", "vitmin d", "d3", "bone density", "calcium", "joint pain",
-      "bone pain", "sunlight vitamin", "vitamind", "vitamin"
-    ],
-  },
-  {
-    name: "Vitamin B12 (Cyanocobalamin)",
-    category: "Vitamins & Minerals",
-    price: 600,
-    oldPrice: 1600,
-    fasting: "No Fasting",
-    tat: "Same Day",
-    parameters: "Single Parameter",
-    keywords: [
-      "vitamin b12", "vit b12", "b12", "cyanocobalamin", "vitmin b12", "nerve pain", "numbness",
-      "fatigue", "weakness", "tingling", "vitamin"
-    ],
-  },
-  {
-    name: "Dengue NS1 Antigen & IgG/IgM Combo",
-    category: "Fever & Infection",
-    price: 600,
-    oldPrice: 1200,
-    fasting: "No Fasting",
-    tat: "4 Hours",
-    parameters: "Single Parameter",
-    keywords: [
-      "dengue", "dengu", "ns1", "fever", "high fever", "platelet drop", "mosquito fever", "chills", "dengue test"
-    ],
-  },
-  {
-    name: "Malaria Parasite Identification (MP Rapid & Smear)",
-    category: "Fever & Infection",
-    price: 350,
-    oldPrice: 700,
-    fasting: "No Fasting",
-    tat: "4 Hours",
-    parameters: "Single Parameter",
-    keywords: [
-      "malaria", "malarya", "mp test", "fever", "shivering", "mosquito", "malaria test"
-    ],
-  },
-  {
-    name: "Typhoid Widal & Typhidot Antigen",
-    category: "Fever & Infection",
-    price: 400,
-    oldPrice: 800,
-    fasting: "No Fasting",
-    tat: "6 Hours",
-    parameters: "Single Parameter",
-    keywords: [
-      "typhoid", "widal", "typhidot", "enteric fever", "fever", "stomach infection", "typhoid test"
-    ],
-  },
-  {
-    name: "CRP (C-Reactive Protein) High Sensitivity",
-    category: "Inflammation",
-    price: 500,
-    oldPrice: 950,
-    fasting: "No Fasting",
-    tat: "4 Hours",
-    parameters: "Single Parameter",
-    keywords: [
-      "crp", "c-reactive protein", "inflammation", "fever", "viral infection", "body pain"
-    ],
-  },
-  {
-    name: "Lipid Profile Total (Cholesterol, Triglycerides, HDL, LDL)",
-    category: "Cardiology",
-    price: 699,
-    oldPrice: 1600,
-    fasting: "Fasting 10-12 hrs",
-    tat: "Same Day",
-    parameters: "9 Parameters",
-    keywords: [
-      "lipid", "cholesterol", "cholestrol", "triglycerides", "hdl", "ldl", "heart", "cardiac", "blood pressure",
-      "bp", "chest pain", "fat", "lipid profile"
-    ],
-  },
-  {
-    name: "Quick Fit Health Checkup (80 Parameters)",
-    category: "Full Body Checkup",
-    price: 1770,
-    oldPrice: 4696,
-    fasting: "Fasting 10 hrs",
-    tat: "6 Hours",
-    parameters: "80 Parameters",
-    keywords: [
-      "full body", "whole body", "full body checkup", "health package", "annual checkup",
-      "master checkup", "preventive health", "fullbody", "package", "checkup", "quick fit"
-    ],
-  },
-  {
-    name: "Q-Screen Diabetes Package (62 Parameters)",
-    category: "Diabetes Profile",
-    price: 1900,
-    oldPrice: 4960,
-    fasting: "Fasting 8-10 hrs",
-    tat: "6 Hours",
-    parameters: "62 Parameters",
-    keywords: [
-      "diabetes", "q-screen", "sugar", "hba1c", "fbs", "c-peptide", "microalbumin", "q screen", "diabetes checkup"
-    ],
-  },
-  {
-    name: "Q-Master Health Pro Package (92 Parameters)",
-    category: "Executive Full Body",
-    price: 4600,
-    oldPrice: 9600,
-    fasting: "Fasting 10-12 hrs",
-    tat: "6 Hours",
-    parameters: "92 Parameters",
-    keywords: [
-      "master health", "q-master", "full body pro", "executive checkup", "vitamin d", "b12", "hs-crp", "q master"
-    ],
-  },
-];
-
-// Levenshtein distance helper for fuzzy typo matching
-function getLevenshteinDistance(a: string, b: string): number {
-  const matrix: number[][] = [];
-  for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-  for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-
-  for (let i = 1; i <= b.length; i++) {
-    for (let j = 1; j <= a.length; j++) {
-      if (b.charAt(i - 1) === a.charAt(j - 1)) {
-        matrix[i][j] = matrix[i - 1][j - 1];
-      } else {
-        matrix[i][j] = Math.min(
-          matrix[i - 1][j - 1] + 1,
-          Math.min(matrix[i][j - 1] + 1, matrix[i - 1][j] + 1)
-        );
-      }
-    }
-  }
-  return matrix[b.length][a.length];
-}
-
-function isIntelligentMatch(queryTerm: string, item: TestMatch): boolean {
-  const q = queryTerm.toLowerCase().trim();
-  if (!q) return false;
-
-  // Direct substring match on name or category
-  if (item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)) {
-    return true;
-  }
-
-  // Keyword / abbreviation / symptom / synonym match
-  for (const kw of item.keywords) {
-    if (kw.toLowerCase().includes(q) || q.includes(kw.toLowerCase())) {
-      return true;
-    }
-  }
-
-  // Fuzzy typo matching (handles e.g. "thyrod", "dibetes", "vitmin", "hemogram", "dengu", "malarya", "kidny", "leaver")
-  if (q.length >= 4) {
-    for (const kw of item.keywords) {
-      if (Math.abs(kw.length - q.length) <= 2) {
-        const dist = getLevenshteinDistance(q, kw.toLowerCase());
-        if (dist <= 2) return true;
-      }
-    }
-  }
-
-  return false;
+// Search runs over the master catalogue (src/lib/masterCatalogue.ts), so the price shown here is the
+// same as on test pages, /book and the cart. The old hand-typed list here had its own prices
+// (Lipid ₹699, KFT ₹799) that disagreed with the rest of the site (audit A02, 19 Dec 2026).
+function toTestMatch(hit: SearchHit): TestMatch {
+  const m = hit.item.entry;
+  return {
+    id: m.id,
+    name: m.name,
+    category: m.category,
+    price: m.price,
+    oldPrice: m.mrp > m.price ? m.mrp : undefined,
+    fasting: m.fastingInstruction || (m.fasting ? "Fasting required" : "No Fasting"),
+    tat: m.tat,
+    parameters: m.paramText,
+    keywords: hit.item.aliases,
+  };
 }
 
 export default function SmartSearchBar({
@@ -365,9 +118,8 @@ export default function SmartSearchBar({
   };
 
   // Perform intelligent search query evaluation
-  const matchedResults = query.trim()
-    ? INTELLIGENT_CATALOG.filter((item) => isIntelligentMatch(query, item))
-    : [];
+  const searchResult = query.trim() ? searchTests(query) : null;
+  const matchedResults: TestMatch[] = searchResult ? searchResult.hits.map(toTestMatch) : [];
 
   const handleSelectSearch = (term: string) => {
     setQuery(term);
@@ -581,8 +333,14 @@ export default function SmartSearchBar({
                   <div className="py-12 text-center space-y-3">
                     <p className="text-slate-500 font-extrabold text-sm">No exact test matches found for "{query}"</p>
                     <p className="text-slate-400 text-xs max-w-xs mx-auto font-medium">
-                      Try searching by medical abbreviation (e.g. CBC, LFT, KFT), symptom (e.g. fever, fatigue), or health package name.
+                      {searchResult?.help?.message ||
+                        "Try searching by medical abbreviation (e.g. CBC, LFT, KFT), symptom (e.g. fever, fatigue), or health package name."}
                     </p>
+                    <div className="flex flex-wrap justify-center gap-2 text-xs font-bold">
+                      <Link href="/upload-prescription" onClick={() => setIsOpen(false)} className="text-[#2563EB] underline">Upload prescription</Link>
+                      <span className="text-slate-300">·</span>
+                      <a href="https://wa.me/919964639639" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] underline">Ask us on WhatsApp</a>
+                    </div>
                     <button
                       type="button"
                       onClick={() => {

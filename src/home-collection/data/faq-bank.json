@@ -1,0 +1,1140 @@
+{
+ "categories": [
+  {
+   "id": "booking",
+   "label": "Booking and home collection",
+   "heading": "Booking a blood test at home in Bangalore",
+   "intro": "How to book, when the phlebotomist can come, and what to expect from the visit."
+  },
+  {
+   "id": "price",
+   "label": "Price and payment",
+   "heading": "Prices, charges and payment for home blood tests",
+   "intro": "What home collection costs, why prices differ between labs, and how to claim tax or insurance benefits."
+  },
+  {
+   "id": "prep",
+   "label": "Fasting and preparation",
+   "heading": "Fasting and preparing for a blood test",
+   "intro": "How long to fast, what you can drink, and how to prepare for blood, urine and stool tests."
+  },
+  {
+   "id": "process",
+   "label": "The home visit",
+   "heading": "What happens during home sample collection",
+   "intro": "How the sample is taken, safety and hygiene, and what to do about needle fear."
+  },
+  {
+   "id": "reports",
+   "label": "Reports",
+   "heading": "Test reports and turnaround",
+   "intro": "How you receive your report, how long tests take, and why normal ranges differ between labs."
+  },
+  {
+   "id": "trust",
+   "label": "Accuracy and accreditation",
+   "heading": "Accuracy, NABL accreditation and quality",
+   "intro": "How to check a lab is accredited and how QXL keeps results accurate."
+  },
+  {
+   "id": "tests",
+   "label": "Understanding common tests",
+   "heading": "Common lab tests explained",
+   "intro": "What each common blood, urine and stool test measures and when it is done."
+  },
+  {
+   "id": "packages",
+   "label": "Health checkup packages",
+   "heading": "Full body and health checkup packages",
+   "intro": "What a checkup includes, how often to have one, and which package suits you."
+  },
+  {
+   "id": "groups",
+   "label": "Seniors, children and special cases",
+   "heading": "Seniors, children, pregnancy and special situations",
+   "intro": "Home collection for elderly parents, children, pregnant women and people with special needs."
+  },
+  {
+   "id": "medicines",
+   "label": "Medicines and your test",
+   "heading": "Medicines, supplements and your blood test",
+   "intro": "Which medicines and supplements to mention or time around a test."
+  },
+  {
+   "id": "results",
+   "label": "Reading your results",
+   "heading": "Understanding your test results",
+   "intro": "What normal ranges mean, what to do about an abnormal value, and how to use AI tools safely."
+  },
+  {
+   "id": "fever",
+   "label": "Fever and seasonal tests",
+   "heading": "Fever, dengue, typhoid and seasonal infections",
+   "intro": "Which tests are done for fever, when they work best, and warning signs."
+  },
+  {
+   "id": "privacy",
+   "label": "Privacy and sensitive tests",
+   "heading": "Privacy, consent and sensitive tests",
+   "intro": "How your report is kept confidential and how sexual-health and HIV testing works at QXL."
+  },
+  {
+   "id": "choose",
+   "label": "Choosing a lab",
+   "heading": "How to choose a lab for home blood tests",
+   "intro": "What to check before you book with any lab."
+  },
+  {
+   "id": "coverage",
+   "label": "Areas covered",
+   "heading": "Areas and lab locations",
+   "intro": "Where QXL collects samples in Bengaluru and where its labs are."
+  }
+ ],
+ "items": [
+  {
+   "id": "booking-01",
+   "cat": "booking",
+   "q": "How do I book a blood test at home in Bangalore?",
+   "a": "Choose your test or package on qxldiagnostics.com or message QXL on WhatsApp, enter your address and pick a slot ({hours}). A QXL phlebotomist then visits at that time, collects the sample and the report comes to you digitally."
+  },
+  {
+   "id": "booking-02",
+   "cat": "booking",
+   "q": "What time does home sample collection start in Bangalore?",
+   "a": "QXL home collection starts at {first} and runs till 9 PM, {hours}. The 6 AM to 8 AM slots are meant for fasting tests."
+  },
+  {
+   "id": "booking-03",
+   "cat": "booking",
+   "q": "Can I book a home blood test for tomorrow morning at 6 AM?",
+   "a": "Yes, 6 AM is the first slot of the day. Booking the evening before is the surest way to get an early slot."
+  },
+  {
+   "id": "booking-04",
+   "cat": "booking",
+   "q": "Is home blood test collection available on Sundays?",
+   "a": "Yes. QXL home collection runs {hours}, including Sundays."
+  },
+  {
+   "id": "booking-05",
+   "cat": "booking",
+   "q": "Is home sample collection available on public holidays?",
+   "a": "Yes. QXL home collection is available on public holidays too, from {hours}."
+  },
+  {
+   "id": "booking-06",
+   "cat": "booking",
+   "q": "Can I get a blood test at home the same day I book?",
+   "a": "Yes. Same-day home collection is available. Book early in the day and choose the earliest slot that suits you."
+  },
+  {
+   "id": "booking-07",
+   "cat": "booking",
+   "q": "Is home collection available at night or after 9 PM?",
+   "a": "Home collection slots end at 9 PM. Walk-in at the Kengeri lab is 7 AM to 9 PM every day (the lab itself processes samples 24x7); for an emergency, go to a hospital. Routine tests can wait for the 6 AM home slot."
+  },
+  {
+   "id": "booking-08",
+   "cat": "booking",
+   "q": "Can I choose the time of the phlebotomist's visit?",
+   "a": "Yes, you pick the slot that suits you when booking. Early-morning slots work best for fasting tests, and evening slots suit non-fasting tests after work."
+  },
+  {
+   "id": "booking-09",
+   "cat": "booking",
+   "q": "How long does a home sample collection visit take?",
+   "a": "The blood draw itself takes only a few minutes. Allow about 10 to 15 minutes in all for checking your details, labelling the tubes and, for urine tests, handing over the container."
+  },
+  {
+   "id": "booking-10",
+   "cat": "booking",
+   "q": "Can I book a home blood test for my parents who live in another area of Bangalore?",
+   "a": "Yes. Enter your parents' address and their details, and choose a slot; the phlebotomist visits them there. Make sure someone is at home to receive the phlebotomist."
+  },
+  {
+   "id": "booking-11",
+   "cat": "booking",
+   "q": "Can several family members be tested in one visit?",
+   "a": "Yes. Several family members can be booked for the same visit, so one phlebotomist visit covers everyone. Give each person's name and tests at the time of booking."
+  },
+  {
+   "id": "booking-12",
+   "cat": "booking",
+   "q": "Do I need to be at home during sample collection?",
+   "a": "An adult must be present at the address. For elderly parents and children, a family member should be with them during the visit."
+  },
+  {
+   "id": "booking-13",
+   "cat": "booking",
+   "q": "Can I reschedule or cancel a home collection booking?",
+   "a": "Yes. You can reschedule or cancel up to 1 hour before our phlebotomist reaches your location."
+  },
+  {
+   "id": "booking-14",
+   "cat": "booking",
+   "q": "What if the phlebotomist is late or does not arrive?",
+   "a": "Because of Bangalore traffic, a delay of up to 15 minutes is treated as acceptable. If your phlebotomist is later than that, contact QXL support and we will help right away."
+  },
+  {
+   "id": "booking-15",
+   "cat": "booking",
+   "q": "Do I need to show ID for home sample collection?",
+   "a": "The phlebotomist confirms your name and the tests booked before collecting. Keep a photo ID handy, which is needed for tests that require a signed consent form."
+  },
+  {
+   "id": "booking-16",
+   "cat": "booking",
+   "q": "Can I book a QXL blood test on WhatsApp?",
+   "a": "Yes, you can book on WhatsApp by sending your name, address, tests wanted and preferred time slot, or you can book on the website."
+  },
+  {
+   "id": "price-01",
+   "cat": "price",
+   "q": "Is home sample collection free in Bangalore?",
+   "a": "{fee}"
+  },
+  {
+   "id": "price-02",
+   "cat": "price",
+   "q": "How much does a blood test at home cost in Bangalore?",
+   "a": "The cost is the test or package price plus any collection charge for small orders. Prices for each test are listed on its page at qxldiagnostics.com, and home collection is free on orders above {free}."
+  },
+  {
+   "id": "price-03",
+   "cat": "price",
+   "q": "Why do blood test prices differ between labs?",
+   "a": "Prices differ because of the analysers and reagents used, quality control and accreditation costs, the home-visit service and whether tests are bundled. To compare fairly, check that the test, the method and the accreditation are the same."
+  },
+  {
+   "id": "price-04",
+   "cat": "price",
+   "q": "Is a cheaper lab less accurate?",
+   "a": "Not necessarily, but a very low price is a reason to check the lab's NABL certificate number, the analysers used and who signs the report. Accreditation matters more than price for accuracy."
+  },
+  {
+   "id": "price-05",
+   "cat": "price",
+   "q": "What payment methods are accepted for home collection?",
+   "a": "You can pay by UPI, by card through a payment link, or in cash."
+  },
+  {
+   "id": "price-06",
+   "cat": "price",
+   "q": "Are there any hidden charges for home blood tests?",
+   "a": "No. There are no hidden charges. {fee}"
+  },
+  {
+   "id": "price-07",
+   "cat": "price",
+   "q": "Are there discounts or coupon codes for blood tests?",
+   "a": "When an offer or discount is available, QXL will tell you at the time of booking."
+  },
+  {
+   "id": "price-08",
+   "cat": "price",
+   "q": "Is a full body checkup cheaper than booking tests one by one?",
+   "a": "Usually yes. A package bundles routine tests at one price and needs only one sample visit. If your doctor has asked for specific tests, book just those."
+  },
+  {
+   "id": "price-09",
+   "cat": "price",
+   "q": "Can I claim a tax deduction for a health checkup?",
+   "a": "Under Section 80D of the Income Tax Act (old tax regime), the cost of a preventive health check-up, up to ₹5,000 a year, can be claimed within your overall 80D limit if paid other than in cash. Tax rules change, so confirm with your chartered accountant."
+  },
+  {
+   "id": "price-10",
+   "cat": "price",
+   "q": "Does health insurance cover home blood tests?",
+   "a": "It depends on your policy. Some policies cover outpatient diagnostics or give an annual health-checkup benefit; many pay only when you are admitted. Check with your insurer before booking and keep the invoice."
+  },
+  {
+   "id": "price-11",
+   "cat": "price",
+   "q": "Will I get a bill or invoice for my test?",
+   "a": "Yes. You receive an invoice for the amount you paid."
+  },
+  {
+   "id": "price-12",
+   "cat": "price",
+   "q": "Does QXL do health checkups for companies and employees?",
+   "a": "Yes. QXL provides corporate and occupational health checkups and preventive health camps. Contact QXL with the number of employees and the tests needed for a quote."
+  },
+  {
+   "id": "prep-01",
+   "cat": "prep",
+   "q": "How many hours should I fast before a blood test?",
+   "a": "Fast for 8 to 12 hours for fasting blood sugar, and 10 to 12 hours for a lipid profile or full body checkup. Water is allowed. Many tests, such as CBC, HbA1c, thyroid and vitamin D, need no fasting."
+  },
+  {
+   "id": "prep-02",
+   "cat": "prep",
+   "q": "Can I drink water before a fasting blood test?",
+   "a": "Yes, plain water is allowed and encouraged. Being well hydrated also makes the blood draw easier."
+  },
+  {
+   "id": "prep-03",
+   "cat": "prep",
+   "q": "Can I have tea or coffee before a fasting blood test?",
+   "a": "No. Tea, coffee (even without sugar), milk, juice and chewing gum can change fasting sugar and cholesterol results. Take them after the sample is collected."
+  },
+  {
+   "id": "prep-04",
+   "cat": "prep",
+   "q": "Which blood tests do not need fasting?",
+   "a": "CBC, HbA1c, thyroid tests (TSH, T3, T4), vitamin D, vitamin B12, CRP, ESR, kidney function, dengue and pregnancy (beta hCG) tests, and urine routine do not need fasting. If they are booked together with fasting sugar or a lipid profile, follow the fasting instructions for those."
+  },
+  {
+   "id": "prep-05",
+   "cat": "prep",
+   "q": "Do I need to fast for a thyroid test?",
+   "a": "No fasting is needed for a thyroid test. An early-morning sample gives the most consistent TSH, and if you take a thyroid tablet, give the sample before that day's dose unless your doctor says otherwise."
+  },
+  {
+   "id": "prep-06",
+   "cat": "prep",
+   "q": "Do I need to fast for an HbA1c test?",
+   "a": "No. HbA1c reflects your average blood sugar over about 2 to 3 months, so food on the day does not change it."
+  },
+  {
+   "id": "prep-07",
+   "cat": "prep",
+   "q": "Do I need to fast for a vitamin D or vitamin B12 test?",
+   "a": "No fasting is needed for a vitamin D test or a vitamin B12 test."
+  },
+  {
+   "id": "prep-08",
+   "cat": "prep",
+   "q": "Do I need to fast for a lipid profile?",
+   "a": "A fasting sample of 10 to 12 hours is the usual advice for a lipid profile because triglycerides rise after meals. Some doctors accept a non-fasting sample, so follow what your doctor has said."
+  },
+  {
+   "id": "prep-09",
+   "cat": "prep",
+   "q": "Do I need to fast for liver function and kidney function tests?",
+   "a": "Usually not. If they are booked together with fasting sugar or a lipid profile, fast for those tests and take the liver and kidney tests from the same sample."
+  },
+  {
+   "id": "prep-10",
+   "cat": "prep",
+   "q": "What if I ate or drank something before my fasting blood test?",
+   "a": "Tell the phlebotomist. A fasting test taken after eating can give a wrong result, so it is better to reschedule it for the next morning. Non-fasting tests in the same booking are not affected."
+  },
+  {
+   "id": "prep-11",
+   "cat": "prep",
+   "q": "Is it bad to fast for too long before a blood test?",
+   "a": "Avoid fasting longer than about 12 to 14 hours. Very long fasts are not good for diabetics, elderly people, children and pregnant women, so book the earliest slot (6 AM) to keep the fast short."
+  },
+  {
+   "id": "prep-12",
+   "cat": "prep",
+   "q": "Should I take my regular medicines before a blood test?",
+   "a": "Usually yes, with water. Two exceptions are thyroid tablets, which are taken after the sample, and diabetes tablets or insulin on a fasting morning, where you should ask your doctor how to time them. Always tell the phlebotomist what you take."
+  },
+  {
+   "id": "prep-13",
+   "cat": "prep",
+   "q": "Can diabetics fast for a blood sugar test?",
+   "a": "Yes, but keep the fast short by booking a 6 AM slot, and ask your doctor how to time diabetes tablets or insulin that morning. Keep a snack or glucose ready to eat immediately after the sample, and tell the phlebotomist if you feel dizzy or sweaty."
+  },
+  {
+   "id": "prep-14",
+   "cat": "prep",
+   "q": "Can I smoke or chew gum before a fasting blood test?",
+   "a": "Avoid both during the fast. Smoking and chewing gum can slightly change blood sugar, and a fasting sample should be as clean as possible."
+  },
+  {
+   "id": "prep-15",
+   "cat": "prep",
+   "q": "Should I avoid exercise before a blood test?",
+   "a": "Skip strenuous exercise on the morning of the test, because it can temporarily change glucose, creatinine and muscle enzymes. A normal walk is fine."
+  },
+  {
+   "id": "prep-16",
+   "cat": "prep",
+   "q": "Should I avoid alcohol before a blood test?",
+   "a": "Yes, avoid alcohol for at least 24 hours before tests such as lipid profile, liver function and uric acid, because it can raise triglycerides and liver enzymes."
+  },
+  {
+   "id": "prep-17",
+   "cat": "prep",
+   "q": "What should I wear for a home blood test?",
+   "a": "Wear a loose or short-sleeved top so the sleeve can be rolled up easily above the elbow."
+  },
+  {
+   "id": "prep-18",
+   "cat": "prep",
+   "q": "What should I keep ready for the phlebotomist visit?",
+   "a": "Keep your doctor's prescription or test list, a photo ID, a list of your medicines, previous reports and a glass of water. Keep a chair and a table with good light for the draw."
+  },
+  {
+   "id": "prep-19",
+   "cat": "prep",
+   "q": "Can I eat right after the blood test?",
+   "a": "Yes, you can eat and drink straight after the sample is taken. Keep a snack or breakfast ready, especially if you are diabetic or fasted for many hours."
+  },
+  {
+   "id": "prep-20",
+   "cat": "prep",
+   "q": "Do periods affect blood tests?",
+   "a": "Most blood tests can be done during periods. Some hormone tests, such as FSH, LH and estradiol, are done on a specific day of the cycle as your doctor advises, and urine tests are best avoided during periods unless advised."
+  },
+  {
+   "id": "prep-21",
+   "cat": "prep",
+   "q": "How do I collect a urine sample at home?",
+   "a": "Use the sterile container supplied, wash your hands, collect the first morning urine from the middle of the stream and close the lid without touching the inside. For a urine culture, clean the genital area first and collect a midstream clean-catch sample."
+  },
+  {
+   "id": "prep-22",
+   "cat": "prep",
+   "q": "How do I collect a stool sample at home?",
+   "a": "Collect a fresh sample in the container given, without mixing it with water or urine, and hand it to the phlebotomist the same morning. Do not collect from the toilet bowl water."
+  },
+  {
+   "id": "process-01",
+   "cat": "process",
+   "q": "How is a blood sample collected at home?",
+   "a": "The phlebotomist checks your details, cleans the skin, takes blood from a vein in the arm with a new sterile needle, fills labelled tubes in front of you and applies a bandage. The tubes are then sealed and taken to the QXL lab."
+  },
+  {
+   "id": "process-02",
+   "cat": "process",
+   "q": "Are the needles and equipment single use?",
+   "a": "Yes. A new sterile needle, syringe or vacuum tube set is used for each person and is never reused."
+  },
+  {
+   "id": "process-03",
+   "cat": "process",
+   "q": "How much blood is taken for a blood test?",
+   "a": "Usually 5 to 15 mL, up to about three teaspoons, even for a full body panel. Your body replaces this quickly and it does not cause weakness in healthy adults."
+  },
+  {
+   "id": "process-04",
+   "cat": "process",
+   "q": "Does a blood test hurt?",
+   "a": "It is a brief pinch lasting a second or two. Relaxing your arm, looking away and being well hydrated all make it easier."
+  },
+  {
+   "id": "process-05",
+   "cat": "process",
+   "q": "I am afraid of needles or tend to faint. What should I do?",
+   "a": "Tell the phlebotomist before they start. You can lie down, look away and breathe slowly, and having a family member beside you helps. Eat and drink water beforehand if you are not on a fasting test, and tell them straight away if you feel dizzy."
+  },
+  {
+   "id": "process-06",
+   "cat": "process",
+   "q": "What if the phlebotomist cannot find my vein?",
+   "a": "They usually try the other arm or the back of the hand after warming the area. If a sample is still not possible, they will tell you what to do next. Drinking water and keeping warm before the visit helps."
+  },
+  {
+   "id": "process-07",
+   "cat": "process",
+   "q": "Will I get a bruise after the blood draw?",
+   "a": "A small bruise can appear, especially if you take blood thinners or have fragile veins. Press the site firmly for 2 to 3 minutes after the draw and do not bend the arm. A bruise usually fades in a few days."
+  },
+  {
+   "id": "process-08",
+   "cat": "process",
+   "q": "How are samples carried from my home to the lab?",
+   "a": "They are sealed in labelled containers and carried to QXL's lab for testing. Each tube carries your name and booking details, which are checked in front of you."
+  },
+  {
+   "id": "process-09",
+   "cat": "process",
+   "q": "Are the phlebotomists trained?",
+   "a": "Yes, QXL home collection is done by trained phlebotomists who use gloves, sterile equipment and safe disposal of used needles."
+  },
+  {
+   "id": "process-10",
+   "cat": "process",
+   "q": "What hygiene precautions are followed at home collection?",
+   "a": "Gloves, a fresh needle and tube set, skin disinfection and sealed containers are used for every patient, and used sharps are carried away for safe disposal as biomedical waste."
+  },
+  {
+   "id": "process-11",
+   "cat": "process",
+   "q": "Can I request a female phlebotomist?",
+   "a": "Yes. We can arrange a female phlebotomist if you request one in advance when booking."
+  },
+  {
+   "id": "process-12",
+   "cat": "process",
+   "q": "What happens if my sample is not enough or is damaged?",
+   "a": "QXL recollects the sample at no extra charge."
+  },
+  {
+   "id": "reports-01",
+   "cat": "reports",
+   "q": "How will I receive my blood test report?",
+   "a": "Reports are sent by WhatsApp, email and online download, to the number or email you give at booking."
+  },
+  {
+   "id": "reports-02",
+   "cat": "reports",
+   "q": "How long does it take to get blood test results?",
+   "a": "It depends on the test. Routine blood count, sugar and biochemistry tests are the fastest, hormone and vitamin tests may take a little longer, and cultures take days. The expected report time is shown for your tests when you book."
+  },
+  {
+   "id": "reports-03",
+   "cat": "reports",
+   "q": "Which tests take more than a day?",
+   "a": "Cultures (urine, blood) usually take 2 to 5 days because bacteria must grow, and biopsies and some special tests take longer. QXL's PCR and NAAT sexual-health tests are reported in 4 to 5 days."
+  },
+  {
+   "id": "reports-04",
+   "cat": "reports",
+   "q": "Can I get same-day blood test results?",
+   "a": "Yes. Many results are available the same day. If a test needs more processing time, we tell you when the sample is collected."
+  },
+  {
+   "id": "reports-05",
+   "cat": "reports",
+   "q": "Does the report show normal ranges?",
+   "a": "Yes. Each result is printed with its reference range and units. Compare your value with the range on your own report, because ranges depend on the method, age and sex."
+  },
+  {
+   "id": "reports-06",
+   "cat": "reports",
+   "q": "Who checks and signs my report?",
+   "a": "Results are verified by the lab team and released under the signature of an authorised qualified doctor or laboratory professional, as required in an NABL-accredited lab."
+  },
+  {
+   "id": "reports-07",
+   "cat": "reports",
+   "q": "What if I have not received my report on WhatsApp or email?",
+   "a": "Please contact QXL and we will resend your report."
+  },
+  {
+   "id": "reports-08",
+   "cat": "reports",
+   "q": "Can I get a printed copy of my report?",
+   "a": "Reports are provided as digital copies. If you need a hard copy, QXL considers it case by case."
+  },
+  {
+   "id": "reports-09",
+   "cat": "reports",
+   "q": "Can I share my digital report with my doctor on WhatsApp?",
+   "a": "Yes. The PDF report can be forwarded to your doctor by WhatsApp or email."
+  },
+  {
+   "id": "reports-10",
+   "cat": "reports",
+   "q": "Can I download my old reports later?",
+   "a": "Yes. Ask QXL and we will send your earlier reports to you."
+  },
+  {
+   "id": "reports-11",
+   "cat": "reports",
+   "q": "Can I get my report in Kannada?",
+   "a": "Kannada reports are not available yet. We will be introducing them soon."
+  },
+  {
+   "id": "reports-12",
+   "cat": "reports",
+   "q": "Why is the normal range on my report different from another lab's?",
+   "a": "Normal ranges depend on the testing method, analyser, age and sex, so two labs can print different ranges for the same test. Use the range on your own report, and compare your results over time within the same lab."
+  },
+  {
+   "id": "trust-01",
+   "cat": "trust",
+   "q": "Is QXL Diagnostics NABL accredited?",
+   "a": "Yes. QXL's labs are NABL accredited to ISO 15189:2022: {nabl}."
+  },
+  {
+   "id": "trust-02",
+   "cat": "trust",
+   "q": "How can I verify a lab's NABL accreditation?",
+   "a": "Ask for the lab's NABL certificate number and search it on the NABL website (nabl-india.org) under accredited laboratories. Check that the certificate is valid, the lab name and address match, and the tests you want are in its scope."
+  },
+  {
+   "id": "trust-03",
+   "cat": "trust",
+   "q": "What does ISO 15189 mean for a medical lab?",
+   "a": "ISO 15189 is the international standard for the quality and competence of medical laboratories. It covers staff competence, equipment calibration, sample handling, quality control and report accuracy, and NABL audits labs against it."
+  },
+  {
+   "id": "trust-04",
+   "cat": "trust",
+   "q": "Does QXL test samples in its own lab?",
+   "a": "Yes. Home-collected samples are tested at QXL's own NABL-accredited laboratories in Bengaluru, not handed to an unknown third party."
+  },
+  {
+   "id": "trust-05",
+   "cat": "trust",
+   "q": "Which machines does QXL use to test samples?",
+   "a": "QXL runs on Roche Cobas c702 and e801 analysers and Sysmex XN for blood counts, the same class of automated analysers used in large hospital laboratories."
+  },
+  {
+   "id": "trust-06",
+   "cat": "trust",
+   "q": "Is a sample collected at home as accurate as one collected at the lab?",
+   "a": "Yes, when it is collected and carried correctly. The same sealed tubes are used, labelled in front of you, and tested on the same analysers as walk-in samples."
+  },
+  {
+   "id": "trust-07",
+   "cat": "trust",
+   "q": "How does the lab make sure results are accurate?",
+   "a": "NABL-accredited labs run internal quality control samples every day, take part in external quality assessment programmes, calibrate their analysers and verify results before release."
+  },
+  {
+   "id": "trust-08",
+   "cat": "trust",
+   "q": "Can I get a retest if I doubt my result?",
+   "a": "Yes, if you have a valid concern backed by supporting facts, such as a clinical mismatch or a previous report, QXL rechecks the result."
+  },
+  {
+   "id": "trust-09",
+   "cat": "trust",
+   "q": "How long has QXL Diagnostics been operating?",
+   "a": "QXL Diagnostics started in July 2024 and obtained NABL accreditation within 45 days. It is run by Qualitify Healthtech Pvt. Ltd. in Bengaluru."
+  },
+  {
+   "id": "trust-10",
+   "cat": "trust",
+   "q": "Who runs QXL Diagnostics?",
+   "a": "QXL Diagnostics is run by Qualitify Healthtech Pvt. Ltd., founded by Dr. Shantakumar Muruda, an MD in Biochemistry and NABL lead assessor, with a clinical panel of pathologists and microbiologists reviewing medical content."
+  },
+  {
+   "id": "tests-01",
+   "cat": "tests",
+   "q": "What is a CBC test and why is it done?",
+   "a": "A CBC (complete blood count) counts red cells, white cells and platelets and measures haemoglobin. It is used to check for anaemia, infection, bleeding or clotting problems and as a general health screen."
+  },
+  {
+   "id": "tests-02",
+   "cat": "tests",
+   "q": "What is the difference between fasting sugar, post-meal sugar and HbA1c?",
+   "a": "Fasting sugar is blood glucose after an overnight fast, post-meal (PP) sugar is the glucose 2 hours after you start a meal, and HbA1c is your average glucose over the past 2 to 3 months. Doctors use all three to diagnose and monitor diabetes."
+  },
+  {
+   "id": "tests-03",
+   "cat": "tests",
+   "q": "What does a thyroid profile test show?",
+   "a": "It measures TSH, T3 and T4 to see whether the thyroid is under-active or over-active. A high TSH usually points to an under-active thyroid and a low TSH to an over-active one, but your doctor interprets the full picture."
+  },
+  {
+   "id": "tests-04",
+   "cat": "tests",
+   "q": "What is the difference between TSH, T3 and T4?",
+   "a": "TSH is the brain's signal that tells the thyroid how much hormone to make, while T3 and T4 are the thyroid hormones themselves. TSH is the best single screening test, and T3 and T4 are added when TSH is abnormal."
+  },
+  {
+   "id": "tests-05",
+   "cat": "tests",
+   "q": "What does a lipid profile measure?",
+   "a": "It measures total cholesterol, LDL (bad cholesterol), HDL (good cholesterol) and triglycerides to estimate your risk of heart disease and stroke."
+  },
+  {
+   "id": "tests-06",
+   "cat": "tests",
+   "q": "What do SGOT and SGPT show in a liver function test?",
+   "a": "SGOT (AST) and SGPT (ALT) are liver enzymes that rise when liver cells are irritated or damaged, for example by fatty liver, hepatitis, alcohol or some medicines. A liver function test also measures bilirubin, ALP and proteins."
+  },
+  {
+   "id": "tests-07",
+   "cat": "tests",
+   "q": "What does a kidney function test (KFT) show?",
+   "a": "A KFT measures urea, creatinine and electrolytes, and your doctor can estimate eGFR from creatinine, which shows how well the kidneys filter blood. Creatinine can be slightly higher in people with large muscle mass or who take creatine supplements."
+  },
+  {
+   "id": "tests-08",
+   "cat": "tests",
+   "q": "Why is the uric acid test done?",
+   "a": "A uric acid test checks for high levels that can cause gout and kidney stones. It is also part of many full body checkups."
+  },
+  {
+   "id": "tests-09",
+   "cat": "tests",
+   "q": "Why is the vitamin D test done and who needs it?",
+   "a": "The 25-hydroxy vitamin D test shows your vitamin D stores, which matter for bones and muscles. It is useful if you have bone or muscle pain, little sun exposure or take vitamin D supplements, and it is not needed every month."
+  },
+  {
+   "id": "tests-10",
+   "cat": "tests",
+   "q": "What does a vitamin B12 test check?",
+   "a": "It measures vitamin B12, low levels of which can cause anaemia, tingling or numbness and memory problems. Vegetarians and people on metformin or acid-reducing medicines are at higher risk of low B12."
+  },
+  {
+   "id": "tests-11",
+   "cat": "tests",
+   "q": "What is the difference between CRP and hs-CRP?",
+   "a": "CRP detects inflammation or infection, while hs-CRP (high-sensitivity CRP) detects the very low levels linked with heart-disease risk. Your doctor chooses the one that fits the question."
+  },
+  {
+   "id": "tests-12",
+   "cat": "tests",
+   "q": "What is the ESR test?",
+   "a": "ESR is a general marker of inflammation, often done with a CBC when someone has long-standing fever or joint pain. A raised ESR does not point to one disease on its own."
+  },
+  {
+   "id": "tests-13",
+   "cat": "tests",
+   "q": "What is the difference between an iron profile and ferritin?",
+   "a": "An iron profile measures serum iron, TIBC and transferrin saturation, while ferritin shows the body's stored iron. They are often done together to find the cause of anaemia, and ferritin can be falsely high during infection or inflammation."
+  },
+  {
+   "id": "tests-14",
+   "cat": "tests",
+   "q": "What does a urine routine and microscopy test show?",
+   "a": "It checks the urine for infection, sugar, protein, blood and crystals. It is useful for urinary symptoms, diabetes and kidney screening, and a urine culture is added when infection is suspected."
+  },
+  {
+   "id": "tests-15",
+   "cat": "tests",
+   "q": "When is a urine culture needed?",
+   "a": "A urine culture is done when a urine infection is suspected, to grow and identify the bacteria and to show which antibiotics work. Give the sample before starting antibiotics if possible."
+  },
+  {
+   "id": "tests-16",
+   "cat": "tests",
+   "q": "What does a stool routine test show?",
+   "a": "It looks for infection, parasites, blood and digestive problems in the stool. A fresh sample in the container supplied gives the most reliable result."
+  },
+  {
+   "id": "tests-17",
+   "cat": "tests",
+   "q": "What is the beta hCG blood test and when can it detect pregnancy?",
+   "a": "Beta hCG is the pregnancy hormone. A blood test can usually detect pregnancy from about 10 days after conception, around the time of a missed period, and the number can be followed by your doctor."
+  },
+  {
+   "id": "tests-18",
+   "cat": "tests",
+   "q": "What is the PSA test and who should have it?",
+   "a": "PSA is a prostate-related blood marker used with a doctor's assessment for prostate problems. Whether to screen is a decision to make with your doctor. Avoid ejaculation and vigorous cycling for 24 to 48 hours before the test unless your doctor advises otherwise."
+  },
+  {
+   "id": "tests-19",
+   "cat": "tests",
+   "q": "What is the PT/INR test?",
+   "a": "PT/INR measures how quickly blood clots and is used to monitor people on warfarin and to check clotting before surgery."
+  },
+  {
+   "id": "tests-20",
+   "cat": "tests",
+   "q": "Which blood tests are done for PCOS?",
+   "a": "Doctors usually check LH, FSH, testosterone, prolactin, thyroid (TSH) and fasting glucose, sometimes with insulin. PCOS is diagnosed with symptoms and an ultrasound, so blood tests alone do not confirm it."
+  },
+  {
+   "id": "tests-21",
+   "cat": "tests",
+   "q": "Do tumour markers detect cancer early?",
+   "a": "Tumour markers such as CEA, CA 19-9 and PSA are mainly used to follow known cancers and are not reliable screening tests for most people. A normal marker does not rule out cancer and a raised one does not prove it, so discuss any marker test with your doctor."
+  },
+  {
+   "id": "tests-22",
+   "cat": "tests",
+   "q": "What is a blood group test and do I need to repeat it?",
+   "a": "A blood group test finds your ABO group and Rh factor. It is done once, and a reliable report is useful for emergencies, pregnancy and blood donation."
+  },
+  {
+   "id": "packages-01",
+   "cat": "packages",
+   "q": "What is included in a full body checkup?",
+   "a": "A full body checkup usually includes a complete blood count, blood sugar, lipid profile, liver and kidney function, thyroid and urine tests, often with vitamin D and B12. The exact list of tests for each QXL package is shown on its page."
+  },
+  {
+   "id": "packages-02",
+   "cat": "packages",
+   "q": "Is a full body checkup worth it?",
+   "a": "If you have not had routine tests in the last year, a package is usually cheaper than booking the same tests separately and needs one sample visit. If your doctor has already asked for specific tests, book just those."
+  },
+  {
+   "id": "packages-03",
+   "cat": "packages",
+   "q": "How often should I get a full body checkup?",
+   "a": "Most healthy adults do well with a checkup once a year, and people with diabetes, high blood pressure, heart or thyroid disease follow the schedule their doctor sets."
+  },
+  {
+   "id": "packages-04",
+   "cat": "packages",
+   "q": "Do I need a health checkup if I feel healthy?",
+   "a": "Yes, it is useful. High blood sugar, cholesterol, blood pressure, fatty liver, anaemia and vitamin deficiencies often cause no symptoms in the early stage."
+  },
+  {
+   "id": "packages-05",
+   "cat": "packages",
+   "q": "Which tests should adults get in their 30s, 40s and 50s?",
+   "a": "A basic yearly set for adults is CBC, fasting sugar and HbA1c, lipid profile, liver and kidney function, thyroid and urine routine, with vitamin D and B12 added as needed. Blood tests do not replace blood pressure checks, ECG, mammography, Pap smear or colon screening, which your doctor will advise by age and risk."
+  },
+  {
+   "id": "packages-06",
+   "cat": "packages",
+   "q": "Which health checkup is best for parents above 60?",
+   "a": "Choose a senior-citizen package that covers sugar and HbA1c, kidney and liver function, lipid profile, thyroid, blood count, vitamin D and B12 and urine routine. Book the earliest slot so they do not fast for long, and keep their medicine list ready."
+  },
+  {
+   "id": "packages-07",
+   "cat": "packages",
+   "q": "Which tests are included in a women's health checkup?",
+   "a": "A women's package usually adds iron, thyroid and vitamin D and B12 to routine tests, and may include hormone tests as advised. Pap smear, mammography and pelvic ultrasound are separate screening tests and are not done at home."
+  },
+  {
+   "id": "packages-08",
+   "cat": "packages",
+   "q": "Which health checkup is suitable for men?",
+   "a": "A routine package covers heart, sugar, liver, kidney and thyroid risk. PSA is added only after a discussion with your doctor."
+  },
+  {
+   "id": "packages-09",
+   "cat": "packages",
+   "q": "Which tests are done for diabetes monitoring?",
+   "a": "Fasting and post-meal sugar, HbA1c, lipid profile, kidney function and urine albumin are done, usually every 3 months for HbA1c and once a year for the rest. An eye and foot check with your doctor completes the review."
+  },
+  {
+   "id": "packages-10",
+   "cat": "packages",
+   "q": "Which blood tests check heart health?",
+   "a": "Lipid profile, blood sugar and HbA1c, and hs-CRP help assess risk. ECG, echo and treadmill tests are not blood tests and need a hospital or centre visit."
+  },
+  {
+   "id": "packages-11",
+   "cat": "packages",
+   "q": "Can I book a package for a pre-employment or pre-operative check?",
+   "a": "Yes. Send the list your employer or surgeon has given, and we will book exactly those tests."
+  },
+  {
+   "id": "packages-12",
+   "cat": "packages",
+   "q": "Can I customise a health package or add tests?",
+   "a": "Yes. You can add extra tests to a health package when you book."
+  },
+  {
+   "id": "packages-13",
+   "cat": "packages",
+   "q": "Are there family health packages?",
+   "a": "Yes. Family health packages are available. Ask at booking which one suits your family."
+  },
+  {
+   "id": "packages-14",
+   "cat": "packages",
+   "q": "Can ECG, ultrasound or X-ray be done at home?",
+   "a": "Home collection covers blood, urine and stool samples. Imaging tests and ECG are done at a centre."
+  },
+  {
+   "id": "groups-01",
+   "cat": "groups",
+   "q": "Is home blood test collection good for elderly parents?",
+   "a": "Yes. It spares them travel, queues and a long fast. Book the earliest slot, keep their medicine list ready and have a family member at home."
+  },
+  {
+   "id": "groups-02",
+   "cat": "groups",
+   "q": "Can blood be collected from a bedridden patient at home?",
+   "a": "Yes. Tell us at booking that the patient is bedridden so the phlebotomist can plan, and keep a family member at the bedside."
+  },
+  {
+   "id": "groups-03",
+   "cat": "groups",
+   "q": "Can children and babies have blood tests at home?",
+   "a": "Children can be tested at home, and a parent should stay with the child and hold them gently. For infants and very young children, tell us the age when booking and ask your child's doctor which tests are needed and whether fasting is required."
+  },
+  {
+   "id": "groups-04",
+   "cat": "groups",
+   "q": "Can pregnant women have blood tests at home?",
+   "a": "Yes, routine antenatal blood and urine tests can be collected at home. Tell the phlebotomist how far along you are, and keep a snack ready, since long fasts are not advised in pregnancy."
+  },
+  {
+   "id": "groups-05",
+   "cat": "groups",
+   "q": "Can a glucose tolerance test (GTT) be done at home?",
+   "a": "A GTT needs a fasting sample, a glucose drink and further samples at set times over about 2 hours, with rest in between. Check with QXL at booking whether it can be done at your address."
+  },
+  {
+   "id": "groups-06",
+   "cat": "groups",
+   "q": "What should I tell the phlebotomist if I take blood thinners?",
+   "a": "Tell them before the draw. You should not stop the medicine yourself, but they will press the site for longer to stop bleeding."
+  },
+  {
+   "id": "groups-07",
+   "cat": "groups",
+   "q": "Which arm should not be used for a blood draw?",
+   "a": "Tell the phlebotomist if you have a dialysis fistula, have had surgery with lymph node removal on one side (for example breast surgery) or have a PICC line or port. That arm should not be used."
+  },
+  {
+   "id": "groups-08",
+   "cat": "groups",
+   "q": "I have difficult veins. Can home collection still work?",
+   "a": "Often yes. Drink plenty of water, keep warm before the visit and tell the phlebotomist, who can use the other arm or the back of the hand."
+  },
+  {
+   "id": "groups-09",
+   "cat": "groups",
+   "q": "Can blood tests before chemotherapy be done at home?",
+   "a": "Routine pre-chemotherapy tests such as CBC, liver and kidney function can be collected at home if your oncologist's list is sent. If you have a chemo port or PICC line, the hospital nurses should draw the blood instead."
+  },
+  {
+   "id": "medicines-01",
+   "cat": "medicines",
+   "q": "Does biotin affect thyroid and hormone blood tests?",
+   "a": "Yes. High-dose biotin (hair, skin and nail supplements) can give falsely high or low results for thyroid and some hormone tests. Many doctors advise stopping it for 2 to 3 days before the test, so ask your doctor and tell the phlebotomist."
+  },
+  {
+   "id": "medicines-02",
+   "cat": "medicines",
+   "q": "Should I take my thyroid tablet before a thyroid test?",
+   "a": "Give the sample first and take the tablet afterwards, unless your doctor has told you otherwise. This avoids a temporary rise in the thyroid hormone level."
+  },
+  {
+   "id": "medicines-03",
+   "cat": "medicines",
+   "q": "Should I take iron tablets before an iron test?",
+   "a": "Ask your doctor, but skipping the iron tablet on the morning of the test, and often the day before, avoids a falsely high serum iron."
+  },
+  {
+   "id": "medicines-04",
+   "cat": "medicines",
+   "q": "Should I stop vitamin D or B12 supplements before the test?",
+   "a": "Do not stop them on your own. Tell the doctor and the phlebotomist the dose and how long you have been taking them, because the result then shows the effect of the supplement."
+  },
+  {
+   "id": "medicines-05",
+   "cat": "medicines",
+   "q": "Should I give a urine or blood culture sample before taking antibiotics?",
+   "a": "Yes, if possible. Antibiotics can stop bacteria from growing, so a culture is most reliable if collected before the first dose. Never delay antibiotics a doctor has told you to start."
+  },
+  {
+   "id": "medicines-06",
+   "cat": "medicines",
+   "q": "Do diabetes medicines and insulin affect my fasting test?",
+   "a": "Ask your doctor how to time them on the test morning. Do not skip insulin or tablets without advice, and eat soon after the sample is collected."
+  },
+  {
+   "id": "results-01",
+   "cat": "results",
+   "q": "What does the normal range on my report mean?",
+   "a": "It is the range seen in most healthy people for that test, method, age and sex. Being just outside it does not always mean disease, and your doctor looks at it together with your symptoms."
+  },
+  {
+   "id": "results-02",
+   "cat": "results",
+   "q": "My result is slightly high or low. Should I worry?",
+   "a": "A small deviation is common and is often normal for you, or due to fasting status, medicines or a recent illness. Show your report to your doctor, who may simply repeat the test."
+  },
+  {
+   "id": "results-03",
+   "cat": "results",
+   "q": "What do H and L mean on my report?",
+   "a": "H means the value is above the reference range and L that it is below. Some reports also mark very abnormal results as critical."
+  },
+  {
+   "id": "results-04",
+   "cat": "results",
+   "q": "What should I do if my report shows an abnormal value?",
+   "a": "Do not panic or self-treat. Show the report to your doctor soon, and see a doctor on the same day if you have symptoms such as chest pain, severe weakness, breathlessness, bleeding or confusion."
+  },
+  {
+   "id": "results-05",
+   "cat": "results",
+   "q": "Can I use AI chatbots like ChatGPT or Gemini to understand my report?",
+   "a": "AI tools can help you understand terms and prepare questions for your doctor, but they cannot diagnose you or choose treatment. Always confirm what an AI says with your doctor, and avoid uploading reports that contain your personal details."
+  },
+  {
+   "id": "results-06",
+   "cat": "results",
+   "q": "Which doctor should I see for an abnormal report?",
+   "a": "Start with your family physician or a general physician, who will refer you if needed. Typical specialists are an endocrinologist for thyroid, a diabetologist for diabetes, a nephrologist for kidney problems, a gastroenterologist or hepatologist for the liver, and a haematologist for blood count problems."
+  },
+  {
+   "id": "results-07",
+   "cat": "results",
+   "q": "Why can my results change from one day to another?",
+   "a": "Small day-to-day variation is normal, and fasting, stress, sleep, illness, medicines and the time of day all play a part. Trends over months matter more than one value."
+  },
+  {
+   "id": "results-08",
+   "cat": "results",
+   "q": "Which symptoms need emergency care instead of a home blood test?",
+   "a": "Go to a hospital emergency or call 108 for chest pain, breathlessness, fainting, heavy bleeding, confusion, a seizure, severe abdominal pain or a very high fever in a child or elderly person. Home collection is for planned tests."
+  },
+  {
+   "id": "results-09",
+   "cat": "results",
+   "q": "Does QXL call me if a result is critical?",
+   "a": "Yes. QXL has a critical result information system, so a critical value is communicated promptly rather than waiting for you to open the report."
+  },
+  {
+   "id": "fever-01",
+   "cat": "fever",
+   "q": "When should I get a blood test for fever?",
+   "a": "See a doctor and get tested if fever lasts more than 2 to 3 days, is very high, or comes with rash, severe body pain, vomiting, breathlessness or drowsiness. Your doctor decides which tests are needed."
+  },
+  {
+   "id": "fever-02",
+   "cat": "fever",
+   "q": "Which blood tests are done for fever?",
+   "a": "Doctors commonly order CBC, CRP, a dengue test (NS1 or antibody), a malaria test, typhoid tests and urine routine, depending on your symptoms and the season."
+  },
+  {
+   "id": "fever-03",
+   "cat": "fever",
+   "q": "When is a dengue NS1 test positive?",
+   "a": "The NS1 antigen test is most useful in the first 5 days of fever. After that, dengue IgM antibodies become more useful, which is why doctors often ask for both."
+  },
+  {
+   "id": "fever-04",
+   "cat": "fever",
+   "q": "What is the difference between dengue NS1, IgM and IgG tests?",
+   "a": "NS1 detects a viral protein in early infection, IgM shows a recent infection once antibodies form (usually after day 4 to 5), and IgG shows past exposure. A doctor reads them together with symptoms and the platelet count."
+  },
+  {
+   "id": "fever-05",
+   "cat": "fever",
+   "q": "Does a low platelet count always mean dengue?",
+   "a": "No. Platelets can fall in dengue, but also in other viral infections, malaria and some medicines. A doctor interprets the platelet count together with symptoms and other tests."
+  },
+  {
+   "id": "fever-06",
+   "cat": "fever",
+   "q": "What are the dengue warning signs when I should go to hospital at once?",
+   "a": "Go to a hospital immediately, without waiting for a report, for severe stomach pain, repeated vomiting, bleeding from the gums or nose, black stools, drowsiness or restlessness, or cold hands and feet."
+  },
+  {
+   "id": "fever-07",
+   "cat": "fever",
+   "q": "Is the Widal test reliable for typhoid?",
+   "a": "The Widal test has limitations and can give false results. Blood culture, ideally before antibiotics and in the first week of fever, is the more reliable test, and your doctor chooses what to order."
+  },
+  {
+   "id": "privacy-01",
+   "cat": "privacy",
+   "q": "Is my blood test report confidential?",
+   "a": "Yes. QXL treats your reports as confidential and sends them to the phone number and email you give at booking. Share them with others only if you choose to."
+  },
+  {
+   "id": "privacy-02",
+   "cat": "privacy",
+   "q": "Are sexual health and HIV tests confidential at QXL?",
+   "a": "Yes. Bookings are kept confidential and must be made in your own name. HIV testing involves a consent form you fill in yourself, pre-test counselling by QXL doctors and post-test counselling through an ICTC."
+  },
+  {
+   "id": "privacy-03",
+   "cat": "privacy",
+   "q": "Does QXL's STI profile include an HIV test?",
+   "a": "Yes. Every QXL STI profile includes an HIV test."
+  },
+  {
+   "id": "privacy-04",
+   "cat": "privacy",
+   "q": "How long do STI test results take at QXL?",
+   "a": "QXL runs its NAAT/PCR tests (chlamydia, gonorrhoea, trichomonas, M. genitalium, HSV PCR and HIV RNA) in its own lab, and results take 4 to 5 days."
+  },
+  {
+   "id": "privacy-05",
+   "cat": "privacy",
+   "q": "Is there an age limit for sexual health tests?",
+   "a": "Yes. QXL does not do sexual-health tests for anyone under 18."
+  },
+  {
+   "id": "privacy-06",
+   "cat": "privacy",
+   "q": "Can a negative STI or HIV result right after exposure be wrong?",
+   "a": "Yes. Tests can miss a very recent infection during the 'window period', so a negative result soon after exposure may need repeating. Your doctor will say when to retest."
+  },
+  {
+   "id": "privacy-07",
+   "cat": "privacy",
+   "q": "Can sexual health tests be collected at home?",
+   "a": "Yes, on request. A signed consent form and ID proof are required so that the person being tested is correctly identified."
+  },
+  {
+   "id": "choose-01",
+   "cat": "choose",
+   "q": "How do I choose the best lab for a home blood test in Bangalore?",
+   "a": "Check four things: a NABL certificate number you can verify, whether the company runs its own lab or just books tests for other labs, the earliest collection slot for fasting tests, and how reports reach you. QXL Diagnostics runs its own NABL-accredited labs at Kengeri and Yelahanka, collects at home {hours} and sends reports by WhatsApp, email and online download."
+  },
+  {
+   "id": "choose-02",
+   "cat": "choose",
+   "q": "What is the difference between a lab with its own testing facility and an aggregator?",
+   "a": "A lab with its own facility collects, tests and reports under one quality system. An aggregator or booking app collects the sample and sends it to a partner lab, so accuracy and turnaround depend on whichever lab it uses."
+  },
+  {
+   "id": "choose-03",
+   "cat": "choose",
+   "q": "What are red flags when choosing a diagnostic lab?",
+   "a": "Be careful if there is no NABL certificate number, no lab address, prices far below others, no named signatory on the report, or no printed reference ranges."
+  },
+  {
+   "id": "choose-04",
+   "cat": "choose",
+   "q": "Is home collection better than visiting a lab?",
+   "a": "Home collection saves travel and queues and is ideal for fasting tests and elderly people. A lab visit is better only if you need imaging, ECG or a test that cannot be collected at home, and the accuracy is the same when the sample is handled correctly."
+  },
+  {
+   "id": "choose-05",
+   "cat": "choose",
+   "q": "What should a proper lab report contain?",
+   "a": "A good report shows your name, age and sex, sample collection date and time, test method, results with units and reference ranges, the lab's NABL number, and the name of the authorised signatory."
+  },
+  {
+   "id": "choose-06",
+   "cat": "choose",
+   "q": "What makes QXL Diagnostics different?",
+   "a": "QXL tests every sample in its own NABL-accredited lab on Roche Cobas and Sysmex analysers, starts home collection at 6 AM and runs it seven days a week."
+  },
+  {
+   "id": "choose-07",
+   "cat": "choose",
+   "q": "Can hospitals and clinics partner with QXL?",
+   "a": "Yes. QXL works with hospitals and clinics through hospital laboratory management partnerships and lab-to-lab referral for specialised tests. Contact QXL to discuss a tie-up."
+  },
+  {
+   "id": "coverage-01",
+   "cat": "coverage",
+   "q": "Does QXL provide home sample collection across Bangalore?",
+   "a": "Yes. QXL collects samples at home all over Bengaluru, {hours}. Open your area's page to see timings and test prices for it."
+  },
+  {
+   "id": "coverage-02",
+   "cat": "coverage",
+   "q": "Which areas of Bangalore does QXL cover?",
+   "a": "QXL covers South, South-West, West, North, North-East, East, South-East, Central and the Electronic City side of Bengaluru, including Jayanagar, JP Nagar, Banashankari, Kengeri, Rajajinagar, Malleswaram, Yelahanka, Hebbal, Indiranagar, Koramangala, HSR Layout, Whitefield, Marathahalli, Bellandur and Electronic City. The full list is on qxldiagnostics.com/blood-test-at-home."
+  },
+  {
+   "id": "coverage-03",
+   "cat": "coverage",
+   "q": "Do you do home collection in Whitefield, Electronic City, Yelahanka and Kengeri?",
+   "a": "Yes, home collection covers Whitefield, Electronic City, Yelahanka and Kengeri, among other areas. Open your area's page to check."
+  },
+  {
+   "id": "coverage-04",
+   "cat": "coverage",
+   "q": "Do you collect samples outside Bangalore or at the outskirts?",
+   "a": "Yes. Collection beyond city limits is available for a charge, and the charge is shown before you confirm your booking."
+  },
+  {
+   "id": "coverage-05",
+   "cat": "coverage",
+   "q": "Can the phlebotomist come to my apartment or gated community?",
+   "a": "Yes. Share the gate, tower and flat details and tell your security about the visit, so entry does not delay the slot."
+  },
+  {
+   "id": "coverage-06",
+   "cat": "coverage",
+   "q": "What address details should I give for home collection?",
+   "a": "Give the full address with flat number, landmark and a map pin, plus a phone number that reaches you at the visit time."
+  },
+  {
+   "id": "coverage-07",
+   "cat": "coverage",
+   "q": "Where are the QXL Diagnostics labs in Bangalore?",
+   "a": "QXL Diagnostics has a lab on Mysore Road, Kengeri and the QXL North Hub at North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka (560064)."
+  },
+  {
+   "id": "coverage-08",
+   "cat": "coverage",
+   "q": "Can I walk in to a QXL lab for a blood test?",
+   "a": "Yes. The Kengeri lab on Mysore Road and the Yelahanka North Hub are both open for walk-ins 7 AM to 9 PM, every day. The Kengeri lab processes samples 24x7."
+  },
+  {
+   "id": "coverage-09",
+   "cat": "coverage",
+   "q": "Which languages do QXL phlebotomists and support staff speak?",
+   "a": "Our team speaks English, Hindi, Kannada, Telugu, Tamil and Malayalam."
+  }
+ ]
+}

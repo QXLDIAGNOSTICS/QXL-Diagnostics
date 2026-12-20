@@ -17,8 +17,7 @@ export default function ClientLayoutWrapper({ children }: { children: React.Reac
   const isAdminRoute = pathname?.startsWith("/admin");
   const isEmbedRoute = pathname?.startsWith("/health-tools/embed");
   const isNoFooterRoute = pathname === "/login" || pathname === "/tests";
-  // Nipah awareness article: no booking chat or WhatsApp prompt, so nothing reads as a Nipah test offer.
-  const isNoBookingPromptRoute = pathname?.endsWith("/blog/nipah-virus-symptoms-diagnosis-prevention");
+  const isNoBookingPromptRoute = false;
 
   if (isEmbedRoute) {
     return <>{children}</>;

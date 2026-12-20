@@ -1,8 +1,6 @@
 import { getBlogPublishedIso } from "@/lib/dateUtils";
 import { NextResponse } from "next/server";
 import { defaultBlogs } from "@/lib/blogsData";
-import { NIPAH_EN } from "@/content/nipah/en";
-import { NIPAH_IMAGE, NIPAH_PUBLISHED } from "@/content/nipah/types";
 
 const BASE_URL = "https://qxldiagnostics.com";
 
@@ -47,23 +45,11 @@ ${lastmod ? `    <lastmod>${lastmod}</lastmod>` : ""}${imageBlock}
   </url>`;
   });
 
-  // Nipah awareness article: its own route, not in defaultBlogs. lastmod only once a real
-  // publication date is set (developer pack instruction).
-  const nipahEntry = `  <url>
-    <loc>${BASE_URL}${NIPAH_EN.path}</loc>${NIPAH_PUBLISHED ? `
-    <lastmod>${new Date(NIPAH_PUBLISHED).toISOString()}</lastmod>` : ""}
-    <image:image>
-      <image:loc>${BASE_URL}${NIPAH_IMAGE}</image:loc>
-      <image:title>${escapeXml(NIPAH_EN.title)}</image:title>
-    </image:image>
-  </url>`;
-
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${blogIndexEntry}
 ${blogEntries.join("\n")}
-${nipahEntry}
 </urlset>`;
 
   return new NextResponse(xml, {

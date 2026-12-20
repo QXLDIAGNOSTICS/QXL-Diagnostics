@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  // Audit B12: the title was just "Contact Us".
+  title: { absolute: "Contact QXL Diagnostics | Kengeri & Yelahanka Labs, Bengaluru" },
   description:
-    "Get in touch with QXL Diagnostics for lab test bookings, home sample collection queries, corporate enquiries, or support. Call +91 9964 639 639.",
+    "Call or WhatsApp +91 9964 639 639, email info@qxldiagnostics.com, or visit our labs in Kengeri (Mysore Road) and Yelahanka. Walk-in 7 AM–9 PM, every day.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact QXL Diagnostics",

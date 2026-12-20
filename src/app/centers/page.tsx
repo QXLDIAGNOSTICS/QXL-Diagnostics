@@ -71,11 +71,11 @@ const DEFAULT_CENTERS = [
   },
   {
     id: "center-2",
-    name: "QXL Diagnostics – Super Speciality Lab North Hub at North City Specialities, 1st Floor, Yelahanka New Town, Bengaluru — NABL MC-10025",
+    name: "QXL Diagnostics Super Speciality Lab – North Hub, Yelahanka",
     slug: "yelahanka-galleria-mall",
     pincode: "560064",
     locality: "Yelahanka",
-    address: "North City Specialities, 1st Floor, Yelahanka New Town, Bengaluru – 560064",
+    address: "North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru – 560064",
     city: "Bengaluru",
     phone: PHONE_DISPLAY,
     hours: "Walk-in: 7:00 AM – 9:00 PM (Mon–Sun)",

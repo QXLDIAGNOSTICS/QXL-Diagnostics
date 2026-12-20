@@ -53,7 +53,7 @@ export const PACKAGES_DATA: PackageCardData[] = [
     id: "ultra-full-body",
     name: "Ultra Full Body Checkup",
     parametersCount: 117,
-    tat: "24 hours",
+    tat: "12 hours",
     originalPrice: 18588,
     discountPercent: 73,
     currentPrice: 4999,
@@ -63,7 +63,7 @@ export const PACKAGES_DATA: PackageCardData[] = [
   {
     id: "q-cardio-risk",
     name: "Cardiovascular Risk Assessment",
-    parametersCount: 48,
+    parametersCount: 25,
     tat: "24 hours",
     originalPrice: 18900,
     discountPercent: 52,
@@ -74,7 +74,7 @@ export const PACKAGES_DATA: PackageCardData[] = [
   {
     id: "q-arthritis-autoimmune",
     name: "Advanced Arthritis & Autoimmune",
-    parametersCount: 36,
+    parametersCount: 22,
     tat: "24 hours",
     originalPrice: 12660,
     discountPercent: 45,

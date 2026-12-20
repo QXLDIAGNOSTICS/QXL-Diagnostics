@@ -238,6 +238,13 @@ export default function LocationsIndexPage() {
             ))}
           </dl>
           <p className="text-xs text-slate-500 mt-3">{factsBlock.citationNote}</p>
+          <p className="text-sm text-slate-700 mt-4">
+            Looking for your area or a test price?{" "}
+            <Link href="/blood-test-at-home" className="text-[#2563eb] font-bold hover:underline">
+              Blood test at home in every Bengaluru area, with test prices and slots
+            </Link>
+            .
+          </p>
         </section>
 
         {/* 8. CLOSING CTA */}

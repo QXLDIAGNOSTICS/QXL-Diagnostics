@@ -58,38 +58,6 @@ export default async function SpecialityPage({ params }: Props) {
           .map(({ name, slug: s }) => ({ name, slug: s }))}
         logoUrl={LOGO_URL}
       />
-      {slug === "infectious-diseases" && (
-        <section className="max-w-[1260px] mx-auto px-4 pb-12">
-          <div className="rounded-2xl border border-blue-100 bg-[#f8faff] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <p className="text-xs font-black uppercase tracking-wider text-[#1d4ed8]">
-                Medically Reviewed Public Health Guide
-              </p>
-              <h2 className="text-lg font-extrabold text-[#0f2d5e] mt-1">
-                Nipah Virus: Symptoms, BSL-4 Diagnosis &amp; Prevention
-              </h2>
-              <p className="text-xs text-slate-600 mt-1">
-                Reviewed by Dr. Ajitha Pillai, MD (Microbiology) · Available in English and Kannada.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0 text-xs font-bold">
-              <Link
-                href="/blog/nipah-virus-symptoms-diagnosis-prevention"
-                className="rounded-xl bg-[#0f2d5e] text-white px-4 py-2.5 hover:bg-[#1d4ed8] transition-colors"
-              >
-                Read English Guide →
-              </Link>
-              <Link
-                href="/kn/blog/nipah-virus-symptoms-diagnosis-prevention"
-                lang="kn"
-                className="rounded-xl border border-blue-200 bg-white text-[#0f2d5e] px-4 py-2.5 hover:bg-blue-50 transition-colors"
-              >
-                ಕನ್ನಡ ಮಾರ್ಗದರ್ಶಿ →
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

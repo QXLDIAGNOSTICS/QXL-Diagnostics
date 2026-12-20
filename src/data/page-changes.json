@@ -1,9 +1,17 @@
 {
   "_comment": "Real content-change dates per page, used as sitemap lastmod. Add a path only when its visible content changes; never stamp every URL with one date.",
+  "/refund-and-cancellation-policy": "2026-12-21",
+  "/editorial-policy": "2026-12-21",
   "/locations": "2026-12-18",
   "/locations/jayanagar": "2026-12-18",
   "/home-blood-collection-bangalore": "2026-12-18",
   "/shbg-test": "2026-12-18",
   "/acth-test": "2026-12-18",
-  "/thyroid-profile": "2026-12-18"
+  "/thyroid-profile": "2026-12-18",
+  "/": "2026-12-21",
+  "/hba1c-test-bangalore": "2026-12-21",
+  "/typhoid-fever-diagnostic-testing": "2026-12-21",
+  "/faq": "2026-12-21",
+  "/dr-suhas-b-n": "2026-12-21",
+  "/sexual-health": "2026-12-21"
 }

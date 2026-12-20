@@ -10,6 +10,7 @@ import Link from "next/link";
 import { MASTER_CATALOGUE, matchMasterItem } from "@/lib/masterCatalogue";
 import { api, ApiError, type CreateOrderResponse } from "@/lib/api";
 import { openRazorpayCheckout } from "@/lib/razorpay";
+import { detectIncluded, noticeText, type IncludedNotice } from "@/lib/cart/overlap";
 
 import {
   Sparkles,
@@ -316,6 +317,27 @@ interface OrderDetails {
   phone: string;
   paymentMethod?: "online" | "cod";
   paymentStatus?: string;
+}
+
+/** Audit A03: warn when a test is already part of a package in the cart. Never auto-removes. */
+function IncludedNotices({ notices, onRemove, compact = false }: { notices: IncludedNotice[]; onRemove: (id: string) => void; compact?: boolean }) {
+  if (notices.length === 0) return null;
+  return (
+    <div role="status" aria-live="polite" className={`space-y-1.5 rounded-xl border border-amber-300 bg-amber-50 ${compact ? "p-2" : "p-3"}`}>
+      {notices.map((n) => (
+        <div key={n.lineId} className={`flex items-start justify-between gap-2 font-semibold text-amber-900 ${compact ? "text-[10px]" : "text-xs"}`}>
+          <span>{noticeText(n)}</span>
+          <button
+            type="button"
+            onClick={() => onRemove(n.lineId)}
+            className="shrink-0 rounded-lg border border-amber-400 bg-white px-2 py-0.5 font-black text-amber-900 hover:bg-amber-100 cursor-pointer"
+          >
+            Remove
+          </button>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default function BookPage() {
@@ -656,6 +678,7 @@ export default function BookPage() {
   }, [cartIds, allTests]);
 
   const cartItems = cartIds.map(getTestById);
+  const includedNotices = detectIncluded(cartItems);
   const subtotal = cartItems.reduce((sum, item) => sum + item.price, 0);
   const collectFee = subtotal > FREE_ABOVE || subtotal === 0 ? 0 : COLLECT_FEE;
   const grandTotal = subtotal + collectFee;
@@ -872,6 +895,8 @@ export default function BookPage() {
             type="text"
             inputMode="numeric"
             maxLength={3}
+            name="age"
+            required
             placeholder="Years"
             value={patientAge}
             onChange={(e) => setPatientAge(e.target.value.replace(/\D/g, "").slice(0, 3))}
@@ -881,6 +906,8 @@ export default function BookPage() {
         <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider">
           Sex <span className="text-red-500">*</span>
           <select
+            name="sex"
+            required
             value={patientGender}
             onChange={(e) => setPatientGender(e.target.value)}
             className="mt-0.5 w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-bold outline-none focus:border-amber-400"
@@ -1763,13 +1790,20 @@ export default function BookPage() {
                   </div>
                 )}
 
+                <IncludedNotices notices={includedNotices} onRemove={toggleCart} compact />
+
                 {/* FORM FIELDS */}
                 <div className="space-y-2 pt-1 border-t border-slate-100">
                   <div>
-                    <label className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider mb-0.5">
+                    <label htmlFor="d-patient-name" className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider mb-0.5">
                       Patient Full Name <span className="text-red-500">*</span>
                     </label>
                     <input
+                      id="d-patient-name"
+                      name="name"
+                      autoComplete="name"
+                      required
+                      aria-invalid={Boolean(nameError)}
                       type="text"
                       placeholder="e.g. Ramesh Kumar"
                       value={patientName}
@@ -1785,10 +1819,16 @@ export default function BookPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider mb-0.5">
+                    <label htmlFor="d-patient-phone" className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider mb-0.5">
                       Mobile Number (WhatsApp) <span className="text-red-500">*</span>
                     </label>
                     <input
+                      id="d-patient-phone"
+                      name="tel"
+                      autoComplete="tel-national"
+                      inputMode="numeric"
+                      required
+                      aria-invalid={Boolean(phoneError)}
                       type="tel"
                       maxLength={10}
                       placeholder="10-digit mobile number"
@@ -1829,6 +1869,8 @@ export default function BookPage() {
                       ))}
                     </div>
                     <select
+                      name="slot"
+                      aria-label="Collection time slot"
                       value={slot}
                       onChange={(e) => setSlot(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[10.5px] font-bold text-slate-900 outline-none"
@@ -1840,7 +1882,7 @@ export default function BookPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider mb-0.5">
+                    <label htmlFor="d-address" className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider mb-0.5">
                       Doorstep Address
                     </label>
                     {/* Horizontal Scrolling Address Presets */}
@@ -1859,6 +1901,9 @@ export default function BookPage() {
                       ))}
                     </div>
                     <textarea
+                      id="d-address"
+                      name="street-address"
+                      autoComplete="street-address"
                       rows={2}
                       placeholder="Enter House No, Street, Landmark..."
                       value={customAddress}
@@ -1924,7 +1969,9 @@ export default function BookPage() {
                   </div>
                   <div className="flex justify-between text-[10.5px]">
                     <span>Home Collection:</span>
-                    <span className="text-emerald-700 font-black">{collectFee > 0 ? `₹${collectFee}` : "FREE"}</span>
+                    <span className="text-emerald-700 font-black">
+                      {subtotal === 0 ? "Free above ₹1,000" : collectFee > 0 ? `₹${collectFee}` : "FREE"}
+                    </span>
                   </div>
                   <div className="flex justify-between text-xs font-black text-slate-900 pt-1 border-t border-slate-200">
                     <span>Grand Total:</span>
@@ -1974,8 +2021,12 @@ export default function BookPage() {
               </div>
               <div className="text-sm font-black text-emerald-400 flex items-center gap-1.5">
                 <span>Total: ₹{grandTotal}</span>
-                {collectFee === 0 && (
+                {subtotal === 0 ? (
+                  <span className="text-[10px] text-sky-200 font-bold hidden sm:inline">• Free above ₹1,000</span>
+                ) : collectFee === 0 ? (
                   <span className="text-[10px] text-sky-200 font-bold hidden sm:inline">• Collection FREE</span>
+                ) : (
+                  <span className="text-[10px] text-amber-200 font-bold hidden sm:inline">• Collection ₹{collectFee}</span>
                 )}
               </div>
             </div>
@@ -2035,14 +2086,20 @@ export default function BookPage() {
                     </div>
                   ))}
                 </div>
+                <IncludedNotices notices={includedNotices} onRemove={toggleCart} />
               </div>
 
               {/* Patient Info */}
               <div className="space-y-2">
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                <label htmlFor="m-patient-name" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
                   Patient Full Name <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="m-patient-name"
+                  name="name"
+                  autoComplete="name"
+                  required
+                  aria-invalid={Boolean(nameError)}
                   type="text"
                   placeholder="e.g. Ramesh Kumar"
                   value={patientName}
@@ -2056,10 +2113,16 @@ export default function BookPage() {
                 />
                 {nameError && <p className="text-red-500 text-[10.5px] font-bold">{nameError}</p>}
 
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider pt-1">
+                <label htmlFor="m-patient-phone" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider pt-1">
                   Mobile Number (WhatsApp) <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="m-patient-phone"
+                  name="tel"
+                  autoComplete="tel-national"
+                  inputMode="numeric"
+                  required
+                  aria-invalid={Boolean(phoneError)}
                   type="tel"
                   maxLength={10}
                   placeholder="10-digit mobile number"
@@ -2102,10 +2165,12 @@ export default function BookPage() {
                   ))}
                 </div>
 
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider pt-1">
+                <label htmlFor="m-slot" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider pt-1">
                   Time Slot:
                 </label>
                 <select
+                  id="m-slot"
+                  name="slot"
                   value={slot}
                   onChange={(e) => setSlot(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-slate-900 outline-none"
@@ -2118,7 +2183,7 @@ export default function BookPage() {
 
               {/* Address */}
               <div className="space-y-2">
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                <label htmlFor="m-address" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
                   Doorstep Address:
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -2136,6 +2201,9 @@ export default function BookPage() {
                   ))}
                 </div>
                 <textarea
+                  id="m-address"
+                  name="street-address"
+                  autoComplete="street-address"
                   rows={2}
                   placeholder="House No, Street, Landmark..."
                   value={customAddress}

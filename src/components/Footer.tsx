@@ -63,6 +63,7 @@ export default function Footer() {
       {label: "Our Specialities", href: "/specialities", visible: true},
       {label: "Packages", href: "/packages", visible: true},
       {label: "Find Nearest Centre", href: "/centers", visible: true},
+      {label: "Blood Test at Home", href: "/blood-test-at-home", visible: true},
       {label: "My Bookings", href: "/dashboard", visible: true},
       {label: "My Reports", href: "/report", visible: true},
     ]
@@ -335,6 +336,8 @@ export default function Footer() {
               <Link href="/privacy-policy" className="text-slate-200 hover:text-white transition-colors">Privacy Policy</Link>
               <span className="text-white/30 text-[10px]">•</span>
               <Link href="/terms" className="text-slate-200 hover:text-white transition-colors">Terms of Use</Link>
+              <span className="text-white/30 text-[10px]">•</span>
+              <Link href="/refund-and-cancellation-policy" className="text-slate-200 hover:text-white transition-colors">Refund &amp; Cancellation</Link>
               <span className="text-white/30 text-[10px]">•</span>
               <ConsentSettingsLink className="text-slate-200 hover:text-white transition-colors" />
             </div>

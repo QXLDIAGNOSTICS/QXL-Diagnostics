@@ -1,10 +1,24 @@
 import { serverApi } from "@/lib/serverApi";
 import type { Speciality } from "@/lib/api";
 import fallbackSpecialities from "@/data/specialitiesFallback.json";
+import type { Metadata } from "next";
 import SpecialityTestsView, { type DirectorySpeciality } from "./SpecialityTestsView";
 
 // Edits made in the admin panel show up within five minutes.
 export const revalidate = 300;
+
+// Audit B12 (19 Dec 2026): this page was inheriting the homepage <title>.
+const PAGE_URL = "https://qxldiagnostics.com/speciality-tests";
+const PAGE_TITLE = "Super Speciality Lab Tests in Bengaluru | Autoimmune, Neuro, Onco | QXL";
+const PAGE_DESCRIPTION =
+  "Advanced tests run at QXL’s NABL-accredited lab in Bengaluru: autoimmune, neuro-immunology, tumour markers, flow cytometry, protein electrophoresis and more.";
+
+export const metadata: Metadata = {
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: { title: PAGE_TITLE, description: PAGE_DESCRIPTION, url: PAGE_URL, siteName: "QXL Diagnostics", locale: "en_IN", type: "website" },
+};
 
 export default async function SpecialityTestsPage() {
   const live = await serverApi.specialities.list();

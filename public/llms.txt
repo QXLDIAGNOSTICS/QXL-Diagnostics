@@ -38,6 +38,8 @@ Each medical page names its clinical reviewer. Pages show "Medically reviewed by
 - [Home blood collection in Bengaluru](https://qxldiagnostics.com/home-blood-collection-bangalore)
 - [Home collection areas and coverage zones across Bengaluru](https://qxldiagnostics.com/locations) ([plain-text facts](https://qxldiagnostics.com/llms-home-collection.md))
 - [Home sample collection in Jayanagar, Bengaluru](https://qxldiagnostics.com/locations/jayanagar)
+- [Blood test at home in Bangalore: areas, test prices and slots](https://qxldiagnostics.com/blood-test-at-home) ([plain-text facts](https://qxldiagnostics.com/llms-home-collection.txt))
+- [Blood test and home collection FAQs](https://qxldiagnostics.com/faq) ([all answers as plain text](https://qxldiagnostics.com/llms-faq.txt))
 - [NABL accreditation and quality](https://qxldiagnostics.com/quality-accreditation)
 - [Health packages](https://qxldiagnostics.com/packages)
 
@@ -179,7 +181,6 @@ Each medical page names its clinical reviewer. Pages show "Medically reviewed by
 - [Blood test fasting guidelines](https://qxldiagnostics.com/blog/blood-test-fasting-guidelines-bangalore)
 - [15 important blood tests everyone should know](https://qxldiagnostics.com/blog/15-important-blood-tests-everyone-should-know-bangalore)
 - [What NABL accreditation (ISO 15189) means for patients](https://qxldiagnostics.com/blog/what-is-nabl-accreditation-iso-15189-patient-guide)
-- [Nipah virus: symptoms, testing and prevention](https://qxldiagnostics.com/blog/nipah-virus-symptoms-diagnosis-prevention)
 - [All articles](https://qxldiagnostics.com/blog) and [RSS feed](https://qxldiagnostics.com/blog/feed.xml)
 
 ## Sexual health

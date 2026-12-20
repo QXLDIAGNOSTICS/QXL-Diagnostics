@@ -766,5 +766,29 @@
     "destination": "/home-blood-collection-bangalore",
     "permanent": true,
     "reason": "About 90 words and the homepage title tag"
+  },
+  {
+    "source": "/refund-policy",
+    "destination": "/refund-and-cancellation-policy",
+    "permanent": true,
+    "reason": "Common refund-policy URL; returned 404 (audit A06)"
+  },
+  {
+    "source": "/cancellation-policy",
+    "destination": "/refund-and-cancellation-policy",
+    "permanent": true,
+    "reason": "Common cancellation-policy URL; returned 404 (audit A06)"
+  },
+  {
+    "source": "/refunds",
+    "destination": "/refund-and-cancellation-policy",
+    "permanent": true,
+    "reason": "Common refunds URL (audit A06)"
+  },
+  {
+    "source": "/refund-and-cancellation",
+    "destination": "/refund-and-cancellation-policy",
+    "permanent": true,
+    "reason": "Short form of the refund policy URL (audit A06)"
   }
 ]

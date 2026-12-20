@@ -326,22 +326,10 @@ export const cmsStore = {
     }
   },
 
-  // Log activity
-  logActivity: (action: string) => {
-    if (!isClient) return;
-    try {
-      const logs = cmsStore.getAll("logs");
-      const newLog = {
-        id: `log-${Date.now()}`,
-        timestamp: new Date().toISOString(),
-        user: "Admin Manager",
-        action
-      };
-      localStorage.setItem("qxl_cms_logs", JSON.stringify([newLog, ...logs].slice(0, 100)));
-      window.dispatchEvent(new CustomEvent("cms-update", { detail: { key: "logs" } }));
-    } catch (e) {
-      console.error("Log error", e);
-    }
+  // Admin audit logs are kept server-side (append-only), never in browser storage (audit A07).
+  // Kept as a no-op so legacy callers compile.
+  logActivity: (_action: string) => {
+    void _action;
   },
 
   // Save full state

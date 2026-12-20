@@ -72,7 +72,7 @@ export default function HomeCollectionSection({ decorativeHeading = false }: { d
             Home Sample Collection (free above ₹1,000)
           </Heading>
           <p className="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto font-medium mb-6 leading-relaxed">
-            Home sample collection is available in eligible Bengaluru PIN codes, subject to slot confirmation. Samples are transported under strict cold chain according to test-specific pre-analytical requirements, with digital reports confirmed at booking.
+            Home sample collection is available across Bengaluru from 6:00 AM to 9:00 PM (all 7 days), free on orders above ₹1,000. Samples are transported under strict cold chain according to test-specific pre-analytical requirements, with digital reports confirmed at booking.
           </p>
 
           {/* 7 Home Collection Process Steps */}

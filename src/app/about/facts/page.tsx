@@ -26,7 +26,7 @@ import { getAllDoctors } from "@/lib/doctorMaster";
 import { formatDateOnly } from "@/lib/dateUtils";
 
 const PAGE_PATH = "/about/facts";
-const LAST_UPDATED = "2026-11-29";
+const LAST_UPDATED = "2026-12-21";
 
 export const metadata: Metadata = {
   title: { absolute: "QXL Diagnostics at a Glance: Official Facts & NABL Accreditation" },

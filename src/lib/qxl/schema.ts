@@ -59,7 +59,7 @@ function nablCredential(n: NablCertificate, lab: Lab): JsonLdNode {
 function postalAddress(lab: Lab): JsonLdNode {
   return {
     '@type': 'PostalAddress',
-    streetAddress: lab.streetAddress,
+    streetAddress: lab.businessStreetAddress ?? lab.streetAddress,
     addressLocality: lab.locality,
     addressRegion: lab.region,
     postalCode: lab.postalCode,
@@ -126,7 +126,7 @@ export function labNode(labId: string): JsonLdNode {
   const node: JsonLdNode = {
     '@type': ['DiagnosticLab', 'MedicalBusiness'],
     '@id': schemaIds.lab(lab),
-    name: lab.name,
+    name: lab.displayName ?? lab.name,
     url: absoluteUrl(lab.path),
     parentOrganization: { '@id': schemaIds.organization },
     telephone: facts.contact.phoneE164,

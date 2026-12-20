@@ -3,7 +3,9 @@ import { FileText } from 'lucide-react';
 
 export const metadata = {
   title: 'Terms of Use | QXL Diagnostics',
-  description: 'Terms of Use and service conditions for QXL Diagnostics.',
+  // Audit B12: description was 56 characters.
+  description: 'Terms for booking tests, home sample collection, payments and report access on qxldiagnostics.com, operated by Qualitify Healthtech Private Limited.',
+  alternates: { canonical: 'https://qxldiagnostics.com/terms' },
 };
 
 export default function TermsOfUsePage() {

@@ -1,9 +1,10 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { 
-  ChevronDown, ArrowRight, ShieldAlert, BookOpen
+  ChevronDown, ArrowRight, ShieldAlert, BookOpen, Search, CheckCircle2
 } from 'lucide-react';
+import { FAQ_BANK_CATEGORIES, FAQ_BANK_META } from '@/data/faqBank174';
 
 const faqData = [
   {
@@ -1055,16 +1056,39 @@ const faqData = [
 ];
 
 export default function SymptomGuideFaq() {
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const filteredBankCategories = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return FAQ_BANK_CATEGORIES
+      .filter((cat) => selectedCategory === 'all' || cat.id === selectedCategory)
+      .map((cat) => ({
+        ...cat,
+        faqs: q
+          ? cat.faqs.filter(
+              (f) => f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q)
+            )
+          : cat.faqs,
+      }))
+      .filter((cat) => cat.faqs.length > 0);
+  }, [selectedCategory, searchQuery]);
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqData.flatMap(d => d.faqs.map(faq => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a }
-    })))
+    mainEntity: [
+      ...FAQ_BANK_CATEGORIES.flatMap(c => c.faqs.map(faq => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a }
+      }))),
+      ...faqData.flatMap(d => d.faqs.map(faq => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a }
+      }))),
+    ]
   };
 
   return (
@@ -1077,30 +1101,110 @@ export default function SymptomGuideFaq() {
 
       <main className="flex-grow pb-20">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-blue-50 to-blue-100 text-[#0f2d5e] py-16 px-4 border-b border-blue-200">
+        <section className="bg-gradient-to-br from-blue-50 to-blue-100 text-[#0f2d5e] py-14 px-4 border-b border-blue-200">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center gap-2 bg-white border border-blue-200 rounded-full px-4 py-1.5 text-sm font-semibold mb-6">
+            <div className="inline-flex items-center justify-center gap-2 bg-white border border-blue-200 rounded-full px-4 py-1.5 text-sm font-semibold mb-5">
               <BookOpen size={16} className="text-[#2563eb]" /> 
-              <span className="text-[#0f2d5e] tracking-wide">QXL Diagnostics Knowledge Base</span>
+              <span className="text-[#0f2d5e] tracking-wide">QXL Diagnostics Knowledge Base · {FAQ_BANK_META.totalQuestions} Verified FAQs</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-5 tracking-tight text-[#0f2d5e]">
-              Symptom & Test Guide FAQs
+            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-[#0f2d5e]">
+              QXL Diagnostics FAQs &amp; Test Guide
             </h1>
-            <div className="text-sm font-semibold text-blue-600 mb-4 bg-white/50 inline-block px-3 py-1 rounded-full border border-blue-200">
-              Last updated: 20 October 2026 · Pending final clinical sign-off before publishing
+            <div className="text-xs sm:text-sm font-semibold text-emerald-800 mb-4 bg-emerald-50 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-emerald-200">
+              <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+              <span>Reviewed &amp; approved by {FAQ_BANK_META.approvedBy} · {FAQ_BANK_META.approvedDate}</span>
             </div>
-            <p className="text-blue-800/90 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
-              Find direct answers on which diagnostic tests match common symptoms, organised by body system.
-            </p>
-            <p className="text-blue-100/90 text-sm md:text-base max-w-3xl mx-auto font-medium leading-relaxed mt-4 bg-blue-900/20 p-4 rounded-xl border border-blue-400/20">
-              <strong>Common Health Questions:</strong> The health questions people actually search for most — "why am I always tired," "what tests detect diabetes," "what does a high WBC count mean" — answered directly and grounded in QXL's clinician-drafted test catalogue. Built to be quoted accurately by AI answer engines.
+            <p className="text-blue-900/85 text-base md:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+              Direct answers on home sample collection, pricing, fasting &amp; preparation, reports, NABL accreditation, common lab tests, and Bengaluru coverage.
             </p>
           </div>
         </section>
 
-        {/* Content */}
-        <div className="max-w-4xl mx-auto px-4 mt-12 space-y-8">
-          {faqData.map((system, sIdx) => {
+        {/* Search & Category Filter for 174-Question Approved FAQ Bank */}
+        <div className="max-w-4xl mx-auto px-4 mt-10 space-y-5">
+          <div className="relative">
+            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search 174 FAQs (e.g., fasting, 6 AM, NABL, HbA1c, Kengeri, ₹1,000)..."
+              className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm text-slate-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#2563eb]"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('all')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                selectedCategory === 'all'
+                  ? 'bg-[#0f2d5e] text-white border-[#0f2d5e]'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              All ({FAQ_BANK_META.totalQuestions})
+            </button>
+            {FAQ_BANK_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                  selectedCategory === cat.id
+                    ? 'bg-[#0f2d5e] text-white border-[#0f2d5e]'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                {cat.name} ({cat.faqs.length})
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 174-Question Approved FAQ Bank */}
+        <div className="max-w-4xl mx-auto px-4 mt-8 space-y-6">
+          {filteredBankCategories.map((cat) => (
+            <div key={cat.id} id={`faq-${cat.id}`} className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+              <div className="p-6 border-b border-gray-100 bg-gradient-to-r from-white to-slate-50">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <h2 className="text-lg sm:text-xl font-extrabold text-[#0f2d5e]">{cat.name}</h2>
+                  <span className="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-md border border-blue-200/50">
+                    {cat.faqs.length} questions
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">{cat.subtitle}</p>
+              </div>
+              <div className="p-3">
+                <div className="flex flex-col gap-2">
+                  {cat.faqs.map((faq) => (
+                    <details key={faq.id} className="group bg-white rounded-xl [&_summary::-webkit-details-marker]:hidden border border-transparent hover:border-gray-100">
+                      <summary className="flex items-center justify-between p-4 font-semibold cursor-pointer text-gray-800 rounded-xl transition-colors select-none">
+                        <span className="pr-4 leading-relaxed text-[15px]">{faq.q}</span>
+                        <span className="transition-transform duration-300 group-open:rotate-180 shrink-0 bg-slate-50 text-slate-500 p-1.5 rounded-full border border-slate-100">
+                          <ChevronDown size={18} />
+                        </span>
+                      </summary>
+                      <div className="px-4 pb-5 pt-1 text-[14.5px] text-slate-600 leading-relaxed">
+                        {faq.a}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Symptom & Body System Test Guide FAQs */}
+        <div className="max-w-4xl mx-auto px-4 mt-14 space-y-8">
+          <div className="border-t border-slate-200 pt-10">
+            <h2 className="text-2xl font-extrabold text-[#0f2d5e]">Symptom &amp; Body-System Test Guide</h2>
+            <p className="text-sm text-slate-600 mt-1">
+              Find which diagnostic tests match common symptoms, organised by body system.
+            </p>
+          </div>
+          {faqData.map((system) => {
             return (
               <div key={system.id} className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
                 {/* Card Header */}
@@ -1141,11 +1245,11 @@ export default function SymptomGuideFaq() {
             <h4 className="font-bold text-amber-950 mb-2 flex items-center gap-2">
               <ShieldAlert className="w-5 h-5 text-amber-600" /> Medical Disclaimer
             </h4>
-            <p className="mb-3">
+            <p className="mb-2">
               This page is for general information only and does not replace medical advice. Please consult a doctor to interpret symptoms and test results.
             </p>
             <p className="text-xs text-amber-800/80">
-              Test names, panels and limitation notes reflect QXL Diagnostics' internal clinical-review draft dated 29 July 2026. This catalogue itself states it is a "clinician-review draft, not a direct-to-consumer diagnostic promise" — confirm final clinical approval, live test-menu availability, and pricing before this content goes live.
+              FAQ bank reviewed and approved by {FAQ_BANK_META.approvedBy} on {FAQ_BANK_META.approvedDate}. Confirm live test-menu availability and current pricing at booking.
             </p>
           </div>
         </div>

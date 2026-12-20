@@ -923,13 +923,6 @@
   "reviewer": "rout",
   "status": "pending"
  },
- "/blog/nipah-virus-symptoms-diagnosis-prevention": {
-  "approver": "muruda",
-  "department": "Microbiology and Infectious Diseases",
-  "reviewedOn": "",
-  "reviewer": "pillai",
-  "status": "pending"
- },
  "/blog/nipt-cell-free-dna-prenatal-screening-bengaluru-guide": {
   "approver": "muruda",
   "department": "Pregnancy and Women's Health",
@@ -2328,13 +2321,6 @@
   "department": "Kidney and Liver Health",
   "reviewedOn": "",
   "reviewer": "muruda",
-  "status": "pending"
- },
- "/kn/blog/nipah-virus-symptoms-diagnosis-prevention": {
-  "approver": "muruda",
-  "department": "Microbiology and Infectious Diseases",
-  "reviewedOn": "",
-  "reviewer": "pillai",
   "status": "pending"
  },
  "/kn/blog/testosterone-test": {

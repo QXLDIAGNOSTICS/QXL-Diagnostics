@@ -21,7 +21,7 @@ import {
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const MAIN_LAB_ID = `${SITE_URL}/locations/kengeri-main-lab#lab`;
-const CERTIFICATION_ID = `${SITE_URL}/#nabl-mc-6849`;
+const CERTIFICATION_ID = `${SITE_URL}/#nabl-nablm1126ka10694`;
 
 export const SEO_KEYWORDS = [
   "diagnostic lab Bengaluru",

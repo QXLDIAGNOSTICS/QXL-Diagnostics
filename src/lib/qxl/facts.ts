@@ -24,6 +24,10 @@ export interface Lab {
   id: string;
   name: string;
   shortName: string;
+  /** Business name for schema/listings (no certificate suffix). Falls back to name. */
+  displayName?: string;
+  /** Street address as on the footer, llms.txt and Google Business Profile. Falls back to streetAddress (certificate wording). */
+  businessStreetAddress?: string;
   path: string;
   streetAddress: string;
   locality: string;

@@ -1,27 +1,7 @@
 "use client";
 import React, { useRef, useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ChevronLeft, Dna, Clock, Plus, Check, ShieldCheck, Sparkles } from "lucide-react";
-
-const PORTRAIT_SLIDES = [
-  {
-    src: "/images/nipah/nipah-portrait-1.webp",
-    alt: "Nipah Virus Awareness public health advisory covering spread, symptoms, and precautions.",
-  },
-  {
-    src: "/images/nipah/nipah-portrait-2.webp",
-    alt: "QXL Diagnostics Preventive Health & Diagnostics overview: Comprehensive Health Packages, Fever & Infection Surveillance, and Doorstep Collection.",
-  },
-  {
-    src: "/images/nipah/nipah-portrait-3.webp",
-    alt: "Nipah Virus (NiV) Public Health Advisory: what you and your family need to know.",
-  },
-  {
-    src: "/images/nipah/nipah-portrait-4.webp",
-    alt: "QXL Diagnostics Nipah Virus Public Health Awareness guide: symptoms, prevention, and RT-PCR referral care.",
-  },
-];
 
 export interface FeverPackage {
   id: string;
@@ -113,16 +93,6 @@ export default function FeverSeasonSection({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
-  const [portraitIdx, setPortraitIdx] = useState(0);
-  const [portraitPaused, setPortraitPaused] = useState(false);
-
-  useEffect(() => {
-    if (portraitPaused) return;
-    const id = setInterval(() => {
-      setPortraitIdx((prev) => (prev + 1) % PORTRAIT_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(id);
-  }, [portraitPaused]);
 
   const checkScroll = () => {
     if (scrollRef.current) {
@@ -174,69 +144,10 @@ export default function FeverSeasonSection({
           </Link>
         </div>
 
-        {/* Main Grid: Left Hero Card + Right Package Slide Carousel */}
+        {/* Main Grid: Package Slide Carousel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-          
-          {/* Left Column: 4-Image Awareness & Surveillance Slide Card (4 Cols on LG, Full width on Mobile) */}
-          <div
-            className="lg:col-span-4 bg-white rounded-3xl sm:rounded-[30px] p-3 border border-[#BFDBFE] shadow-sm relative overflow-hidden flex flex-col justify-between"
-            onMouseEnter={() => setPortraitPaused(true)}
-            onMouseLeave={() => setPortraitPaused(false)}
-          >
-            <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-50">
-              {PORTRAIT_SLIDES.map((slide, idx) => (
-                <div
-                  key={slide.src}
-                  className={`absolute inset-0 transition-opacity duration-500 ${
-                    idx === portraitIdx ? "opacity-100 z-10" : "opacity-0 pointer-events-none z-0"
-                  }`}
-                >
-                  <Image
-                    src={slide.src}
-                    alt={slide.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 380px"
-                    className="object-contain bg-white"
-                    priority={idx === 0}
-                  />
-                </div>
-              ))}
-
-              <button
-                type="button"
-                onClick={() => setPortraitIdx((p) => (p - 1 + PORTRAIT_SLIDES.length) % PORTRAIT_SLIDES.length)}
-                aria-label="Previous awareness slide"
-                className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 border border-slate-200 shadow-sm flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setPortraitIdx((p) => (p + 1) % PORTRAIT_SLIDES.length)}
-                aria-label="Next awareness slide"
-                className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 border border-slate-200 shadow-sm flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="mt-2.5 flex items-center justify-center gap-1.5">
-              {PORTRAIT_SLIDES.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setPortraitIdx(idx)}
-                  aria-label={`View slide ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    idx === portraitIdx ? "w-6 bg-[#2563EB]" : "w-1.5 bg-slate-300 hover:bg-slate-400"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Slide / Carousel of Fever Test Panels (8 Cols on LG) */}
-          <div className="lg:col-span-8 flex flex-col justify-between relative">
+          {/* Fever Test Panels Carousel (12 Cols on LG) */}
+          <div className="lg:col-span-12 flex flex-col justify-between relative">
             
             {/* Carousel Container with Arrows */}
             <div className="relative group/carousel h-full flex flex-col justify-between">

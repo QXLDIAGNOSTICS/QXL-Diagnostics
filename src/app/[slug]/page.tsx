@@ -74,11 +74,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "QXL Diagnostics",
       locale: "en_IN",
       type: "website",
+      images: [
+        {
+          url: "https://res.cloudinary.com/btjglif5/image/upload/c_fill,w_1200,h_630,f_auto,q_auto/v1784150719/Assets-QXL/legacy-assets/images/banners/qxl_hero_1_1781507207090.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [
+        "https://res.cloudinary.com/btjglif5/image/upload/c_fill,w_1200,h_630,f_auto,q_auto/v1784150719/Assets-QXL/legacy-assets/images/banners/qxl_hero_1_1781507207090.jpg",
+      ],
     },
     keywords: [
       pageData.h1Title,
@@ -465,21 +476,33 @@ export default async function DynamicSlugTestPage({ params }: Props) {
             )}
 
             {/* Evidence Base & Clinical Guidelines */}
-            {data.textbookReferences && data.textbookReferences.length > 0 && (
-              <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs">
-                <h2 className="text-sm font-extrabold text-[#0f2d5e] uppercase tracking-wider mb-3">
-                  Evidence Base &amp; Clinical Guidelines
-                </h2>
-                <ul className="space-y-2 text-xs text-slate-600">
-                  {data.textbookReferences.map((ref, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-[#2563eb] font-bold mt-0.5">•</span>
-                      <span>{ref}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs">
+              <h2 className="text-sm font-extrabold text-[#0f2d5e] uppercase tracking-wider mb-3">
+                References &amp; Clinical Guidelines
+              </h2>
+              <ul className="space-y-2 text-xs text-slate-600">
+                {(data.textbookReferences && data.textbookReferences.length > 0
+                  ? data.textbookReferences
+                  : slug === "hba1c-test-bangalore"
+                  ? [
+                      "American Diabetes Association (ADA). Standards of Care in Diabetes—2026: Diagnosis and Classification of Diabetes. Diabetes Care 2026.",
+                      "World Health Organization (WHO). Use of Glycated Haemoglobin (HbA1c) in the Diagnosis of Diabetes Mellitus. Geneva: WHO; 2011.",
+                      "Indian Council of Medical Research (ICMR). Guidelines for Management of Type 2 Diabetes. New Delhi: ICMR; 2018.",
+                      `NABL Accreditation under ISO 15189:2022 — Kengeri Main Laboratory (${NABL_CERTIFICATE}).`,
+                    ]
+                  : [
+                      "Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, 9th Edition (2024).",
+                      "Clinical and Laboratory Standards Institute (CLSI) pre-analytical & analytical quality standards.",
+                      `NABL Accreditation under ISO 15189:2022 — Kengeri Main Laboratory (${NABL_CERTIFICATE}) & Yelahanka North Hub (MC-10025).`,
+                    ]
+                ).map((ref, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-[#2563eb] font-bold mt-0.5">•</span>
+                    <span>{ref}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {/* Global Medical Disclaimer */}
             <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 text-slate-600 text-xs leading-relaxed">

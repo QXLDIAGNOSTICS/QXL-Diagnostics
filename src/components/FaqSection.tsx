@@ -307,13 +307,14 @@ export default function FaqSection({ decorativeHeading = false }: { decorativeHe
 
   if (faqs.length === 0) return null;
 
-  // Page-level FAQPage structured data generated from the FAQs actually
-  // rendered below, so schema always matches on-page visible content
-  // (required by Google's structured data guidelines).
+  // Page-level FAQPage structured data from the FAQs actually rendered below
+  // (the first `visibleCount`), so schema matches on-page visible content as
+  // Google's structured data guidelines require. Audit A05 (19 Dec 2026): the
+  // schema listed all ~250 questions while only 10 were on the page.
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
+    mainEntity: faqs.slice(0, visibleCount).map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
