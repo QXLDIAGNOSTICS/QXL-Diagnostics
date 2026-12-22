@@ -748,6 +748,14 @@ export default function BookPage() {
     }
 
     if (!valid) return;
+    if (!customAddress.trim()) {
+      showToast("Please enter your house number and street so the collector can find you.");
+      return;
+    }
+    if (!pincode) {
+      showToast("Please enter a Bengaluru PIN code for home collection.");
+      return;
+    }
     if (!consent.valid || !consent.record) {
       showToast("Please tick the consent boxes to continue.");
       return;
@@ -763,12 +771,16 @@ export default function BookPage() {
       showToast("Please pick a collection date.");
       return;
     }
-    const finalAddr = (customAddress.trim() || ADDR_PRESETS[addrIndex] + ", Bengaluru") + (pincode ? ` - ${pincode}` : "");
+    // The chosen area chip (other than plain "Bangalore") names the locality.
+    const area = addrIndex > 0 ? ADDR_PRESETS[addrIndex] : "";
+    const street = customAddress.trim();
+    const withArea = area && !street.toLowerCase().includes(area.toLowerCase()) ? `${street}, ${area}` : street;
+    const finalAddr = `${withArea}, Bengaluru - ${pincode}`;
 
     // Save one booking per cart item. Items already saved by an earlier
     // attempt with the same details are reused, so retrying after a failure
     // (or after closing the payment window) never creates duplicates.
-    const attemptKey = [finalName, patientPhone.trim(), patientAge, patientGender, selectedDate.iso, slot, finalAddr].join("|");
+    const attemptKey = [finalName, patientPhone.trim(), patientAge, patientGender, selectedDate.iso, slot, finalAddr, paymentMethod].join("|");
     if (savedBookingsRef.current.key !== attemptKey) savedBookingsRef.current = { key: attemptKey, byItem: {} };
     const saved = savedBookingsRef.current.byItem;
 
@@ -788,6 +800,7 @@ export default function BookPage() {
           preferred_time: slot,
           is_urgent: slot === NOW_SLOT,
           notes: consentNote,
+          payment_mode: paymentMethod === "cod" ? "pay_on_visit" : "online",
         });
         saved[item.id] = booking.id;
       } catch (err) {
@@ -1883,7 +1896,7 @@ export default function BookPage() {
 
                   <div>
                     <label htmlFor="d-address" className="block text-[9.5px] font-bold text-slate-700 uppercase tracking-wider mb-0.5">
-                      Doorstep Address
+                      Doorstep Address <span className="text-red-500">*</span>
                     </label>
                     {/* Horizontal Scrolling Address Presets */}
                     <div className="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
@@ -1893,7 +1906,7 @@ export default function BookPage() {
                           type="button"
                           onClick={() => setAddrIndex(i)}
                           className={`px-1.5 py-0.5 rounded text-[9px] font-bold cursor-pointer shrink-0 ${
-                            addrIndex === i && !customAddress ? "bg-[#2563EB] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                            addrIndex === i ? "bg-[#2563EB] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                           }`}
                         >
                           {preset}
@@ -2184,7 +2197,7 @@ export default function BookPage() {
               {/* Address */}
               <div className="space-y-2">
                 <label htmlFor="m-address" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-                  Doorstep Address:
+                  Doorstep Address <span className="text-red-500">*</span>
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {ADDR_PRESETS.map((preset, i) => (
@@ -2193,7 +2206,7 @@ export default function BookPage() {
                       type="button"
                       onClick={() => setAddrIndex(i)}
                       className={`px-2.5 py-1 rounded-lg text-[10.5px] font-bold ${
-                        addrIndex === i && !customAddress ? "bg-[#2563EB] text-white" : "bg-slate-100 text-slate-700"
+                        addrIndex === i ? "bg-[#2563EB] text-white" : "bg-slate-100 text-slate-700"
                       }`}
                     >
                       {preset}

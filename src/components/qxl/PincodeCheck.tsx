@@ -29,12 +29,12 @@ export function PincodeCheck({ onResult }: PincodeCheckProps) {
   const [result, setResult] = useState<null | { ok: boolean; area?: string }>(null);
   const valid = /^\d{6}$/.test(pin);
 
-  function check() {
-    if (!valid) return;
-    const ok = isServiceablePincode(pin);
-    setResult({ ok, area: PINCODES[pin] });
+  function check(value = pin) {
+    if (!/^\d{6}$/.test(value)) return;
+    const ok = isServiceablePincode(value);
+    setResult({ ok, area: PINCODES[value] });
     pushEvent({ event: 'pincode_check', serviceable: ok });
-    onResult?.(pin, ok);
+    onResult?.(value, ok);
   }
 
   return (
@@ -49,8 +49,12 @@ export function PincodeCheck({ onResult }: PincodeCheckProps) {
           pattern="\d{6}"
           value={pin}
           onChange={(e) => {
-            setPin(e.target.value.replace(/\D/g, '').slice(0, 6));
+            const next = e.target.value.replace(/\D/g, '').slice(0, 6);
+            setPin(next);
             setResult(null);
+            // A full PIN is checked as soon as it's typed; anything shorter clears it.
+            if (next.length === 6) check(next);
+            else onResult?.('', false);
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
@@ -60,7 +64,7 @@ export function PincodeCheck({ onResult }: PincodeCheckProps) {
           }}
           aria-describedby={`${id}-msg`}
         />
-        <button type="button" onClick={check} disabled={!valid}>
+        <button type="button" onClick={() => check()} disabled={!valid}>
           Check
         </button>
       </div>
