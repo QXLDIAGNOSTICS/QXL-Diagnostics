@@ -2,12 +2,52 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 import '../config/app_config.dart';
 import 'api_exception.dart';
 import 'session_store.dart';
 
 typedef JsonDecoder<T> = T Function(Object? json);
+
+/// Online/offline as seen by the app's own requests: offline after a request
+/// can't reach the server, online again on the next answer. While offline it
+/// checks the server every [retryEvery] so it notices when the network is
+/// back without waiting for the user.
+class ConnectionStatus extends ChangeNotifier {
+  ConnectionStatus({required this.probe, this.retryEvery = const Duration(seconds: 8)});
+
+  /// Whether the server answers now.
+  final Future<bool> Function() probe;
+  final Duration retryEvery;
+  bool _online = true;
+  Timer? _retry;
+
+  bool get online => _online;
+
+  void lost() {
+    if (!_online) return;
+    _online = false;
+    _retry ??= Timer.periodic(retryEvery, (_) async {
+      if (await probe()) reached();
+    });
+    notifyListeners();
+  }
+
+  void reached() {
+    _retry?.cancel();
+    _retry = null;
+    if (_online) return;
+    _online = true;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _retry?.cancel();
+    super.dispose();
+  }
+}
 
 /// Thin wrapper over Dio that speaks the QXL FastAPI contract:
 /// session cookie handling, the error envelope, multipart and SSE.
@@ -33,6 +73,38 @@ class ApiClient {
     final probe = Dio(_dio.options.copyWith());
     if (adapter != null) probe.httpClientAdapter = adapter;
     _dio.interceptors.add(SessionCookieInterceptor(session, isSessionGone: (token) => sessionGone(probe, token)));
+    connection = ConnectionStatus(probe: () => _reachable(probe));
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onResponse: (response, handler) {
+          connection.reached();
+          handler.next(response);
+        },
+        onError: (error, handler) {
+          switch (error.type) {
+            case DioExceptionType.connectionError:
+            case DioExceptionType.connectionTimeout:
+              connection.lost();
+            case DioExceptionType.badResponse:
+              connection.reached();
+            default:
+          }
+          handler.next(error);
+        },
+      ),
+    );
+  }
+
+  /// Whether the server could be reached last time the app tried.
+  late final ConnectionStatus connection;
+
+  static Future<bool> _reachable(Dio probe) async {
+    try {
+      await probe.get<Object?>('/health', options: Options(validateStatus: (_) => true));
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Asks `GET /auth/me` whether [token] is still a live session.

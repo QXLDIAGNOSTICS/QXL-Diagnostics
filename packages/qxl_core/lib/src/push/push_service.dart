@@ -22,7 +22,8 @@ class PushService {
   /// Data payloads of notifications the user tapped.
   Stream<Map<String, String>> get taps => _taps.stream;
 
-  /// Data payloads received while the app is open.
+  /// Messages received while the app is open (data plus `title`/`body`).
+  /// Android doesn't show these by itself; the app shows them.
   Stream<Map<String, String>> get foreground => _foreground.stream;
 
   Future<void> init() async {
@@ -73,5 +74,12 @@ class PushService {
     if (_ready) await FirebaseMessaging.instance.deleteToken();
   }
 
-  static Map<String, String> _data(RemoteMessage m) => {for (final e in m.data.entries) e.key: '${e.value}'};
+  /// The message's data, plus its visible text as `title`/`body` (unless the
+  /// data already has them) so an open app can show it as a notification.
+  static Map<String, String> _data(RemoteMessage m) => {
+    if (m.notification?.title != null) 'title': m.notification!.title!,
+    if (m.notification?.body != null) 'body': m.notification!.body!,
+    if (m.messageId != null) 'message_id': m.messageId!,
+    for (final e in m.data.entries) e.key: '${e.value}',
+  };
 }

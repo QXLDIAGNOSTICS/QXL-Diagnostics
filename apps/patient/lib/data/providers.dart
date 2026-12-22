@@ -14,6 +14,9 @@ final userAgentProvider = Provider<String>((ref) => 'QXLMobile');
 /// FCM wrapper; disabled (no-op) unless Firebase values are supplied.
 final pushServiceProvider = Provider<PushService>((ref) => PushService(null));
 
+/// Phone notifications shown by the app itself (initialised in main()).
+final localNotifierProvider = Provider<LocalNotifier>((ref) => LocalNotifier());
+
 final apiClientProvider = Provider<ApiClient>(
   (ref) => ApiClient(
     baseUrl: ref.watch(appConfigProvider).apiBaseUrl,

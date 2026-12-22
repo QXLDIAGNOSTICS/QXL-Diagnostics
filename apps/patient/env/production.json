@@ -1,5 +1,9 @@
 {
   "QXL_ENV": "production",
   "QXL_API_BASE_URL": "https://qxl-diagnostics-production.up.railway.app/api/v1",
-  "QXL_WEBSITE_URL": "https://qxldiagnostics.com"
+  "QXL_WEBSITE_URL": "https://qxldiagnostics.com",
+  "QXL_FIREBASE_API_KEY": "AIzaSyD_0aNBTPIgnjdxvGxnvVWVT_nSDvd4dlo",
+  "QXL_FIREBASE_PROJECT_ID": "qxl-diagnostics-app",
+  "QXL_FIREBASE_SENDER_ID": "580867928160",
+  "QXL_FIREBASE_ANDROID_APP_ID": "1:580867928160:android:1dd6107ede5bbdca361305"
 }

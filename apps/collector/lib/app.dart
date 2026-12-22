@@ -74,6 +74,8 @@ class _CollectorAppState extends ConsumerState<CollectorApp> {
   Timer? _syncTimer;
   late final AppLifecycleListener _lifecycle;
   final _subs = <StreamSubscription<Object?>>[];
+  late final UpdatesWatcher _watcher;
+  bool _pushRegistered = false;
 
   @override
   void initState() {
@@ -88,21 +90,62 @@ class _CollectorAppState extends ConsumerState<CollectorApp> {
       },
     );
     final push = ref.read(pushServiceProvider);
+    final notifier = ref.read(localNotifierProvider);
+    // New jobs, reassignments and cancellations: refresh the lists at once
+    // and, when the server can't push, show them as phone notifications.
+    _watcher = UpdatesWatcher(
+      api: ref.read(apiClientProvider),
+      notifier: notifier,
+      pushActive: () => _pushRegistered,
+      onUpdates: (updates) {
+        for (final u in updates) {
+          _refreshFor(u.data);
+        }
+      },
+    );
+    _subs.add(notifier.taps.listen(_openJob));
     if (push.enabled) {
       _subs
+        ..add(push.taps.listen(_openJob))
         ..add(
-          push.taps.listen((data) {
-            final job = data['job_id'];
-            if (job != null) ref.read(routerProvider).push('/jobs/$job');
+          push.foreground.listen((data) {
+            _refreshFor(data);
+            // Android doesn't show a push while the app is open; show it here.
+            final title = data['title'];
+            if (title != null) notifier.show(title: title, body: data['body'] ?? '', data: data);
           }),
         )
-        ..add(push.foreground.listen((_) => ref.invalidate(jobsProvider('today'))))
         ..add(push.tokenRefresh.listen(_register));
     }
+    ref.listenManual(sessionProvider.select((s) => s.value?.userId), (prev, next) {
+      if (next == null) {
+        _watcher.stop();
+        _pushRegistered = false;
+      } else if (next != prev) {
+        _watcher.start();
+        _register();
+      }
+    }, fireImmediately: true);
+    final launch = notifier.takeLaunchData();
+    if (launch != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openJob(launch));
+    }
+  }
+
+  void _refreshFor(Map<String, String> data) {
+    ref.invalidate(jobsProvider('today'));
+    final job = data['job_id'];
+    if (job != null) ref.invalidate(jobProvider(job));
+  }
+
+  void _openJob(Map<String, String> data) {
+    final job = data['job_id'];
+    if (job != null) ref.read(routerProvider).push('/jobs/$job');
   }
 
   @override
   void dispose() {
+    _watcher.stop();
     _syncTimer?.cancel();
     _lifecycle.dispose();
     for (final s in _subs) {
@@ -114,17 +157,19 @@ class _CollectorAppState extends ConsumerState<CollectorApp> {
   Future<void> _register([String? token]) async {
     final push = ref.read(pushServiceProvider);
     final value = token ?? await push.token();
-    if (value == null) return;
+    if (value == null) {
+      // No push on this phone: the app shows updates itself.
+      await ref.read(localNotifierProvider).requestPermission();
+      return;
+    }
     try {
       await ref.read(repositoryProvider).registerDevice(value, Platform.isIOS ? 'ios' : 'android');
+      _pushRegistered = true;
     } catch (_) {}
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(sessionProvider.select((s) => s.value?.userId), (prev, next) {
-      if (next != null && next != prev) _register();
-    });
     return MaterialApp.router(
       title: 'QXL Collector',
       debugShowCheckedModeBanner: false,
@@ -135,7 +180,16 @@ class _CollectorAppState extends ConsumerState<CollectorApp> {
         final media = MediaQuery.of(context);
         return MediaQuery(
           data: media.copyWith(textScaler: media.textScaler.clamp(maxScaleFactor: 1.8)),
-          child: child ?? const SizedBox.shrink(),
+          child: ConnectionBanner(
+            status: ref.read(apiClientProvider).connection,
+            // Back online: send queued actions and reload the job list.
+            onReconnect: () {
+              unawaited(ref.read(offlineQueueProvider).flush());
+              ref.invalidate(jobsProvider('today'));
+              _watcher.check();
+            },
+            child: child ?? const SizedBox.shrink(),
+          ),
         );
       },
     );

@@ -989,9 +989,15 @@ class _ActiveVisitBanner extends ConsumerWidget {
     final active = visits.where((v) => !_done.contains(v.stage)).toList()
       ..sort((a, b) => (a.isLive ? 0 : 1).compareTo(b.isLive ? 0 : 1));
     if (active.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      child: VisitCard(visit: active.first, highlight: true),
+    // Keep the card's stage current (collector assigned, on the way, …):
+    // every 15 s while the collector is travelling, else every 30 s.
+    return Poller(
+      interval: Duration(seconds: active.first.isLive ? 15 : 30),
+      onTick: () => ref.invalidate(myVisitsProvider),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+        child: VisitCard(visit: active.first, highlight: true),
+      ),
     );
   }
 }

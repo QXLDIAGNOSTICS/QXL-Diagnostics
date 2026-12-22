@@ -354,7 +354,8 @@ class SyncBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final queue = ref.watch(offlineQueueProvider);
-    if (queue.pendingCount == 0 && queue.online) return const SizedBox.shrink();
+    // Plain "you're offline" is the app-wide notice; this shows queued work.
+    if (queue.pendingCount == 0 && queue.attentionCount == 0) return const SizedBox.shrink();
     final attention = queue.attentionCount;
     final (bg, fg, text) = attention > 0
         ? (context.colors.errorContainer, context.colors.onErrorContainer, '$attention action(s) need your attention')

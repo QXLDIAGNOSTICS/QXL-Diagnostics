@@ -23,6 +23,8 @@ Future<void> main() async {
   await session.load();
   final push = PushService(config.firebase);
   await push.init();
+  final notifier = LocalNotifier();
+  await notifier.init();
 
   var userAgent = 'QXLCollector';
   try {
@@ -38,6 +40,7 @@ Future<void> main() async {
         sessionStoreProvider.overrideWithValue(session),
         encryptedStoreProvider.overrideWithValue(FileEncryptedStore(keys)),
         pushServiceProvider.overrideWithValue(push),
+        localNotifierProvider.overrideWithValue(notifier),
         userAgentProvider.overrideWithValue(userAgent),
       ],
       child: const CollectorApp(),

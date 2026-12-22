@@ -14,6 +14,9 @@ final appConfigProvider = Provider<AppConfig>((ref) => throw UnimplementedError(
 final sessionStoreProvider = Provider<SessionStore>((ref) => throw UnimplementedError('sessionStoreProvider'));
 final encryptedStoreProvider = Provider<EncryptedStore>((ref) => throw UnimplementedError('encryptedStoreProvider'));
 final pushServiceProvider = Provider<PushService>((ref) => PushService(null));
+
+/// Phone notifications shown by the app itself (initialised in main()).
+final localNotifierProvider = Provider<LocalNotifier>((ref) => LocalNotifier());
 final userAgentProvider = Provider<String>((ref) => 'QXLCollector');
 
 final apiClientProvider = Provider<ApiClient>(

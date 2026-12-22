@@ -33,6 +33,8 @@ Future<void> main() async {
 
   final push = PushService(config.firebase);
   await push.init();
+  final notifier = LocalNotifier();
+  await notifier.init();
 
   runApp(
     ProviderScope(
@@ -44,6 +46,7 @@ Future<void> main() async {
         sessionStoreProvider.overrideWithValue(session),
         userAgentProvider.overrideWithValue(userAgent),
         pushServiceProvider.overrideWithValue(push),
+        localNotifierProvider.overrideWithValue(notifier),
       ],
       child: const QxlApp(),
     ),
