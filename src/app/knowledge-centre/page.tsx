@@ -199,6 +199,9 @@ export default function KnowledgeCentrePage() {
       {/* Categories Grid */}
       <section className="py-12 border-b border-slate-200 bg-white">
         <div className="max-w-[1260px] mx-auto px-4">
+          <Link href="/test-guides" className="mb-8 block rounded-2xl border border-slate-200 bg-[#EFF6FF] p-5 font-extrabold text-[#0f2d5e] hover:border-[#2563eb]">
+            Patient test guides: 1,000 lab tests and report values explained →
+          </Link>
           <h2 className="text-xl font-extrabold text-[#0f2d5e] mb-6">Explore Knowledge Categories</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {CATEGORIES.map((cat) => {

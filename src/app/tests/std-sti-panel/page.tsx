@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -239,6 +240,7 @@ export default function StdStiPanelPage() {
 
         <HivTestingSafeguards variant="hiv" />
         <HivTestingSafeguards variant="sti" />
+        <TestGuideInsert path="/tests/std-sti-panel" />
         <MedicalReviewNotice path="/tests/std-sti-panel" />
         <SexualHealthNav currentPath="/tests/std-sti-panel" />
       </main>

@@ -185,7 +185,7 @@ export const LOCALITIES: Locality[] = [
     "slug": "jigani",
     "zone": "south",
     "type": "area",
-    "confirmCoverage": true,
+    "confirmCoverage": false,
     "aliases": []
   },
   {
@@ -639,7 +639,7 @@ export const LOCALITIES: Locality[] = [
     "slug": "kumbalgodu",
     "zone": "kengeri-rr",
     "type": "area",
-    "confirmCoverage": true,
+    "confirmCoverage": false,
     "aliases": []
   },
   {
@@ -2199,7 +2199,7 @@ export const LOCALITIES: Locality[] = [
     "slug": "chandapura",
     "zone": "e-city",
     "type": "area",
-    "confirmCoverage": true,
+    "confirmCoverage": false,
     "aliases": []
   },
   {

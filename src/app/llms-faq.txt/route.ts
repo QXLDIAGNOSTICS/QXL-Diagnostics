@@ -15,7 +15,7 @@ export function GET() {
     '',
   ];
   for (const c of FAQ_CATEGORIES) {
-    out.push(`## ${c.heading}`, `Source: ${absUrl(routes.faqHub())}`, '');
+    out.push(`## ${c.heading}`, `Source: ${absUrl(routes.faqCategory(c.id))}`, '');
     for (const f of faqsFor(c.id)) out.push(`Q: ${f.q}`, `A: ${f.a}`, '');
   }
   return new Response(out.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

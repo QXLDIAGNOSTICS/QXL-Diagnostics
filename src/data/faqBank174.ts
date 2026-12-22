@@ -42,7 +42,7 @@ export const FAQ_BANK_CATEGORIES: FaqBankCategory[] = [
     ],
   },
   {
-    id: "prices",
+    id: "price",
     name: "Prices, charges and payment for home blood tests",
     subtitle: "What home collection costs, why prices differ between labs, and how to claim tax or insurance benefits.",
     faqs: [

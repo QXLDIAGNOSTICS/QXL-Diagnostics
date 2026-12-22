@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { enAlternates } from "@/content/kn/common";
 import { notFound } from "next/navigation";
-import { serverApi } from "@/lib/serverApi";
+import { loadSpecialities } from "@/lib/specialities";
 import { SITE_URL } from "@/lib/businessInfo";
-import type { Speciality } from "@/lib/api";
-import fallbackSpecialities from "@/data/specialitiesFallback.json";
 import SpecialityView from "./SpecialityView";
 import { fitDescription } from "@/lib/seo/description";
 
@@ -17,12 +15,6 @@ const LOGO_URL =
 
 interface Props {
   params: Promise<{ slug: string }>;
-}
-
-/** Specialities come from the CMS; the bundled snapshot is used only if the API is unreachable. */
-async function loadSpecialities(): Promise<Speciality[]> {
-  const live = await serverApi.specialities.list();
-  return live.length > 0 ? live : (fallbackSpecialities as unknown as Speciality[]);
 }
 
 export async function generateStaticParams() {

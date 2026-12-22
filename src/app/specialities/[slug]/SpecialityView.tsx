@@ -131,7 +131,7 @@ export default function SpecialityView({ speciality: s, others, logoUrl }: Props
                   <div key={t.name} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:border-sky-400 hover:shadow-md transition-all">
                     <div className={`flex flex-col md:flex-row justify-between gap-3${t.price ? ' items-start md:items-center' : ''}`}>
                       <div className="flex-1">
-                        <h3 className="text-lg font-bold text-gray-900 mb-1">{t.name}</h3>
+                        <h3 className="text-lg font-bold text-gray-900 mb-1">{t.href ? <Link href={t.href} className="hover:text-sky-700 underline underline-offset-4 decoration-sky-200">{t.name}</Link> : t.name}</h3>
                         <p className="text-gray-600 text-sm mb-3">{t.tests}</p>
                         <div className="flex flex-wrap gap-4 text-xs text-gray-500">
                           <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> TAT: {t.tat}</span>
@@ -145,14 +145,14 @@ export default function SpecialityView({ speciality: s, others, logoUrl }: Props
                             {t.old_price ? <span className="text-xs text-slate-400 line-through">₹{t.old_price}</span> : null}
                           </div>
                           <Link
-                            href={`/book?package=${encodeURIComponent(t.name)}`}
+                            href={t.href ? `/book?test=${encodeURIComponent(t.href.slice(1))}` : `/book?package=${encodeURIComponent(t.name)}`}
                             className="bg-[#2563eb] text-white font-extrabold px-5 py-2.5 rounded-xl whitespace-nowrap hover:bg-[#1d4ed8] transition-all text-xs uppercase tracking-wider shadow-md text-center"
                           >
                             Book Now @ ₹{t.price}
                           </Link>
                         </div>
                       ) : (
-                        <Link href={`/book?package=${encodeURIComponent(t.name)}`} className="self-start bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg whitespace-nowrap hover:bg-sky-700 transition-colors text-sm">Book Now</Link>
+                        <Link href={t.href ?? `/book?package=${encodeURIComponent(t.name)}`} className="self-start bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg whitespace-nowrap hover:bg-sky-700 transition-colors text-sm">{t.href ? "Learn more" : "Book Now"}</Link>
                       )}
                     </div>
                   </div>

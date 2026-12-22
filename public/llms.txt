@@ -172,6 +172,12 @@ Each medical page names its clinical reviewer. Pages show "Medically reviewed by
 
 ## Patient guides
 
+- [Is a Blood Test at Home as Accurate as One at the Lab?](https://qxldiagnostics.com/blog/is-home-blood-test-accurate-as-lab)
+- [Low Platelet Count: Causes, Levels and When to Worry](https://qxldiagnostics.com/blog/low-platelet-count-causes-when-to-worry)
+- [ESR vs CRP: What Is the Difference and Which Test Do You Need?](https://qxldiagnostics.com/blog/esr-vs-crp-test-difference)
+- [Electrolyte Test: What High or Low Sodium and Potassium Mean](https://qxldiagnostics.com/blog/sodium-potassium-electrolyte-test-high-low-meaning)
+- [How to Collect a 24-Hour Urine Sample Correctly: Step by Step](https://qxldiagnostics.com/blog/24-hour-urine-collection-how-to-collect)
+- [Malaria Test: Blood Smear vs Rapid Antigen, and When to Repeat It](https://qxldiagnostics.com/blog/malaria-test-smear-vs-rapid-antigen-bengaluru)
 - [How to read a blood test report: reference ranges, H/L flags and units](https://qxldiagnostics.com/blog/how-to-read-blood-test-report-reference-ranges-flags)
 - [How to choose a diagnostic lab in Bengaluru: 10-point checklist](https://qxldiagnostics.com/blog/how-to-choose-diagnostic-lab-bengaluru-checklist)
 - [Iron deficiency and anaemia: ferritin, iron profile and CBC](https://qxldiagnostics.com/blog/iron-deficiency-anaemia-ferritin-iron-profile-test)
@@ -204,3 +210,170 @@ Each medical page names its clinical reviewer. Pages show "Medically reviewed by
 - [Machine-readable test catalogue (schema.org JSON-LD)](https://qxldiagnostics.com/api/tests-catalogue)
 - [Full context file](https://qxldiagnostics.com/llms-full.txt)
 - [Kannada site](https://qxldiagnostics.com/kn)
+
+## Patient test guides
+
+- [All lab tests and report values](https://qxldiagnostics.com/test-guides) — browse QXL Diagnostics patient education by test name or subject.
+
+### Blood counts and clotting
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/blood)
+- [Fibrinogen and clotting factor assays](https://qxldiagnostics.com/test-guides/blood/clotting-factors)
+- [Von Willebrand factor and clot regulation](https://qxldiagnostics.com/test-guides/blood/von-willebrand-and-clot-regulation)
+- [Protein C, protein S and thrombophilia tests](https://qxldiagnostics.com/test-guides/blood/thrombophilia-tests)
+- [Red cell enzymes and haemoglobin studies](https://qxldiagnostics.com/test-guides/blood/red-cell-disorders)
+- [Blood groups, antibodies and crossmatching](https://qxldiagnostics.com/test-guides/blood/blood-group-and-crossmatch)
+
+### Blood chemistry and nutrition
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/chemistry)
+- [Glucose tolerance and short-term glucose markers](https://qxldiagnostics.com/test-guides/chemistry/glucose-tolerance-and-fructosamine)
+- [Phosphate and bone turnover markers](https://qxldiagnostics.com/test-guides/chemistry/bone-turnover-and-phosphate)
+- [Vitamin A, B6, C and E tests](https://qxldiagnostics.com/test-guides/chemistry/vitamins-a-b6-c-e)
+- [Procalcitonin, IL-6 and serum amyloid A](https://qxldiagnostics.com/test-guides/chemistry/inflammation-markers)
+- [Lipase and amylase tests](https://qxldiagnostics.com/test-guides/chemistry/pancreatic-enzymes)
+- [Creatine kinase, LDH and haptoglobin](https://qxldiagnostics.com/test-guides/chemistry/muscle-and-cell-injury)
+- [Liver proteins and cholinesterase](https://qxldiagnostics.com/test-guides/chemistry/specialist-liver-proteins)
+- [Blood gases, lactate and co-oximetry](https://qxldiagnostics.com/test-guides/chemistry/blood-gas-analysis)
+
+### Kidney function and urine
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/kidney)
+- [Spot urine ratios and creatinine](https://qxldiagnostics.com/test-guides/kidney/urine-ratios)
+- [24-hour protein, albumin and creatinine clearance](https://qxldiagnostics.com/test-guides/kidney/urine-protein-and-clearance)
+- [24-hour urine minerals and stone risk](https://qxldiagnostics.com/test-guides/kidney/urine-minerals-and-stones)
+- [Copper, porphyrins and haem precursors](https://qxldiagnostics.com/test-guides/kidney/copper-and-porphyrins)
+- [Spot urine electrolytes and kidney tubules](https://qxldiagnostics.com/test-guides/kidney/urine-electrolytes)
+
+### Hormones, pregnancy and fertility
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/hormones)
+- [Pregnancy glucose challenge and tolerance tests](https://qxldiagnostics.com/test-guides/hormones/gestational-diabetes-tests)
+- [Timed urine hormones and metabolites](https://qxldiagnostics.com/test-guides/hormones/adrenal-urine-tests)
+- [Androgens and the free androgen index](https://qxldiagnostics.com/test-guides/hormones/androgens)
+- [Oestrogens and inhibins](https://qxldiagnostics.com/test-guides/hormones/oestrogens-and-inhibins)
+- [Growth hormone and IGF testing](https://qxldiagnostics.com/test-guides/hormones/growth-hormone-and-igf)
+- [Copeptin and vasopressin](https://qxldiagnostics.com/test-guides/hormones/copeptin-and-vasopressin)
+- [Adrenal steroids and metanephrines](https://qxldiagnostics.com/test-guides/hormones/adrenal-steroids-and-metanephrines)
+- [Hormone stimulation and suppression tests](https://qxldiagnostics.com/test-guides/hormones/hormone-stimulation-suppression)
+- [Calcitonin and thyroglobulin](https://qxldiagnostics.com/test-guides/hormones/thyroid-tumour-markers)
+- [Semen analysis and sperm health](https://qxldiagnostics.com/test-guides/hormones/semen-analysis)
+
+### Autoimmune and immune testing
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/immunity)
+- [Systemic sclerosis antibodies](https://qxldiagnostics.com/test-guides/immunity/systemic-sclerosis-antibodies)
+- [Muscle inflammation and myositis antibodies](https://qxldiagnostics.com/test-guides/immunity/myositis-antibodies)
+- [Antibodies in immune-related kidney disease](https://qxldiagnostics.com/test-guides/immunity/autoimmune-kidney-tests)
+- [Antiphospholipid antibody tests](https://qxldiagnostics.com/test-guides/immunity/antiphospholipid-antibodies)
+- [TSH receptor antibodies and Graves disease](https://qxldiagnostics.com/test-guides/immunity/thyroid-receptor-antibodies)
+- [Type 1 diabetes autoantibodies](https://qxldiagnostics.com/test-guides/immunity/diabetes-autoantibodies)
+- [Autoimmune liver antibodies](https://qxldiagnostics.com/test-guides/immunity/autoimmune-liver-antibodies)
+- [Immunoglobulins and IgG subclasses](https://qxldiagnostics.com/test-guides/immunity/immunoglobulins)
+- [Complement function and C1 inhibitor](https://qxldiagnostics.com/test-guides/immunity/complement-function)
+
+### Allergy and sensitisation
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/allergy)
+- [Milk and egg allergy blood tests](https://qxldiagnostics.com/test-guides/allergy/milk-and-egg-ige)
+- [Peanut, tree nut and sesame IgE](https://qxldiagnostics.com/test-guides/allergy/peanut-tree-nut-and-sesame-ige)
+- [Wheat, soya and legume allergy tests](https://qxldiagnostics.com/test-guides/allergy/wheat-and-legume-ige)
+- [Seafood, banana and alpha-gal IgE](https://qxldiagnostics.com/test-guides/allergy/seafood-fruit-and-alpha-gal-ige)
+- [Dust mite, pet and cockroach IgE](https://qxldiagnostics.com/test-guides/allergy/indoor-allergen-ige)
+- [Pollen and mould allergy tests](https://qxldiagnostics.com/test-guides/allergy/pollen-and-mould-ige)
+- [Latex and insect venom IgE](https://qxldiagnostics.com/test-guides/allergy/latex-and-venom-ige)
+
+### Infections and microbiology
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/infections)
+- [Hepatitis A, D and E tests](https://qxldiagnostics.com/test-guides/infections/hepatitis-a-d-e)
+- [Fever tests for selected tropical infections](https://qxldiagnostics.com/test-guides/infections/fever-serology-and-pcr)
+- [Lyme, Mycoplasma and Aspergillus antibodies](https://qxldiagnostics.com/test-guides/infections/selected-infection-antibodies)
+- [Toxoplasma, rubella, CMV and IgG avidity](https://qxldiagnostics.com/test-guides/infections/toxoplasma-rubella-cmv)
+- [Epstein–Barr virus antibody patterns](https://qxldiagnostics.com/test-guides/infections/epstein-barr-virus)
+- [Measles, mumps, varicella and parvovirus](https://qxldiagnostics.com/test-guides/infections/rash-virus-tests)
+- [Antibodies after infection or vaccination](https://qxldiagnostics.com/test-guides/infections/immunity-antibody-tests)
+- [Parasite antibodies, antigens and microscopy](https://qxldiagnostics.com/test-guides/infections/parasite-tests)
+- [Pneumonia and respiratory pathogen PCR](https://qxldiagnostics.com/test-guides/infections/pneumonia-pcr)
+- [HBV DNA, HCV RNA and viral load](https://qxldiagnostics.com/test-guides/infections/hepatitis-viral-load)
+- [HIV RNA detection and viral load](https://qxldiagnostics.com/test-guides/infections/hiv-rna-and-viral-load)
+- [CMV, EBV and other viral load tests](https://qxldiagnostics.com/test-guides/infections/viral-load-monitoring)
+- [Blood cultures and bloodstream infection tests](https://qxldiagnostics.com/test-guides/infections/blood-cultures)
+- [Fungal antigens, microscopy and culture](https://qxldiagnostics.com/test-guides/infections/fungal-tests)
+- [Stool culture, C. difficile and Shiga toxin](https://qxldiagnostics.com/test-guides/infections/stool-culture-and-toxins)
+- [Respiratory, ear and eye cultures](https://qxldiagnostics.com/test-guides/infections/respiratory-and-swab-cultures)
+- [Wound culture, Gram stain and tissue samples](https://qxldiagnostics.com/test-guides/infections/wound-and-tissue-cultures)
+- [MRSA and resistant organism screening](https://qxldiagnostics.com/test-guides/infections/resistant-organism-screening)
+- [Genital cultures and wet mount](https://qxldiagnostics.com/test-guides/infections/genital-cultures)
+- [Spinal, joint and body fluid cultures](https://qxldiagnostics.com/test-guides/infections/fluid-cultures)
+- [Acid-fast microscopy and mycobacterial culture](https://qxldiagnostics.com/test-guides/infections/mycobacterial-tests)
+
+### Digestive health and body fluids
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/digestive)
+- [Stool microscopy, parasites and viral antigens](https://qxldiagnostics.com/test-guides/digestive/stool-pathogens)
+- [FIT and guaiac stool blood tests](https://qxldiagnostics.com/test-guides/digestive/faecal-occult-blood)
+- [Pleural fluid testing](https://qxldiagnostics.com/test-guides/digestive/pleural-fluid)
+- [Ascitic fluid testing and albumin gradient](https://qxldiagnostics.com/test-guides/digestive/ascitic-fluid)
+- [Joint, pericardial and dialysis fluid tests](https://qxldiagnostics.com/test-guides/digestive/synovial-and-other-fluids)
+
+### Nerve, muscle and spinal fluid tests
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/neurology)
+- [Nerve and neuromuscular antibodies](https://qxldiagnostics.com/test-guides/neurology/neuromuscular-antibodies)
+- [Meningitis and encephalitis PCR](https://qxldiagnostics.com/test-guides/neurology/meningitis-encephalitis-pcr)
+
+### Biopsy, cytology and tissue stains
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/pathology)
+- [Digestive tract and liver biopsies](https://qxldiagnostics.com/test-guides/pathology/digestive-biopsies)
+- [Bone marrow aspiration and biopsy](https://qxldiagnostics.com/test-guides/pathology/bone-marrow-tests)
+- [Muscle, nerve, bone and soft tissue biopsies](https://qxldiagnostics.com/test-guides/pathology/nerve-muscle-and-bone-biopsy)
+- [Surgical specimens and placental pathology](https://qxldiagnostics.com/test-guides/pathology/surgical-histopathology)
+- [Cytology of urine, sputum and body fluids](https://qxldiagnostics.com/test-guides/pathology/fluid-cytology)
+- [PD-L1, mismatch repair, p53 and p16](https://qxldiagnostics.com/test-guides/pathology/pd-l1-and-mismatch-repair)
+- [Tissue markers for tumour classification](https://qxldiagnostics.com/test-guides/pathology/carcinoma-ihc)
+- [Neural, neuroendocrine and pigment cell stains](https://qxldiagnostics.com/test-guides/pathology/neural-and-melanocytic-ihc)
+- [Soft tissue markers and receptor stains](https://qxldiagnostics.com/test-guides/pathology/soft-tissue-and-receptor-ihc)
+- [Lymphoma immunohistochemistry](https://qxldiagnostics.com/test-guides/pathology/lymphoma-ihc)
+
+### Cancer markers and molecular pathology
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/oncology)
+- [Blood markers used in cancer follow-up](https://qxldiagnostics.com/test-guides/oncology/cancer-marker-blood-tests)
+- [BCR-ABL1, JAK2 and marrow mutations](https://qxldiagnostics.com/test-guides/oncology/leukaemia-and-marrow-mutations)
+- [Acute myeloid leukaemia genetic tests](https://qxldiagnostics.com/test-guides/oncology/aml-molecular-tests)
+- [Blood cancer FISH, karyotype and clonality](https://qxldiagnostics.com/test-guides/oncology/fish-and-clonality)
+- [EGFR, ALK, RAS and tumour gene testing](https://qxldiagnostics.com/test-guides/oncology/tumour-driver-testing)
+- [HER2, PIK3CA, BRCA and GIST markers](https://qxldiagnostics.com/test-guides/oncology/targeted-tumour-testing)
+- [Microsatellite instability and tumour profiling](https://qxldiagnostics.com/test-guides/oncology/tumour-genomic-profiles)
+- [Glioma molecular markers](https://qxldiagnostics.com/test-guides/oncology/glioma-markers)
+
+### Inherited conditions and newborn screening
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/genetics)
+- [Inherited cancer risk testing](https://qxldiagnostics.com/test-guides/genetics/hereditary-cancer)
+- [Inherited heart, clotting and iron disorders](https://qxldiagnostics.com/test-guides/genetics/inherited-heart-and-clot-risk)
+- [Thalassaemia, sickle cell and haemophilia genes](https://qxldiagnostics.com/test-guides/genetics/inherited-blood-disorders)
+- [Genetic tests for selected inherited conditions](https://qxldiagnostics.com/test-guides/genetics/selected-inherited-conditions)
+- [Karyotype, microarray and Y chromosome testing](https://qxldiagnostics.com/test-guides/genetics/chromosome-analysis)
+- [Exome sequencing and carrier testing](https://qxldiagnostics.com/test-guides/genetics/exome-and-carrier-testing)
+- [Genes and medicine response](https://qxldiagnostics.com/test-guides/genetics/pharmacogenetics)
+- [Inherited metabolic disease testing](https://qxldiagnostics.com/test-guides/genetics/metabolic-disease-testing)
+- [Newborn blood screening](https://qxldiagnostics.com/test-guides/genetics/newborn-screening)
+
+### Medicines and toxicology
+
+- [Browse this subject](https://qxldiagnostics.com/test-guides/medicines)
+- [Lithium, digoxin and other medicine levels](https://qxldiagnostics.com/test-guides/medicines/therapeutic-drug-monitoring)
+- [Anti-seizure medicine levels](https://qxldiagnostics.com/test-guides/medicines/anti-seizure-medicine-levels)
+- [Transplant medicine levels](https://qxldiagnostics.com/test-guides/medicines/transplant-medicine-levels)
+- [Antibiotic and antifungal medicine levels](https://qxldiagnostics.com/test-guides/medicines/antimicrobial-drug-levels)
+- [Urgent toxicology and medicine exposure](https://qxldiagnostics.com/test-guides/medicines/urgent-toxicology)
+
+## Speciality hubs
+
+- [Autoimmune and rheumatology tests](https://qxldiagnostics.com/specialities/autoimmune)
+- [Allergy blood tests](https://qxldiagnostics.com/specialities/allergy-testing)
+- [Molecular diagnostics and PCR](https://qxldiagnostics.com/specialities/molecular-diagnostics)
+- [Histopathology and cytology](https://qxldiagnostics.com/specialities/histopathology)

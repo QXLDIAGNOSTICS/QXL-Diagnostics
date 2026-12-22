@@ -271,6 +271,12 @@ export default function TestsPage() {
         </div>
       </section>
 
+      <div className="container mx-auto px-4 max-w-7xl pt-6">
+        <Link href="/test-guides" className="block rounded-2xl border border-slate-200 bg-[#EFF6FF] p-4 text-sm font-extrabold text-[#0f2d5e] hover:border-[#2563eb]">
+          Patient test guides: 1,000 lab tests and report values explained →
+        </Link>
+      </div>
+
       {/* Main Directory Listing */}
       <main className="max-w-[1260px] mx-auto px-4 py-4 sm:py-8">
         <div className="flex items-center justify-between mb-6">

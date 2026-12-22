@@ -482,6 +482,8 @@ export interface SpecialityProfile {
   sample: string;
   price?: number | null;
   old_price?: number | null;
+  /** Page that explains this test, e.g. "/ana-test". */
+  href?: string;
 }
 
 export interface SpecialityDirectory {

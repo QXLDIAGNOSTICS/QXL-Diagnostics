@@ -41,7 +41,7 @@ export function cleanSitemapEntries(entries: SitemapEntry[]): SitemapEntry[] {
     if (isRedirectSource(p)) p = resolveRedirect(p);
     if (SITEMAP_EXCLUDE.has(p)) continue;
     const prev = out.get(p);
-    const cur = { ...e, path: p };
+    const cur = { ...e, path: p, lastModified: e.lastModified ?? pageChangedOn(p) };
     if (!prev) out.set(p, cur);
     else {
       const a = isoDate(prev.lastModified);

@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -545,6 +546,7 @@ export default async function SexualHealthLandingPageDynamic({ params }: PagePro
         )}
 
         {/* Clinical Review Notice */}
+        <TestGuideInsert path={`/sexual-health/${slug}`} />
         <MedicalReviewNotice path={`/sexual-health/${slug}`} />
 
         {/* Sexual Health Navigation Bar */}

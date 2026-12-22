@@ -31,6 +31,7 @@ export async function GET() {
         {
           path: canonicalTestPath(t.slug),
           name: t.name,
+          alternateNames: t.aliases.filter((a) => a.toLowerCase() !== t.name.toLowerCase()),
           priceInr: t.price,
           mrpInr: t.mrp,
           turnaround: t.tat,

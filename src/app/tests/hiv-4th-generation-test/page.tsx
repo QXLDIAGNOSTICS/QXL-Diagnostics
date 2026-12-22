@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -217,6 +218,7 @@ export default function HivFourthGenTestPage() {
         </section>
 
         <HivTestingSafeguards variant="hiv" />
+        <TestGuideInsert path="/tests/hiv-4th-generation-test" />
         <MedicalReviewNotice path="/tests/hiv-4th-generation-test" />
         <SexualHealthNav currentPath="/tests/hiv-4th-generation-test" />
       </main>

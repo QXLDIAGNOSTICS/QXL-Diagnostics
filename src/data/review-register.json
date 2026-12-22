@@ -3317,6 +3317,734 @@
   "reviewer": "pillai",
   "status": "pending"
  },
+ "/test-guides/allergy/indoor-allergen-ige": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/allergy/latex-and-venom-ige": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/allergy/milk-and-egg-ige": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/allergy/peanut-tree-nut-and-sesame-ige": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/allergy/pollen-and-mould-ige": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/allergy/seafood-fruit-and-alpha-gal-ige": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/allergy/wheat-and-legume-ige": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/blood/blood-group-and-crossmatch": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/blood/clotting-factors": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/blood/red-cell-disorders": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/blood/thrombophilia-tests": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/blood/von-willebrand-and-clot-regulation": {
+  "approver": "muruda",
+  "department": "Haematology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/chemistry/blood-gas-analysis": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/chemistry/bone-turnover-and-phosphate": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/chemistry/glucose-tolerance-and-fructosamine": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/chemistry/inflammation-markers": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/chemistry/muscle-and-cell-injury": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/chemistry/pancreatic-enzymes": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/chemistry/specialist-liver-proteins": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/chemistry/vitamins-a-b6-c-e": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/digestive/ascitic-fluid": {
+  "approver": "muruda",
+  "department": "Clinical Pathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/digestive/faecal-occult-blood": {
+  "approver": "muruda",
+  "department": "Clinical Pathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/digestive/pleural-fluid": {
+  "approver": "muruda",
+  "department": "Clinical Pathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/digestive/stool-pathogens": {
+  "approver": "muruda",
+  "department": "Clinical Pathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/digestive/synovial-and-other-fluids": {
+  "approver": "muruda",
+  "department": "Clinical Pathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/chromosome-analysis": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/exome-and-carrier-testing": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/hereditary-cancer": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/inherited-blood-disorders": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/inherited-heart-and-clot-risk": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/metabolic-disease-testing": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/newborn-screening": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/pharmacogenetics": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/genetics/selected-inherited-conditions": {
+  "approver": "muruda",
+  "department": "Molecular Diagnostics",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/adrenal-steroids-and-metanephrines": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/adrenal-urine-tests": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/androgens": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/copeptin-and-vasopressin": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/gestational-diabetes-tests": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/growth-hormone-and-igf": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/hormone-stimulation-suppression": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/oestrogens-and-inhibins": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/semen-analysis": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/hormones/thyroid-tumour-markers": {
+  "approver": "muruda",
+  "department": "Endocrinology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/antiphospholipid-antibodies": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/autoimmune-kidney-tests": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/autoimmune-liver-antibodies": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/complement-function": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/diabetes-autoantibodies": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/immunoglobulins": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/myositis-antibodies": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/systemic-sclerosis-antibodies": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/immunity/thyroid-receptor-antibodies": {
+  "approver": "muruda",
+  "department": "Immunology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/blood-cultures": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/epstein-barr-virus": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/fever-serology-and-pcr": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/fluid-cultures": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/fungal-tests": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/genital-cultures": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/hepatitis-a-d-e": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/hepatitis-viral-load": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/hiv-rna-and-viral-load": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/immunity-antibody-tests": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/mycobacterial-tests": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/parasite-tests": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/pneumonia-pcr": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/rash-virus-tests": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/resistant-organism-screening": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/respiratory-and-swab-cultures": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/selected-infection-antibodies": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/stool-culture-and-toxins": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/toxoplasma-rubella-cmv": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/viral-load-monitoring": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/infections/wound-and-tissue-cultures": {
+  "approver": "muruda",
+  "department": "Microbiology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/kidney/copper-and-porphyrins": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/kidney/urine-electrolytes": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/kidney/urine-minerals-and-stones": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/kidney/urine-protein-and-clearance": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/kidney/urine-ratios": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/medicines/anti-seizure-medicine-levels": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/medicines/antimicrobial-drug-levels": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/medicines/therapeutic-drug-monitoring": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/medicines/transplant-medicine-levels": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/medicines/urgent-toxicology": {
+  "approver": "muruda",
+  "department": "Clinical Biochemistry",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/neurology/meningitis-encephalitis-pcr": {
+  "approver": "muruda",
+  "department": "Neurology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/neurology/neuromuscular-antibodies": {
+  "approver": "muruda",
+  "department": "Neurology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/oncology/aml-molecular-tests": {
+  "approver": "muruda",
+  "department": "Oncology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/oncology/cancer-marker-blood-tests": {
+  "approver": "muruda",
+  "department": "Oncology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/oncology/fish-and-clonality": {
+  "approver": "muruda",
+  "department": "Oncology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/oncology/glioma-markers": {
+  "approver": "muruda",
+  "department": "Oncology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/oncology/leukaemia-and-marrow-mutations": {
+  "approver": "muruda",
+  "department": "Oncology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/oncology/targeted-tumour-testing": {
+  "approver": "muruda",
+  "department": "Oncology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/oncology/tumour-driver-testing": {
+  "approver": "muruda",
+  "department": "Oncology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/oncology/tumour-genomic-profiles": {
+  "approver": "muruda",
+  "department": "Oncology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/bone-marrow-tests": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/carcinoma-ihc": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/digestive-biopsies": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/fluid-cytology": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/lymphoma-ihc": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/nerve-muscle-and-bone-biopsy": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/neural-and-melanocytic-ihc": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/pd-l1-and-mismatch-repair": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/soft-tissue-and-receptor-ihc": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
+ "/test-guides/pathology/surgical-histopathology": {
+  "approver": "muruda",
+  "department": "Histopathology",
+  "reviewedOn": "2026-12-22",
+  "reviewer": "muruda",
+  "status": "approved"
+ },
  "/testosterone-free": {
   "approver": "muruda",
   "department": "Endocrinology",

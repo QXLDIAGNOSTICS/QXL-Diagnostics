@@ -115,6 +115,9 @@ const nextConfig: NextConfig = {
         destination: "https://qxldiagnostics.com/:path*",
         permanent: true,
       },
+      // Patient test guides have clean URLs only
+      { source: "/test-guides.html", destination: "/test-guides", permanent: true },
+      { source: "/test-guides/:path(.*)\\.html", destination: "/test-guides/:path", permanent: true },
       // ── Pancreatic pack: planned /health/pancreas/* URLs live under /blog ──
       { source: "/health/pancreas/early-warning-signs", destination: "/blog/pancreatic-cancer-early-warning-signs", permanent: true },
       { source: "/health/pancreas/ca-19-9-test", destination: "/blog/ca-19-9-test-pancreatic-cancer", permanent: true },

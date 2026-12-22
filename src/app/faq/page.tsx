@@ -1162,6 +1162,15 @@ export default function SymptomGuideFaq() {
           </div>
         </div>
 
+        <nav aria-label="FAQ topics" className="max-w-4xl mx-auto px-4 mt-6">
+          <h2 className="text-sm font-bold text-[#0f2d5e] mb-2">Browse FAQs by topic</h2>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {FAQ_BANK_CATEGORIES.map((c) => (
+              <li key={c.id}><Link href={`/faq/${c.id}`} className="text-[#2563eb] font-semibold hover:underline">{c.name}</Link></li>
+            ))}
+          </ul>
+        </nav>
+
         {/* 174-Question Approved FAQ Bank */}
         <div className="max-w-4xl mx-auto px-4 mt-8 space-y-6">
           {filteredBankCategories.map((cat) => (

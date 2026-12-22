@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -218,6 +219,7 @@ export default function ChlamydiaGonorrheaPcrPage() {
         </section>
 
         <HivTestingSafeguards variant="sti" />
+        <TestGuideInsert path="/tests/chlamydia-gonorrhea-pcr" />
         <MedicalReviewNotice path="/tests/chlamydia-gonorrhea-pcr" />
         <SexualHealthNav currentPath="/tests/chlamydia-gonorrhea-pcr" />
       </main>

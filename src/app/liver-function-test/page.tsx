@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import type { Metadata } from "next";
 import SeoLandingPage from "@/components/seo/SeoLandingPage";
 import { liverFunctionTest } from "@/lib/seoPages/data/liverFunctionTest";
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SeoLandingPage data={liverFunctionTest} />;
+  return (
+    <>
+      <SeoLandingPage data={liverFunctionTest} />
+      <TestGuideInsert path="/liver-function-test" />
+    </>
+  );
 }

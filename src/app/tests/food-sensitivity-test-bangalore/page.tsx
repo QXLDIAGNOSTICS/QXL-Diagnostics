@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import { getMedicalReview } from "@/lib/medicalReviews";
 
 import React from "react";
@@ -455,6 +456,7 @@ export default function FoodSensitivityTestPage() {
           ))}
         </div>
       </section>
+      <TestGuideInsert path="/tests/food-sensitivity-test-bangalore" />
     </main>
   );
 }

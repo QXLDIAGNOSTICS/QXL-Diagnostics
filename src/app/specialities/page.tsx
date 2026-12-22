@@ -1,13 +1,10 @@
-import { serverApi } from "@/lib/serverApi";
-import type { Speciality } from "@/lib/api";
-import fallbackSpecialities from "@/data/specialitiesFallback.json";
+import { loadSpecialities } from "@/lib/specialities";
 import SpecialitiesGrid from "./SpecialitiesGrid";
 
 export const revalidate = 300;
 
 export default async function SpecialitiesPage() {
-  const live = await serverApi.specialities.list();
-  const specialities = live.length > 0 ? live : (fallbackSpecialities as unknown as Speciality[]);
+  const specialities = await loadSpecialities();
 
   return (
     <div className="bg-[#f8faff] min-h-screen">

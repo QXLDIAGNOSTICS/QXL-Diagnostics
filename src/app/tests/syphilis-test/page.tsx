@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -195,6 +196,7 @@ export default function SyphilisTestPage() {
         </section>
 
         <HivTestingSafeguards variant="sti" />
+        <TestGuideInsert path="/tests/syphilis-test" />
         <MedicalReviewNotice path="/tests/syphilis-test" />
         <SexualHealthNav currentPath="/tests/syphilis-test" />
       </main>

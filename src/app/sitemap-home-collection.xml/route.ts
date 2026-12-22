@@ -1,6 +1,7 @@
 // /sitemap-home-collection.xml - only pages that lib/indexing.ts allows Google to index.
 // Listed in the sitemap index (src/app/sitemap.xml/route.ts). Submit it in Google Search Console
 // and Bing Webmaster Tools. lastmod = the medical review date of these pages (SITE.lastReviewed).
+import { FAQ_CATEGORIES, faqsFor } from '@/home-collection/lib/faq-bank';
 import { TESTS } from '@/home-collection/data/tests';
 import { SITE } from '@/home-collection/data/site';
 import { PAGE_LOCALITIES } from '@/home-collection/lib/content';
@@ -12,8 +13,7 @@ export const dynamic = 'force-static';
 
 export function GET() {
   const lastmod = SITE.lastReviewed;
-  // The FAQ bank is published on the existing /faq page (listed in its own sitemap), not here.
-  const urls: string[] = [routes.cityHub()];
+  const urls: string[] = [routes.cityHub(), ...FAQ_CATEGORIES.filter((c) => faqsFor(c.id).length > 0).map((c) => routes.faqCategory(c.id))];
   for (const t of TESTS) if (isTestCityIndexable(t)) urls.push(routes.testCity(t.slug));
   for (const l of PAGE_LOCALITIES) {
     // Hub is skipped where /locations/<area> already ranks; its test pages still qualify.

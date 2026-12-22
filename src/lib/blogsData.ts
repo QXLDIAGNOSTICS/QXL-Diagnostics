@@ -3,6 +3,7 @@ import { qxlSeriesBlogs } from "./qxlSeriesBlogsData";
 import { qxlSpecialityBlogs } from "./qxlSpecialityBlogsData";
 import { qxlPublicationPackBlogs } from "./qxlPublicationPacksData";
 import { qxlDecember2026Blogs } from "./qxlDecember2026BlogsData";
+import { qxlDecember22Blogs } from "./qxlDecember22BlogsData";
 
 export interface BlogPost {
   id: string;
@@ -40,6 +41,7 @@ export interface BlogPost {
 }
 
 export const defaultBlogs: BlogPost[] = [
+  ...qxlDecember22Blogs,
   ...qxlDecember2026Blogs,
   ...qxlPublicationPackBlogs,
   ...qxlSeriesBlogs,

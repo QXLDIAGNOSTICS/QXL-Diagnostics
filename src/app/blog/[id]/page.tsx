@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -779,6 +780,8 @@ export default async function SingleBlogPage({ params }: Props) {
                   </div>
                 </section>
               )}
+
+              <TestGuideInsert path={`/blog/${blog.slug}`} />
 
               {/* Local facts block (GEO): where and how to get tested, from src/data/facts.json */}
               <section

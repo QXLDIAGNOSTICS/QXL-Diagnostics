@@ -1,3 +1,5 @@
+import { FreeCollectionProgress } from "@/components/qxl/FreeCollectionProgress";
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -493,7 +495,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                   : [
                       "Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, 9th Edition (2024).",
                       "Clinical and Laboratory Standards Institute (CLSI) pre-analytical & analytical quality standards.",
-                      `NABL Accreditation under ISO 15189:2022 — Kengeri Main Laboratory (${NABL_CERTIFICATE}) & Yelahanka North Hub (MC-10025).`,
+                      `NABL Accreditation under ISO 15189:2022 — Kengeri Main Laboratory (${NABL_CERTIFICATE}).`,
                     ]
                 ).map((ref, idx) => (
                   <li key={idx} className="flex items-start gap-2">
@@ -540,6 +542,8 @@ export default async function DynamicSlugTestPage({ params }: Props) {
               </div>
             )}
 
+            <TestGuideInsert path={path} />
+
             {/* Related Tests Grid */}
             {relatedTests.length > 0 && (
               <RelatedTestsGrid tests={relatedTests} />
@@ -585,6 +589,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
                   ? "Home collection for serum; clinical procedure for CSF"
                   : <HomeCollectionFee orderValueInr={priceInr} />}
               </p>
+              {!isSpecialistProcedure && !isSpecimenVarying && <FreeCollectionProgress priceInr={priceInr} />}
               {slug === "typhoid-fever-diagnostic-testing" && (
                 <p className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-4">
                   Covers serology (Typhidot IgM / Widal) on Serum (2 mL). Blood culture is a separate order.

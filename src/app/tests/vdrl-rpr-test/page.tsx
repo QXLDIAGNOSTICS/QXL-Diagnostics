@@ -1,3 +1,4 @@
+import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -237,6 +238,7 @@ export default function VdrlRprTestPage() {
         </section>
 
         <HivTestingSafeguards variant="sti" />
+        <TestGuideInsert path="/tests/vdrl-rpr-test" />
         <MedicalReviewNotice path="/tests/vdrl-rpr-test" />
         <SexualHealthNav currentPath="/tests/vdrl-rpr-test" />
       </main>

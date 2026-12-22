@@ -4,5 +4,6 @@ export const routes = {
   locality: (loc: string) => `/blood-test-at-home/${loc}`,
   testLocality: (loc: string, test: string) => `/blood-test-at-home/${loc}/${test}`,
   faqHub: () => '/faq',
+  faqCategory: (cat: string) => `/faq/${cat}`,
   testCity: (test: string) => `/home-test-price/${test}`,
 };
