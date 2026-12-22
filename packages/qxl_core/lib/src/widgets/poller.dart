@@ -44,7 +44,10 @@ class _PollerState extends State<Poller> with WidgetsBindingObserver {
     final visible = TickerMode.valuesOf(context).enabled;
     if (visible != _visible) {
       _visible = visible;
-      if (visible) _tick();
+      // This runs while the tree is building (e.g. a covering route was just
+      // popped). onTick usually invalidates a provider, which may not happen
+      // mid-build, so refresh right after this frame instead.
+      if (visible) WidgetsBinding.instance.addPostFrameCallback((_) => _tick());
     }
   }
 
