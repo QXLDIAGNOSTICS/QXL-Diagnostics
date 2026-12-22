@@ -59,8 +59,18 @@ def _age_on(dob: date | None, day: date) -> int | None:
 
 
 def address_line(v: HomeVisit) -> str:
-    parts = [v.house, v.street, v.landmark and f"near {v.landmark}", v.locality, v.city, v.pincode]
-    return ", ".join(p for p in parts if p)
+    landmark = v.landmark and v.landmark.strip()
+    if landmark and not landmark.lower().startswith("near "):
+        landmark = f"near {landmark}"
+    parts = [v.house, v.street, landmark, v.locality, v.city, v.pincode]
+    seen: set[str] = set()
+    out = []
+    for p in parts:
+        # A one-line website address can name the area as its house line too.
+        if p and p.strip().lower() not in seen:
+            seen.add(p.strip().lower())
+            out.append(p)
+    return ", ".join(out)
 
 
 async def load_visit(db: AsyncSession, visit_id: uuid.UUID) -> HomeVisit:

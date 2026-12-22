@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -40,6 +41,9 @@ class BookingCreate(BaseModel):
     notes: str | None = None
     is_urgent: bool = False
     visit_type: str = "scheduled"
+    # Home collection: "online" (pay now) or "pay_on_visit" (cash/UPI to the
+    # collector). Decides when the visit reaches Dispatch.
+    payment_mode: Literal["online", "pay_on_visit"] | None = None
 
     @field_validator("preferred_date", "preferred_time")
     @classmethod

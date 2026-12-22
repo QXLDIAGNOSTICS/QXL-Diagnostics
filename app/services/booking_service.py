@@ -473,10 +473,20 @@ async def _resolve_catalog_selection(db: AsyncSession, data: dict) -> dict:
 
 
 async def create_booking(db: AsyncSession, data: dict, user: User | None) -> Booking:
+    from app.core import roles as R
+    from app.services.collect.website import link_website_booking
+
     repo = BookingRepository(db)
-    data = await _resolve_catalog_selection(db, dict(data))
+    data = dict(data)
+    payment_mode = data.pop("payment_mode", None)
+    if payment_mode is None and user is not None and R.is_staff(user.role):
+        # Staff scheduling for a patient: the collector takes payment.
+        payment_mode = "pay_on_visit"
+    data = await _resolve_catalog_selection(db, data)
     await _validate_slot(db, data)
     booking = await repo.create(**data, user_id=user.id if user else None)
+    # Home collection goes to Dispatch as a visit (tests of one checkout share it).
+    await link_website_booking(db, booking, payment_mode=payment_mode)
     await db.commit()
     await db.refresh(booking)
 

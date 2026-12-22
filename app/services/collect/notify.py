@@ -44,6 +44,12 @@ def _service_account() -> dict | None:
     return data
 
 
+def push_configured() -> bool:
+    """Whether the server can send Firebase push (a service-account key is set).
+    The apps show inbox messages as phone notifications themselves when not."""
+    return _service_account() is not None
+
+
 async def _access_token(account: dict) -> str:
     cached = _token_cache.get(account["client_email"])
     if cached and cached[1] > time.time() + 60:

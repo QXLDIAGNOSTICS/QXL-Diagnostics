@@ -303,6 +303,7 @@ async def inbox(user: CurrentUser, db: DbSession, limit: int = 50) -> dict:
     unread = sum(1 for r in rows if r.read_at is None)
     return {
         "unread": unread,
+        "push_enabled": notify.push_configured(),
         "items": [
             {
                 "id": r.id,
