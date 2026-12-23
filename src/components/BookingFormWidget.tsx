@@ -286,6 +286,10 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
       setError("Selected tests are lab walk-in only. Switch to Walk-in Lab Center or remove center-only items.");
       return;
     }
+    if (formData.collectionType === "home" && !/(^|\D)\d{6}(\D|$)/.test(formData.address)) {
+      setError("Please add your 6-digit PIN code to the address so we can send a collector.");
+      return;
+    }
 
     setError(null);
     setSubmitting(true);
@@ -306,7 +310,7 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
       // Bookings already saved during an earlier attempt of this same
       // request are reused, so retrying after a partial failure never
       // creates duplicates.
-      const attemptKey = [formData.name, formData.phone, preferredDate, preferredTime, formData.collectionType].join("|");
+      const attemptKey = [formData.name, formData.phone, preferredDate, preferredTime, formData.collectionType, formData.address].join("|");
       if (savedBookingsRef.current.key !== attemptKey) savedBookingsRef.current = { key: attemptKey, byItem: {} };
       const saved = savedBookingsRef.current.byItem;
 
@@ -328,6 +332,8 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
             preferred_date: preferredDate,
             preferred_time: preferredTime,
             notes: formData.message || undefined,
+            // A coordinator confirms by phone; payment is online later or to the collector.
+            payment_mode: formData.collectionType === "home" ? "pay_on_visit" : undefined,
           });
           saved[item.id] = booking;
           created.push(booking);

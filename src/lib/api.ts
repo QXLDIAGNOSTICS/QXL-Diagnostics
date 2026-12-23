@@ -180,6 +180,9 @@ export interface BookingCreate {
   preferred_time: string;
   notes?: string | null;
   is_urgent?: boolean;
+  /** Home collection: "online" (pay now) or "pay_on_visit" (cash/UPI to the
+   * collector). Pay-on-visit bookings go straight to the collector queue. */
+  payment_mode?: 'online' | 'pay_on_visit';
 }
 
 export interface BookingAdminUpdate {
