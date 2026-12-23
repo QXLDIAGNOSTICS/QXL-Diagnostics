@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Joint Pain: Causes, Tests & Warning Signs | QXL Diagnostics",
   description: "Joint pain may be caused by osteoarthritis, rheumatoid arthritis, gout, viral infections, dengue or chikungunya. Learn which tests may be appropriate.",
     alternates: { canonical: `${SITE_URL}/health/joint-pain-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Joint Pain: Causes, Tests & Warning Signs | QXL Diagnostics",
     description: "Joint pain may be caused by osteoarthritis, rheumatoid arthritis, gout, viral infections, dengue or chikungunya. Learn which tests may be appropriate.",
     url: `${SITE_URL}/health/joint-pain-causes`,

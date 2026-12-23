@@ -1,9 +1,10 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { getMedicalReview } from "@/lib/medicalReviews";
 
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   AlertTriangle,
@@ -36,8 +37,8 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  openGraph: {
-    title: "STI Screening After Oral Sex – Throat Swab PCR & Comprehensive Blood Testing",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("STI Screening After Oral Sex – Throat Swab PCR & Comprehensive Blood Testing"),
     description:
       "Understand which blood, throat swab and urine tests are appropriate after sexual exposure. Confidential STI testing enquiries in Bengaluru.",
     url: `${SITE_URL}/sexual-health/sti-testing-after-oral-sex`,
@@ -209,10 +210,10 @@ export default function StiTestingAfterOralSexPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="oral-sti-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumb Navigation */}

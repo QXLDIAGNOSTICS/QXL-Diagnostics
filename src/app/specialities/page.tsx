@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import { loadSpecialities } from "@/lib/specialities";
 import SpecialitiesGrid from "./SpecialitiesGrid";
 
@@ -8,6 +9,7 @@ export default async function SpecialitiesPage() {
 
   return (
     <div className="bg-[#f8faff] min-h-screen">
+      <BreadcrumbLd path="/specialities" name="Specialities" />
       <section
         className="relative overflow-hidden py-12 border-b border-sky-100"
         style={{ background: 'linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 55%, #eff6ff 100%)' }}

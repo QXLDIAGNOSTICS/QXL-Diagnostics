@@ -1,9 +1,11 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
 import type { Metadata } from "next";
 import RakshaBandhanClientPage from "./RakshaBandhanClientPage";
 
 export const metadata: Metadata = {
-  title: "Full Body Health Checkup (80 Params - ₹800) in Bengaluru | QXL Diagnostics",
-  description: "Comprehensive 80-parameter full body health checkup package from QXL Diagnostics (₹800). Includes doorstep home sample collection (free above ₹1,000) across Bengaluru.",
+  title: fitTitle("Full Body Health Checkup (80 Params - ₹800) in Bengaluru | QXL Diagnostics"),
+  description: fitDescription("Comprehensive 80-parameter full body health checkup package from QXL Diagnostics (₹800). Includes doorstep home sample collection (free above ₹1,000) across Bengaluru."),
   keywords: [
     "full body checkup Bangalore",
     "full body health checkup 80 parameters",
@@ -16,8 +18,8 @@ export const metadata: Metadata = {
     canonical: "https://qxldiagnostics.com/raksha-bandhan-health-checkup-bangalore",
   },
   openGraph: {
-    title: "Full Body Health Checkup (80 Params - ₹800) in Bengaluru | QXL Diagnostics",
-    description: "Special ₹800 preventive full body health checkup (80 Health Parameters · 8 Major Health Areas) from QXL Diagnostics. Home sample collection (free above ₹1,000) across Bengaluru.",
+    title: fitTitle("Full Body Health Checkup (80 Params - ₹800) in Bengaluru | QXL Diagnostics"),
+    description: fitDescription("Special ₹800 preventive full body health checkup (80 Health Parameters · 8 Major Health Areas) from QXL Diagnostics. Home sample collection (free above ₹1,000) across Bengaluru."),
     url: "https://qxldiagnostics.com/raksha-bandhan-health-checkup-bangalore",
     siteName: "QXL Diagnostics",
     images: [
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Full Body Health Checkup (80 Params - ₹800) in Bengaluru | QXL Diagnostics",
+    title: fitTitle("Full Body Health Checkup (80 Params - ₹800) in Bengaluru | QXL Diagnostics"),
     description: "An 80-parameter preventive full body health checkup for ₹800 from QXL Diagnostics with home collection (free above ₹1,000).",
     images: ["https://qxldiagnostics.com/images/posters/165a1294-8527-4943-ba13-ac45a6139251.jpeg"],
   },

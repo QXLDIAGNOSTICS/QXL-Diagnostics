@@ -1,3 +1,4 @@
+import { fitDescription } from "@/lib/seo/description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, Phone, ShieldCheck, ChevronRight, Award, Building2 } from "lucide-react";
@@ -6,7 +7,7 @@ import { NABL_CERTIFICATE, PHONE_DISPLAY, WHATSAPP_LINK } from "@/lib/businessIn
 export const metadata: Metadata = {
   title: "QXL Diagnostic Centres & Hubs | Bengaluru",
   description:
-    "Explore QXL Diagnostics super speciality labs and express collection hubs across Bengaluru. NABL-accredited laboratories in Kengeri (NABLM1126KA10694) and North Hub, Yelahanka (MC-10025), plus doorstep home collection.",
+    fitDescription("Explore QXL Diagnostics super speciality labs and express collection hubs across Bengaluru. NABL-accredited laboratories in Kengeri (NABLM1126KA10694) and North Hub, Yelahanka (MC-10025), plus doorstep home collection."),
 };
 
 export default function QXlIndexPage() {

@@ -1,3 +1,4 @@
+import { fitTitle } from "@/lib/seo/title";
 import type { Metadata } from 'next';
 import {
   SITE_URL,
@@ -36,8 +37,8 @@ const FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: '24x7 lab testing in Bengaluru: hours, emergency samples and night support',
-  description: ANSWER,
+  title: fitTitle('24x7 Lab Testing in Bengaluru: Hours & Urgent Samples | QXL'),
+  description: 'QXL Diagnostics processes samples 24x7 at its NABL-accredited Kengeri lab. See walk-in and home collection hours, and how to send an urgent sample at night.',
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 

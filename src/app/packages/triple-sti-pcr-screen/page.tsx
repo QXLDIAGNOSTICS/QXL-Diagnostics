@@ -1,7 +1,8 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import { ShieldCheck, ChevronRight, Phone, MessageSquare, ArrowRight, FlaskConical, Clock, Lock } from 'lucide-react';
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK } from '@/lib/businessInfo';
 import { QXL_STI_PACKAGES } from '@/lib/sexualHealthData';
@@ -13,13 +14,13 @@ import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 const pkg = QXL_STI_PACKAGES.find(p => p.code === 'QXL-STI-05')!;
 
 export const metadata: Metadata = {
-  title: "Triple STI Multiplex PCR Screen (Chlamydia, Gonorrhea, Trichomonas) | QXL Diagnostics",
+  title: fitTitle("Triple STI Multiplex PCR Screen (Chlamydia, Gonorrhea, Trichomonas) | QXL Diagnostics"),
   description:
     "Confidential Triple STI PCR screen in Bengaluru. First-catch urine molecular testing for Chlamydia trachomatis, Neisseria gonorrhoeae, and Trichomonas vaginalis.",
   alternates: {
     canonical: `${SITE_URL}/packages/triple-sti-pcr-screen`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Triple STI Multiplex PCR Screen | QXL Diagnostics",
     description: "Gold standard 3-target urine PCR for Chlamydia, Gonorrhea, and Trichomonas in Bengaluru.",
     url: `${SITE_URL}/packages/triple-sti-pcr-screen`,
@@ -62,10 +63,10 @@ export default function TripleStiPcrPackagePage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="triple-sti-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

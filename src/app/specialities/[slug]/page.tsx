@@ -1,3 +1,7 @@
+import { fitTitle } from "@/lib/seo/title";
+import { JsonLd } from "@/components/qxl/JsonLd";
+import { faqNode, medicalPageGraph } from "@/lib/qxl/schema";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { enAlternates } from "@/content/kn/common";
@@ -25,14 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const spec = (await loadSpecialities()).find((s) => s.slug === slug);
   if (!spec) return { title: "Speciality not found" };
-  const title = spec.seo_title || `${spec.name} Testing in Bengaluru`;
+  const title = fitTitle(spec.seo_title || `${spec.name} Testing in Bengaluru`);
   const description = fitDescription(spec.seo_description || spec.hero_description) || undefined;
   const url = `${SITE_URL}/specialities/${spec.slug}`;
   return {
     title,
     description,
     alternates: enAlternates(`/specialities/${spec.slug}`, url),
-    openGraph: { title: `${title} | QXL Diagnostics`, description, url },
+    openGraph: { images: [DEFAULT_OG_IMAGE], title, description, url },
   };
 }
 
@@ -41,8 +45,19 @@ export default async function SpecialityPage({ params }: Props) {
   const all = await loadSpecialities();
   const spec = all.find((s) => s.slug === slug);
   if (!spec) notFound();
+  const path = `/specialities/${spec.slug}`;
+  const schema = medicalPageGraph(
+    {
+      path,
+      title: spec.hero_title || spec.name,
+      description: fitDescription(spec.seo_description || spec.hero_description) || undefined,
+      breadcrumbs: [{ name: "Home", path: "/" }, { name: "Specialities", path: "/specialities" }, { name: spec.name, path }],
+    },
+    spec.faqs.length ? [faqNode(path, spec.faqs.map((f) => ({ question: f.q, answer: f.a })))] : [],
+  );
   return (
     <>
+      <JsonLd data={schema} />
       <SpecialityView
         speciality={spec}
         others={[...all]

@@ -69,7 +69,9 @@ export function PincodeCheck({ onResult }: PincodeCheckProps) {
           ? `Home collection runs ${formatHours(facts.homeCollection)}.`
           : result.ok
             ? `Yes, we collect at home in ${result.area ?? 'your area of Bengaluru'}, ${formatHours(facts.homeCollection)}.`
-            : 'This pincode looks outside Bengaluru. Call or WhatsApp us and we will confirm.'}
+            : pin.startsWith('562')
+              ? 'Some areas on the edge of Bengaluru use this pincode. Call or WhatsApp us and we will confirm whether we collect there.'
+              : 'This pincode looks outside Bengaluru. Call or WhatsApp us and we will confirm.'}
         {result && !result.ok ? (
           <>
             {' '}

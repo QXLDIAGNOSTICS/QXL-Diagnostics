@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {SymptomLanding} from '@/components/qxl-symptoms/SymptomLanding';
@@ -15,7 +16,7 @@ export async function generateMetadata({params}:RouteProps):Promise<Metadata>{
  const canonical=`${siteOrigin}${symptomPath(slug)}`;
  return {title:p.seoTitle,description:fitDescription(p.description),alternates:{canonical},
   robots:{index:reviewed,follow:reviewed},
-  openGraph:{title:p.seoTitle,description:p.description,url:canonical,type:'article',locale:'en_IN',siteName:'QXL Diagnostics'}};
+  openGraph:{ images: [DEFAULT_OG_IMAGE],title:p.seoTitle,description:p.description,url:canonical,type:'article',locale:'en_IN',siteName:'QXL Diagnostics'}};
 }
 export default async function Page({params}:RouteProps){
  const {slug}=await params;const p=symptomBySlug(slug);

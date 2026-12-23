@@ -1,3 +1,5 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { serverApi } from "@/lib/serverApi";
 import type { Speciality } from "@/lib/api";
 import fallbackSpecialities from "@/data/specialitiesFallback.json";
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
   alternates: { canonical: PAGE_URL },
-  openGraph: { title: PAGE_TITLE, description: PAGE_DESCRIPTION, url: PAGE_URL, siteName: "QXL Diagnostics", locale: "en_IN", type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: PAGE_TITLE, description: PAGE_DESCRIPTION, url: PAGE_URL, siteName: "QXL Diagnostics", locale: "en_IN", type: "website" },
 };
 
 export default async function SpecialityTestsPage() {
@@ -39,5 +41,10 @@ export default async function SpecialityTestsPage() {
       benefits: s.directory!.benefits,
       packages: s.directory!.packages,
     }));
-  return <SpecialityTestsView specialities={specialities} />;
+  return (
+    <>
+      <BreadcrumbLd path="/speciality-tests" name="Speciality Tests" />
+      <SpecialityTestsView specialities={specialities} />
+    </>
+  );
 }

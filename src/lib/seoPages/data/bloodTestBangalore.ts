@@ -157,11 +157,11 @@ export const bloodTestBangalore: SeoLandingData = {
     },
   ],
   relatedLinks: [
-    { label: "CBC Test", href: "/cbc-test", desc: "Complete blood count — anaemia, infection, immunity" },
-    { label: "HbA1c Test", href: "/hba1c-test", desc: "3-month average blood sugar measurement" },
-    { label: "Thyroid Test", href: "/thyroid-test", desc: "TSH, FT3, FT4 thyroid profile" },
-    { label: "Vitamin D Test", href: "/vitamin-d-test", desc: "25-OH Vitamin D deficiency screening" },
-    { label: "Vitamin B12 Test", href: "/vitamin-b12-test", desc: "B12 deficiency & nerve health" },
+    { label: "CBC Test", href: "/cbc-test-bangalore", desc: "Complete blood count — anaemia, infection, immunity" },
+    { label: "HbA1c Test", href: "/hba1c", desc: "3-month average blood sugar measurement" },
+    { label: "Thyroid Test", href: "/thyroid-profile", desc: "TSH, FT3, FT4 thyroid profile" },
+    { label: "Vitamin D Test", href: "/vitamin-d", desc: "25-OH Vitamin D deficiency screening" },
+    { label: "Vitamin B12 Test", href: "/vitamin-b12", desc: "B12 deficiency & nerve health" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "Complete preventive screening package" },
   ],
 };

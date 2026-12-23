@@ -1,13 +1,16 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BarChart3, ShieldCheck, AlertTriangle, FileText, ArrowRight, CheckCircle2, Lock, Scale, HelpCircle } from 'lucide-react';
 import { SITE_URL, NABL_CERTIFICATE } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
-  title: "QXL Clinical Insights & Population Health Data Governance | QXL Diagnostics",
+  title: fitTitle("QXL Clinical Insights & Population Health Data Governance | QXL Diagnostics"),
   description: "Official Population Health Research & Clinical Data Governance framework for QXL Diagnostics Bengaluru. LIS data verification and methodology protocols.",
   alternates: { canonical: `${SITE_URL}/insights` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "QXL Clinical Insights & Laboratory Data Governance",
     description: "Methodology, data verification hold, and clinical research standards at QXL Diagnostics Bengaluru.",
     url: `${SITE_URL}/insights`,
@@ -31,6 +34,7 @@ export default function InsightsPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
+      <BreadcrumbLd path="/insights" name="Clinical Insights" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}

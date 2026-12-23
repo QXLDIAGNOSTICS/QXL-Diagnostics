@@ -2892,7 +2892,7 @@ The "window of opportunity" in early rheumatoid arthritis (the first 12 weeks of
 
 QXL Diagnostics Super Speciality Lab provides accredited, doctor-supervised diagnostic panels for joint pain, rheumatology and autoimmune disease:
 
-- **Rheumatoid Factor (RF) Quantitative Assay:** [Learn About Rheumatoid Factor Testing](/rheumatoid-factor)
+- **Rheumatoid Factor (RF) Quantitative Assay:** [Learn About Rheumatoid Factor Testing](/rheumatoid-factor-test)
 - **Anti-CCP Antibodies (High-Specificity RA Biomarker)**
 - **Inflammatory Biomarkers:** ESR by automated photometry, High-Sensitivity CRP (hs-CRP)
 - **Gout Assessment:** Serum Uric Acid & Comprehensive Kidney Function Tests

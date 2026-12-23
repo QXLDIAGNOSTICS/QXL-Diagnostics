@@ -7,6 +7,7 @@
  *   - accreditationMaster.ts (per-facility NABL certificate, validity, certificate-backed address)
  *   - doctorMaster.ts        (medical leadership)
  */
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   description:
     "Official facts about QXL Diagnostics, Bengaluru: legal entity, NABL certificates for Kengeri and North Hub, lab addresses, hours, contact and medical leadership.",
   alternates: { canonical: `${SITE_URL}${PAGE_PATH}` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "QXL Diagnostics at a Glance: Official Facts",
     description: "Legal entity, NABL certificates, lab addresses, hours and medical leadership of QXL Diagnostics, Bengaluru.",
     url: `${SITE_URL}${PAGE_PATH}`,

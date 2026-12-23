@@ -151,9 +151,9 @@ export const thyroidTest: SeoLandingData = {
     },
   ],
   relatedLinks: [
-    { label: "CBC Test", href: "/cbc-test", desc: "Anaemia often coexists with thyroid disease" },
-    { label: "Vitamin D Test", href: "/vitamin-d-test", desc: "Fatigue workup companion" },
-    { label: "Vitamin B12 Test", href: "/vitamin-b12-test", desc: "Overlapping symptoms with hypothyroidism" },
+    { label: "CBC Test", href: "/cbc-test-bangalore", desc: "Anaemia often coexists with thyroid disease" },
+    { label: "Vitamin D Test", href: "/vitamin-d", desc: "Fatigue workup companion" },
+    { label: "Vitamin B12 Test", href: "/vitamin-b12", desc: "Overlapping symptoms with hypothyroidism" },
     { label: "Women's Health Checkup", href: "/health-checkup-packages-bangalore", desc: "Panels including thyroid & hormones" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "Thyroid included in annual screening" },
     { label: "Book a Test", href: "/book", desc: "Schedule your thyroid profile" },

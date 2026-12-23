@@ -1,3 +1,7 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -5,14 +9,14 @@ import { ShieldCheck, GraduationCap, CheckCircle2, Phone, Mail, ArrowRight, Buil
 import { SITE_URL, PHONE_DISPLAY, EMAIL } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
-  title: 'Dr. Suhas B N, MBBS, MD (Pathology) | Junior Consultant – Pathology — QXL Diagnostics',
+  title: fitTitle('Dr. Suhas B N, MBBS, MD (Pathology) | Junior Consultant – Pathology — QXL Diagnostics'),
   description:
     'Dr. Suhas B N, Junior Consultant – Pathology (MBBS, MD Pathology, KMC Reg. No. 138123) at QXL Diagnostics Super Speciality Lab, Bengaluru.',
   alternates: { canonical: `${SITE_URL}/dr-suhas-b-n` },
-  openGraph: {
-    title: 'Dr. Suhas B N, MBBS, MD (Pathology) — Junior Consultant – Pathology, QXL Diagnostics',
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle('Dr. Suhas B N, MBBS, MD (Pathology) — Junior Consultant – Pathology, QXL Diagnostics'),
     description:
-      'Pathologist trained in anatomic pathology, cytopathology, hematopathology, clinical pathology and immunohistochemistry at QXL Diagnostics Super Speciality Lab, Bengaluru.',
+      fitDescription('Pathologist trained in anatomic pathology, cytopathology, hematopathology, clinical pathology and immunohistochemistry at QXL Diagnostics Super Speciality Lab, Bengaluru.'),
     url: `${SITE_URL}/dr-suhas-b-n`,
     type: 'profile',
   },
@@ -61,6 +65,7 @@ export default function DrSuhasBNPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
+      <BreadcrumbLd path="/dr-suhas-b-n" name="Dr. Suhas B N" parents={[{ name: "Our Doctors", path: "/team" }]} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianSchema).replace(/</g, '\\u003c') }}

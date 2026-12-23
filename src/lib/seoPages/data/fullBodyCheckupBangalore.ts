@@ -148,9 +148,9 @@ export const fullBodyCheckupBangalore: SeoLandingData = {
   ],
   relatedLinks: [
     { label: "Health Checkup Packages", href: "/health-checkup-packages-bangalore", desc: "Executive, senior citizen, women's & men's panels" },
-    { label: "HbA1c Test", href: "/hba1c-test", desc: "The diabetes marker inside your checkup" },
-    { label: "Lipid Profile Test", href: "/lipid-profile-test", desc: "Cholesterol & heart-risk detail" },
-    { label: "Thyroid Test", href: "/thyroid-test", desc: "Complete thyroid function assessment" },
+    { label: "HbA1c Test", href: "/hba1c", desc: "The diabetes marker inside your checkup" },
+    { label: "Lipid Profile Test", href: "/lipid-profile", desc: "Cholesterol & heart-risk detail" },
+    { label: "Thyroid Test", href: "/thyroid-profile", desc: "Complete thyroid function assessment" },
     { label: "Liver Function Test", href: "/liver-function-test", desc: "Fatty liver & enzyme analysis" },
     { label: "Kidney Function Test", href: "/kidney-function-test", desc: "Creatinine, urea & filtration health" },
   ],

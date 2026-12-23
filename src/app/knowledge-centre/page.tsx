@@ -1,3 +1,5 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookOpen, User, Calendar, ShieldCheck, ArrowRight, Activity, Stethoscope, HeartPulse, Dna, Microscope } from 'lucide-react';
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
   title: "QXL Knowledge Centre | Doctor-Led Laboratory Medicine",
   description: "Evidence-based clinical laboratory interpretation articles by QXL Diagnostics' consultant pathologists and biochemists in Bengaluru.",
   alternates: { canonical: `${SITE_URL}/knowledge-centre` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "QXL Knowledge Centre | Clinical Laboratory Medicine",
     description: "Doctor-led guides on blood test interpretation, autoimmune serology, cancer biomarkers, and metabolic panels.",
     url: `${SITE_URL}/knowledge-centre`,
@@ -169,6 +171,7 @@ export default function KnowledgeCentrePage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
+      <BreadcrumbLd path="/knowledge-centre" name="Knowledge Centre" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}

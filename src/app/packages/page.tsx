@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React from 'react';
 import PackagesCatalog from '@/components/PackagesCatalog';
 import MobileTrustBadges from '@/components/MobileTrustBadges';
@@ -8,6 +9,7 @@ export const revalidate = 300;
 export default function PackagesPage() {
   return (
     <div className="bg-[#f8faff] min-h-screen pb-12">
+      <BreadcrumbLd path="/packages" name="Health Packages" />
       {/* Unified Single-Render Package Grid */}
       <PackagesCatalog />
 

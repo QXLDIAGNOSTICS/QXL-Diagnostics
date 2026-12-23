@@ -842,7 +842,7 @@ export default function Header() {
         )}
       </AnimatePresence>
 
-      {/* ── MOBILE BOTTOM NAVIGATION (5 Tabs: Home | Tests | Ask QXL (AI) | Bookings | Profile) ── */}
+      {/* ── MOBILE BOTTOM NAVIGATION (Home | Search | Book | Cart | Reports); Ask AI is in the floating Help button ── */}
       <div
         className="fixed bottom-0 left-0 right-0 z-[9999] lg:hidden flex flex-col bg-white border-t border-slate-200/80 shadow-[0_-6px_25px_rgba(0,0,0,0.08)] rounded-t-[20px]"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
@@ -867,147 +867,33 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* Tab 2: Tests */}
-          <Link
-            href="/tests"
-            className={`flex flex-col items-center justify-center gap-0.5 flex-1 h-full active:scale-95 transition-transform ${
-              pathname?.startsWith('/tests') ? 'text-[#2563EB]' : 'text-[#0F2D5E] hover:text-[#2563EB]'
-            }`}
-          >
-            <Microscope
-              className={`w-6 h-6 ${pathname?.startsWith('/tests') ? 'text-[#2563EB]' : 'text-[#0F2D5E]'}`}
-              strokeWidth={pathname?.startsWith('/tests') ? 2.4 : 2.0}
-            />
-            <span className={`text-[11px] ${pathname?.startsWith('/tests') ? 'font-extrabold text-[#2563EB]' : 'font-bold text-[#0F2D5E]'} tracking-tight`}>
-              Tests
-            </span>
-          </Link>
-
-          {/* Tab 3: Ask AI Elevated Center Button with Animated 3D Floating Spheres */}
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent('openAiChat'))}
-            className="flex flex-col items-center justify-center flex-1 h-full active:scale-95 transition-transform relative -top-3.5 cursor-pointer group"
-            aria-label="Open Health AI Assistant"
-          >
-            {/* Multi-layered Gold/Orange Ring Elevated Circular Badge */}
-            <div className="relative w-13 h-13 rounded-full p-[2.5px] bg-gradient-to-b from-[#FFD54F] via-[#FF9800] to-[#E65100] shadow-[0_6px_18px_rgba(255,152,0,0.45)] flex items-center justify-center group-hover:scale-105 transition-transform">
-              {/* White Inner Gap Ring */}
-              <div className="w-full h-full rounded-full p-[2.5px] bg-white flex items-center justify-center">
-                {/* Fine Orange Inner Ring */}
-                <div className="w-full h-full rounded-full p-[1.5px] bg-gradient-to-b from-[#FFB74D] to-[#F57C00] flex items-center justify-center">
-                  {/* Clean White Badge Canvas for 3D Orange Floating Spheres */}
-                  <div className="w-full h-full rounded-full bg-gradient-to-b from-[#FFFFFF] via-[#FFFDF5] to-[#FFF8E7] flex items-center justify-center overflow-hidden relative shadow-inner">
-                    <svg viewBox="0 0 100 100" className="w-9 h-9">
-                      <defs>
-                        {/* 3D Radial Gradients in Warm Orange Palette */}
-                        <radialGradient id="qxlOrbLarge" cx="35%" cy="35%" r="65%">
-                          <stop offset="0%" stopColor="#FFE082" />
-                          <stop offset="35%" stopColor="#FF9800" />
-                          <stop offset="85%" stopColor="#E65100" />
-                          <stop offset="100%" stopColor="#BF360C" />
-                        </radialGradient>
-
-                        <radialGradient id="qxlOrbMedium" cx="35%" cy="35%" r="65%">
-                          <stop offset="0%" stopColor="#FFF59D" />
-                          <stop offset="45%" stopColor="#FFA726" />
-                          <stop offset="90%" stopColor="#FB8C00" />
-                          <stop offset="100%" stopColor="#E65100" />
-                        </radialGradient>
-
-                        <radialGradient id="qxlOrbSmall" cx="30%" cy="30%" r="70%">
-                          <stop offset="0%" stopColor="#FFF8E1" />
-                          <stop offset="40%" stopColor="#FFB300" />
-                          <stop offset="100%" stopColor="#FF6D00" />
-                        </radialGradient>
-
-                        <filter id="qxlSphereShadow" x="-20%" y="-20%" width="140%" height="140%">
-                          <feDropShadow dx="1.5" dy="3" stdDeviation="2.5" floodColor="#802D00" floodOpacity="0.3" />
-                        </filter>
-                      </defs>
-
-                      {/* Subtle Ambient Radial Glow */}
-                      <circle cx="50" cy="50" r="44" fill="url(#qxlOrbSmall)" opacity="0.15" />
-
-                      {/* Animated Floating Spheres Group */}
-                      <g className="transition-transform duration-700 group-hover:scale-110">
-                        {/* Medium 3D Orange Sphere (Top-Left / Back) */}
-                        <circle
-                          cx="42"
-                          cy="40"
-                          r="21"
-                          fill="url(#qxlOrbMedium)"
-                          filter="url(#qxlSphereShadow)"
-                          className="animate-pulse"
-                          style={{ animationDuration: '3s' }}
-                        />
-
-                        {/* Large 3D Main Orange Sphere (Lower-Right / Front) */}
-                        <circle
-                          cx="56"
-                          cy="54"
-                          r="24"
-                          fill="url(#qxlOrbLarge)"
-                          filter="url(#qxlSphereShadow)"
-                          className="animate-pulse"
-                          style={{ animationDuration: '2.2s' }}
-                        />
-
-                        {/* Small 3D Glowing Accent Sphere (Far Right) */}
-                        <circle
-                          cx="73"
-                          cy="46"
-                          r="9.5"
-                          fill="url(#qxlOrbSmall)"
-                          filter="url(#qxlSphereShadow)"
-                          className="animate-ping"
-                          style={{ animationDuration: '2.8s' }}
-                        />
-                      </g>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-center leading-none mt-1">
-              <span className="text-[11.5px] font-extrabold text-[#0B2545] tracking-tight">
-                Ask AI
-              </span>
-            </div>
-          </button>
-
-          {/* Tab 4: Bookings */}
-          <Link
-            href="/dashboard"
-            className={`flex flex-col items-center justify-center gap-0.5 flex-1 h-full active:scale-95 transition-transform ${
-              pathname?.startsWith('/dashboard') ? 'text-[#2563EB]' : 'text-[#0F2D5E] hover:text-[#2563EB]'
-            }`}
-          >
-            <CalendarCheck
-              className={`w-6 h-6 ${pathname?.startsWith('/dashboard') ? 'text-[#2563EB]' : 'text-[#0F2D5E]'}`}
-              strokeWidth={pathname?.startsWith('/dashboard') ? 2.4 : 2.0}
-            />
-            <span className={`text-[11px] ${pathname?.startsWith('/dashboard') ? 'font-extrabold text-[#2563EB]' : 'font-bold text-[#0F2D5E]'} tracking-tight`}>
-              Bookings
-            </span>
-          </Link>
-
-          {/* Tab 5: Profile */}
-          <Link
-            href={user ? "/profile" : "/login"}
-            className={`flex flex-col items-center justify-center gap-0.5 flex-1 h-full active:scale-95 transition-transform ${
-              (pathname?.startsWith('/profile') || pathname?.startsWith('/login')) ? 'text-[#2563EB]' : 'text-[#0F2D5E] hover:text-[#2563EB]'
-            }`}
-          >
-            <User
-              className={`w-6 h-6 ${(pathname?.startsWith('/profile') || pathname?.startsWith('/login')) ? 'text-[#2563EB]' : 'text-[#0F2D5E]'}`}
-              strokeWidth={(pathname?.startsWith('/profile') || pathname?.startsWith('/login')) ? 2.4 : 2.0}
-            />
-            <span className={`text-[11px] ${(pathname?.startsWith('/profile') || pathname?.startsWith('/login')) ? 'font-extrabold text-[#2563EB]' : 'font-bold text-[#0F2D5E]'} tracking-tight`}>
-              Profile
-            </span>
-          </Link>
+          {[
+            { href: '/tests', label: 'Search', Icon: Search, active: pathname?.startsWith('/tests') },
+            { href: '/book', label: 'Book', Icon: CalendarCheck, primary: true, active: false },
+            { href: '/book#cart', label: 'Cart', Icon: ShoppingCart, count: cartCount, active: pathname?.startsWith('/book') },
+            { href: user ? '/report' : '/login?redirect=%2Freport', label: 'Reports', Icon: FileText, active: pathname?.startsWith('/report') },
+          ].map(({ href, label, Icon, active, primary, count }) => (
+            <Link
+              key={label}
+              href={href}
+              aria-current={active ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center gap-0.5 flex-1 h-full active:scale-95 transition-transform ${active || primary ? 'text-[#2563EB]' : 'text-[#0F2D5E] hover:text-[#2563EB]'}`}
+            >
+              {primary ? (
+                <span className="w-9 h-9 rounded-full bg-[#2563EB] text-white flex items-center justify-center">
+                  <Icon className="w-5 h-5" strokeWidth={2.2} />
+                </span>
+              ) : (
+                <Icon className="w-6 h-6" strokeWidth={active ? 2.4 : 2} />
+              )}
+              <span className="text-[11px] font-bold tracking-tight">{label}</span>
+              {!!count && (
+                <span aria-label={`${count} in cart`} className="absolute top-1 right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-[#0F2D5E] text-[10px] font-black flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+            </Link>
+          ))}
         </nav>
       </div>
 

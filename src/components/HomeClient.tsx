@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, ChevronLeft, FileText, MessageCircle, CheckCircle, MapPin, Building2, Phone, Sparkles, Microscope, Dna, Search, Briefcase, Home as HomeIcon, Calendar, Plus, Check } from "lucide-react";
+import { ChevronRight, ChevronLeft, FileText, MessageCircle, CheckCircle, MapPin, Phone, Sparkles, Microscope, Dna, Search, Briefcase, Home as HomeIcon, Calendar, Plus, Check } from "lucide-react";
 import PrescriptionModal from "./PrescriptionModal";
 import { cmsStore } from '../lib/cmsStore';
 import { api, type Doctor } from '../lib/api';
@@ -25,7 +25,6 @@ import { MediaCoverageSection } from "./MediaCoverageSection";
 import SmartSearchBar from "./SmartSearchBar";
 import { isCampaignActive } from "../lib/rakshaBandhanConfig";
 import ScooterPhlebotomistSvg from "./ScooterPhlebotomistSvg";
-import FeaturedTestsSlider from "./FeaturedTestsSlider";
 import LocalityCheckWidget from "./LocalityCheckWidget";
 import { parseCartItems, addItemToCart, removeItemFromCart } from "../lib/cart";
 import LifestyleHeroSlider from "./LifestyleHeroSlider";
@@ -266,381 +265,12 @@ function WhyChooseSlider() {
 
 
 // ── Promo: QXL Packages Slider — Desktop ──────────────────────────────────────
-const promoSlides = [
-  {
-    name: "Quick Fit Health Package",
-    price: "₹1,770",
-    original: "₹4,696",
-    tag: "FITNESS CARE",
-    desc: "Essential fitness screening covering 80 parameters across blood sugar, lipids, liver, kidney, TSH, vitamin D, CBC & urine.",
-    includes: ["FBS, HbA1c, eAG, Lipid Profile", "Liver Function, Kidney Function", "TSH, Vitamin D, CBC, ESR", "Urine Routine & Microscopy"],
-    tests: "80 Parameters",
-    image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150239/Assets-QXL/legacy-assets/image/slide_blood_test.jpg",
-    imgBg: "#FFF7ED",
-    ctaLink: "/book?package=pkg-fit",
-  },
-  {
-    name: "Q-Screen Diabetes Package",
-    price: "₹1,900",
-    original: "₹4,960",
-    tag: "DIABETES CARE",
-    desc: "Advanced diabetes monitoring with kidney microalbumin, C-Peptide, and comprehensive metabolic markers.",
-    includes: ["FBS, HbA1c, eAG, C-Peptide", "Urine Microalbumin, Protein/Creatinine", "Lipid Profile, Liver & Kidney Function", "TSH, CBC, ESR, Urine Routine"],
-    tests: "62 Parameters",
-    image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150207/Assets-QXL/legacy-assets/image/home_blood_draw.jpg",
-    imgBg: "#E8F5E9",
-    ctaLink: "/book?package=pkg-diabetes",
-  },
-  {
-    name: "Q-Master Health Pro Package",
-    price: "₹4,600",
-    original: "₹9,600",
-    tag: "MOST BOOKED PRO",
-    desc: "Our premium all-in-one health package covering metabolic, cardiac, hormonal, nutritional and inflammatory markers.",
-    includes: ["FBS, HbA1c, Lipid + Apo Panel", "Full Thyroid (T3, T4, TSH), Vit D & B12", "Kidney Screen (7 markers), LFT", "H.pylori IgG, hs-CRP, CBC, ESR"],
-    tests: "92 Parameters",
-    image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150209/Assets-QXL/legacy-assets/image/medical_team_group.jpg",
-    imgBg: "#EDE7F6",
-    ctaLink: "/book?package=q-master-pro",
-  },
-  {
-    name: "Q-Advanced Arthritis & Autoimmune Panel",
-    price: "₹6,900",
-    original: "₹12,660",
-    tag: "AUTOIMMUNE",
-    desc: "Targets arthritis, autoimmune and hormonal markers — comprehensive joint and immune function assessment.",
-    includes: ["RF, Anti-CCP, ANA Autoimmune Tests", "Bone Health: Calcium, Phosphorus, Vit D", "Iron Studies, Thyroid, DHEA-S, Cortisol", "Lipid, LFT, KFT, CBC, ESR"],
-    tests: "22+ Parameters",
-    image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150166/Assets-QXL/legacy-assets/image/elderly_bp_check.jpg",
-    imgBg: "#E3F2FD",
-    ctaLink: "/book?package=q-arthritis-autoimmune",
-  },
-  {
-    name: "Q-Oncology Biomarker Panel",
-    price: "₹7,900",
-    original: "₹13,600",
-    tag: "SPECIALIST ONCOLOGY (PRESCRIPTION REQUIRED)",
-    desc: "Physician-directed tumour-marker testing. Clinical Notice: Prescription / Doctor consultation required. Elevated markers do not by themselves diagnose cancer in asymptomatic individuals.",
-    includes: ["AFP, CEA, Beta HCG, PSA (Male)", "CA-125 (Female), CA-19.9", "CBC, ESR, Urine Routine", "Calprotectin, FOBT, Protein Electrophoresis"],
-    tests: "15+ Parameters",
-    image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150119/Assets-QXL/legacy-assets/image/doctor_patient_consult.jpg",
-    imgBg: "#E8EAF6",
-    ctaLink: "/upload-prescription?ref=q-onco-screen",
-  },
-  {
-    name: "Q-Cardiovascular Risk Assessment Package",
-    price: "₹9,000",
-    original: "₹18,900",
-    tag: "CARDIAC CARE",
-    desc: "Advanced cardiovascular risk profiling with inflammation, clotting, heart stress and metabolic biomarkers.",
-    includes: ["Lipid + Apo Panel, Lipoprotein(a), hs-CRP", "Fibrinogen, Homocysteine, NT-proBNP", "Kidney Screen, Thyroid (T3, T4, TSH)", "Cortisol, Magnesium, Insulin, CBC"],
-    tests: "25+ Parameters",
-    image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150119/Assets-QXL/legacy-assets/image/doctor_patient_consult.jpg",
-    imgBg: "#E8F5E9",
-    ctaLink: "/book?package=q-cardio-risk",
-  },
-];
 
-function PromoHighlightSlider() {
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setActive(p => (p + 1) % promoSlides.length), 5500);
-    return () => clearInterval(t);
-  }, []);
-  const slide = promoSlides[active];
-  const prev2 = () => setActive(p => (p - 1 + promoSlides.length) % promoSlides.length);
-  const next2 = () => setActive(p => (p + 1) % promoSlides.length);
-  return (
-    <section className="py-10 bg-transparent border-t border-blue-100/40">
-      <div className="max-w-[1200px] mx-auto px-4 w-full">
-        {/* Heading */}
-        <div className="text-center mb-7">
-          <span className="inline-block bg-[#2563eb] text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-widest mb-2 shadow-sm">Our Packages</span>
-          <h2 className="text-[#0f2d5e] text-2xl md:text-3xl font-extrabold mb-1">Featured Packages & Offers</h2>
-          <p className="text-slate-500 text-sm font-medium">Trusted diagnostics at unbeatable value — book today.</p>
-          <div className="w-14 h-1 bg-[#2563eb] mx-auto rounded-full mt-3" />
-        </div>
-
-        {/* Spatial Liquid Glass Package Card */}
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-sky-50/90 via-white/85 to-blue-50/90 backdrop-blur-2xl border border-sky-200/60 shadow-[0_20px_60px_rgba(14,165,233,0.12)] flex flex-row transition-all duration-300" style={{ minHeight: 230 }}>
-          {/* Left arrow — spatial liquid glass */}
-          <button onClick={prev2} aria-label="Previous package"
-            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-[#2563eb] hover:bg-sky-500 backdrop-blur-xl border border-white/30 shadow-xl shadow-sky-500/30 hover:scale-110 active:scale-95 transition-all flex items-center justify-center cursor-pointer group">
-            <ChevronLeft className="w-5 h-5 text-white" />
-          </button>
-
-          {/* Left: Package Info */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, x: -15 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 15 }}
-              transition={{ duration: 0.35 }}
-              className="flex-1 flex flex-col justify-center pl-16 sm:pl-20 pr-6 py-8 bg-gradient-to-r from-sky-50/80 via-white/70 to-transparent backdrop-blur-md z-10"
-            >
-              {/* Tag + Tests count */}
-              <div className="flex items-center gap-2 mb-2">
-                <span className="inline-block bg-gradient-to-r from-sky-500 to-[#2563eb] text-white text-[9px] font-extrabold px-3 py-1 rounded-full tracking-widest uppercase shadow-md shadow-sky-500/20">
-                  {slide.tag}
-                </span>
-                <span className="inline-block bg-sky-100/80 text-[#0284c7] text-[9px] font-extrabold px-2.5 py-1 rounded-full border border-sky-200">
-                  {slide.tests}
-                </span>
-              </div>
-              {/* Package name */}
-              <h3 className="text-[18px] md:text-[22px] font-black text-[#0f2d5e] leading-tight mb-2">{slide.name}</h3>
-              {/* Price */}
-              <div className="flex items-baseline gap-2 mb-2">
-                <span className="text-[#2563eb] font-black text-[22px] md:text-[26px]">{slide.price}</span>
-                <span className="text-slate-400 text-[13px] line-through font-medium">{slide.original}</span>
-                <span className="text-[10px] text-emerald-700 font-extrabold bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Save {Math.round((1 - parseInt(slide.price.replace(/[^\d]/g,'')) / parseInt(slide.original.replace(/[^\d]/g,''))) * 100)}%</span>
-              </div>
-              {/* Description */}
-              <p className="text-[12px] md:text-[13px] text-slate-600 font-medium mb-3 max-w-sm leading-relaxed">{slide.desc}</p>
-              {/* Includes list */}
-              <div className="flex flex-col gap-1 mb-5">
-                {slide.includes.map((inc, idx) => (
-                  <span key={idx} className="flex items-start gap-1.5 text-[11px] text-slate-700 font-semibold">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#2563eb] flex-shrink-0 mt-0.5" />
-                    {inc}
-                  </span>
-                ))}
-              </div>
-              {/* CTA */}
-              <Link href={slide.ctaLink}
-                className="inline-block bg-gradient-to-r from-sky-400 via-sky-500 to-sky-600 !text-white font-black px-7 py-3 rounded-full shadow-md hover:shadow-[0_0_20px_rgba(56,189,248,0.6)] hover:scale-105 transition-all text-sm w-fit border border-white/40"
-                style={{ color: '#ffffff' }}>
-                <span className="!text-white font-black" style={{ color: '#ffffff' }}>Book Now →</span>
-              </Link>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Right: Image Panel with Spatial Glass Blend */}
-          <div
-            className="w-[36%] md:w-[40%] flex-shrink-0 relative overflow-hidden rounded-r-3xl bg-white/10"
-            style={{ backgroundColor: slide.imgBg, minHeight: 230 }}
-          >
-            {/* Spatial Gradient Blend Overlay */}
-            <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white/90 via-white/40 to-transparent z-10 pointer-events-none" />
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35 }}
-                className="absolute inset-0 w-full h-full"
-              >
-                <Image
-                  src={optimizeCloudinaryUrl(slide.image, { w: 600, crop: "fill" })}
-                  alt={slide.name}
-                  fill
-                  sizes="(max-width:768px) 36vw, 460px"
-                  className="object-cover object-center"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Right arrow — spatial liquid glass */}
-          <button onClick={next2} aria-label="Next package"
-            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-[#2563eb] hover:bg-sky-500 backdrop-blur-xl border border-white/30 shadow-xl shadow-sky-500/30 hover:scale-110 active:scale-95 transition-all flex items-center justify-center cursor-pointer group">
-            <ChevronRight className="w-5 h-5 text-white" />
-          </button>
-        </div>
-
-        {/* Dot navigation */}
-        <div className="flex justify-center gap-0.5 mt-4">
-          {promoSlides.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setActive(i)}
-              className="min-w-11 min-h-11 flex items-center justify-center"
-              aria-label={`Go to slide ${i + 1}`}
-              aria-current={i === active ? "true" : undefined}
-            >
-              <span className={`block h-2 rounded-full transition-all duration-300 ${i === active ? "w-7 bg-[#2563eb]" : "w-2 bg-gray-400"}`} />
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 // ── Mobile: Why Choose QXL Specialty Slides ──────────────────────────────────
-function MobileWhyChooseSlider() {
-  const [active, setActive] = useState(0);
-  const prev = () => setActive(p => (p - 1 + whySlides.length) % whySlides.length);
-  const next = () => setActive(p => (p + 1) % whySlides.length);
-  useEffect(() => {
-    const t = setInterval(next, 4500);
-    return () => clearInterval(t);
-   
-  }, []);
-  const slide = whySlides[active];
-  return (
-    <section className="py-5 bg-[#f0f6ff] border-t border-blue-100">
-      <div className="px-4 mb-3">
-        <p className="text-[10px] font-extrabold text-[#2563eb] uppercase tracking-widest">Our Specialities</p>
-        <p className="text-[#0d2e42] font-extrabold text-base">The QXL Difference</p>
-      </div>
-      <div className="mx-4 rounded-3xl overflow-hidden liquid-glass-card flex flex-row min-h-[155px] relative">
-        {/* Arrows */}
-        <button onClick={prev} aria-label="Previous speciality" className="absolute left-2 top-1/2 -translate-y-1/2 z-40 liquid-glass-icon-btn !w-8 !h-8 shadow-md">
-          <ChevronLeft className="w-4 h-4 text-white" />
-        </button>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 10 }}
-            transition={{ duration: 0.3 }}
-            className="flex-1 flex flex-col justify-center pl-11 pr-3 py-4 bg-gradient-to-r from-sky-50/80 via-white/70 to-transparent backdrop-blur-md text-left z-10"
-          >
-            <span className="liquid-glass-badge mb-1.5 w-fit shadow-xs">{slide.specialty}</span>
-            <h3 className="text-[13px] font-black text-[#0f2d5e] leading-tight mb-0.5">
-              {slide.titlePlain} <span className="text-[#2563eb]">{slide.titleAccent}</span>
-            </h3>
-            <p className="text-[#0284c7] font-extrabold text-[9px] mb-1">{slide.highlight}</p>
-            <p className="text-[10px] text-slate-600 font-medium mb-3 leading-snug">{slide.sub}</p>
-            <Link href="/book" className="liquid-glass-btn-primary !px-3.5 !py-1.5 !text-[10px] !rounded-full w-fit shadow-sm">
-              <span>Book Now →</span>
-            </Link>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Right image */}
-        <div className="w-[115px] flex-shrink-0 relative overflow-hidden rounded-r-3xl bg-white/10" style={{ minHeight: '155px' }}>
-          <div className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white/90 via-white/40 to-transparent z-10 pointer-events-none" />
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3 }}
-              className="absolute inset-0 w-full h-full"
-              style={{ backgroundColor: slide.imgBg }}
-            >
-              <Image
-                src={optimizeCloudinaryUrl(slide.image, { w: 250, crop: "fit" })}
-                alt={slide.specialty}
-                fill
-                sizes="115px"
-                className="object-cover object-center"
-              />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-        <button onClick={next} aria-label="Next speciality" className="absolute right-2 top-1/2 -translate-y-1/2 z-40 liquid-glass-icon-btn !w-8 !h-8 shadow-md">
-          <ChevronRight className="w-4 h-4 text-white" />
-        </button>
-      </div>
-      <div className="flex justify-center gap-0.5 mt-3">
-        {whySlides.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => setActive(i)}
-            className="min-w-11 min-h-11 flex items-center justify-center"
-            aria-label={`Go to speciality slide ${i + 1}`}
-            aria-current={i === active ? "true" : undefined}
-          >
-            <span
-              className={`block h-1.5 rounded-full transition-all ${i === active ? "w-5 bg-[#2563eb]" : "w-1.5 bg-gray-400"}`}
-            />
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 
 // ── Mobile: QXL Packages Slider ─────────────────────────────────────────────
-function MobilePromoHighlightSlider() {
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setActive(p => (p + 1) % promoSlides.length), 5500);
-    return () => clearInterval(t);
-  }, []);
-  const slide = promoSlides[active];
-  return (
-    <section className="py-5 bg-transparent border-t border-blue-100">
-      <div className="px-4 mb-3">
-        <p className="text-[10px] font-extrabold text-[#2563eb] uppercase tracking-widest">Our Packages</p>
-        <p className="text-[#0d2e42] font-extrabold text-base">Featured Packages</p>
-      </div>
-      <div className="mx-4 rounded-2xl overflow-hidden shadow-md bg-white flex flex-row min-h-[155px] relative">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 10 }}
-            transition={{ duration: 0.3 }}
-            className="flex-1 flex flex-col justify-center px-4 py-4 bg-[#f7faff] text-left"
-          >
-            <span className="inline-block bg-[#2563eb] text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tracking-widest uppercase mb-1.5 w-fit">{slide.tag}</span>
-            <h3 className="text-[12px] font-extrabold text-[#0d2e42] leading-tight mb-0.5">{slide.name}</h3>
-            <div className="flex items-baseline gap-1.5 mb-1">
-              <span className="text-[#2563eb] font-extrabold text-[15px]">{slide.price}</span>
-              <span className="text-slate-500 text-[10px] line-through">{slide.original}</span>
-            </div>
-            <div className="flex flex-wrap gap-1 mb-2">
-              {slide.includes.slice(0, 2).map(h => (
-                <span key={h} className="text-[8px] bg-blue-50 text-[#2563eb] font-semibold px-2 py-0.5 rounded-full border border-blue-100 leading-tight">{h}</span>
-              ))}
-            </div>
-            <Link href={slide.ctaLink} className="inline-block bg-[#2563eb] text-white font-bold px-3 py-1.5 rounded-full text-[10px] mt-1 w-fit shadow-sm active:scale-95 transition-transform">
-              Book Now →
-            </Link>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Right image */}
-        <div className="w-[110px] flex-shrink-0 relative overflow-hidden bg-white/10" style={{ minHeight: '155px' }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3 }}
-              className="absolute inset-0 w-full h-full"
-              style={{ backgroundColor: slide.imgBg }}
-            >
-              <Image src={optimizeCloudinaryUrl(slide.image, { w: 250, crop: "fill" })} alt={slide.name} fill sizes="110px" className="object-cover object-center" />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
-      <div className="flex justify-center gap-0.5 mt-3">
-        {promoSlides.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => setActive(i)}
-            className="min-w-11 min-h-11 flex items-center justify-center"
-            aria-label={`Go to package slide ${i + 1}`}
-            aria-current={i === active ? "true" : undefined}
-          >
-            <span
-              className={`block h-1.5 rounded-full transition-all ${i === active ? "w-5 bg-[#2563eb]" : "w-1.5 bg-gray-400"}`}
-            />
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function QuickBookingForm({ formState, setFormState, handleContactSubmit, formStatus }: any) {
   return (
@@ -755,6 +385,7 @@ export default function Home() {
     }
   };
   const [location, setLocation] = useState("Bengaluru");
+  const [showMap, setShowMap] = useState(false);
   const popularTestsScrollRef = useRef<HTMLDivElement>(null);
   const [isPrescriptionModalOpen, setIsPrescriptionModalOpen] = useState(false);
   const [locations, setLocations] = useState<any[]>([]);
@@ -799,7 +430,7 @@ export default function Home() {
       bgGradient: "bg-gradient-to-br from-sky-50/95 via-cyan-50/90 to-blue-50/80 border border-sky-200/90 shadow-sm",
       badgeStyle: "bg-sky-100 text-sky-950 border border-sky-200",
       image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150239/Assets-QXL/legacy-assets/image/slide_blood_test.jpg",
-      ctaLink: "/cbc-test"
+      ctaLink: "/cbc-test-bangalore"
     }
   ];
 
@@ -928,7 +559,7 @@ export default function Home() {
       cta: "Book a Test",
       ctaLink: "/tests",
       ctaSecondary: "Book Home Collection",
-      ctaSecondaryLink: "/home-collection",
+      ctaSecondaryLink: "/home-blood-collection-bangalore",
       image: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150209/Assets-QXL/legacy-assets/image/medical_team_group.jpg",
       imageFit: "cover",
       bgFrom: "#ffffff", bgTo: "#eff6ff",
@@ -1060,7 +691,7 @@ export default function Home() {
 
             {/* Card 3: Home Sample */}
             <Link
-              href="/home-collection"
+              href="/home-blood-collection-bangalore"
               className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-3xl p-3 flex flex-col items-center justify-center text-center shadow-2xs active:scale-95 transition-transform group"
             >
               <div className="w-11 h-11 rounded-full bg-[#2563EB] text-white flex items-center justify-center mb-2 shadow-xs group-hover:scale-105 transition-transform">
@@ -1125,7 +756,7 @@ export default function Home() {
               </Link>
 
               {/* Card 2: Home Sample Collection with Scooter Icon */}
-              <Link href="/home-collection"
+              <Link href="/home-blood-collection-bangalore"
                 className="bg-white rounded-2xl p-4 sm:p-4.5 border border-[#BFDBFE]/80 shadow-xs flex items-center justify-between group hover:shadow-md hover:border-[#2563EB] hover:scale-[1.015] transition-all duration-300">
                 <div className="flex items-center">
                   <div className="w-11.5 h-11.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center mr-3.5 flex-shrink-0 p-0.5 shadow-2xs">
@@ -1149,8 +780,8 @@ export default function Home() {
                     <MessageCircle className="w-5.5 h-5.5 text-[#2563EB]" />
                   </div>
                   <div className="text-left">
-                    <h3 className="font-extrabold text-[#0f2d5e] text-[14px]">Doctor Enquiry</h3>
-                    <p className="text-[11px] text-slate-500 font-medium">Chat on WhatsApp</p>
+                    <h3 className="font-extrabold text-[#0f2d5e] text-[14px]">Ask a Pathologist</h3>
+                    <p className="text-[11px] text-slate-500 font-medium">Message us on WhatsApp</p>
                   </div>
                 </div>
                 <div className="w-8.5 h-8.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center flex-shrink-0 group-hover:bg-[#2563EB] group-hover:border-[#2563EB] transition-all shadow-2xs">
@@ -1158,16 +789,16 @@ export default function Home() {
                 </div>
               </a>
 
-              {/* Card 4: Partner with us */}
-              <Link href="/franchise"
+              {/* Card 4: Download reports */}
+              <Link href="/login?redirect=%2Freport"
                 className="bg-white rounded-2xl p-4 sm:p-4.5 border border-[#BFDBFE]/80 shadow-xs flex items-center justify-between group hover:shadow-md hover:border-[#2563EB] hover:scale-[1.015] transition-all duration-300">
                 <div className="flex items-center">
                   <div className="w-11.5 h-11.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center mr-3.5 flex-shrink-0 shadow-2xs">
-                    <Building2 className="w-5.5 h-5.5 text-[#2563EB]" />
+                    <FileText className="w-5.5 h-5.5 text-[#2563EB]" />
                   </div>
                   <div className="text-left">
-                    <h3 className="font-extrabold text-[#0f2d5e] text-[14px]">Partner with us</h3>
-                    <p className="text-[11px] text-slate-500 font-medium">Lab or franchise</p>
+                    <h3 className="font-extrabold text-[#0f2d5e] text-[14px]">Download Reports</h3>
+                    <p className="text-[11px] text-slate-500 font-medium">View or save your lab reports</p>
                   </div>
                 </div>
                 <div className="w-8.5 h-8.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center flex-shrink-0 group-hover:bg-[#2563EB] group-hover:border-[#2563EB] transition-all shadow-2xs">
@@ -1215,7 +846,7 @@ export default function Home() {
                   <div className="flex justify-between items-center mb-3 sm:mb-4">
                     <div>
                       <span className="text-[10px] font-black text-[#2563EB] uppercase tracking-widest">Health Packages</span>
-                      <h2 className="text-[#0f2d5e] text-lg sm:text-xl font-black mt-0.5">Recommended Packages</h2>
+                      <h2 className="text-[#0f2d5e] text-lg sm:text-xl font-black mt-0.5">Health Check-up Packages</h2>
                       <p className="text-slate-500 text-xs font-semibold mt-0.5">Popular general health panels — trusted by thousands</p>
                     </div>
                     
@@ -1439,46 +1070,13 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Home Collection & Offer Ticker Bar ── */}
-        <div className="w-full bg-[#38b6f4] text-white py-3 px-2 overflow-x-auto whitespace-nowrap flex items-center z-20 shadow-inner border-y border-sky-400/60 relative my-2">
-          <style dangerouslySetInnerHTML={{__html: `::-webkit-scrollbar { display: none; }`}} />
-          <div className="flex items-center gap-4 w-max min-w-full px-4 animate-marquee-fast hover:[animation-play-state:paused]">
-            {[1, 2].map((repeatKey) => (
-              <React.Fragment key={repeatKey}>
-                <span className="bg-white/20 text-white border border-white/30 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shrink-0 shadow-xs">
-                  NABL-Accredited Lab
-                </span>
-                <span className="text-sky-100 font-bold shrink-0">•</span>
-                <span className="font-extrabold text-white text-[12px] tracking-wide shrink-0">
-                  DOCTOR-LED DIAGNOSTICS &amp; 120+ TEST PANELS
-                </span>
-                <span className="text-sky-100 font-bold shrink-0">•</span>
-
-                <span className="bg-white/20 text-white border border-white/30 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shrink-0 shadow-xs">
-                  🏡 HOME COLLECTION AVAILABLE
-                </span>
-                <span className="text-sky-100 font-bold shrink-0">•</span>
-                <span className="font-extrabold text-white text-[12px] tracking-wide shrink-0">
-                  HOME SAMPLE COLLECTION (FREE above ₹1,000) ACROSS BENGALURU · SAME DAY DIGITAL REPORTS
-                </span>
-                <span className="text-sky-100 font-bold shrink-0">•</span>
-
-                <span className="bg-white/20 text-white border border-white/30 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shrink-0 shadow-xs">
-                  ⚡ NABL-Accredited Lab
-                </span>
-                <span className="text-sky-100 font-bold shrink-0">•</span>
-                <span className="font-extrabold text-white text-[12px] tracking-wide shrink-0">
-                  EXPERT DOCTOR-REVIEWED REPORTS · FAST & RELIABLE
-                </span>
-                <span className="text-sky-100 font-bold shrink-0">•</span>
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-
-
-
-
+        {/* ── Trust strip ── */}
+        <ul className="w-full bg-[#0f2d5e] text-white py-4 px-4 my-2 flex flex-wrap justify-center gap-x-8 gap-y-2 text-xs sm:text-sm font-bold">
+          <li>NABL accredited: Kengeri NABLM1126KA10694</li>
+          <li>NABL accredited: Yelahanka MC-10025</li>
+          <li>MD pathologists and biochemists</li>
+          <li>Kengeri lab runs 24×7</li>
+        </ul>
 
         {/* ── Speciality Tests ── */}
         <section className="py-14 bg-gradient-to-b from-transparent to-blue-50/50 border-t border-blue-100">
@@ -1547,6 +1145,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <WhyChooseSlider />
 
         {/* ── 24×7 Diagnostic Services Banner (Directly After Speciality Tests) ── */}
         <section className="py-6 bg-transparent">
@@ -1594,12 +1193,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* ── AI Powered Diagnostics ── */}
-        <AiDiagnostics />
-
-        {/* ── Why Choose QXL — Feature Slides (The QXL Difference) ── */}
-        <WhyChooseSlider />
 
         {/* ── QXL Diagnostics in the News ── */}
         <MediaCoverageSection />
@@ -1655,8 +1248,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Promo Highlights Slider — Featured Packages & Offers ── */}
-        <PromoHighlightSlider />
 
         {/* ── Quick Booking Form (Book a Test at Home + Request a Call Back) ── */}
         <section className="py-16 bg-gradient-to-b from-sky-50/50 via-white to-transparent border-y border-blue-100 relative overflow-hidden text-left">
@@ -1703,8 +1294,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Featured Diagnostics & Packages Slider (Placed under Book a Test at Home) ── */}
-        <FeaturedTestsSlider />
 
         {/* ── Form and Maps ── */}
         <section className="py-16 bg-transparent border-t border-gray-150">
@@ -1793,6 +1382,7 @@ export default function Home() {
                 </p>
                 
                 <div className="w-full h-[250px] sm:h-[340px] md:h-[400px] rounded-3xl overflow-hidden shadow-sm border border-slate-200 bg-slate-100 relative">
+                  {showMap ? (
                   <iframe 
                     src={mapSrc} 
                     width="100%" 
@@ -1803,6 +1393,16 @@ export default function Home() {
                     referrerPolicy="no-referrer-when-downgrade"
                     title={`${location} Diagnostics Lab Location`}
                   ></iframe>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setShowMap(true)}
+                      className="w-full h-full flex flex-col items-center justify-center gap-2 text-[#0f2d5e] font-extrabold text-sm cursor-pointer hover:bg-slate-200 transition-colors"
+                    >
+                      <MapPin className="w-8 h-8 text-[#2563EB]" aria-hidden="true" />
+                      Show map
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -1812,6 +1412,7 @@ export default function Home() {
         {/* ── Reviews (What Our Patients Say), Blog, FAQ ── */}
         <ReviewsSection />
         <BlogSlider commonTests />
+        <AiDiagnostics />
         <FaqSection />
       </div>
 

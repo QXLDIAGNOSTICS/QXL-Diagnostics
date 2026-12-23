@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import { serverApi } from "@/lib/serverApi";
 import type { Doctor } from "@/lib/api";
 import fallbackTeam from "@/data/teamFallback.json";
@@ -19,5 +20,10 @@ export default async function TeamPage() {
   if (suhas && !doctors.some((d) => d.profile_path === "/dr-suhas-b-n" || /suhas/i.test(d.name ?? ""))) {
     doctors.push(suhas);
   }
-  return <TeamView doctors={doctors} />;
+  return (
+    <>
+      <BreadcrumbLd path="/team" name="Our Doctors" />
+      <TeamView doctors={doctors} />
+    </>
+  );
 }

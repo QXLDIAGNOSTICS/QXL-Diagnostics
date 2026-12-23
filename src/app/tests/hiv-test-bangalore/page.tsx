@@ -1,7 +1,7 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Lock,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/tests/hiv-test-bangalore`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "HIV Test in Bangalore | 4th Gen p24 Duo ₹945 | QXL Diagnostics",
     description:
       "NABL Accredited 4th Gen HIV ECLIA test in Bengaluru. p24 antigen and antibody detection in 6 hours. Confidential home collection.",
@@ -113,10 +113,10 @@ export default function HivTestBangalorePage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="hiv-test-bangalore-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumb */}

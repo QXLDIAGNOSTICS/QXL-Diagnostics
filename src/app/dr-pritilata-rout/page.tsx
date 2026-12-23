@@ -1,13 +1,16 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Award, GraduationCap, CheckCircle2, Phone, Mail, ArrowRight } from 'lucide-react';
 import { SITE_URL, PHONE_DISPLAY, EMAIL } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
-  title: "Dr. Pritilata Rout (MD Pathology) | Senior Consultant Histopathologist",
+  title: fitTitle("Dr. Pritilata Rout (MD Pathology) | Senior Consultant Histopathologist"),
   description: "Senior Consultant Histopathologist at QXL Diagnostics Bengaluru. NIMHANS alumna specializing in tissue biopsies, FNAC, Pap smears, and immunohistochemistry (IHC).",
   alternates: { canonical: `${SITE_URL}/dr-pritilata-rout` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Dr. Pritilata Rout — Senior Consultant Histopathologist",
     description: "Histopathology & Cytopathology Specialist at QXL Diagnostics Bengaluru.",
     url: `${SITE_URL}/dr-pritilata-rout`,
@@ -46,6 +49,7 @@ export default function DrPritilataRoutPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
+      <BreadcrumbLd path="/dr-pritilata-rout" name="Dr. Pritilata Rout" parents={[{ name: "Our Doctors", path: "/team" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianSchema) }} />
 
       <section className="bg-gradient-to-br from-[#0d2e42] via-[#164263] to-[#0f2d5e] text-white py-14 border-b border-sky-900">

@@ -1,8 +1,10 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Lock,
@@ -21,14 +23,14 @@ import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice'
 import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 
 export const metadata: Metadata = {
-  title: "Syphilis Test in Bangalore | TPHA & RPR Dual Serology | QXL Diagnostics",
+  title: fitTitle("Syphilis Test in Bangalore | TPHA & RPR Dual Serology | QXL Diagnostics"),
   description:
-    "Confidential syphilis blood testing in Bengaluru. Treponemal TPHA confirmation and non-treponemal RPR titers. Accurate differentiation of active vs treated infection. NABL Accredited laboratory.",
+    fitDescription("Confidential syphilis blood testing in Bengaluru. Treponemal TPHA confirmation and non-treponemal RPR titers. Accurate differentiation of active vs treated infection. NABL Accredited laboratory."),
   alternates: {
     canonical: `${SITE_URL}/tests/syphilis-test`,
   },
-  openGraph: {
-    title: "Syphilis Test in Bangalore | TPHA & RPR Dual Serology | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Syphilis Test in Bangalore | TPHA & RPR Dual Serology | QXL Diagnostics"),
     description:
       "Dual-algorithm syphilis testing combining quantitative RPR titers with TPHA treponemal confirmation in Bengaluru.",
     url: `${SITE_URL}/tests/syphilis-test`,
@@ -95,10 +97,10 @@ export default function SyphilisTestPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="syphilis-test-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

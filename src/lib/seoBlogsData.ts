@@ -105,7 +105,7 @@ It depends strictly on the tests included in your selected package:
 - **Fasting Not Required:** If you are only evaluating HbA1c, CBC, Thyroid Profile, Kidney Function, or Vitamin levels, fasting is not required.
 - **Hydration:** Drinking plain water is strongly encouraged during fasting. Mild dehydration can artificially concentrate blood, falsely elevating hematocrit, hemoglobin, and serum creatinine.
 
-QXL Diagnostics booking records display verified preparation rules directly linked to each test from [TestMaster](https://qxldiagnostics.com/test-directory).
+QXL Diagnostics booking records display verified preparation rules directly linked to each test from [TestMaster](https://qxldiagnostics.com/home-test-price).
 
 ---
 

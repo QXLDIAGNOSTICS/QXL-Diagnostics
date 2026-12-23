@@ -1,8 +1,10 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import {
   ShieldCheck,
   CheckCircle2,
@@ -21,6 +23,7 @@ import {
 } from 'lucide-react';
 import MedicalReviewerBadge from '@/components/MedicalReviewerBadge';
 import { CONDITIONS_DATA } from '@/lib/conditionsData';
+import { resolveRedirect } from '@/lib/qxl/canonical';
 import {
   SITE_URL,
   PHONE_DISPLAY,
@@ -30,19 +33,17 @@ import {
   ISO_STANDARD
 } from '@/lib/businessInfo';
 
-export const CONDITION_REDIRECT_MAP: Record<string, string> = {
-  "food-sensitivity": "food-intolerance-digestive",
-  "hair-fall-investigation": "hair-fall",
-  "joint-pain-arthritis": "joint-pain",
-  "allergy-testing": "allergy",
-  "fever-infections": "fever-season",
-  "thyroid-health": "thyroid",
-  "heart-health": "cardiac-risk-heart-health",
-  "womens-health": "pcos-pcod-hormone-testing",
-};
-
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+/** Same category first, then the guides that follow in the list, so every guide receives links. */
+function relatedConditions(slug: string) {
+  const all = Object.values(CONDITIONS_DATA);
+  const at = all.findIndex((c) => c.slug === slug);
+  const others = [...all.slice(at + 1), ...all.slice(0, at)];
+  const same = others.filter((c) => c.category === all[at].category);
+  return [...same, ...others.filter((c) => !same.includes(c))].slice(0, 7);
 }
 
 export async function generateStaticParams() {
@@ -51,23 +52,20 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (CONDITION_REDIRECT_MAP[slug]) {
-    redirect(`/conditions/${CONDITION_REDIRECT_MAP[slug]}`);
-  }
   const condition = CONDITIONS_DATA[slug];
   if (!condition) return { title: "Condition Diagnostics | QXL Diagnostics" };
 
   const canonical = `${SITE_URL}/conditions/${slug}`;
 
   return {
-    title: condition.title,
-    description: condition.subtitle,
+    title: fitTitle(condition.title),
+    description: fitDescription(condition.subtitle),
     alternates: {
       canonical,
     },
-    openGraph: {
-      title: condition.title,
-      description: condition.subtitle,
+    openGraph: { images: [DEFAULT_OG_IMAGE],
+      title: fitTitle(condition.title),
+      description: fitDescription(condition.subtitle),
       url: canonical,
       siteName: "QXL Diagnostics",
       type: "article",
@@ -75,17 +73,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: condition.title,
-      description: condition.subtitle,
+      title: fitTitle(condition.title),
+      description: fitDescription(condition.subtitle),
     },
   };
 }
 
 export default async function ConditionPage({ params }: Props) {
   const { slug } = await params;
-  if (CONDITION_REDIRECT_MAP[slug]) {
-    redirect(`/conditions/${CONDITION_REDIRECT_MAP[slug]}`);
-  }
   const condition = CONDITIONS_DATA[slug];
   if (!condition) notFound();
 
@@ -157,10 +152,10 @@ export default async function ConditionPage({ params }: Props) {
 
   return (
     <main className="bg-slate-50 min-h-screen text-slate-900">
-      <Script
+      <script
         id={`condition-${slug}-jsonld`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumb Strip */}
@@ -241,7 +236,7 @@ export default async function ConditionPage({ params }: Props) {
                   <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
                     <span className="text-lg font-black text-slate-900">₹{t.price}</span>
                     <Link
-                      href={`/${t.slug}`}
+                      href={resolveRedirect(`/${t.slug}`)}
                       className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1 uppercase tracking-wider transition-all shadow-sm"
                     >
                       View Test <ArrowRight className="w-3.5 h-3.5" />
@@ -346,9 +341,7 @@ export default async function ConditionPage({ params }: Props) {
               Explore More Diagnostic Guides
             </h4>
             <ul className="space-y-1 text-xs">
-              {Object.values(CONDITIONS_DATA)
-                .filter(c => c.slug !== slug)
-                .slice(0, 7)
+              {relatedConditions(slug)
                 .map(c => (
                   <li key={c.slug}>
                     <Link
@@ -365,7 +358,7 @@ export default async function ConditionPage({ params }: Props) {
                 href="/conditions"
                 className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1"
               >
-                View all 15 condition guides &rarr;
+                View all {Object.keys(CONDITIONS_DATA).length} condition guides &rarr;
               </Link>
             </div>
           </div>

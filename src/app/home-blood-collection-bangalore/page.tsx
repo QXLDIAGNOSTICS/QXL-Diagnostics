@@ -1,3 +1,6 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
+import { resolveRedirect } from "@/lib/qxl/canonical";
 import React from 'react';
 import { enAlternates } from "@/content/kn/common";
 import { Metadata } from 'next';
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
   title: requirePageMeta("/home-blood-collection-bangalore").title,
   description: requirePageMeta("/home-blood-collection-bangalore").description,
   alternates: enAlternates("/home-blood-collection-bangalore"),
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Home Blood Sample Collection in Bangalore | QXL",
     description: "Book home blood collection across Bengaluru. NABL Accredited laboratory, trained phlebotomists & same-day reports.",
     url: `${SITE_URL}/home-blood-collection-bangalore`,
@@ -27,6 +30,7 @@ export const metadata: Metadata = {
 export default function HomeBloodCollectionPage() {
   return (
     <main className="bg-[#f8faff] min-h-screen text-slate-900">
+      <BreadcrumbLd path="/home-blood-collection-bangalore" name="Home Blood Collection" />
       {/* ── MOBILE VIEW (lg:hidden) ── */}
       <div className="lg:hidden flex flex-col w-full pb-16">
 
@@ -213,7 +217,7 @@ export default function HomeBloodCollectionPage() {
             .map((a) => (
               <li key={a.slug}>
                 <Link
-                  href={`/locations/${a.slug}`}
+                  href={resolveRedirect(`/locations/${a.slug}`)}
                   className="inline-flex items-center min-h-[40px] bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl hover:border-blue-300 hover:text-[#2563eb] focus-visible:ring-2 focus-visible:ring-[#2563eb]"
                 >
                   {a.slug === "jayanagar" ? "Home sample collection in Jayanagar, Bengaluru" : a.name}

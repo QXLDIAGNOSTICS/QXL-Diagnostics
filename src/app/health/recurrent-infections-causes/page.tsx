@@ -1,12 +1,14 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
 export const metadata: Metadata = {
-  title: "Recurrent Infections: Why Do I Keep Getting Sick? | QXL Diagnostics",
+  title: fitTitle("Recurrent Infections: Why Do I Keep Getting Sick? | QXL Diagnostics"),
   description: "Getting infections repeatedly may signal diabetes, immune deficiency, nutritional deficiency, chronic disease or structural problems. Learn tests and warning signs.",
     alternates: { canonical: `${SITE_URL}/health/recurrent-infections-causes` },
-  openGraph: {
-    title: "Recurrent Infections: Why Do I Keep Getting Sick? | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Recurrent Infections: Why Do I Keep Getting Sick? | QXL Diagnostics"),
     description: "Getting infections repeatedly may signal diabetes, immune deficiency, nutritional deficiency, chronic disease or structural problems. Learn tests and warning signs.",
     url: `${SITE_URL}/health/recurrent-infections-causes`,
     siteName: "QXL Diagnostics",
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Recurrent Infections: Why Do I Keep Getting Sick? | QXL Diagnostics",
+    title: fitTitle("Recurrent Infections: Why Do I Keep Getting Sick? | QXL Diagnostics"),
     description: "Getting infections repeatedly may signal diabetes, immune deficiency, nutritional deficiency, chronic disease or structural problems. Learn tests and warning signs.",
   },
 };

@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/qxl/JsonLd";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates,
-    openGraph: { title, description, url: alternates.canonical, siteName: "QXL Diagnostics", locale: "en_IN", type: "article" },
+    openGraph: { images: [DEFAULT_OG_IMAGE], title, description, url: alternates.canonical, siteName: "QXL Diagnostics", locale: "en_IN", type: "article" },
     twitter: { card: "summary", title, description },
   };
 }

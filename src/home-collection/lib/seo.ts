@@ -1,3 +1,6 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import { SITE } from '../data/site';
 import type { Locality } from '../data/localities';
@@ -13,12 +16,14 @@ export function pageMetadata(opts: {
   index: boolean;
 }): Metadata {
   const url = absUrl(opts.path);
+  const title = fitTitle(opts.title);
+  const description = fitDescription(opts.description);
   return {
-    title: opts.title,
-    description: opts.description,
+    title,
+    description,
     alternates: { canonical: url },
     robots: opts.index ? { index: true, follow: true } : { index: false, follow: true },
-    openGraph: { title: opts.title, description: opts.description, url, siteName: SITE.brand, locale: 'en_IN', type: 'website' },
+    openGraph: { images: [DEFAULT_OG_IMAGE], title, description, url, siteName: SITE.brand, locale: 'en_IN', type: 'website' },
   };
 }
 

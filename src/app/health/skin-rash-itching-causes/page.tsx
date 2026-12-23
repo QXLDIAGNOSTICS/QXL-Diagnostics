@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Skin Rash & Itching: Causes & Warning Signs | QXL Diagnostics",
   description: "Skin rash and itching may be caused by allergies, eczema, infections, liver disease, kidney disease, thyroid conditions, autoimmune disease or medicines.",
   alternates: { canonical: `${SITE_URL}/health/skin-rash-itching-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Skin Rash & Itching: Causes & Warning Signs | QXL Diagnostics",
     description: "Skin rash and itching may be caused by allergies, eczema, infections, liver disease, kidney disease, thyroid conditions, autoimmune disease or medicines.",
     url: `${SITE_URL}/health/skin-rash-itching-causes`,

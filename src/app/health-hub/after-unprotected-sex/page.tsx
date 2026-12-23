@@ -1,7 +1,8 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldAlert,
   AlertTriangle,
@@ -28,8 +29,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/health-hub/after-unprotected-sex`,
   },
-  openGraph: {
-    title: "What to Do After Unprotected Sex: PEP Window & STI Timeline | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("What to Do After Unprotected Sex: PEP Window & STI Timeline | QXL Diagnostics"),
     description:
       "Hour-by-hour clinical guide: 72-hour PEP emergency window, baseline laboratory investigations, and conclusive STI testing schedule.",
     url: `${SITE_URL}/health-hub/after-unprotected-sex`,
@@ -105,10 +106,10 @@ export default function AfterUnprotectedSexPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="after-unprotected-sex-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

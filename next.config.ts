@@ -474,7 +474,7 @@ const nextConfig: NextConfig = {
       { source: "/hello-world/", destination: "/blog", permanent: true },
 
       // ── Legacy /tests/:slug → Direct Clean Top-Level URLs ─────────────────────
-      { source: "/tests/complete-blood-count", destination: "/complete-blood-count", permanent: true },
+      { source: "/tests/complete-blood-count", destination: "/cbc-test-bangalore", permanent: true },
       { source: "/tests/hba1c", destination: "/hba1c-test-bangalore", permanent: true },
       { source: "/hba1c", destination: "/hba1c-test-bangalore", permanent: true },
       { source: "/hba1c/", destination: "/hba1c-test-bangalore", permanent: true },
@@ -507,6 +507,8 @@ const nextConfig: NextConfig = {
       // ── P0 Cannibalisation Fix: Redirect Duplicate Intent Slugs → Canonical URLs ────
       { source: "/cbc-test", destination: "/cbc-test-bangalore", permanent: true },
       { source: "/cbc-test/", destination: "/cbc-test-bangalore", permanent: true },
+      // Placeholder "under construction" page; the real page is /corporate-health-packages
+      { source: "/corporate", destination: "/corporate-health-packages", permanent: true },
       { source: "/complete-blood-count", destination: "/cbc-test-bangalore", permanent: true },
       { source: "/complete-blood-count/", destination: "/cbc-test-bangalore", permanent: true },
       { source: "/hba1c-test", destination: "/hba1c-test-bangalore", permanent: true },
@@ -543,7 +545,8 @@ const nextConfig: NextConfig = {
       { source: "/tests/creatinine-test-bengaluru", destination: "/tests/creatinine-test-bangalore", permanent: true },
       { source: "/tests/uric-acid-test-bengaluru", destination: "/tests/uric-acid-test-bangalore", permanent: true },
       { source: "/tests/iron-profile-bengaluru", destination: "/tests/iron-profile-test-bangalore", permanent: true },
-      { source: "/tests/ferritin-test-bengaluru", destination: "/tests/ferritin-test-bangalore", permanent: true },
+      { source: "/ferritin-test-bangalore", destination: "/ferritin-test", permanent: true },
+      { source: "/tests/ferritin-test-bengaluru", destination: "/ferritin-test", permanent: true },
       { source: "/tests/amh-test-bengaluru", destination: "/tests/amh-test-bangalore", permanent: true },
       { source: "/tests/pcos-profile-bengaluru", destination: "/tests/pcos-test-bangalore", permanent: true },
       { source: "/tests/beta-hcg-test-bengaluru", destination: "/tests/beta-hcg-test-bangalore", permanent: true },

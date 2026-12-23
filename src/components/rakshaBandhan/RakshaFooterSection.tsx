@@ -50,7 +50,7 @@ export default function RakshaFooterSection() {
                 <Link href="/centers" className="hover:text-white transition-colors">Lab Centres</Link>
               </li>
               <li>
-                <Link href="/home-collection" className="hover:text-white transition-colors">Home Collection</Link>
+                <Link href="/home-blood-collection-bangalore" className="hover:text-white transition-colors">Home Collection</Link>
               </li>
             </ul>
           </div>
@@ -70,17 +70,17 @@ export default function RakshaFooterSection() {
                 </Link>
               </li>
               <li>
-                <Link href="/hba1c-test" className="hover:text-white transition-colors">
+                <Link href="/hba1c" className="hover:text-white transition-colors">
                   Diabetes HbA1c Panel
                 </Link>
               </li>
               <li>
-                <Link href="/thyroid-test" className="hover:text-white transition-colors">
+                <Link href="/thyroid-profile" className="hover:text-white transition-colors">
                   Thyroid Profile
                 </Link>
               </li>
               <li>
-                <Link href="/lipid-profile-test" className="hover:text-white transition-colors">
+                <Link href="/lipid-profile" className="hover:text-white transition-colors">
                   Lipid Profile
                 </Link>
               </li>

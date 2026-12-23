@@ -1,7 +1,9 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import { ShieldCheck, ChevronRight, Phone, MessageSquare, ArrowRight, Lock, Clock, Award } from 'lucide-react';
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, NABL_CERTIFICATE } from '@/lib/businessInfo';
 import { QXL_STI_PACKAGES } from '@/lib/sexualHealthData';
@@ -12,14 +14,14 @@ import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice'
 import { VerifiedSexualHealthLinks } from '@/components/qxl-seo/VerifiedSexualHealthLinks';
 
 export const metadata: Metadata = {
-  title: "Sexual Health & STI Diagnostic Packages Bangalore | QXL Diagnostics",
+  title: fitTitle("Sexual Health & STI Diagnostic Packages Bangalore | QXL Diagnostics"),
   description:
-    "Explore our complete range of 10 sexual health & STI packages in Bengaluru. 4th Gen HIV, Syphilis dual serology, urine PCR, vaginal profiles, and comprehensive multi-pathogen screening.",
+    fitDescription("Explore our complete range of 10 sexual health & STI packages in Bengaluru. 4th Gen HIV, Syphilis dual serology, urine PCR, vaginal profiles, and comprehensive multi-pathogen screening."),
   alternates: {
     canonical: `${SITE_URL}/sexual-health/packages`,
   },
-  openGraph: {
-    title: "Sexual Health & STI Diagnostic Packages Bangalore | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Sexual Health & STI Diagnostic Packages Bangalore | QXL Diagnostics"),
     description:
       "All 10 structured STI packages with NABL Accredited laboratory testing, discrete doorstep collection, and fast turnaround in Bengaluru.",
     url: `${SITE_URL}/sexual-health/packages`,
@@ -57,10 +59,10 @@ export default function SexualHealthPackagesPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="sexual-health-packages-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

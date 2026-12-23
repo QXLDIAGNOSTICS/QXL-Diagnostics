@@ -1,9 +1,11 @@
 import type { SeoLandingData } from "../types";
+import { catalogueItem, priceWithMrp } from "../cataloguePrice";
 
 export const liverFunctionTest: SeoLandingData = {
   slug: "/liver-function-test",
   breadcrumbLabel: "Liver Function Test",
   pageType: "test",
+  price: catalogueItem("lft").price,
   medicalTestName: "Liver Function Test (LFT)",
   heroBadge: "Complete LFT Panel | Fatty Liver & Jaundice Screening",
   h1Lead: "Liver Function Test (LFT) in Bangalore —",
@@ -111,7 +113,7 @@ export const liverFunctionTest: SeoLandingData = {
   faqs: [
     {
       q: "What is the LFT test price in Bangalore?",
-      a: "At QXL Diagnostics, a Liver Function Test (LFT) in Bangalore costs ₹750 (MRP ₹1,100), including 11 parameters (SGPT, SGOT, Bilirubin, ALP, GGT, Proteins, Albumin, Globulin, A/G Ratio) and same-day digital report with home collection (free above ₹1,000).",
+      a: `At QXL Diagnostics, a Liver Function Test (LFT) in Bangalore costs ${priceWithMrp("lft")}, including 11 parameters (SGPT, SGOT, Bilirubin, ALP, GGT, Proteins, Albumin, Globulin, A/G Ratio) and same-day digital report with home collection (free above ₹1,000).`,
     },
     {
       q: "Is fasting required for a liver function test?",
@@ -136,8 +138,8 @@ export const liverFunctionTest: SeoLandingData = {
   ],
   relatedLinks: [
     { label: "Kidney Function Test", href: "/kidney-function-test", desc: "The other vital filtration organ" },
-    { label: "Lipid Profile Test", href: "/lipid-profile-test", desc: "Triglycerides drive fatty liver" },
-    { label: "HbA1c Test", href: "/hba1c-test", desc: "Diabetes and liver disease travel together" },
+    { label: "Lipid Profile Test", href: "/lipid-profile", desc: "Triglycerides drive fatty liver" },
+    { label: "HbA1c Test", href: "/hba1c", desc: "Diabetes and liver disease travel together" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "LFT included in annual panels" },
     { label: "Health Checkup Packages", href: "/health-checkup-packages-bangalore", desc: "Metabolic-focused packages" },
     { label: "Book a Test", href: "/book", desc: "Schedule your LFT" },

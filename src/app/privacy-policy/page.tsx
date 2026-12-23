@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React from 'react';
 import { Shield, Lock, FileText, UserCheck, AlertTriangle } from 'lucide-react';
 import { SITE_URL, EMAIL, PHONE_DISPLAY } from '@/lib/businessInfo';
@@ -11,6 +12,7 @@ export const metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="bg-[#f8faff] min-h-screen py-16">
+      <BreadcrumbLd path="/privacy-policy" name="Privacy Policy" />
       <div className="max-w-[1000px] mx-auto px-4 w-full">
         <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100">
           <div className="flex items-center gap-4 mb-8">

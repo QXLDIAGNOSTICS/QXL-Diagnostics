@@ -1,10 +1,11 @@
+import { fitTitle } from "@/lib/seo/title";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Clock, ShieldCheck, FileText, CheckCircle2, ArrowRight } from 'lucide-react';
 import { SITE_URL, PHONE_DISPLAY } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
-  title: "Report Turnaround Time (TAT) & Delivery Schedule | QXL Diagnostics",
+  title: fitTitle("Report Turnaround Time (TAT) & Delivery Schedule | QXL Diagnostics"),
   description: "Check QXL Diagnostics report processing times: 6-hour turnaround for routine CBC & Glucose, same-day digital PDF reports via WhatsApp and Email.",
   alternates: { canonical: `${SITE_URL}/faq/report-turnaround-time` },
 };

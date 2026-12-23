@@ -153,8 +153,8 @@ export const hba1cTest: SeoLandingData = {
   relatedLinks: [
     { label: "GLP-1 Monitoring Guide", href: "/blog/glp-1-advanced-blood-tests-monitoring-bangalore", desc: "Advanced blood tests for Ozempic & Mounjaro" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "HbA1c included in complete screening" },
-    { label: "CBC Test", href: "/cbc-test", desc: "Screens anaemia that can affect HbA1c" },
-    { label: "Lipid Profile Test", href: "/lipid-profile-test", desc: "Diabetes raises heart risk — check lipids" },
+    { label: "CBC Test", href: "/cbc-test-bangalore", desc: "Screens anaemia that can affect HbA1c" },
+    { label: "Lipid Profile Test", href: "/lipid-profile", desc: "Diabetes raises heart risk — check lipids" },
     { label: "Kidney Function Test", href: "/kidney-function-test", desc: "Essential complication screening" },
     { label: "Health Checkup Packages", href: "/health-checkup-packages-bangalore", desc: "Diabetes-focused panels available" },
     { label: "Book a Test", href: "/book", desc: "Book HbA1c without fasting" },

@@ -22,7 +22,7 @@ export interface TestInternalLinks {
 export const TEST_INTERNAL_LINKS: Record<string, TestInternalLinks> = {
   // ── Haematology ───────────────────────────────────────────────────────────
   "cbc-test-bangalore": {
-    relatedTests: ["esr-test-bangalore", "iron-profile-test-bangalore", "ferritin-test-bangalore", "vitamin-b12-test-bangalore", "dengue-test-bangalore"],
+    relatedTests: ["esr-test-bangalore", "iron-profile-test-bangalore", "ferritin-test", "vitamin-b12", "dengue-test-bangalore"],
     speciality: "hematology",
     relatedConditions: ["anaemia-testing"],
     doctorSlug: "dr-naveen-kumar-n",
@@ -38,7 +38,7 @@ export const TEST_INTERNAL_LINKS: Record<string, TestInternalLinks> = {
     doctorQuals: "DCP, DNB Pathology",
   },
   "iron-profile-test-bangalore": {
-    relatedTests: ["cbc-test-bangalore", "ferritin-test-bangalore", "vitamin-b12-test-bangalore", "folate-test-bangalore"],
+    relatedTests: ["cbc-test-bangalore", "ferritin-test", "vitamin-b12", "folate-test-bangalore"],
     speciality: "hematology",
     relatedConditions: ["anaemia-testing"],
     doctorSlug: "dr-naveen-kumar-n",
@@ -82,7 +82,7 @@ export const TEST_INTERNAL_LINKS: Record<string, TestInternalLinks> = {
 
   // ── Thyroid ────────────────────────────────────────────────────────────────
   "thyroid-test-bangalore": {
-    relatedTests: ["tsh-test-bangalore", "free-t3-test-bangalore", "free-t4-test-bangalore", "anti-tpo-test-bangalore", "vitamin-b12-test-bangalore"],
+    relatedTests: ["tsh-test-bangalore", "free-t3-test-bangalore", "free-t4-test-bangalore", "anti-tpo-test-bangalore", "vitamin-b12"],
     speciality: "endocrinology",
     relatedConditions: ["thyroid-disorders"],
     doctorSlug: "dr-shantakumar-muruda",
@@ -116,7 +116,7 @@ export const TEST_INTERNAL_LINKS: Record<string, TestInternalLinks> = {
 
   // ── Vitamins & Nutrition ───────────────────────────────────────────────────
   "vitamin-d-test-bangalore": {
-    relatedTests: ["calcium-test-bangalore", "magnesium-test-bangalore", "vitamin-b12-test-bangalore", "pth-test-bangalore"],
+    relatedTests: ["calcium-test-bangalore", "magnesium-test-bangalore", "vitamin-b12", "pth-test-bangalore"],
     speciality: "endocrinology",
     relatedConditions: [],
     doctorSlug: "dr-shantakumar-muruda",

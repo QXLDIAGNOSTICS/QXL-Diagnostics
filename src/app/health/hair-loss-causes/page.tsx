@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Hair Loss Causes & Blood Tests | QXL Diagnostics",
   description: "Learn common causes of hair loss including iron deficiency, thyroid disease, stress, PCOS, illness and patterned hair loss, plus tests that may be useful.",
     alternates: { canonical: `${SITE_URL}/health/hair-loss-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Hair Loss Causes & Blood Tests | QXL Diagnostics",
     description: "Learn common causes of hair loss including iron deficiency, thyroid disease, stress, PCOS, illness and patterned hair loss, plus tests that may be useful.",
     url: `${SITE_URL}/health/hair-loss-causes`,

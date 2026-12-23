@@ -1,8 +1,8 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Lock,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/tests/vdrl-rpr-test`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "VDRL & RPR Syphilis Test in Bangalore | QXL Diagnostics",
     description:
       "Rapid Plasma Reagin (RPR) and VDRL testing with quantitative titers and TPHA confirmation for syphilis screening in Bengaluru.",
@@ -102,10 +102,10 @@ export default function VdrlRprTestPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="vdrl-rpr-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

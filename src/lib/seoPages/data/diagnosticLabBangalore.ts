@@ -146,7 +146,7 @@ export const diagnosticLabBangalore: SeoLandingData = {
   relatedLinks: [
     { label: "Blood Test in Bangalore", href: "/blood-test-bangalore", desc: "Routine & advanced blood testing with home collection" },
     { label: "Pathology Lab in Bangalore", href: "/pathology-lab-bangalore", desc: "Histopathology, cytology & clinical pathology" },
-    { label: "Home Sample Collection", href: "/home-sample-collection-bangalore", desc: "Doorstep collection (free above ₹1,000) across Bengaluru" },
+    { label: "Home Sample Collection", href: "/home-blood-collection-bangalore", desc: "Doorstep collection (free above ₹1,000) across Bengaluru" },
     { label: "Full Body Checkup Bangalore", href: "/full-body-checkup-bangalore", desc: "Comprehensive preventive screening packages" },
     { label: "Health Checkup Packages", href: "/health-checkup-packages-bangalore", desc: "Age- and lifestyle-based health packages" },
     { label: "NABL Accredited Lab", href: "/nabl-accredited-lab-bangalore", desc: "Why NABL Accreditation matters for your reports" },

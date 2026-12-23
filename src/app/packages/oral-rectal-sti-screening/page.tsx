@@ -1,7 +1,8 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import { ShieldCheck, ChevronRight, Phone, MessageSquare, ArrowRight, FlaskConical, Clock, Lock } from 'lucide-react';
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK } from '@/lib/businessInfo';
 import { QXL_STI_PACKAGES } from '@/lib/sexualHealthData';
@@ -13,13 +14,13 @@ import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 const pkg = QXL_STI_PACKAGES.find(p => p.code === 'QXL-STI-10')!;
 
 export const metadata: Metadata = {
-  title: "Oral & Rectal Extragenital STI Screening (Throat & Anal NAAT) | QXL Diagnostics",
+  title: fitTitle("Oral & Rectal Extragenital STI Screening (Throat & Anal NAAT) | QXL Diagnostics"),
   description:
     "Targeted molecular screening for pharyngeal and anorectal Chlamydia & Gonorrhea in Bengaluru. CDC-recommended anatomical site testing for oral and anal exposure.",
   alternates: {
     canonical: `${SITE_URL}/packages/oral-rectal-sti-screening`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Oral & Rectal Extragenital STI Screening | QXL Diagnostics",
     description: "Site-specific swab NAAT for throat and rectal Gonorrhea and Chlamydia in Bengaluru. Highly confidential.",
     url: `${SITE_URL}/packages/oral-rectal-sti-screening`,
@@ -62,10 +63,10 @@ export default function OralRectalStiPackagePage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="oral-rectal-sti-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

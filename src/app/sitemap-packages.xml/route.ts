@@ -16,7 +16,6 @@ const PACKAGE_PAGES = [
   '/womens-health-checkup',
   '/mens-health-checkup',
   '/corporate-health-packages',
-  '/raksha-bandhan-health-checkup-bangalore',
   '/packages/triple-sti-pcr-screen',
   '/packages/essential-sti-screening',
   '/packages/vaginal-infection-profile',

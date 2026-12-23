@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
@@ -58,14 +59,7 @@ export const metadata: Metadata = {
     siteName: "QXL Diagnostics",
     title: HOME.title,
     description: HOME.description,
-    images: [
-      {
-        url: "https://res.cloudinary.com/btjglif5/image/upload/c_fill,w_1200,h_630,f_auto,q_auto/v1784150719/Assets-QXL/legacy-assets/images/banners/qxl_hero_1_1781507207090.jpg",
-        width: 1200,
-        height: 630,
-        alt: "QXL Diagnostics Lab Bengaluru",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
 
   twitter: {

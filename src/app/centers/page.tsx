@@ -1,5 +1,6 @@
 "use client";
 
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Clock, Shield, Search, Compass, AlertCircle, ExternalLink, Sparkles, Navigation, CheckCircle2, Building2 } from 'lucide-react';
@@ -349,6 +350,7 @@ export default function CentersPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50/50">
+      <BreadcrumbLd path="/centers" name="Labs & Collection Centres" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(centersJsonLd) }} />
 
       {/* Page Hero */}

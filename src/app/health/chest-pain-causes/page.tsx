@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Chest Pain: Causes & Emergency Warning Signs | QXL Diagnostics",
   description: "Chest pain may arise from the heart, lungs, food pipe, muscles or anxiety. Learn patterns, emergency warning signs and tests doctors may use.",
     alternates: { canonical: `${SITE_URL}/health/chest-pain-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Chest Pain: Causes & Emergency Warning Signs | QXL Diagnostics",
     description: "Chest pain may arise from the heart, lungs, food pipe, muscles or anxiety. Learn patterns, emergency warning signs and tests doctors may use.",
     url: `${SITE_URL}/health/chest-pain-causes`,

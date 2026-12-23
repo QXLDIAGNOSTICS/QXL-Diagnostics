@@ -1,3 +1,5 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,14 +10,14 @@ import { SITE_URL } from "@/lib/businessInfo";
 export const metadata: Metadata = {
   title: "Newsroom & Media Coverage | QXL Diagnostics Super Speciality Lab",
   description:
-    "Explore national media coverage, press releases, and corporate announcements from QXL Diagnostics Super Speciality Lab, Bengaluru. Covered in Business Standard, The Hindu, News18 & more.",
+    fitDescription("Explore national media coverage, press releases, and corporate announcements from QXL Diagnostics Super Speciality Lab, Bengaluru. Covered in Business Standard, The Hindu, News18 & more."),
   alternates: {
-    canonical: `${SITE_URL}/news/`,
+    canonical: `${SITE_URL}/news`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Newsroom & Media Coverage | QXL Diagnostics",
     description: "National media coverage of QXL Diagnostics Super Speciality Lab's Hospital Laboratory Management expansion.",
-    url: `${SITE_URL}/news/`,
+    url: `${SITE_URL}/news`,
     type: "website",
     siteName: "QXL Diagnostics",
   },
@@ -38,7 +40,7 @@ export default function NewsIndexPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "News", item: `${SITE_URL}/news/` },
+      { "@type": "ListItem", position: 2, name: "News", item: `${SITE_URL}/news` },
     ],
   };
 
@@ -161,7 +163,7 @@ export default function NewsIndexPage() {
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-black text-[#0f2d5e] leading-tight mb-4 hover:text-[#2563EB] transition-colors">
-                <Link href="/news/qxl-diagnostics-60-hospital-laboratory-partnerships-2028/">
+                <Link href="/news/qxl-diagnostics-60-hospital-laboratory-partnerships-2028">
                   QXL Diagnostics Targets 60 Hospital Laboratory Partnerships by 2028
                 </Link>
               </h3>
@@ -188,7 +190,7 @@ export default function NewsIndexPage() {
 
             <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
               <Link
-                href="/news/qxl-diagnostics-60-hospital-laboratory-partnerships-2028/"
+                href="/news/qxl-diagnostics-60-hospital-laboratory-partnerships-2028"
                 className="bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0284c7] border border-[#BFDBFE] font-black px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-xs hover:shadow-md transition-all active:scale-95"
               >
                 <span>Read Full Media Coverage &amp; 8 Outlets</span>

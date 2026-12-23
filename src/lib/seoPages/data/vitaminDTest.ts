@@ -1,4 +1,5 @@
 import type { SeoLandingData } from "../types";
+import { catalogueItem, priceWithMrp } from "../cataloguePrice";
 
 export const vitaminDTest: SeoLandingData = {
   slug: "/vitamin-d-test",
@@ -111,7 +112,7 @@ export const vitaminDTest: SeoLandingData = {
   faqs: [
     {
       q: "What is the vitamin D test price in Bangalore?",
-      a: "At QXL Diagnostics, a Vitamin D3 (25-OH Hydroxy) test in Bangalore costs ₹990 (MRP ₹1,500), including same-day digital report and home sample collection. Better value comes from pairing it with Vitamin B12 or full body checkups.",
+      a: `At QXL Diagnostics, a Vitamin D3 (25-OH Hydroxy) test in Bangalore costs ${priceWithMrp("vitamin-d")}, including same-day digital report and home sample collection. Better value comes from pairing it with Vitamin B12 or full body checkups.`,
     },
     {
       q: "Is fasting required for a vitamin D test?",
@@ -135,9 +136,9 @@ export const vitaminDTest: SeoLandingData = {
     },
   ],
   relatedLinks: [
-    { label: "Vitamin B12 Test", href: "/vitamin-b12-test", desc: "The other great urban deficiency" },
-    { label: "CBC Test", href: "/cbc-test", desc: "Rule out anaemia in fatigue workups" },
-    { label: "Thyroid Test", href: "/thyroid-test", desc: "Overlapping fatigue & body-pain causes" },
+    { label: "Vitamin B12 Test", href: "/vitamin-b12", desc: "The other great urban deficiency" },
+    { label: "CBC Test", href: "/cbc-test-bangalore", desc: "Rule out anaemia in fatigue workups" },
+    { label: "Thyroid Test", href: "/thyroid-profile", desc: "Overlapping fatigue & body-pain causes" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "Panels including vitamin D" },
     { label: "Calcium & Bone Health", href: "/blood-test-bangalore", desc: "Related bone metabolism tests" },
     { label: "Book a Test", href: "/book", desc: "Check your level today" },

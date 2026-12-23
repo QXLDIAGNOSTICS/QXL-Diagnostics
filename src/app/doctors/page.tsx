@@ -1,3 +1,5 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,11 +12,11 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Our Expert Doctors & Pathologists in Bengaluru",
   description:
-    "Meet the NABL Accredited pathologists, microbiologists, and clinical biochemists behind every QXL Diagnostics report — decades of combined expertise in diagnostic medicine.",
+    fitDescription("Meet the NABL Accredited pathologists, microbiologists, and clinical biochemists behind every QXL Diagnostics report — decades of combined expertise in diagnostic medicine."),
   alternates: {
     canonical: `${SITE_URL}/doctors`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Our Expert Doctors & Pathologists | QXL Diagnostics",
     description:
       "Meet the NABL Accredited pathologists, microbiologists, and clinical biochemists behind every QXL Diagnostics report.",

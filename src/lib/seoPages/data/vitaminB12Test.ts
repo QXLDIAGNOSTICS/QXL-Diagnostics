@@ -1,4 +1,5 @@
 import type { SeoLandingData } from "../types";
+import { catalogueItem, priceWithMrp } from "../cataloguePrice";
 
 export const vitaminB12Test: SeoLandingData = {
   slug: "/vitamin-b12-test",
@@ -110,7 +111,7 @@ export const vitaminB12Test: SeoLandingData = {
   faqs: [
     {
       q: "What is the vitamin B12 test price in Bangalore?",
-      a: "At QXL Diagnostics, a Vitamin B12 (Serum Cobalamin) test in Bangalore costs ₹890 (MRP ₹1,300), including same-day digital report and home sample collection. Pairing B12 with vitamin D or a full body checkup offers better value.",
+      a: `At QXL Diagnostics, a Vitamin B12 (Serum Cobalamin) test in Bangalore costs ${priceWithMrp("vitamin-b12")}, including same-day digital report and home sample collection. Pairing B12 with vitamin D or a full body checkup offers better value.`,
     },
     {
       q: "Is fasting required for a vitamin B12 test?",
@@ -134,9 +135,9 @@ export const vitaminB12Test: SeoLandingData = {
     },
   ],
   relatedLinks: [
-    { label: "CBC Test", href: "/cbc-test", desc: "Detects the anaemia B12 deficiency causes" },
-    { label: "Vitamin D Test", href: "/vitamin-d-test", desc: "Pair both vitamins in one visit" },
-    { label: "Thyroid Test", href: "/thyroid-test", desc: "Fatigue workup companion" },
+    { label: "CBC Test", href: "/cbc-test-bangalore", desc: "Detects the anaemia B12 deficiency causes" },
+    { label: "Vitamin D Test", href: "/vitamin-d", desc: "Pair both vitamins in one visit" },
+    { label: "Thyroid Test", href: "/thyroid-profile", desc: "Fatigue workup companion" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "Comprehensive screening including vitamins" },
     { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "All available tests & panels" },
     { label: "Book a Test", href: "/book", desc: "Schedule your B12 test" },

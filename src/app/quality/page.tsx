@@ -1,3 +1,5 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -6,8 +8,8 @@ import { ShieldCheck, Award, CheckCircle2, Thermometer, AlertCircle, FileCheck, 
 import { SITE_URL, NABL_CERTIFICATE, PHONE_DISPLAY } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
-  title: "Quality Systems & NABL NABLM1126KA10694 Accreditation | QXL Diagnostics",
-  description: "Official Quality & Accreditation Hub for QXL Diagnostics Bengaluru. NABL Certificate NABLM1126KA10694, ISO 15189:2022 standards, Westgard IQC, EQAS, cold-chain transport, and critical value protocols.",
+  title: fitTitle("Quality Systems & NABL NABLM1126KA10694 Accreditation | QXL Diagnostics"),
+  description: fitDescription("Official Quality & Accreditation Hub for QXL Diagnostics Bengaluru. NABL Certificate NABLM1126KA10694, ISO 15189:2022 standards, Westgard IQC, EQAS, cold-chain transport, and critical value protocols."),
   keywords: ["NABL Accreditation NABLM1126KA10694", "ISO 15189 laboratory bangalore", "Westgard IQC diagnostic lab", "cold chain sample transport", "critical value alert protocol"],
   alternates: { canonical: `${SITE_URL}/quality` },
 };

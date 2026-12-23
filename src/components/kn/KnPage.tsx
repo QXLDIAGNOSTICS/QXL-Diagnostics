@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, ChevronRight, Info, MessageCircle, Phone } from "lucide-react";
 import type { KnBlock, KnInline, KnLink, KnPageData, KnSection } from "@/content/kn/types";
@@ -314,6 +315,7 @@ export default function KnPage({ page, children }: { page: KnPageData; children?
   const { hero } = page;
   return (
     <article>
+      {page.knPath !== "/kn" && <BreadcrumbLd path={page.knPath} name={page.breadcrumb?.at(-1)?.label ?? page.hero.title} home={{ name: "ಮುಖಪುಟ", path: "/kn" }} />}
       <section className="border-b border-blue-100 bg-gradient-to-b from-blue-50 to-white py-10 sm:py-16">
         <div className="mx-auto max-w-6xl space-y-5 px-4">
           {page.breadcrumb && (

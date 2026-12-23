@@ -1,3 +1,6 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
+import { resolveRedirect } from "@/lib/qxl/canonical";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -81,9 +84,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const title = `${r.test.name} in ${r.area.name}, Bengaluru: ₹${r.test.price}, report in ${r.test.reportTime}`;
   return {
     title,
-    description: answerSentence(factsProps(r)),
+    description: fitDescription(answerSentence(factsProps(r))),
     alternates: { canonical: `${SITE_URL}${pathOf(r)}` },
-    openGraph: { title, url: `${SITE_URL}${pathOf(r)}`, type: 'website' },
+    openGraph: { images: [DEFAULT_OG_IMAGE], title, url: `${SITE_URL}${pathOf(r)}`, type: 'website' },
   };
 }
 
@@ -120,7 +123,7 @@ export default async function LocalTestPage({ params }: { params: Promise<Params
       <nav aria-label="Breadcrumb" className="text-xs font-semibold text-slate-500">
         <Link href="/" className="hover:underline">Home</Link> ›{' '}
         <Link href="/locations" className="hover:underline">Locations</Link> ›{' '}
-        <Link href={`/locations/${area.slug}`} className="hover:underline">{area.name}</Link> ›{' '}
+        <Link href={resolveRedirect(`/locations/${area.slug}`)} className="hover:underline">{area.name}</Link> ›{' '}
         <span className="text-slate-800">{test.name}</span>
       </nav>
 
@@ -175,7 +178,7 @@ export default async function LocalTestPage({ params }: { params: Promise<Params
             </Link>
           </li>
           <li>
-            <Link href={`/locations/${area.slug}`} className="font-semibold text-[#1d4ed8] hover:underline">
+            <Link href={resolveRedirect(`/locations/${area.slug}`)} className="font-semibold text-[#1d4ed8] hover:underline">
               All tests and packages in {area.name}
             </Link>
           </li>
@@ -193,7 +196,7 @@ export default async function LocalTestPage({ params }: { params: Promise<Params
           ))}
           {area.nearbyAreaSlugs.map((s) => (
             <li key={s}>
-              <Link href={`/locations/${s}`} className="font-semibold text-[#1d4ed8] hover:underline">
+              <Link href={resolveRedirect(`/locations/${s}`)} className="font-semibold text-[#1d4ed8] hover:underline">
                 Home blood collection in {titleFromSlug(s)}
               </Link>
             </li>

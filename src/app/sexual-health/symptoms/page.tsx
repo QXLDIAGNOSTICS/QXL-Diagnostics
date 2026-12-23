@@ -1,3 +1,5 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
@@ -11,11 +13,12 @@ export const metadata: Metadata={
  description:'Understand genital itching, watery discharge, blisters, boils, painful urination and discomfort after sex. Find clinician-guided STI testing in Bengaluru.',
  alternates:{canonical:`${siteOrigin}/sexual-health/symptoms`},
  robots:{index:reviewed,follow:reviewed},
- openGraph:{title:'Sexual Health Symptoms and STI Tests | QXL Diagnostics',url:`${siteOrigin}/sexual-health/symptoms`,type:'website'}
+ openGraph:{ images: [DEFAULT_OG_IMAGE],title:'Sexual Health Symptoms and STI Tests | QXL Diagnostics',url:`${siteOrigin}/sexual-health/symptoms`,type:'website'}
 };
 export default function Page(){
  if(!reviewed&&!preview) notFound();
  return <main className={styles.main}>
+      <BreadcrumbLd path="/sexual-health/symptoms" name="Symptoms" parents={[{ name: "Sexual Health", path: "/sexual-health" }]} />
  <nav aria-label="Breadcrumb" className={styles.breadcrumb}><Link href="/">Home</Link> / <Link href="/sexual-health">Sexual Health</Link> / Symptoms</nav>
  <header className={styles.hero}><p className={styles.eyebrow}>Bengaluru · Patient education</p>
  <h1>Private-Part Discomfort, Discharge, Sores and Pain After Sex</h1>

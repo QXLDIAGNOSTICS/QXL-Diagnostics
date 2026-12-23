@@ -1,0 +1,527 @@
+id,intent,language,query
+1,local,en,home sample collection in Jayanagar Bengaluru
+2,local,en,blood test at home in Jayanagar Bangalore
+3,local,en,Which labs collect samples in Jayanagar and what is the fee?
+4,local,en,Can I book an early morning blood test in Jayanagar?
+5,local,kn,Jayanagar ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+6,local,hi,Jayanagar में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+7,local,en,home sample collection in JP Nagar Bengaluru
+8,local,en,blood test at home in JP Nagar Bangalore
+9,local,en,Which labs collect samples in JP Nagar and what is the fee?
+10,local,en,Can I book an early morning blood test in JP Nagar?
+11,local,kn,JP Nagar ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+12,local,hi,JP Nagar में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+13,local,en,home sample collection in Banashankari Bengaluru
+14,local,en,blood test at home in Banashankari Bangalore
+15,local,en,Which labs collect samples in Banashankari and what is the fee?
+16,local,en,Can I book an early morning blood test in Banashankari?
+17,local,kn,Banashankari ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+18,local,hi,Banashankari में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+19,local,en,home sample collection in Kengeri Bengaluru
+20,local,en,blood test at home in Kengeri Bangalore
+21,local,en,Which labs collect samples in Kengeri and what is the fee?
+22,local,en,Can I book an early morning blood test in Kengeri?
+23,local,kn,Kengeri ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+24,local,hi,Kengeri में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+25,local,en,home sample collection in Rajarajeshwari Nagar Bengaluru
+26,local,en,blood test at home in Rajarajeshwari Nagar Bangalore
+27,local,en,Which labs collect samples in Rajarajeshwari Nagar and what is the fee?
+28,local,en,Can I book an early morning blood test in Rajarajeshwari Nagar?
+29,local,kn,Rajarajeshwari Nagar ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+30,local,hi,Rajarajeshwari Nagar में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+31,local,en,home sample collection in Nagarabhavi Bengaluru
+32,local,en,blood test at home in Nagarabhavi Bangalore
+33,local,en,Which labs collect samples in Nagarabhavi and what is the fee?
+34,local,en,Can I book an early morning blood test in Nagarabhavi?
+35,local,kn,Nagarabhavi ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+36,local,hi,Nagarabhavi में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+37,local,en,home sample collection in Uttarahalli Bengaluru
+38,local,en,blood test at home in Uttarahalli Bangalore
+39,local,en,Which labs collect samples in Uttarahalli and what is the fee?
+40,local,en,Can I book an early morning blood test in Uttarahalli?
+41,local,kn,Uttarahalli ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+42,local,hi,Uttarahalli में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+43,local,en,home sample collection in Basavanagudi Bengaluru
+44,local,en,blood test at home in Basavanagudi Bangalore
+45,local,en,Which labs collect samples in Basavanagudi and what is the fee?
+46,local,en,Can I book an early morning blood test in Basavanagudi?
+47,local,kn,Basavanagudi ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+48,local,hi,Basavanagudi में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+49,local,en,home sample collection in Yelahanka Bengaluru
+50,local,en,blood test at home in Yelahanka Bangalore
+51,local,en,Which labs collect samples in Yelahanka and what is the fee?
+52,local,en,Can I book an early morning blood test in Yelahanka?
+53,local,kn,Yelahanka ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+54,local,hi,Yelahanka में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+55,local,en,home sample collection in Hebbal Bengaluru
+56,local,en,blood test at home in Hebbal Bangalore
+57,local,en,Which labs collect samples in Hebbal and what is the fee?
+58,local,en,Can I book an early morning blood test in Hebbal?
+59,local,kn,Hebbal ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+60,local,hi,Hebbal में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+61,local,en,home sample collection in Sahakar Nagar Bengaluru
+62,local,en,blood test at home in Sahakar Nagar Bangalore
+63,local,en,Which labs collect samples in Sahakar Nagar and what is the fee?
+64,local,en,Can I book an early morning blood test in Sahakar Nagar?
+65,local,kn,Sahakar Nagar ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+66,local,hi,Sahakar Nagar में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+67,local,en,home sample collection in Sanjaynagar Bengaluru
+68,local,en,blood test at home in Sanjaynagar Bangalore
+69,local,en,Which labs collect samples in Sanjaynagar and what is the fee?
+70,local,en,Can I book an early morning blood test in Sanjaynagar?
+71,local,kn,Sanjaynagar ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+72,local,hi,Sanjaynagar में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+73,local,en,home sample collection in Whitefield Bengaluru
+74,local,en,blood test at home in Whitefield Bangalore
+75,local,en,Which labs collect samples in Whitefield and what is the fee?
+76,local,en,Can I book an early morning blood test in Whitefield?
+77,local,kn,Whitefield ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+78,local,hi,Whitefield में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+79,local,en,home sample collection in Marathahalli Bengaluru
+80,local,en,blood test at home in Marathahalli Bangalore
+81,local,en,Which labs collect samples in Marathahalli and what is the fee?
+82,local,en,Can I book an early morning blood test in Marathahalli?
+83,local,kn,Marathahalli ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+84,local,hi,Marathahalli में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+85,local,en,home sample collection in Indiranagar Bengaluru
+86,local,en,blood test at home in Indiranagar Bangalore
+87,local,en,Which labs collect samples in Indiranagar and what is the fee?
+88,local,en,Can I book an early morning blood test in Indiranagar?
+89,local,kn,Indiranagar ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+90,local,hi,Indiranagar में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+91,local,en,home sample collection in Koramangala Bengaluru
+92,local,en,blood test at home in Koramangala Bangalore
+93,local,en,Which labs collect samples in Koramangala and what is the fee?
+94,local,en,Can I book an early morning blood test in Koramangala?
+95,local,kn,Koramangala ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+96,local,hi,Koramangala में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+97,local,en,home sample collection in HSR Layout Bengaluru
+98,local,en,blood test at home in HSR Layout Bangalore
+99,local,en,Which labs collect samples in HSR Layout and what is the fee?
+100,local,en,Can I book an early morning blood test in HSR Layout?
+101,local,kn,HSR Layout ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+102,local,hi,HSR Layout में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+103,local,en,home sample collection in BTM Layout Bengaluru
+104,local,en,blood test at home in BTM Layout Bangalore
+105,local,en,Which labs collect samples in BTM Layout and what is the fee?
+106,local,en,Can I book an early morning blood test in BTM Layout?
+107,local,kn,BTM Layout ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+108,local,hi,BTM Layout में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+109,local,en,home sample collection in Electronic City Bengaluru
+110,local,en,blood test at home in Electronic City Bangalore
+111,local,en,Which labs collect samples in Electronic City and what is the fee?
+112,local,en,Can I book an early morning blood test in Electronic City?
+113,local,kn,Electronic City ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+114,local,hi,Electronic City में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+115,local,en,home sample collection in Kanakapura Road Bengaluru
+116,local,en,blood test at home in Kanakapura Road Bangalore
+117,local,en,Which labs collect samples in Kanakapura Road and what is the fee?
+118,local,en,Can I book an early morning blood test in Kanakapura Road?
+119,local,kn,Kanakapura Road ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+120,local,hi,Kanakapura Road में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+121,local,en,home sample collection in Mysore Road Bengaluru
+122,local,en,blood test at home in Mysore Road Bangalore
+123,local,en,Which labs collect samples in Mysore Road and what is the fee?
+124,local,en,Can I book an early morning blood test in Mysore Road?
+125,local,kn,Mysore Road ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗೆ ಬಂದು ರಕ್ತದ ಮಾದರಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆಯೇ?
+126,local,hi,Mysore Road में घर से ब्लड सैंपल लेने का शुल्क कितना है?
+127,commercial,en,HbA1c test price Bangalore
+128,commercial,en,HbA1c test home collection Bengaluru
+129,question,en,What does the HbA1c test measure?
+130,question,en,How do I prepare for a HbA1c test?
+131,question,en,How soon can I get my HbA1c report in Bengaluru?
+132,question,en,What can affect my HbA1c result?
+133,question,en,How do I read my HbA1c report?
+134,question,en,Which lab near me offers the HbA1c test?
+135,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ HbA1c ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+136,question,hi,HbA1c की जाँच से पहले क्या तैयारी करनी चाहिए?
+137,commercial,en,CBC test price Bangalore
+138,commercial,en,CBC test home collection Bengaluru
+139,question,en,What does the CBC test measure?
+140,question,en,How do I prepare for a CBC test?
+141,question,en,How soon can I get my CBC report in Bengaluru?
+142,question,en,What can affect my CBC result?
+143,question,en,How do I read my CBC report?
+144,question,en,Which lab near me offers the CBC test?
+145,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ CBC ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+146,question,hi,CBC की जाँच से पहले क्या तैयारी करनी चाहिए?
+147,commercial,en,TSH test price Bangalore
+148,commercial,en,TSH test home collection Bengaluru
+149,question,en,What does the TSH test measure?
+150,question,en,How do I prepare for a TSH test?
+151,question,en,How soon can I get my TSH report in Bengaluru?
+152,question,en,What can affect my TSH result?
+153,question,en,How do I read my TSH report?
+154,question,en,Which lab near me offers the TSH test?
+155,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ TSH ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+156,question,hi,TSH की जाँच से पहले क्या तैयारी करनी चाहिए?
+157,commercial,en,thyroid profile test price Bangalore
+158,commercial,en,thyroid profile test home collection Bengaluru
+159,question,en,What does the thyroid profile test measure?
+160,question,en,How do I prepare for a thyroid profile test?
+161,question,en,How soon can I get my thyroid profile report in Bengaluru?
+162,question,en,What can affect my thyroid profile result?
+163,question,en,How do I read my thyroid profile report?
+164,question,en,Which lab near me offers the thyroid profile test?
+165,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ thyroid profile ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+166,question,hi,thyroid profile की जाँच से पहले क्या तैयारी करनी चाहिए?
+167,commercial,en,vitamin D test price Bangalore
+168,commercial,en,vitamin D test home collection Bengaluru
+169,question,en,What does the vitamin D test measure?
+170,question,en,How do I prepare for a vitamin D test?
+171,question,en,How soon can I get my vitamin D report in Bengaluru?
+172,question,en,What can affect my vitamin D result?
+173,question,en,How do I read my vitamin D report?
+174,question,en,Which lab near me offers the vitamin D test?
+175,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ vitamin D ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+176,question,hi,vitamin D की जाँच से पहले क्या तैयारी करनी चाहिए?
+177,commercial,en,vitamin B12 test price Bangalore
+178,commercial,en,vitamin B12 test home collection Bengaluru
+179,question,en,What does the vitamin B12 test measure?
+180,question,en,How do I prepare for a vitamin B12 test?
+181,question,en,How soon can I get my vitamin B12 report in Bengaluru?
+182,question,en,What can affect my vitamin B12 result?
+183,question,en,How do I read my vitamin B12 report?
+184,question,en,Which lab near me offers the vitamin B12 test?
+185,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ vitamin B12 ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+186,question,hi,vitamin B12 की जाँच से पहले क्या तैयारी करनी चाहिए?
+187,commercial,en,lipid profile test price Bangalore
+188,commercial,en,lipid profile test home collection Bengaluru
+189,question,en,What does the lipid profile test measure?
+190,question,en,How do I prepare for a lipid profile test?
+191,question,en,How soon can I get my lipid profile report in Bengaluru?
+192,question,en,What can affect my lipid profile result?
+193,question,en,How do I read my lipid profile report?
+194,question,en,Which lab near me offers the lipid profile test?
+195,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ lipid profile ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+196,question,hi,lipid profile की जाँच से पहले क्या तैयारी करनी चाहिए?
+197,commercial,en,liver function test price Bangalore
+198,commercial,en,liver function test home collection Bengaluru
+199,question,en,What does the liver function test measure?
+200,question,en,How do I prepare for a liver function test?
+201,question,en,How soon can I get my liver function report in Bengaluru?
+202,question,en,What can affect my liver function result?
+203,question,en,How do I read my liver function report?
+204,question,en,Which lab near me offers the liver function test?
+205,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ liver function ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+206,question,hi,liver function की जाँच से पहले क्या तैयारी करनी चाहिए?
+207,commercial,en,kidney function test price Bangalore
+208,commercial,en,kidney function test home collection Bengaluru
+209,question,en,What does the kidney function test measure?
+210,question,en,How do I prepare for a kidney function test?
+211,question,en,How soon can I get my kidney function report in Bengaluru?
+212,question,en,What can affect my kidney function result?
+213,question,en,How do I read my kidney function report?
+214,question,en,Which lab near me offers the kidney function test?
+215,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ kidney function ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+216,question,hi,kidney function की जाँच से पहले क्या तैयारी करनी चाहिए?
+217,commercial,en,creatinine test price Bangalore
+218,commercial,en,creatinine test home collection Bengaluru
+219,question,en,What does the creatinine test measure?
+220,question,en,How do I prepare for a creatinine test?
+221,question,en,How soon can I get my creatinine report in Bengaluru?
+222,question,en,What can affect my creatinine result?
+223,question,en,How do I read my creatinine report?
+224,question,en,Which lab near me offers the creatinine test?
+225,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ creatinine ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+226,question,hi,creatinine की जाँच से पहले क्या तैयारी करनी चाहिए?
+227,commercial,en,fasting glucose test price Bangalore
+228,commercial,en,fasting glucose test home collection Bengaluru
+229,question,en,What does the fasting glucose test measure?
+230,question,en,How do I prepare for a fasting glucose test?
+231,question,en,How soon can I get my fasting glucose report in Bengaluru?
+232,question,en,What can affect my fasting glucose result?
+233,question,en,How do I read my fasting glucose report?
+234,question,en,Which lab near me offers the fasting glucose test?
+235,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ fasting glucose ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+236,question,hi,fasting glucose की जाँच से पहले क्या तैयारी करनी चाहिए?
+237,commercial,en,CRP test price Bangalore
+238,commercial,en,CRP test home collection Bengaluru
+239,question,en,What does the CRP test measure?
+240,question,en,How do I prepare for a CRP test?
+241,question,en,How soon can I get my CRP report in Bengaluru?
+242,question,en,What can affect my CRP result?
+243,question,en,How do I read my CRP report?
+244,question,en,Which lab near me offers the CRP test?
+245,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ CRP ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+246,question,hi,CRP की जाँच से पहले क्या तैयारी करनी चाहिए?
+247,commercial,en,hs-CRP test price Bangalore
+248,commercial,en,hs-CRP test home collection Bengaluru
+249,question,en,What does the hs-CRP test measure?
+250,question,en,How do I prepare for a hs-CRP test?
+251,question,en,How soon can I get my hs-CRP report in Bengaluru?
+252,question,en,What can affect my hs-CRP result?
+253,question,en,How do I read my hs-CRP report?
+254,question,en,Which lab near me offers the hs-CRP test?
+255,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ hs-CRP ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+256,question,hi,hs-CRP की जाँच से पहले क्या तैयारी करनी चाहिए?
+257,commercial,en,ferritin test price Bangalore
+258,commercial,en,ferritin test home collection Bengaluru
+259,question,en,What does the ferritin test measure?
+260,question,en,How do I prepare for a ferritin test?
+261,question,en,How soon can I get my ferritin report in Bengaluru?
+262,question,en,What can affect my ferritin result?
+263,question,en,How do I read my ferritin report?
+264,question,en,Which lab near me offers the ferritin test?
+265,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ ferritin ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+266,question,hi,ferritin की जाँच से पहले क्या तैयारी करनी चाहिए?
+267,commercial,en,iron profile test price Bangalore
+268,commercial,en,iron profile test home collection Bengaluru
+269,question,en,What does the iron profile test measure?
+270,question,en,How do I prepare for a iron profile test?
+271,question,en,How soon can I get my iron profile report in Bengaluru?
+272,question,en,What can affect my iron profile result?
+273,question,en,How do I read my iron profile report?
+274,question,en,Which lab near me offers the iron profile test?
+275,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ iron profile ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+276,question,hi,iron profile की जाँच से पहले क्या तैयारी करनी चाहिए?
+277,commercial,en,ESR test price Bangalore
+278,commercial,en,ESR test home collection Bengaluru
+279,question,en,What does the ESR test measure?
+280,question,en,How do I prepare for a ESR test?
+281,question,en,How soon can I get my ESR report in Bengaluru?
+282,question,en,What can affect my ESR result?
+283,question,en,How do I read my ESR report?
+284,question,en,Which lab near me offers the ESR test?
+285,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ ESR ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+286,question,hi,ESR की जाँच से पहले क्या तैयारी करनी चाहिए?
+287,commercial,en,uric acid test price Bangalore
+288,commercial,en,uric acid test home collection Bengaluru
+289,question,en,What does the uric acid test measure?
+290,question,en,How do I prepare for a uric acid test?
+291,question,en,How soon can I get my uric acid report in Bengaluru?
+292,question,en,What can affect my uric acid result?
+293,question,en,How do I read my uric acid report?
+294,question,en,Which lab near me offers the uric acid test?
+295,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ uric acid ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+296,question,hi,uric acid की जाँच से पहले क्या तैयारी करनी चाहिए?
+297,commercial,en,anti-CCP test price Bangalore
+298,commercial,en,anti-CCP test home collection Bengaluru
+299,question,en,What does the anti-CCP test measure?
+300,question,en,How do I prepare for a anti-CCP test?
+301,question,en,How soon can I get my anti-CCP report in Bengaluru?
+302,question,en,What can affect my anti-CCP result?
+303,question,en,How do I read my anti-CCP report?
+304,question,en,Which lab near me offers the anti-CCP test?
+305,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ anti-CCP ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+306,question,hi,anti-CCP की जाँच से पहले क्या तैयारी करनी चाहिए?
+307,commercial,en,ANA test price Bangalore
+308,commercial,en,ANA test home collection Bengaluru
+309,question,en,What does the ANA test measure?
+310,question,en,How do I prepare for a ANA test?
+311,question,en,How soon can I get my ANA report in Bengaluru?
+312,question,en,What can affect my ANA result?
+313,question,en,How do I read my ANA report?
+314,question,en,Which lab near me offers the ANA test?
+315,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ ANA ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+316,question,hi,ANA की जाँच से पहले क्या तैयारी करनी चाहिए?
+317,commercial,en,total IgE test price Bangalore
+318,commercial,en,total IgE test home collection Bengaluru
+319,question,en,What does the total IgE test measure?
+320,question,en,How do I prepare for a total IgE test?
+321,question,en,How soon can I get my total IgE report in Bengaluru?
+322,question,en,What can affect my total IgE result?
+323,question,en,How do I read my total IgE report?
+324,question,en,Which lab near me offers the total IgE test?
+325,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ total IgE ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+326,question,hi,total IgE की जाँच से पहले क्या तैयारी करनी चाहिए?
+327,commercial,en,beta hCG test price Bangalore
+328,commercial,en,beta hCG test home collection Bengaluru
+329,question,en,What does the beta hCG test measure?
+330,question,en,How do I prepare for a beta hCG test?
+331,question,en,How soon can I get my beta hCG report in Bengaluru?
+332,question,en,What can affect my beta hCG result?
+333,question,en,How do I read my beta hCG report?
+334,question,en,Which lab near me offers the beta hCG test?
+335,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ beta hCG ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+336,question,hi,beta hCG की जाँच से पहले क्या तैयारी करनी चाहिए?
+337,commercial,en,AMH test price Bangalore
+338,commercial,en,AMH test home collection Bengaluru
+339,question,en,What does the AMH test measure?
+340,question,en,How do I prepare for a AMH test?
+341,question,en,How soon can I get my AMH report in Bengaluru?
+342,question,en,What can affect my AMH result?
+343,question,en,How do I read my AMH report?
+344,question,en,Which lab near me offers the AMH test?
+345,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ AMH ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+346,question,hi,AMH की जाँच से पहले क्या तैयारी करनी चाहिए?
+347,commercial,en,PSA test price Bangalore
+348,commercial,en,PSA test home collection Bengaluru
+349,question,en,What does the PSA test measure?
+350,question,en,How do I prepare for a PSA test?
+351,question,en,How soon can I get my PSA report in Bengaluru?
+352,question,en,What can affect my PSA result?
+353,question,en,How do I read my PSA report?
+354,question,en,Which lab near me offers the PSA test?
+355,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ PSA ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+356,question,hi,PSA की जाँच से पहले क्या तैयारी करनी चाहिए?
+357,commercial,en,ApoB test price Bangalore
+358,commercial,en,ApoB test home collection Bengaluru
+359,question,en,What does the ApoB test measure?
+360,question,en,How do I prepare for a ApoB test?
+361,question,en,How soon can I get my ApoB report in Bengaluru?
+362,question,en,What can affect my ApoB result?
+363,question,en,How do I read my ApoB report?
+364,question,en,Which lab near me offers the ApoB test?
+365,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ ApoB ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+366,question,hi,ApoB की जाँच से पहले क्या तैयारी करनी चाहिए?
+367,commercial,en,Lp(a) test price Bangalore
+368,commercial,en,Lp(a) test home collection Bengaluru
+369,question,en,What does the Lp(a) test measure?
+370,question,en,How do I prepare for a Lp(a) test?
+371,question,en,How soon can I get my Lp(a) report in Bengaluru?
+372,question,en,What can affect my Lp(a) result?
+373,question,en,How do I read my Lp(a) report?
+374,question,en,Which lab near me offers the Lp(a) test?
+375,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ Lp(a) ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+376,question,hi,Lp(a) की जाँच से पहले क्या तैयारी करनी चाहिए?
+377,commercial,en,insulin test price Bangalore
+378,commercial,en,insulin test home collection Bengaluru
+379,question,en,What does the insulin test measure?
+380,question,en,How do I prepare for a insulin test?
+381,question,en,How soon can I get my insulin report in Bengaluru?
+382,question,en,What can affect my insulin result?
+383,question,en,How do I read my insulin report?
+384,question,en,Which lab near me offers the insulin test?
+385,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ insulin ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+386,question,hi,insulin की जाँच से पहले क्या तैयारी करनी चाहिए?
+387,commercial,en,C-peptide test price Bangalore
+388,commercial,en,C-peptide test home collection Bengaluru
+389,question,en,What does the C-peptide test measure?
+390,question,en,How do I prepare for a C-peptide test?
+391,question,en,How soon can I get my C-peptide report in Bengaluru?
+392,question,en,What can affect my C-peptide result?
+393,question,en,How do I read my C-peptide report?
+394,question,en,Which lab near me offers the C-peptide test?
+395,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ C-peptide ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+396,question,hi,C-peptide की जाँच से पहले क्या तैयारी करनी चाहिए?
+397,commercial,en,prolactin test price Bangalore
+398,commercial,en,prolactin test home collection Bengaluru
+399,question,en,What does the prolactin test measure?
+400,question,en,How do I prepare for a prolactin test?
+401,question,en,How soon can I get my prolactin report in Bengaluru?
+402,question,en,What can affect my prolactin result?
+403,question,en,How do I read my prolactin report?
+404,question,en,Which lab near me offers the prolactin test?
+405,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ prolactin ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+406,question,hi,prolactin की जाँच से पहले क्या तैयारी करनी चाहिए?
+407,commercial,en,calcium test price Bangalore
+408,commercial,en,calcium test home collection Bengaluru
+409,question,en,What does the calcium test measure?
+410,question,en,How do I prepare for a calcium test?
+411,question,en,How soon can I get my calcium report in Bengaluru?
+412,question,en,What can affect my calcium result?
+413,question,en,How do I read my calcium report?
+414,question,en,Which lab near me offers the calcium test?
+415,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ calcium ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+416,question,hi,calcium की जाँच से पहले क्या तैयारी करनी चाहिए?
+417,commercial,en,magnesium test price Bangalore
+418,commercial,en,magnesium test home collection Bengaluru
+419,question,en,What does the magnesium test measure?
+420,question,en,How do I prepare for a magnesium test?
+421,question,en,How soon can I get my magnesium report in Bengaluru?
+422,question,en,What can affect my magnesium result?
+423,question,en,How do I read my magnesium report?
+424,question,en,Which lab near me offers the magnesium test?
+425,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ magnesium ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+426,question,hi,magnesium की जाँच से पहले क्या तैयारी करनी चाहिए?
+427,commercial,en,folate test price Bangalore
+428,commercial,en,folate test home collection Bengaluru
+429,question,en,What does the folate test measure?
+430,question,en,How do I prepare for a folate test?
+431,question,en,How soon can I get my folate report in Bengaluru?
+432,question,en,What can affect my folate result?
+433,question,en,How do I read my folate report?
+434,question,en,Which lab near me offers the folate test?
+435,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ folate ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+436,question,hi,folate की जाँच से पहले क्या तैयारी करनी चाहिए?
+437,commercial,en,anti-TPO test price Bangalore
+438,commercial,en,anti-TPO test home collection Bengaluru
+439,question,en,What does the anti-TPO test measure?
+440,question,en,How do I prepare for a anti-TPO test?
+441,question,en,How soon can I get my anti-TPO report in Bengaluru?
+442,question,en,What can affect my anti-TPO result?
+443,question,en,How do I read my anti-TPO report?
+444,question,en,Which lab near me offers the anti-TPO test?
+445,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ anti-TPO ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+446,question,hi,anti-TPO की जाँच से पहले क्या तैयारी करनी चाहिए?
+447,commercial,en,free T4 test price Bangalore
+448,commercial,en,free T4 test home collection Bengaluru
+449,question,en,What does the free T4 test measure?
+450,question,en,How do I prepare for a free T4 test?
+451,question,en,How soon can I get my free T4 report in Bengaluru?
+452,question,en,What can affect my free T4 result?
+453,question,en,How do I read my free T4 report?
+454,question,en,Which lab near me offers the free T4 test?
+455,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ free T4 ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+456,question,hi,free T4 की जाँच से पहले क्या तैयारी करनी चाहिए?
+457,commercial,en,D-dimer test price Bangalore
+458,commercial,en,D-dimer test home collection Bengaluru
+459,question,en,What does the D-dimer test measure?
+460,question,en,How do I prepare for a D-dimer test?
+461,question,en,How soon can I get my D-dimer report in Bengaluru?
+462,question,en,What can affect my D-dimer result?
+463,question,en,How do I read my D-dimer report?
+464,question,en,Which lab near me offers the D-dimer test?
+465,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ D-dimer ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+466,question,hi,D-dimer की जाँच से पहले क्या तैयारी करनी चाहिए?
+467,commercial,en,urine routine test price Bangalore
+468,commercial,en,urine routine test home collection Bengaluru
+469,question,en,What does the urine routine test measure?
+470,question,en,How do I prepare for a urine routine test?
+471,question,en,How soon can I get my urine routine report in Bengaluru?
+472,question,en,What can affect my urine routine result?
+473,question,en,How do I read my urine routine report?
+474,question,en,Which lab near me offers the urine routine test?
+475,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ urine routine ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+476,question,hi,urine routine की जाँच से पहले क्या तैयारी करनी चाहिए?
+477,commercial,en,urine albumin creatinine ratio test price Bangalore
+478,commercial,en,urine albumin creatinine ratio test home collection Bengaluru
+479,question,en,What does the urine albumin creatinine ratio test measure?
+480,question,en,How do I prepare for a urine albumin creatinine ratio test?
+481,question,en,How soon can I get my urine albumin creatinine ratio report in Bengaluru?
+482,question,en,What can affect my urine albumin creatinine ratio result?
+483,question,en,How do I read my urine albumin creatinine ratio report?
+484,question,en,Which lab near me offers the urine albumin creatinine ratio test?
+485,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ urine albumin creatinine ratio ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+486,question,hi,urine albumin creatinine ratio की जाँच से पहले क्या तैयारी करनी चाहिए?
+487,commercial,en,testosterone test price Bangalore
+488,commercial,en,testosterone test home collection Bengaluru
+489,question,en,What does the testosterone test measure?
+490,question,en,How do I prepare for a testosterone test?
+491,question,en,How soon can I get my testosterone report in Bengaluru?
+492,question,en,What can affect my testosterone result?
+493,question,en,How do I read my testosterone report?
+494,question,en,Which lab near me offers the testosterone test?
+495,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ testosterone ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+496,question,hi,testosterone की जाँच से पहले क्या तैयारी करनी चाहिए?
+497,commercial,en,electrolytes test price Bangalore
+498,commercial,en,electrolytes test home collection Bengaluru
+499,question,en,What does the electrolytes test measure?
+500,question,en,How do I prepare for a electrolytes test?
+501,question,en,How soon can I get my electrolytes report in Bengaluru?
+502,question,en,What can affect my electrolytes result?
+503,question,en,How do I read my electrolytes report?
+504,question,en,Which lab near me offers the electrolytes test?
+505,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ electrolytes ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+506,question,hi,electrolytes की जाँच से पहले क्या तैयारी करनी चाहिए?
+507,commercial,en,rheumatoid factor test price Bangalore
+508,commercial,en,rheumatoid factor test home collection Bengaluru
+509,question,en,What does the rheumatoid factor test measure?
+510,question,en,How do I prepare for a rheumatoid factor test?
+511,question,en,How soon can I get my rheumatoid factor report in Bengaluru?
+512,question,en,What can affect my rheumatoid factor result?
+513,question,en,How do I read my rheumatoid factor report?
+514,question,en,Which lab near me offers the rheumatoid factor test?
+515,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ rheumatoid factor ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+516,question,hi,rheumatoid factor की जाँच से पहले क्या तैयारी करनी चाहिए?
+517,commercial,en,homocysteine test price Bangalore
+518,commercial,en,homocysteine test home collection Bengaluru
+519,question,en,What does the homocysteine test measure?
+520,question,en,How do I prepare for a homocysteine test?
+521,question,en,How soon can I get my homocysteine report in Bengaluru?
+522,question,en,What can affect my homocysteine result?
+523,question,en,How do I read my homocysteine report?
+524,question,en,Which lab near me offers the homocysteine test?
+525,question,kn,ಬೆಂಗಳೂರಿನಲ್ಲಿ homocysteine ಪರೀಕ್ಷೆಗೆ ಎಷ್ಟು ವೆಚ್ಚವಾಗುತ್ತದೆ?
+526,question,hi,homocysteine की जाँच से पहले क्या तैयारी करनी चाहिए?

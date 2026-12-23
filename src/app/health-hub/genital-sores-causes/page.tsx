@@ -1,7 +1,9 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   AlertTriangle,
@@ -17,14 +19,14 @@ import SexualHealthNav from '@/components/sexual-health/SexualHealthNav';
 import MedicalReviewNotice from '@/components/sexual-health/MedicalReviewNotice';
 
 export const metadata: Metadata = {
-  title: "Genital Sores & Ulcers Causes: Syphilis vs Herpes Differential | QXL Diagnostics",
+  title: fitTitle("Genital Sores & Ulcers Causes: Syphilis vs Herpes Differential | QXL Diagnostics"),
   description:
-    "Clinical guide to genital ulcers and sores. Learn the medical differences between a painless syphilis chancre and painful herpes blisters, diagnostic swab PCR, blood serology, and treatment.",
+    fitDescription("Clinical guide to genital ulcers and sores. Learn the medical differences between a painless syphilis chancre and painful herpes blisters, diagnostic swab PCR, blood serology, and treatment."),
   alternates: {
     canonical: `${SITE_URL}/health-hub/genital-sores-causes`,
   },
-  openGraph: {
-    title: "Genital Sores Causes: Syphilis vs Herpes Differential | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Genital Sores Causes: Syphilis vs Herpes Differential | QXL Diagnostics"),
     description:
       "Clinical differential between painless syphilitic chancre and painful genital herpes blisters based on CDC guidelines.",
     url: `${SITE_URL}/health-hub/genital-sores-causes`,
@@ -101,10 +103,10 @@ export default function GenitalSoresCausesPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="genital-sores-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

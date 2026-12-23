@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Shortness of Breath: Causes & Warning Signs | QXL Diagnostics",
   description: "Breathlessness may be caused by asthma, anaemia, heart disease, lung infection, COPD, pulmonary disease or anxiety. Learn tests and emergency warning signs.",
     alternates: { canonical: `${SITE_URL}/health/shortness-of-breath-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Shortness of Breath: Causes & Warning Signs | QXL Diagnostics",
     description: "Breathlessness may be caused by asthma, anaemia, heart disease, lung infection, COPD, pulmonary disease or anxiety. Learn tests and emergency warning signs.",
     url: `${SITE_URL}/health/shortness-of-breath-causes`,

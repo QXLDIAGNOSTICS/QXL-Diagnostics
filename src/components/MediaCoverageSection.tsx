@@ -87,7 +87,6 @@ export function MediaCoverageSection() {
             <span className="bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">
               FEATURED RELEASE
             </span>
-            <span className="text-xs text-slate-400 font-semibold">• 177 Postings</span>
           </div>
 
           <h3 className="text-xl sm:text-2xl font-black text-[#0f2d5e] leading-snug m-0">

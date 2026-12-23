@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Swelling of Feet, Ankles & Face: Causes & Tests | QXL Diagnostics",
   description: "Swelling or oedema of the feet, ankles, legs or face may be caused by heart, kidney, liver or thyroid disease, venous insufficiency or medications.",
     alternates: { canonical: `${SITE_URL}/health/swelling-feet-ankles-face-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Swelling of Feet, Ankles & Face: Causes & Tests | QXL Diagnostics",
     description: "Swelling or oedema of the feet, ankles, legs or face may be caused by heart, kidney, liver or thyroid disease, venous insufficiency or medications.",
     url: `${SITE_URL}/health/swelling-feet-ankles-face-causes`,

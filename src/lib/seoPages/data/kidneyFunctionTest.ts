@@ -1,9 +1,11 @@
 import type { SeoLandingData } from "../types";
+import { catalogueItem, priceWithMrp } from "../cataloguePrice";
 
 export const kidneyFunctionTest: SeoLandingData = {
   slug: "/kidney-function-test",
   breadcrumbLabel: "Kidney Function Test",
   pageType: "test",
+  price: catalogueItem("kft").price,
   medicalTestName: "Kidney Function Test (KFT)",
   heroBadge: "Creatinine, Urea, eGFR & Electrolytes | Home Collection",
   h1Lead: "Kidney Function Test (KFT) in Bangalore —",
@@ -112,7 +114,7 @@ export const kidneyFunctionTest: SeoLandingData = {
   faqs: [
     {
       q: "What is the KFT test price in Bangalore?",
-      a: "At QXL Diagnostics, a Kidney Function Test (KFT / RFT) in Bangalore costs ₹690 (MRP ₹1,000), including 10 parameters (creatinine, urea, eGFR, uric acid, electrolytes) and same-day report with home collection (free above ₹1,000). Individual serum creatinine is available at ₹220.",
+      a: `At QXL Diagnostics, a Kidney Function Test (KFT / RFT) in Bangalore costs ${priceWithMrp("kft")}, including 10 parameters (creatinine, urea, eGFR, uric acid, electrolytes) and same-day report with home collection (free above ₹1,000). Individual serum creatinine is available at ₹${catalogueItem("creatinine").price}.`,
     },
     {
       q: "Is fasting required for a kidney function test?",
@@ -138,7 +140,7 @@ export const kidneyFunctionTest: SeoLandingData = {
   relatedLinks: [
     { label: "GLP-1 Monitoring Guide", href: "/blog/glp-1-advanced-blood-tests-monitoring-bangalore", desc: "Kidney, eGFR & cystatin C on GLP-1 therapy" },
     { label: "Liver Function Test", href: "/liver-function-test", desc: "Complete organ-function screening" },
-    { label: "HbA1c Test", href: "/hba1c-test", desc: "Sugar control protects kidneys" },
+    { label: "HbA1c Test", href: "/hba1c", desc: "Sugar control protects kidneys" },
     { label: "Urine Analysis", href: "/blood-test-bangalore", desc: "Protein detection complements KFT" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "KFT included in annual panels" },
     { label: "Senior Citizen Checkup", href: "/health-checkup-packages-bangalore", desc: "Age-appropriate kidney monitoring" },

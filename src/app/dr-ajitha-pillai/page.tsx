@@ -1,13 +1,17 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Award, GraduationCap, CheckCircle2, Phone, Mail, ArrowRight } from 'lucide-react';
 import { SITE_URL, PHONE_DISPLAY, EMAIL } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
-  title: "Dr. Ajitha Pillai (MD Microbiology) | Senior Clinical Microbiologist",
-  description: "Senior Consultant Clinical Microbiologist at QXL Diagnostics Bengaluru. Specialist in infectious disease serology, bacterial culture sensitivity, molecular PCR, and allergy panels.",
+  title: fitTitle("Dr. Ajitha Pillai (MD Microbiology) | Senior Clinical Microbiologist"),
+  description: fitDescription("Senior Consultant Clinical Microbiologist at QXL Diagnostics Bengaluru. Specialist in infectious disease serology, bacterial culture sensitivity, molecular PCR, and allergy panels."),
   alternates: { canonical: `${SITE_URL}/dr-ajitha-pillai` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Dr. Ajitha Pillai — Senior Consultant Clinical Microbiologist",
     description: "Infectious Disease & Microbiology Specialist at QXL Diagnostics Bengaluru.",
     url: `${SITE_URL}/dr-ajitha-pillai`,
@@ -46,6 +50,7 @@ export default function DrAjithaPillaiPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
+      <BreadcrumbLd path="/dr-ajitha-pillai" name="Dr. Ajitha Pillai" parents={[{ name: "Our Doctors", path: "/team" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianSchema) }} />
 
       <section className="bg-gradient-to-br from-[#0d2e42] via-[#164263] to-[#0f2d5e] text-white py-14 border-b border-sky-900">

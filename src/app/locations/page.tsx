@@ -1,3 +1,6 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
+import { resolveRedirect } from "@/lib/qxl/canonical";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LOCATIONS } from "@/lib/businessInfo";
@@ -18,11 +21,11 @@ import {
 
 export const metadata: Metadata = {
   title: pageMeta.title,
-  description: pageMeta.description,
+  description: fitDescription(pageMeta.description),
   alternates: { canonical: QXL.pageUrl },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: pageMeta.title,
-    description: pageMeta.description,
+    description: fitDescription(pageMeta.description),
     url: QXL.pageUrl,
     siteName: QXL.brand,
     locale: "en_IN",
@@ -57,7 +60,7 @@ function buildLocalityLinks(): Record<string, { href: string; label?: string }> 
     for (const locality of zone.localities) {
       const key = norm(locality);
       const area = byName.get(key) ?? bySlug.get(ZONE_NAME_ALIASES[key] ?? "");
-      if (area) links[locality] = { href: `/locations/${area.slug}`, label: AREA_LINK_TEXT[area.slug] };
+      if (area) links[locality] = { href: resolveRedirect(`/locations/${area.slug}`), label: AREA_LINK_TEXT[area.slug] };
     }
   }
   return links;
@@ -146,7 +149,7 @@ export default function LocationsIndexPage() {
             {LOCATIONS.map((loc) => (
               <Link
                 key={loc.slug}
-                href={`/locations/${loc.slug}`}
+                href={resolveRedirect(`/locations/${loc.slug}`)}
                 className="block bg-white border border-blue-150 rounded-3xl p-6 hover:border-blue-400 hover:shadow-xl transition-all duration-300 group"
               >
                 <div className="flex items-center justify-between mb-2">
@@ -188,7 +191,7 @@ export default function LocationsIndexPage() {
             {areaPages.map((area) => (
               <Link
                 key={area.slug}
-                href={`/locations/${area.slug}`}
+                href={resolveRedirect(`/locations/${area.slug}`)}
                 className="bg-white border border-slate-200 rounded-2xl p-4 hover:border-blue-400 hover:shadow-md transition-all group flex flex-col justify-between"
               >
                 <div>

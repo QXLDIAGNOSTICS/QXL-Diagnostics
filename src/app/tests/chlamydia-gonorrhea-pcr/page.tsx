@@ -1,8 +1,8 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Lock,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/tests/chlamydia-gonorrhea-pcr`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Chlamydia & Gonorrhea PCR Test in Bangalore | QXL Diagnostics",
     description:
       "Gold standard molecular NAAT PCR for Chlamydia and Gonorrhea detection from first-catch urine or swab in Bengaluru.",
@@ -103,10 +103,10 @@ export default function ChlamydiaGonorrheaPcrPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="chlamydia-gonorrhea-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "Headache Causes, Types & Warning Signs | QXL Diagnostics",
   description: "Learn common headache causes including migraine, tension headache, dehydration and illness, plus warning signs and when selected tests may be useful.",
     alternates: { canonical: `${SITE_URL}/health/headache-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Headache Causes, Types & Warning Signs | QXL Diagnostics",
     description: "Learn common headache causes including migraine, tension headache, dehydration and illness, plus warning signs and when selected tests may be useful.",
     url: `${SITE_URL}/health/headache-causes`,

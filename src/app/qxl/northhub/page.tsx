@@ -1,3 +1,6 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -24,13 +27,13 @@ import {
 } from "@/lib/businessInfo";
 
 export const metadata: Metadata = {
-  title: "QXL Diagnostics — Yelahanka North Hub | NABL Accredited Laboratory",
+  title: fitTitle("QXL Diagnostics — Yelahanka North Hub | NABL Accredited Laboratory"),
   description:
-    "Visit QXL Diagnostics Yelahanka North Hub at North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru. NABL Accredited (MC-10025) pathology, blood tests, full body checkups & express sample processing.",
+    fitDescription("Visit QXL Diagnostics Yelahanka North Hub at North City Specialities L Square, BB Road, opposite RMZ Galleria Mall, Ambedkar Colony, Yelahanka, Bengaluru. NABL Accredited (MC-10025) pathology, blood tests, full body checkups & express sample processing."),
   alternates: {
     canonical: "https://qxldiagnostics.com/qxl/northhub",
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "QXL Diagnostics — Yelahanka North Hub",
     description:
       "NABL Accredited (MC-10025) super speciality laboratory North Hub in Yelahanka, Bengaluru. Walk-in diagnostics & doorstep sample collection.",

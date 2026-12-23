@@ -1,3 +1,5 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -6,8 +8,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: "Reference Laboratory Partner for Doctors & Hospitals | QXL Diagnostics",
-  description: "QXL Diagnostics reference laboratory services for hospitals, polyclinics, nursing homes, and diagnostic centres across Bengaluru & Karnataka. NABL Accredited (NABLM1126KA10694), specialized testing & MD pathologist review.",
+  title: fitTitle("Reference Laboratory Partner for Doctors & Hospitals | QXL Diagnostics"),
+  description: fitDescription("QXL Diagnostics reference laboratory services for hospitals, polyclinics, nursing homes, and diagnostic centres across Bengaluru & Karnataka. NABL Accredited (NABLM1126KA10694), specialized testing & MD pathologist review."),
   keywords: ["reference laboratory bangalore", "b2b diagnostic lab bengaluru", "hospital lab outsourcing", "NABL reference lab", "specialised diagnostic referral"],
   alternates: {
     canonical: "https://qxldiagnostics.com/reference-laboratory",

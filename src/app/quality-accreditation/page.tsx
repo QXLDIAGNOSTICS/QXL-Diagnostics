@@ -1,3 +1,6 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import { requirePageMeta } from "@/lib/qxl/meta";
@@ -27,8 +30,8 @@ export const metadata: Metadata = {
   description: requirePageMeta("/quality-accreditation").description,
   keywords: ["NABL Accreditation NABLM1126KA10694", "ISO 15189:2022 laboratory bangalore", "Westgard IQC diagnostic lab", "sample traceability barcode", "critical value alert protocol"],
   alternates: { canonical: `${SITE_URL}/quality-accreditation` },
-  openGraph: {
-    title: "NABL Accreditation & Clinical Quality Governance | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("NABL Accreditation & Clinical Quality Governance | QXL Diagnostics"),
     description: "ISO 15189:2022 accredited diagnostic testing, Westgard multi-rule IQC, and multi-disciplinary doctor-authorized reporting.",
     url: `${SITE_URL}/quality-accreditation`,
     type: "website",
@@ -133,6 +136,7 @@ export default function QualityAccreditationPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen text-slate-900 font-sans">
+      <BreadcrumbLd path="/quality-accreditation" name="Quality & Accreditation" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(qualitySchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 

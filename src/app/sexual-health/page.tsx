@@ -2,7 +2,6 @@ import React from 'react';
 import { enAlternates } from "@/content/kn/common";
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Lock,
@@ -110,10 +109,10 @@ export default function SexualHealthHubPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="sexual-health-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumb Strip */}

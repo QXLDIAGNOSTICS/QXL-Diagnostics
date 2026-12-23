@@ -20,19 +20,19 @@ export default function TestCategoriesSection({ onOpenBooking }: TestCategoriesS
       title: "Diabetes Tests",
       desc: "HbA1c, Fasting Glucose, Postprandial Glucose & Insulin resistance panels.",
       icon: Droplet,
-      link: "/hba1c-test",
+      link: "/hba1c",
     },
     {
       title: "Thyroid Tests",
       desc: "TSH, Free T3, Free T4, and Thyroid Antibody testing for hormonal balance.",
       icon: Flame,
-      link: "/thyroid-test",
+      link: "/thyroid-profile",
     },
     {
       title: "Heart Health Tests",
       desc: "Lipid Profile, Apolipoprotein, hs-CRP & Cardiac risk markers.",
       icon: HeartPulse,
-      link: "/lipid-profile-test",
+      link: "/lipid-profile",
     },
     {
       title: "Liver Tests",
@@ -50,7 +50,7 @@ export default function TestCategoriesSection({ onOpenBooking }: TestCategoriesS
       title: "Vitamin Tests",
       desc: "Vitamin D3 (25-OH) & Vitamin B12 deficiency screening.",
       icon: Sun,
-      link: "/vitamin-d-test",
+      link: "/vitamin-d",
     },
     {
       title: "Women's Health Tests",

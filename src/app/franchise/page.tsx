@@ -1,4 +1,5 @@
 "use client";
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -148,6 +149,7 @@ export default function FranchisePage() {
 
   return (
     <div className="bg-[#f8faff] min-h-screen">
+      <BreadcrumbLd path="/franchise" name="Franchise" />
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-[#e0f2fe] to-[#eff6ff] py-16 md:py-24 border-b border-blue-100">
         <div className="max-w-[1260px] mx-auto px-4 flex flex-col lg:flex-row gap-12 items-center">

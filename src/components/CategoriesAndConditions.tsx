@@ -19,7 +19,7 @@ const CONDITIONS: ConditionCard[] = [
   { id: "allergy", name: "Allergy", image: "/images/home_sections/cond_allergy_clean.jpg", link: "/conditions/allergy", hasOverlayTitle: true },
   { id: "diabetes", name: "Diabetes", image: "/images/home_sections/cond_diabetes.jpg", link: "/conditions/diabetes-testing", hasOverlayTitle: true },
   { id: "heart", name: "Heart Health", image: "/images/home_sections/cond_heart.jpg", link: "/conditions/cardiac-risk-heart-health", hasOverlayTitle: true },
-  { id: "fatigue", name: "Fatigue & Energy", image: "/images/home_sections/cond_fatigue.jpg", link: "/conditions/anaemia-testing", hasOverlayTitle: true },
+  { id: "fatigue", name: "Tiredness & anaemia", image: "/images/home_sections/cond_fatigue.jpg", link: "/conditions/anaemia-testing", hasOverlayTitle: true },
   { id: "gut", name: "Gut & Digestion", image: "/images/home_sections/cond_gut.jpg", link: "/conditions/food-intolerance-digestive", hasOverlayTitle: true },
   { id: "pcos", name: "Women's Health", image: "/images/home_sections/cond_pcos.jpg", link: "/conditions/pcos-pcod-hormone-testing", hasOverlayTitle: true },
 ];

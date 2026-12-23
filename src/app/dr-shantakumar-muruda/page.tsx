@@ -1,3 +1,7 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Award, GraduationCap, FileText, CheckCircle2, Phone, Mail, ArrowRight, Building2 } from 'lucide-react';
@@ -5,10 +9,10 @@ import { SITE_URL, NABL_CERTIFICATE, PHONE_DISPLAY, EMAIL } from '@/lib/business
 import { reviewerSchema } from '@/lib/qxl-health/seo';
 
 export const metadata: Metadata = {
-  title: "Dr. Shantakumar Muruda (MD) | Clinical Biochemist & NABL Lead Assessor",
-  description: "Founder & CEO of QXL Diagnostics. MD in Clinical Biochemistry, NABL Lead Assessor with 150+ audits. Specialist in diabetes HPLC, lipid risk, and laboratory quality management.",
+  title: fitTitle("Dr. Shantakumar Muruda (MD) | Clinical Biochemist & NABL Lead Assessor"),
+  description: fitDescription("Founder & CEO of QXL Diagnostics. MD in Clinical Biochemistry, NABL Lead Assessor with 150+ audits. Specialist in diabetes HPLC, lipid risk, and laboratory quality management."),
   alternates: { canonical: `${SITE_URL}/dr-shantakumar-muruda` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Dr. Shantakumar Muruda (MD) — Founder & CEO, QXL Diagnostics",
     description: "Clinical Biochemist, NABL Lead Assessor, Laboratory Director at QXL Diagnostics Bengaluru.",
     url: `${SITE_URL}/dr-shantakumar-muruda`,
@@ -68,6 +72,7 @@ export default function DrShantakumarMurudaPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
+      <BreadcrumbLd path="/dr-shantakumar-muruda" name="Dr. Shantakumar Muruda" parents={[{ name: "Our Doctors", path: "/team" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(healthReviewerNode) }} />
 
@@ -151,8 +156,8 @@ export default function DrShantakumarMurudaPage() {
               <h2 className="text-xl font-extrabold text-[#0f2d5e] border-b border-gray-100 pb-3">Reviewed Medical Articles &amp; Clinical Guides</h2>
               <div className="space-y-3">
                 {[
-                  { title: "HbA1c Test: Diabetes Diagnosis, Fasting Requirements & Reference Ranges", href: "/hba1c-test" },
-                  { title: "Lipid Profile Test: Understanding Cholesterol Ratios & Cardiac Risk", href: "/lipid-profile-test" },
+                  { title: "HbA1c Test: Diabetes Diagnosis, Fasting Requirements & Reference Ranges", href: "/hba1c" },
+                  { title: "Lipid Profile Test: Understanding Cholesterol Ratios & Cardiac Risk", href: "/lipid-profile" },
                   { title: "NABL Accreditation & ISO 15189 Standards in Clinical Laboratory Practice", href: "/nabl-accredited-lab-bangalore" },
                   { title: "Full Body Health Checkup: Clinical Parameter Selection & Guidance", href: "/full-body-checkup-bangalore" },
                   { title: "Blood Test Preparation: Fasting vs Non-Fasting Guidelines", href: "/blood-test-bangalore" },

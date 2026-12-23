@@ -1,8 +1,8 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import {
   ShieldCheck,
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ...(getMedicalReview(`/sexual-health/${slug}`) ? { "medical-review-date": getMedicalReview(`/sexual-health/${slug}`)!.reviewedOn } : {}),
       "nabl-accreditation": NABL_CERTIFICATE,
     },
-    openGraph: {
+    openGraph: { images: [DEFAULT_OG_IMAGE],
       title: page.title,
       description: page.description,
       url: canonicalUrl,
@@ -194,10 +194,10 @@ export default async function SexualHealthLandingPageDynamic({ params }: PagePro
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id={`landing-${slug}-jsonld`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumb Bar */}

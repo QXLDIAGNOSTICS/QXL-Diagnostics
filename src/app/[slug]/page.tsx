@@ -1,3 +1,4 @@
+import { fitTitle } from "@/lib/seo/title";
 import { FreeCollectionProgress } from "@/components/qxl/FreeCollectionProgress";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import type { Metadata } from "next";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const alternates = alternatesFor(`/${slug}`);
   const override = pageMeta(`/${slug}`);
-  const title = override?.title ?? pageData.title;
+  const title = fitTitle(override?.title ?? pageData.title);
   const description = override?.description ?? fitDescription(pageData.metaDescription);
 
   return {
@@ -194,7 +195,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
       description: meta?.description ?? data.metaDescription,
       breadcrumbs: [
         { name: "Home", path: "/" },
-        { name: "Tests", path: "/test-directory" },
+        { name: "Tests", path: "/home-test-price" },
         { name: heading, path },
       ],
     },
@@ -221,7 +222,7 @@ export default async function DynamicSlugTestPage({ params }: Props) {
           <ol className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium flex-wrap">
             <li><Link href="/" className="hover:text-[#2563eb] transition-colors">Home</Link></li>
             <li className="text-slate-300">/</li>
-            <li><Link href="/test-directory" className="hover:text-[#2563eb] transition-colors">Tests</Link></li>
+            <li><Link href="/home-test-price" className="hover:text-[#2563eb] transition-colors">Tests</Link></li>
             <li className="text-slate-300">/</li>
             <li className="text-slate-700 font-semibold truncate max-w-[240px]">{data.h1Title}</li>
           </ol>

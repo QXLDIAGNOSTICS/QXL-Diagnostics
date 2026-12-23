@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `${SITE_URL}/centers/${center.slug}` },
-    openGraph: {
+    openGraph: { images: [DEFAULT_OG_IMAGE],
       title: `${title} | QXL Diagnostics`,
       description,
       url: `${SITE_URL}/centers/${center.slug}`,

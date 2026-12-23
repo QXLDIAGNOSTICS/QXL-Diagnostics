@@ -1,5 +1,6 @@
 'use client';
 
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   CollectRoleHeader,
@@ -60,6 +61,7 @@ export default function CollectPlatformPage() {
 
   return (
     <div className="min-h-screen bg-[#f8faff] flex flex-col">
+      <BreadcrumbLd path="/collect" name="QXL Collect" />
       {/* Role Navigation & Master Header */}
       <CollectRoleHeader
         activeRole={activeRole}

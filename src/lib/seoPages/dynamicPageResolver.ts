@@ -327,7 +327,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
     category: "Haematology Diagnostics",
     clinicalSignificance: "The Complete Blood Count (CBC) is the most frequently ordered laboratory investigation worldwide and remains the first-line test for evaluating systemic health. Haemoglobin and red cell indices identify the type and severity of anaemia; white cell count and differential distinguish bacterial from viral infections; platelet count guides clinical decisions in fever workups and bleeding disorders. A single CBC drawn at QXL Diagnostics provides 26 data points reviewed by our consultant haematopathologist.",
     whenToTest: ["Unexplained fatigue or weakness", "Persistent fever", "Frequent infections", "Easy bruising or bleeding", "Pre-operative fitness assessment", "Routine annual health check", "Dengue or malaria follow-up"],
-    relatedTests: ["esr-test-bangalore", "iron-profile-test-bangalore", "ferritin-test-bangalore", "vitamin-b12-test-bangalore", "dengue-test-bangalore"],
+    relatedTests: ["esr-test-bangalore", "iron-profile-test-bangalore", "ferritin-test", "vitamin-b12", "dengue-test-bangalore"],
     referenceRanges: [
       { label: "Haemoglobin — Men",         range: "13.0 – 17.0",  unit: "g/dL",  interpretation: "normal" },
       { label: "Haemoglobin — Women",        range: "12.0 – 15.0",  unit: "g/dL",  interpretation: "normal" },
@@ -421,7 +421,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
     category: "Endocrinology Diagnostics",
     clinicalSignificance: "The thyroid gland regulates metabolic rate, energy utilisation, cardiac rhythm, temperature homeostasis, and cognitive function. TSH from the pituitary gland is the most sensitive first-line indicator of thyroid dysfunction — even subtle TSH changes often precede clinical symptoms by months. QXL Diagnostics measures thyroid hormones on a third-generation TSH assay platform with functional sensitivity below 0.01 mIU/L, enabling detection of subclinical hyperthyroidism.",
     whenToTest: ["Unexplained weight gain or loss", "Fatigue and sluggishness", "Hair fall or hair thinning", "Cold intolerance", "Irregular menstrual cycles", "Fertility workup", "Monitoring levothyroxine therapy", "Neck swelling or goitre"],
-    relatedTests: ["tsh-test-bangalore", "free-t3-test-bangalore", "free-t4-test-bangalore", "anti-tpo-test-bangalore", "vitamin-b12-test-bangalore"],
+    relatedTests: ["tsh-test-bangalore", "free-t3-test-bangalore", "free-t4-test-bangalore", "anti-tpo-test-bangalore", "vitamin-b12"],
     referenceRanges: [
       { label: "TSH — Normal Adult",           range: "0.40 – 4.50", unit: "mIU/L", interpretation: "normal" },
       { label: "TSH — Subclinical Hypothyroid",range: "4.5 – 10.0",  unit: "mIU/L", interpretation: "borderline", note: "Often asymptomatic; monitor with Anti-TPO" },
@@ -466,7 +466,7 @@ const CLINICAL_PAGES_DATA: Record<string, Partial<DynamicPageData>> = {
     category: "Vitamin & Nutritional Panels",
     clinicalSignificance: "Vitamin D deficiency is highly prevalent in urban India, including among people in sunny Bengaluru, due to indoor lifestyles, sun avoidance, and limited dietary sources. Beyond bone health, emerging evidence links adequate vitamin D to immune function, cardiovascular health, glucose metabolism, and mental well-being. Supplementation without testing can lead to under- or over-dosing — 25-OH Vitamin D testing provides the only objective guide to corrective dosage.",
     whenToTest: ["Bone pain or muscle weakness", "Osteoporosis or osteopaenia", "Fatigue or low mood", "Frequent infections", "Monitoring supplementation", "Post-menopausal women", "Diabetes or metabolic syndrome workup", "Annual preventive check"],
-    relatedTests: ["calcium-test-bangalore", "magnesium-test-bangalore", "vitamin-b12-test-bangalore", "thyroid-test-bangalore", "iron-profile-test-bangalore"],
+    relatedTests: ["calcium-test-bangalore", "magnesium-test-bangalore", "vitamin-b12", "thyroid-test-bangalore", "iron-profile-test-bangalore"],
     referenceRanges: [
       { label: "Deficiency",               range: "< 12",      unit: "ng/mL", interpretation: "abnormal",   note: "High risk of bone disease and immune suppression" },
       { label: "Insufficiency",            range: "12 – 20",   unit: "ng/mL", interpretation: "borderline", note: "Supplementation usually recommended" },

@@ -25,7 +25,7 @@ function packageListJsonLd(packages: PackageItem[]) {
 
 /** The public package grid, fed by the CMS (admin → Packages). The bundled
  *  catalogue is only a safety net for when the API can't be reached. */
-export default async function PackagesCatalog() {
+export default async function PackagesCatalog({ headingLevel }: { headingLevel?: "h1" | "h2" }) {
   const live = (await serverApi.packages.list()).filter(isPublicPackage).map((p) => ({
     ...toPackageItem(p),
     pagePath: isPublishablePackage(p) ? packagePath(p.slug) : undefined,
@@ -37,7 +37,7 @@ export default async function PackagesCatalog() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(packageListJsonLd(packages)).replace(/</g, '\\u003c') }}
       />
-      <PopularPackagesGrid packages={packages} />
+      <PopularPackagesGrid packages={packages} headingLevel={headingLevel} />
     </>
   );
 }

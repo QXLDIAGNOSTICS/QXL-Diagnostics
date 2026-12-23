@@ -1,3 +1,6 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import { getMedicalReview } from "@/lib/medicalReviews";
 
@@ -49,13 +52,13 @@ const testData = MASTER_CATALOGUE.find((t) => t.id === "food-sensitivity-287") |
 };
 
 export const metadata: Metadata = {
-  title: "287 Food Sensitivity Test, Food Intolerance & Bloating FAQs | QXL Diagnostics",
+  title: fitTitle("287 Food Sensitivity Test, Food Intolerance & Bloating FAQs | QXL Diagnostics"),
   description:
-    "Evidence-based answers from QXL Diagnostics about 287 food sensitivity testing, food intolerance, post-meal bloating, lactose intolerance, celiac serology, and home collection in Bengaluru.",
+    fitDescription("Evidence-based answers from QXL Diagnostics about 287 food sensitivity testing, food intolerance, post-meal bloating, lactose intolerance, celiac serology, and home collection in Bengaluru."),
   alternates: {
     canonical: `${SITE_URL}/tests/food-sensitivity-test-bangalore`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "287 Food Sensitivity Test & Intolerance FAQs | QXL Diagnostics",
     description:
       "Advanced food-specific IgG blood testing (287 food antigens) with home sample collection across Bengaluru and doctor-led diagnostic reporting.",
@@ -422,7 +425,7 @@ export default function FoodSensitivityTestPage() {
                 <span>View Specialist Profile</span>
               </Link>
               <Link
-                href="/health/bloating-causes"
+                href="/health/bloating-after-eating-food-sensitivity"
                 className="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors"
               >
                 <span>Related Symptom: Bloating &amp; Fatigue ›</span>

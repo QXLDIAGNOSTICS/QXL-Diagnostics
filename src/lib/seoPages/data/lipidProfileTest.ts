@@ -139,11 +139,11 @@ export const lipidProfileTest: SeoLandingData = {
   ],
   relatedLinks: [
     { label: "GLP-1 Monitoring Guide", href: "/blog/glp-1-advanced-blood-tests-monitoring-bangalore", desc: "ApoB & cardiovascular risk on GLP-1" },
-    { label: "HbA1c Test", href: "/hba1c-test", desc: "Diabetes multiplies lipid risk" },
+    { label: "HbA1c Test", href: "/hba1c", desc: "Diabetes multiplies lipid risk" },
     { label: "Liver Function Test", href: "/liver-function-test", desc: "Baseline before starting statins" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "Lipids included in annual screening" },
     { label: "Heart Health Package", href: "/health-checkup-packages-bangalore", desc: "Deeper cardiac risk panels" },
-    { label: "Thyroid Test", href: "/thyroid-test", desc: "Hypothyroidism raises cholesterol" },
+    { label: "Thyroid Test", href: "/thyroid-profile", desc: "Hypothyroidism raises cholesterol" },
     { label: "Book a Test", href: "/book", desc: "Book your lipid profile" },
   ],
 };

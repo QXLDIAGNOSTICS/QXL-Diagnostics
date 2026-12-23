@@ -1,3 +1,4 @@
+import { fitTitle } from "@/lib/seo/title";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const category = getBlogCategory(blog);
 
-  const title = (blog as any).seo_title || `${blog.title} | QXL Diagnostics`;
+  const title = fitTitle((blog as any).seo_title || `${blog.title} | QXL Diagnostics`);
   const description = fitDescription((blog as any).meta_description || blog.excerpt);
   const canonical = (blog as any).canonical_url || `https://qxldiagnostics.com/blog/${blog.slug}`;
   const imageUrl =
@@ -211,6 +212,13 @@ export default async function SingleBlogPage({ params }: Props) {
   );
   // FAQ structured data must describe questions readers can see, so the stored FAQs are rendered.
   const showFaqSection = faqs.length > 0 && !hasFaqHeading(blog.content);
+  // Posts with their own FAQ heading do not render the stored FAQs, so only the questions that
+  // appear in the article body may be marked up (audit A05: schema must match visible content).
+  const plain = (t = "") => t.replace(/[*_`#[\]]/g, "").replace(/[‘’]/g, "'").replace(/\s+/g, " ").toLowerCase().trim();
+  const bodyText = plain(blog.content);
+  const isVisibleQuestion = (q = "") =>
+    bodyText.includes(plain(q)) || (showFaqSection && faqs.some((f) => plain(f.question) === plain(q)));
+  const visibleFaqs = faqs.filter((f) => isVisibleQuestion(f.question));
   const authorDoctor = doctorFor(blog.author);
   const authorNode = authorDoctor
     ? {
@@ -247,6 +255,15 @@ export default async function SingleBlogPage({ params }: Props) {
     spatialCoverage: { "@type": "Place", name: "Bengaluru, Karnataka, India" },
   };
 
+  const breadcrumbNode = {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+      { "@type": "ListItem", position: 3, name: blog.title, item: pageUrl },
+    ],
+  };
   const enrichGraph = (schema: any) => {
     const graph = (schema["@graph"] || []).map((rawNode: any) => {
       // Embedded post schemas carried bulk review dates; drop them unless a review is recorded.
@@ -274,19 +291,27 @@ export default async function SingleBlogPage({ params }: Props) {
           speakable: articleSignals.speakable,
         };
       }
+      if (types.includes("FAQPage")) {
+        const mainEntity = [].concat(node.mainEntity || []).filter((q: any) => isVisibleQuestion(q?.name));
+        return mainEntity.length > 0 ? { ...node, mainEntity } : null;
+      }
       return node;
-    });
+    }).filter(Boolean);
     const faqNode = {
       "@type": "FAQPage",
       "@id": `${pageUrl}#faq`,
-      mainEntity: faqs.map((faq) => ({
+      mainEntity: visibleFaqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     };
     const hasFaqNode = graph.some((n: any) => ([] as string[]).concat(n["@type"] || []).includes("FAQPage"));
-    return { ...schema, "@graph": showFaqSection && !hasFaqNode ? [...graph, faqNode] : graph };
+    const hasBreadcrumb = graph.some((n: any) => ([] as string[]).concat(n["@type"] || []).includes("BreadcrumbList"));
+    return {
+      ...schema,
+      "@graph": [...graph, ...(hasBreadcrumb ? [] : [breadcrumbNode]), ...(showFaqSection && !hasFaqNode ? [faqNode] : [])],
+    };
   };
 
   const jsonLd = (blog as any).custom_schema ? enrichGraph((blog as any).custom_schema) : {
@@ -314,21 +339,13 @@ export default async function SingleBlogPage({ params }: Props) {
           },
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
-          { "@type": "ListItem", position: 3, name: blog.title, item: pageUrl },
-        ],
-      },
-      ...(faqs.length > 0
+      breadcrumbNode,
+      ...(visibleFaqs.length > 0
         ? [
           {
             "@type": "FAQPage",
             "@id": `${pageUrl}#faq`,
-            mainEntity: faqs.map((faq) => ({
+            mainEntity: visibleFaqs.map((faq) => ({
               "@type": "Question",
               name: faq.question,
               acceptedAnswer: {

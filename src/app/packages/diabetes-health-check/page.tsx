@@ -1,7 +1,8 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   ChevronRight,
@@ -25,11 +26,11 @@ const diabetesPkg = PACKAGE_MASTER.find((p) => p.package_id === 'PKG-QSD-001');
 export const metadata: Metadata = {
   title: "Diabetes Blood Tests in Bangalore | HbA1c & Monitoring | QXL",
   description:
-    "Comprehensive diabetes monitoring in Bengaluru. Fasting Blood Glucose, HPLC HbA1c, Urine Microalbumin (UACR), Lipid Profile & Kidney function. NABL Accredited, home collection.",
+    fitDescription("Comprehensive diabetes monitoring in Bengaluru. Fasting Blood Glucose, HPLC HbA1c, Urine Microalbumin (UACR), Lipid Profile & Kidney function. NABL Accredited, home collection."),
   alternates: {
     canonical: `${SITE_URL}/packages/diabetes-health-check`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Diabetes Blood Tests in Bangalore | HbA1c & Monitoring | QXL",
     description: "Doctor-curated diabetes monitoring tests in Bengaluru with gold-standard HPLC HbA1c, urine microalbumin & doorstep cold-chain collection.",
     url: `${SITE_URL}/packages/diabetes-health-check`,
@@ -73,26 +74,26 @@ export default function DiabetesHealthCheckPage() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does this diabetes panel require fasting?",
+            "name": "How often should HbA1c be tested in diabetes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, 8 to 10 hours of overnight fasting is mandatory for accurate Fasting Blood Sugar (FBS) and Lipid Profile results. Plain drinking water is permitted."
+              "text": "In adults with type 2 diabetes whose therapy has changed or who are not meeting glycaemic targets, HbA1c is routinely tested every 3 months. In clinically stable patients with consistent control, reassessment twice yearly is generally recommended."
             }
           },
           {
             "@type": "Question",
-            "name": "How quickly are diabetes test reports delivered?",
+            "name": "Can I take morning diabetes medicines before the blood draw?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Routine diabetes monitoring parameters including HbA1c and Fasting Glucose are reported within 6 to 12 hours on the same day via secure digital WhatsApp and SMS download."
+              "text": "Generally, oral hypoglycaemic agents or morning insulin should be taken with breakfast immediately after the fasting blood draw, rather than during fasting, to avoid hypoglycaemia. Always confirm timing with your treating doctor."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is Urine Microalbumin (UACR) included in diabetes monitoring?",
+            "name": "Where is the sample processed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Urine Albumin-to-Creatinine Ratio (UACR) detects microscopic glomerular leakage in the kidneys long before blood creatinine rises, allowing early prevention of diabetic nephropathy."
+              "text": "All samples are transported under strict cold-chain protocols (2°C–8°C) to QXL’s central reference laboratory at SLN Complex, Mysore Road, Kengeri, Bengaluru 560060, accredited under ISO 15189:2022 (Certificate NABLM1126KA10694)."
             }
           }
         ]
@@ -113,10 +114,10 @@ export default function DiabetesHealthCheckPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="diabetes-panel-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumbs */}

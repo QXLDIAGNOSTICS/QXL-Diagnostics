@@ -143,8 +143,8 @@ export const healthCheckupPackagesBangalore: SeoLandingData = {
     { label: "Full Body Checkup Bangalore", href: "/full-body-checkup-bangalore", desc: "The comprehensive annual baseline" },
     { label: "Executive Health Checkup", href: "/packages", desc: "For high-demand professional lifestyles" },
     { label: "Senior Citizen Checkup", href: "/packages", desc: "60+ focused preventive screening" },
-    { label: "Diabetes Health Checkup", href: "/hba1c-test", desc: "Sugar control & complication markers" },
-    { label: "Thyroid Test", href: "/thyroid-test", desc: "Included in most women's & annual panels" },
-    { label: "Vitamin D Test", href: "/vitamin-d-test", desc: "Urban deficiency screening" },
+    { label: "Diabetes Health Checkup", href: "/hba1c", desc: "Sugar control & complication markers" },
+    { label: "Thyroid Test", href: "/thyroid-profile", desc: "Included in most women's & annual panels" },
+    { label: "Vitamin D Test", href: "/vitamin-d", desc: "Urban deficiency screening" },
   ],
 };

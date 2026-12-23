@@ -1,3 +1,6 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Phone, Mail, FileText, Download, Building2, Stethoscope, Clock, AlertTriangle, ArrowRight, Activity, CheckCircle2 } from 'lucide-react';
@@ -15,8 +18,8 @@ export const metadata: Metadata = {
     "outsourced laboratory testing Bangalore",
     "lab to lab referral Bengaluru"
   ],
-  openGraph: {
-    title: "For Doctors & Hospital Reference Laboratory Services | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("For Doctors & Hospital Reference Laboratory Services | QXL Diagnostics"),
     description: "Partner with QXL Diagnostics for specialized histopathology, molecular PCR, flow cytometry, autoimmune panels, and B2B reference testing in Bengaluru.",
     url: `${SITE_URL}/for-doctors`,
     type: "website",
@@ -40,6 +43,7 @@ export default function ForDoctorsPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
+      <BreadcrumbLd path="/for-doctors" name="For Doctors" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero Header */}

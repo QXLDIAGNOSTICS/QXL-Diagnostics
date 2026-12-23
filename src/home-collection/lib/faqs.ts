@@ -116,7 +116,7 @@ export function testFaqs(t: LabTest, place: string): Faq[] {
     },
     {
       q: `Can the ${t.searchName} be done at home in ${place}?`,
-      a: `Yes. A trained phlebotomist collects the sample (${t.sample.toLowerCase()}) at your home in ${place}, ${hc.label}, and it is tested at QXL's NABL-accredited lab.`,
+      a: `Yes. A trained phlebotomist collects the sample at your home in ${place}, ${hc.label}, and it is tested at QXL's NABL-accredited lab. Sample type: ${t.sample}.`,
     },
     {
       q: `When will I get my ${t.searchName} report?`,

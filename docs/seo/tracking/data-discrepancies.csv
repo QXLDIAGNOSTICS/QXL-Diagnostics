@@ -1,0 +1,16 @@
+id,topic,value_a,where_a,value_b,where_b,who_decides,status
+D01,Canonical host,https://qxldiagnostics.com,Canonical tags and sitemaps on the live site,https://www.qxldiagnostics.com,Master prompt,Owner,OPEN
+D02,"NABL certificate, Kengeri","NABLM1126KA10694 (issued 2026-11-23, valid to 2030-11-22)","Homepage, team page, llms.txt",MC-6849,"CBC page, stored copy 2026-09-29; llms.txt says it was replaced","Quality head, against the NABL certificate",OPEN
+D03,"NABL certificate, Yelahanka","MC-10025 (issued 2026-04-02, valid to 2030-04-01)","Homepage, llms.txt",,,Quality head,OPEN: confirm
+D04,"Home collection fee at exactly Rs 1,000","Free 'above Rs 1,000'","Homepage, home-collection page","Rs 150 applies to 'Rs 1,000 or less'",llms.txt,Operations,OPEN
+D05,Home collection fee disclosure,Rs 150 below threshold stated,"CBC Jayanagar page, llms.txt",No fee stated,"/locations/jayanagar, /home-collection",Operations,OPEN
+D06,CBC parameter count,26,CBC page header,24,CBC page FAQ,Medical reviewer,OPEN
+D07,CBC reviewer,Dr. Naveen Kumar N,/cbc-test-bangalore meta and text,Dr. Shantakumar Muruda,Same page (link and another line) and /complete-blood-count,Medical leadership,OPEN
+D08,Report turnaround,6 hours,"Homepage section, CBC page",12 or 24 hours; 'same-day for many',Other homepage sections,Operations,OPEN
+D09,Founder credentials,"MBBS, MD (Medical Biochemistry)",Master prompt,MD (Biochemistry); NABL Lead Assessor (150+ assessments); PHFI-certified Diabetologist,Team page,"Founder, with documents",OPEN
+D10,Catalogue size,120+ test panels; 108 popular tests shown,"Homepage, /tests","125 test URLs in sitemap; 1,000-test programme",Sitemap; master prompt,Operations,OPEN
+D11,Opening hours,Walk-in 7 AM to 9 PM,"Homepage, locality pages",24x7 emergency lab testing; 24x7 helpline,"Homepage, /24x7-lab-testing-bangalore",Operations,OPEN: say exactly what is open 24x7 and where
+D12,"Package 'Full Body Checkup - Complete' at Rs 1,599, 92 parameters",Listed on QXL homepage,Homepage,Another Bengaluru lab uses the same package name at a different price,Search snapshot 2026-12-22,Operations,"OPEN: confirm this is QXL's own package, name and price"
+D13,Jayanagar PIN codes,"560011, 560041, 560069",/locations/jayanagar,,,"Operations, against India Post",OPEN: confirm served PINs
+D14,Locality slugs,nagarabhavi,/locations/,nagarbhavi,/blood-test-at-home/,Developer,OPEN
+D15,Kengeri lab URL,/locations/kengeri-main-lab,Sitemap,/locations/kengeri,Linked from home-collection page,Developer,OPEN

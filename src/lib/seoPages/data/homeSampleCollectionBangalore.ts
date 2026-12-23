@@ -144,8 +144,8 @@ export const homeSampleCollectionBangalore: SeoLandingData = {
     { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "120+ tests bookable with home collection" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "Complete screening, fully doable from home" },
     { label: "Health Checkup Packages", href: "/health-checkup-packages-bangalore", desc: "Curated packages for every age group" },
-    { label: "HbA1c Test", href: "/hba1c-test", desc: "Diabetes monitoring without fasting" },
-    { label: "Thyroid Test", href: "/thyroid-test", desc: "TSH, FT3, FT4 profile at home" },
+    { label: "HbA1c Test", href: "/hba1c", desc: "Diabetes monitoring without fasting" },
+    { label: "Thyroid Test", href: "/thyroid-profile", desc: "TSH, FT3, FT4 profile at home" },
     { label: "Book a Test", href: "/book", desc: "Pick your slot now" },
   ],
 };

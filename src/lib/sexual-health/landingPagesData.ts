@@ -2648,7 +2648,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       },
       {
         "label": "QXL Diagnostics \u2014 Master Commercial Test Catalogue",
-        "url": "https://qxldiagnostics.com/test-directory"
+        "url": "https://qxldiagnostics.com/home-test-price"
       }
     ],
     "relatedSlugs": [

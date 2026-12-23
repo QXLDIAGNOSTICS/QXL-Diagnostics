@@ -1,7 +1,9 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Activity,
@@ -27,14 +29,14 @@ import {
 } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
-  title: "Health Conditions & Diagnostic Testing Directory Bangalore | QXL Diagnostics",
+  title: fitTitle("Health Conditions & Diagnostic Testing Directory Bangalore | QXL Diagnostics"),
   description:
-    "Explore comprehensive clinical diagnostic guides for diabetes, thyroid, cardiac risk, PCOS, fatty liver, kidney disease, anaemia, food intolerance, and senior health in Bengaluru. NABL Accredited testing with home collection.",
+    fitDescription("Explore comprehensive clinical diagnostic guides for diabetes, thyroid, cardiac risk, PCOS, fatty liver, kidney disease, anaemia, food intolerance, and senior health in Bengaluru. NABL Accredited testing with home collection."),
   alternates: {
     canonical: `${SITE_URL}/conditions`,
   },
-  openGraph: {
-    title: "Health Conditions & Diagnostic Testing Directory Bangalore | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Health Conditions & Diagnostic Testing Directory Bangalore | QXL Diagnostics"),
     description:
       "Clinical diagnostic guides for metabolic, hormonal, cardiovascular, renal, and nutritional health conditions in Bengaluru.",
     url: `${SITE_URL}/conditions`,
@@ -88,10 +90,10 @@ export default function ConditionsDirectoryPage() {
 
   return (
     <main className="bg-slate-50 min-h-screen text-slate-900">
-      <Script
+      <script
         id="conditions-directory-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumb Strip */}

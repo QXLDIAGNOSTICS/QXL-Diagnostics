@@ -1,4 +1,5 @@
 "use client";
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
@@ -7,6 +8,7 @@ import FaqSection from '@/components/FaqSection';
 export default function DoctorPartnershipPage() {
   return (
     <div className="bg-[#f8faff] min-h-screen">
+      <BreadcrumbLd path="/doctor-partnership" name="Doctor Partnership" />
       <section className="bg-gradient-to-r from-[#e0f2fe] to-[#eff6ff] py-14 border-b border-gray-100">
         <div className="max-w-[1260px] mx-auto px-4 w-full">
           <h1 className="text-3xl md:text-5xl font-extrabold text-[#0f2d5e] mb-3 leading-tight">

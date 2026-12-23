@@ -1,6 +1,6 @@
 import { getAllSexualHealthSlugs } from "@/lib/sexual-health/landingPagesData";
 import { CONDITIONS_DATA } from "@/lib/conditionsData";
-import { urlsetXml, xmlResponse, type SitemapEntry } from "@/lib/qxl/sitemap";
+import { pageChangedOn, urlsetXml, xmlResponse, type SitemapEntry } from "@/lib/qxl/sitemap";
 
 const GENERAL_HEALTH_PAGES = [
   '/health/symptoms-causes',
@@ -58,14 +58,14 @@ const GENERAL_HEALTH_PAGES = [
   '/sexual-health/medical-review-panel',
 ];
 
-// lastmod is left out: there is no reliable per-page change date for these pages, and one date
-// stamped on every URL makes search engines ignore the field.
+// lastmod only where src/data/page-changes.json records a real content change; one date stamped
+// on every URL makes search engines ignore the field.
 export async function GET() {
   const entries: SitemapEntry[] = [
     ...GENERAL_HEALTH_PAGES,
     "/conditions",
     ...Object.keys(CONDITIONS_DATA).map((slug) => `/conditions/${slug}`),
     ...getAllSexualHealthSlugs().map((slug) => `/sexual-health/${slug}`),
-  ].map((path) => ({ path }));
+  ].map((path) => ({ path, lastModified: pageChangedOn(path) }));
   return xmlResponse(urlsetXml(entries));
 }

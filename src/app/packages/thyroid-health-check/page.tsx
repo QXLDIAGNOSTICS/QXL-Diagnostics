@@ -1,7 +1,8 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   ChevronRight,
@@ -20,11 +21,11 @@ import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK } from '@/lib/busine
 export const metadata: Metadata = {
   title: "Thyroid Blood Test Bangalore | TSH, FT4 & Profiles | QXL",
   description:
-    "Thyroid testing in Bengaluru. 3rd Generation TSH, Free T3, Free T4, Total T3/T4 & Anti-TPO antibody panels. NABL Accredited reference lab with morning home collection.",
+    fitDescription("Thyroid testing in Bengaluru. 3rd Generation TSH, Free T3, Free T4, Total T3/T4 & Anti-TPO antibody panels. NABL Accredited reference lab with morning home collection."),
   alternates: {
     canonical: `${SITE_URL}/packages/thyroid-health-check`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Thyroid Blood Test Bangalore | TSH, FT4 & Profiles | QXL",
     description: "Doctor-led thyroid hormone and autoimmune antibody testing in Bengaluru. NABL ISO 15189:2022 precision and morning phlebotomy.",
     url: `${SITE_URL}/packages/thyroid-health-check`,
@@ -63,26 +64,26 @@ export default function ThyroidHealthCheckPage() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Should I take my thyroid medication (Thyronorm/Eltroxin) before the test?",
+            "name": "Is fasting mandatory for a TSH test?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For routine monitoring, take your morning dose of levothyroxine immediately after the blood draw to prevent transient post-ingestion peaks from artificially skewing circulating Free T4 levels."
+              "text": "Fasting is not strictly required for a standalone TSH or Thyroid Profile. However, an early morning sample (07:00 AM – 10:00 AM) before your morning meal is recommended for standardized basal comparison."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the best time for a thyroid blood test?",
+            "name": "What does a positive Anti-TPO antibody test mean?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Morning collection between 07:00 AM and 10:00 AM is clinically preferred because TSH exhibits a natural diurnal circadian rhythm, peaking in early morning hours."
+              "text": "Positive Anti-TPO antibodies indicate autoimmune thyroiditis (Hashimoto's disease), the leading cause of primary hypothyroidism. It identifies underlying immune reactivity even before thyroid hormone levels decline."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is Free T4 more informative than Total T4?",
+            "name": "How often should thyroid levels be monitored on treatment?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Over 99.7% of circulating thyroxine is bound to proteins (TBG). Free T4 measures the unbound, biologically active fraction that actually enters cells, unaffected by pregnancy, oral contraceptives, or hepatic protein changes."
+              "text": "Following dose adjustments of levothyroxine, TSH should be rechecked in 6 to 8 weeks. Once thyroid levels stabilize within target clinical range, monitoring every 6 to 12 months is usually sufficient."
             }
           }
         ]
@@ -100,10 +101,10 @@ export default function ThyroidHealthCheckPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="thyroid-panel-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumbs */}

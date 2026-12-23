@@ -152,10 +152,10 @@ export const cbcTest: SeoLandingData = {
   ],
   relatedLinks: [
     { label: "Iron Profile Test", href: "/iron-profile-test", desc: "Find the cause of iron-deficiency anaemia" },
-    { label: "Vitamin B12 Test", href: "/vitamin-b12-test", desc: "Macrocytic anaemia & nerve health" },
+    { label: "Vitamin B12 Test", href: "/vitamin-b12", desc: "Macrocytic anaemia & nerve health" },
     { label: "Full Body Checkup", href: "/full-body-checkup-bangalore", desc: "CBC included in complete screening" },
     { label: "Blood Test Bangalore", href: "/blood-test-bangalore", desc: "All 120+ tests with home collection" },
-    { label: "Thyroid Test", href: "/thyroid-test", desc: "Fatigue workup partner to CBC" },
+    { label: "Thyroid Test", href: "/thyroid-profile", desc: "Fatigue workup partner to CBC" },
     { label: "Book a Test", href: "/book", desc: "Schedule your CBC now" },
   ],
 };

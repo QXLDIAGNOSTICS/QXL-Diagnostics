@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Nausea & Vomiting: Causes & Warning Signs | QXL Diagnostics",
   description: "Nausea and vomiting may be caused by infection, food poisoning, pregnancy, migraine, medicines, gallbladder disease, pancreatitis or metabolic disorders.",
     alternates: { canonical: `${SITE_URL}/health/nausea-vomiting-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Nausea & Vomiting: Causes & Warning Signs | QXL Diagnostics",
     description: "Nausea and vomiting may be caused by infection, food poisoning, pregnancy, migraine, medicines, gallbladder disease, pancreatitis or metabolic disorders.",
     url: `${SITE_URL}/health/nausea-vomiting-causes`,

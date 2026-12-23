@@ -1,3 +1,5 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -34,14 +36,14 @@ export const metadata: Metadata = {
     absolute: "QXL Diagnostics Yelahanka | Blood Test & Home Collection Centre",
   },
   description:
-    `Book blood tests & health checkups at QXL Diagnostics Yelahanka, Bengaluru. Samples processed at our NABL-accredited North Hub laboratory (${NORTH_HUB_CERT}). Doorstep sample collection across Yelahanka, same-day reports for most routine tests.`,
+    fitDescription(`Book blood tests & health checkups at QXL Diagnostics Yelahanka, Bengaluru. Samples processed at our NABL-accredited North Hub laboratory (${NORTH_HUB_CERT}). Doorstep sample collection across Yelahanka, same-day reports for most routine tests.`),
   alternates: {
     canonical: "https://qxldiagnostics.com/qxl/yelahanka",
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "QXL Diagnostics Yelahanka | Blood Test & Diagnostic Centre",
     description:
-      `Yelahanka collection centre and home blood collection, with testing at QXL's NABL-accredited North Hub laboratory (${NORTH_HUB_CERT}). Same-day reports for most routine tests.`,
+      fitDescription(`Yelahanka collection centre and home blood collection, with testing at QXL's NABL-accredited North Hub laboratory (${NORTH_HUB_CERT}). Same-day reports for most routine tests.`),
     url: "https://qxldiagnostics.com/qxl/yelahanka",
     locale: "en_IN",
     type: "website",

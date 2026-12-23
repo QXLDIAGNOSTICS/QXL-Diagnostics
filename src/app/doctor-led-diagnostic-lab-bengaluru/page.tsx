@@ -1,3 +1,4 @@
+import { fitTitle } from "@/lib/seo/title";
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -22,7 +23,7 @@ import { BookingFormWidget } from "../../components/BookingFormWidget";
 import { WHATSAPP_LINK } from "../../lib/businessInfo";
 
 export const metadata: Metadata = {
-  title: "Doctor-Led Diagnostic Lab in Bengaluru | Pathologist-Reviewed Reports | QXL",
+  title: fitTitle("Doctor-Led Diagnostic Lab in Bengaluru | Pathologist-Reviewed Reports | QXL"),
   description: "Discover QXL Diagnostics, a NABL Accredited, doctor-led diagnostic lab in Bengaluru combining advanced technology, quality systems and specialist medical review.",
   keywords: [
     "doctor-led diagnostic lab in Bengaluru",
@@ -118,7 +119,7 @@ export default function DoctorLedSeoPage() {
                     Book a Test
                   </Link>
                   <Link
-                    href="/home-collection"
+                    href="/home-blood-collection-bangalore"
                     className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-md transition-all text-xs uppercase tracking-wider flex items-center gap-2"
                   >
                     <span>Book Home Collection</span>

@@ -25,7 +25,7 @@ export const ALL_PACKAGES = CANONICAL_PACKAGES.map((pkg) => ({
   guidanceLevel: pkg.guidanceLevel,
 }));
 
-export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: { packages?: PackageItem[] }) {
+export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES, headingLevel: Heading = "h1" }: { packages?: PackageItem[]; headingLevel?: "h1" | "h2" }) {
   const [selectedPkg, setSelectedPkg] = useState<PackageItem | null>(null);
   const [addedToast, setAddedToast] = useState<string | null>(null);
   const [addedIds, setAddedIds] = useState<string[]>([]);
@@ -128,9 +128,9 @@ export default function PopularPackagesGrid({ packages = CANONICAL_PACKAGES }: {
           <span className="bg-blue-100 text-blue-900 border border-blue-200 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
             NABL ACCREDITED (NABLM1126KA10694) • ISO 15189:2022
           </span>
-          <h1 className="text-xl sm:text-2xl font-black text-[#0f2d5e] mt-1.5">
+          <Heading className="text-xl sm:text-2xl font-black text-[#0f2d5e] mt-1.5">
             Complete Diagnostic Packages
-          </h1>
+          </Heading>
           <p className="text-slate-600 text-xs mt-0.5 font-semibold">
             Doctor-curated health checkups with doorstep sample collection (free above ₹1,000) across Bengaluru &amp; same-day reports available for many routine investigations (test-specific turnaround times apply).
           </p>

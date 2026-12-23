@@ -1,7 +1,8 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import {
   Stethoscope,
   ShieldCheck,
@@ -26,7 +27,7 @@ import {
 export const metadata: Metadata = {
   title: "Can Chronic Stress Affect Fertility? Hormones & Blood Tests | QXL",
   description:
-    "Dr Shantakumar Muruda explains the stress-cortisol-fertility axis, warning signs, female & male reproductive hormone blood tests, AMH, and semen analysis in Bengaluru.",
+    fitDescription("Dr Shantakumar Muruda explains the stress-cortisol-fertility axis, warning signs, female & male reproductive hormone blood tests, AMH, and semen analysis in Bengaluru."),
   alternates: {
     canonical: "https://qxldiagnostics.com/health/chronic-stress-fertility-blood-tests"
   },
@@ -39,9 +40,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "article",
-    title: "Can Chronic Stress Affect Your Fertility? Hormonal Imbalance, Warning Signs & Essential Blood Tests",
+    title: fitTitle("Can Chronic Stress Affect Your Fertility? Hormonal Imbalance, Warning Signs & Essential Blood Tests"),
     description:
-      "Dr Shantakumar Muruda explains how chronic cortisol elevation disrupts GnRH, LH, FSH and ovulation, warning signs, male/female tests, and identifying treatable conditions like PCOS and thyroid dysfunction.",
+      fitDescription("Dr Shantakumar Muruda explains how chronic cortisol elevation disrupts GnRH, LH, FSH and ovulation, warning signs, male/female tests, and identifying treatable conditions like PCOS and thyroid dysfunction."),
     url: "https://qxldiagnostics.com/health/chronic-stress-fertility-blood-tests",
     siteName: "QXL Diagnostics",
     locale: "en_IN",
@@ -192,10 +193,10 @@ const articleLd = {
 export default function ChronicStressFertilityPage() {
   return (
     <div className="bg-[#FAF8F5] min-h-screen text-slate-900">
-      <Script
+      <script
         id="stress-fertility-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Top Breadcrumb & Metadata Header */}

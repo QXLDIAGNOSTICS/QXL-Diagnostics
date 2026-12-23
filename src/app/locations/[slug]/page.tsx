@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { requirePageMeta } from "@/lib/qxl/meta";
 import { breadcrumbNode, faqNode, graph, homeCollectionServiceNode, labPageGraph, schemaIds } from "@/lib/qxl/schema";
 import { JsonLd } from "@/components/qxl/JsonLd";
@@ -82,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: { absolute: title },
       description,
       alternates: { canonical: `https://qxldiagnostics.com/locations/${loc.slug}` },
-      openGraph: {
+      openGraph: { images: [DEFAULT_OG_IMAGE],
         title,
         description,
         url: `https://qxldiagnostics.com/locations/${loc.slug}`,
@@ -112,7 +113,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         canonical: `https://qxldiagnostics.com/locations/${slug}`,
       },
       ...(isIndexableArea(slug) ? {} : { robots: { index: false, follow: true } }),
-      openGraph: {
+      openGraph: { images: [DEFAULT_OG_IMAGE],
         title,
         description: svc?.description ?? `Home sample collection (free above ₹1,000) in ${areaLoc.name}, Bengaluru. NABL Accredited lab, same-day reports.`,
         url: `https://qxldiagnostics.com/locations/${slug}`,
@@ -284,6 +285,11 @@ export default async function CombinedLocationPage({ params }: Props) {
       : areaLoc.pincodes[0];
     const cta = (action: "book" | "call" | "whatsapp") =>
       svc ? { "data-qxl-action": action, "data-qxl-locality": areaLoc.slug } : {};
+    const areaBreadcrumb = breadcrumbNode(areaPath, [
+      { name: "Home", path: "/" },
+      { name: "Locations", path: "/locations" },
+      { name: areaLoc.name, path: areaPath },
+    ]);
     const serviceSchema = svc
       ? graph([
           homeCollectionServiceNode({
@@ -291,11 +297,7 @@ export default async function CombinedLocationPage({ params }: Props) {
             name: svc.h1,
             areaServed: [`${areaLoc.name}, Bengaluru, Karnataka, India`],
           }),
-          breadcrumbNode(areaPath, [
-            { name: "Home", path: "/" },
-            { name: "Locations", path: "/locations" },
-            { name: areaLoc.name, path: areaPath },
-          ]),
+          areaBreadcrumb,
           // Same questions and answers as the visible "Before your home visit" section.
           faqNode(areaPath, svc.questions.map((item) => ({ question: item.q, answer: answerText(item.a) }))),
         ])
@@ -330,7 +332,10 @@ export default async function CombinedLocationPage({ params }: Props) {
         {serviceSchema ? (
           <JsonLd data={serviceSchema} />
         ) : (
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceAreaSchema) }} />
+          <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceAreaSchema) }} />
+            <JsonLd data={graph([areaBreadcrumb])} />
+          </>
         )}
         
         {/* Hero Section */}

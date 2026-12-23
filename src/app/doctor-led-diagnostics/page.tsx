@@ -1,3 +1,6 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -7,8 +10,8 @@ import Footer from '@/components/Footer';
 import PackagesCatalog from '@/components/PackagesCatalog';
 
 export const metadata: Metadata = {
-  title: "Doctor-Led Diagnostics & Reference Lab Expertise | QXL Diagnostics",
-  description: "At QXL Diagnostics, laboratory medicine is led by doctors—not just machines. NABL Accredited (NABLM1126KA10694) routine & super-speciality reference diagnostics across Bengaluru.",
+  title: fitTitle("Doctor-Led Diagnostics & Reference Lab Expertise | QXL Diagnostics"),
+  description: fitDescription("At QXL Diagnostics, laboratory medicine is led by doctors—not just machines. NABL Accredited (NABLM1126KA10694) routine & super-speciality reference diagnostics across Bengaluru."),
   keywords: ["doctor led diagnostics bangalore", "pathologist led lab bengaluru", "NABL reference laboratory", "super speciality diagnostic lab", "QXL diagnostics doctor led"],
   alternates: {
     canonical: "https://qxldiagnostics.com/doctor-led-diagnostics",
@@ -18,6 +21,7 @@ export const metadata: Metadata = {
 export default function DoctorLedDiagnosticsPage() {
   return (
     <main className="bg-slate-50 min-h-screen text-slate-900">
+      <BreadcrumbLd path="/doctor-led-diagnostics" name="Doctor-Led Diagnostics" />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-[#0f2d5e] via-[#1b3d7a] to-[#2563eb] text-white py-16">
         <div className="max-w-[1200px] mx-auto px-4 space-y-6">
@@ -229,7 +233,7 @@ export default function DoctorLedDiagnosticsPage() {
         </div>
 
         {/* Popular Health Packages Grid */}
-        <PackagesCatalog />
+        <PackagesCatalog headingLevel="h2" />
 
       </section>
     </main>

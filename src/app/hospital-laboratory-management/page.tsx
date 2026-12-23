@@ -1,3 +1,5 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -28,10 +30,10 @@ export const metadata: Metadata = {
   description:
     "QXL runs onsite hospital laboratories in Bengaluru: staffing, equipment, quality systems, NABL readiness, emergency and specialist reference testing.",
   alternates: { canonical: `${SITE_URL}/hospital-laboratory-management` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Hospital Laboratory Management in Bangalore & Karnataka | QXL",
     description:
-      "QXL Diagnostics provides Hospital Laboratory Management (HLM) for hospitals, nursing homes and healthcare groups. Onsite emergency testing, specialised reference testing, staffing, equipment, quality systems, NABL readiness and transparent partnership models.",
+      fitDescription("QXL Diagnostics provides Hospital Laboratory Management (HLM) for hospitals, nursing homes and healthcare groups. Onsite emergency testing, specialised reference testing, staffing, equipment, quality systems, NABL readiness and transparent partnership models."),
     url: `${SITE_URL}/hospital-laboratory-management`,
     siteName: "QXL Diagnostics",
     type: "website",
@@ -1050,8 +1052,8 @@ export default function HospitalLabManagementPage() {
               <p className="text-xs font-bold text-sky-200 mb-3">Related QXL Services</p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Link href="/for-hospitals" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">Reference Laboratory for Hospitals →</Link>
-                <Link href="/b2b-reference-lab" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">B2B Reference Lab →</Link>
-                <Link href="/quality-and-accreditation" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">Quality & Accreditation →</Link>
+                <Link href="/for-hospitals" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">B2B Reference Lab →</Link>
+                <Link href="/quality-accreditation" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">Quality & Accreditation →</Link>
                 <Link href="/doctor-partnership" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">Doctor Partnership →</Link>
               </div>
             </div>

@@ -351,7 +351,7 @@ export default function SymptomPageLayout({ data, children }: SymptomPageProps) 
                   <span>{PHONE_DISPLAY}</span>
                 </a>
                 <Link
-                  href="/home-sample-collection"
+                  href="/home-blood-collection-bangalore"
                   className="w-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-4 py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all"
                 >
                   <span>Home Collection (free above ₹1,000) →</span>

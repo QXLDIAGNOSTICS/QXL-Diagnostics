@@ -73,7 +73,7 @@ export const spepTest: SeoLandingData = {
   ],
   relatedLinks: [
     { label: "Histopathology Department", href: "/specialities/histopathology-bengaluru", desc: "Tissue & bone marrow biopsy interpretation" },
-    { label: "CBC Test", href: "/cbc-test", desc: "Anaemia & rouleaux screening" },
+    { label: "CBC Test", href: "/cbc-test-bangalore", desc: "Anaemia & rouleaux screening" },
     { label: "Book SPEP Test", href: "/book", desc: "Schedule home sample collection" },
   ],
 };

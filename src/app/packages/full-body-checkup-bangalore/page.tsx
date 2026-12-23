@@ -1,7 +1,9 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   ChevronRight,
@@ -20,14 +22,14 @@ import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK } from '@/lib/busine
 import { PACKAGE_MASTER } from '@/lib/packageMaster';
 
 export const metadata: Metadata = {
-  title: "Full Body Health Checkup in Bangalore | Prices & Home Collection | QXL",
+  title: fitTitle("Full Body Health Checkup in Bangalore | Prices & Home Collection | QXL"),
   description:
-    "Doctor-curated preventive full body health checkups in Bangalore. Compare Quick Fit (₹1,770), Q-Screen (₹1,999) & Q-Master Pro (₹4,600). NABL Accredited lab with home sample collection (free above ₹1,000).",
+    fitDescription("Doctor-curated preventive full body health checkups in Bangalore. Compare Quick Fit (₹1,770), Q-Screen (₹1,999) & Q-Master Pro (₹4,600). NABL Accredited lab with home sample collection (free above ₹1,000)."),
   alternates: {
     canonical: `${SITE_URL}/full-body-checkup-bangalore`,
   },
-  openGraph: {
-    title: "Full Body Health Checkup in Bangalore | Prices & Home Collection | QXL",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Full Body Health Checkup in Bangalore | Prices & Home Collection | QXL"),
     description: "Doctor-curated full body health checkups in Bangalore: Quick Fit (80 params, ₹1,770) & Q-Master Pro (92 params, ₹4,600). NABL Accredited laboratory.",
     url: `${SITE_URL}/packages/full-body-checkup-bangalore`,
     siteName: "QXL Diagnostics",
@@ -161,10 +163,10 @@ export default function FullBodyCheckupPackagesPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="full-body-packages-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumbs */}

@@ -1,5 +1,6 @@
 "use client";
 
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React from 'react';
 import { Target, CheckCircle, ShieldCheck, MapPin, Mail, Phone, Cpu, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import Accreditations from '@/components/Accreditations';
@@ -19,6 +20,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-slate-50/50">
+      <BreadcrumbLd path="/about" name="About QXL" />
       
       {/* ── Banner Slider Section (Hero) ── */}
       <section className="w-full relative group py-4 sm:py-6 bg-white border-b border-slate-100">

@@ -1,7 +1,8 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import { ShieldCheck, ChevronRight, Phone, MessageSquare, ArrowRight, FlaskConical, Clock, Lock } from 'lucide-react';
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK } from '@/lib/businessInfo';
 import { QXL_STI_PACKAGES } from '@/lib/sexualHealthData';
@@ -15,11 +16,11 @@ const pkg = QXL_STI_PACKAGES.find(p => p.code === 'QXL-STI-06')!;
 export const metadata: Metadata = {
   title: "Essential Blood-Borne STI Screening Panel | QXL Diagnostics",
   description:
-    "Core blood-borne STI screening in Bengaluru. Single blood draw covering 4th Gen HIV Duo, Syphilis RPR/TPHA, Hepatitis B (HBsAg), and Hepatitis C (Anti-HCV). NABL Accredited laboratory.",
+    fitDescription("Core blood-borne STI screening in Bengaluru. Single blood draw covering 4th Gen HIV Duo, Syphilis RPR/TPHA, Hepatitis B (HBsAg), and Hepatitis C (Anti-HCV). NABL Accredited laboratory."),
   alternates: {
     canonical: `${SITE_URL}/packages/essential-sti-screening`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Essential Blood-Borne STI Screening Panel | QXL Diagnostics",
     description: "Comprehensive 4-target blood STI screening panel in Bengaluru. Fast 12-24h turnaround, confidential home collection.",
     url: `${SITE_URL}/packages/essential-sti-screening`,
@@ -62,10 +63,10 @@ export default function EssentialStiPackagePage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="essential-sti-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

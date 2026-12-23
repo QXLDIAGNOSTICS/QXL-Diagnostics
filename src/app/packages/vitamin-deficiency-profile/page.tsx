@@ -1,7 +1,8 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   ChevronRight,
@@ -21,11 +22,11 @@ import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK } from '@/lib/busine
 export const metadata: Metadata = {
   title: "Vitamin D & B12 Blood Tests Bangalore | Home Collection | QXL",
   description:
-    "Vitamin D3 & Vitamin B12 blood tests in Bengaluru. Chemiluminescence immunoassay (CLIA), Calcium, Ferritin & Complete Hemogram. NABL Accredited lab with doorstep collection.",
+    fitDescription("Vitamin D3 & Vitamin B12 blood tests in Bengaluru. Chemiluminescence immunoassay (CLIA), Calcium, Ferritin & Complete Hemogram. NABL Accredited lab with doorstep collection."),
   alternates: {
     canonical: `${SITE_URL}/packages/vitamin-deficiency-profile`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Vitamin D & B12 Blood Tests Bangalore | Home Collection | QXL",
     description: "Doctor-led Vitamin D3, B12, Calcium and nutritional deficiency testing across Bengaluru. Automated CLIA precision and doorstep phlebotomy.",
     url: `${SITE_URL}/packages/vitamin-deficiency-profile`,
@@ -64,26 +65,26 @@ export default function VitaminDeficiencyProfilePage() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does a Vitamin D and B12 test require fasting?",
+            "name": "Why is Vitamin D deficiency so common in urban Bengaluru?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, standalone Vitamin D and Vitamin B12 tests do not strictly require fasting. However, if ordered with fasting glucose or lipids, an 8 to 10-hour overnight fast is recommended."
+              "text": "Urban indoor lifestyles, high melanin skin pigmentation requiring prolonged UV exposure, and atmospheric particulate filtering limit dermal synthesis, resulting in over 70% insufficiency in urban Indian working adults."
             }
           },
           {
             "@type": "Question",
-            "name": "Can low Vitamin B12 cause brain fog and tingling?",
+            "name": "What is the difference between Vitamin B12 and Active B12?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Vitamin B12 is essential for myelin sheath integrity and neurotransmitter synthesis. Insufficiency can cause peripheral neuropathy (tingling in feet) and cognitive fatigue even before anaemia develops."
+              "text": "Total Serum B12 measures both bound inactive forms and active cobalamin. Active B12 (Holotranscobalamin) measures only the physiologically active fraction available for cellular uptake, providing higher specificity in borderline cases."
             }
           },
           {
             "@type": "Question",
-            "name": "How is Vitamin D measured at QXL?",
+            "name": "Does biotin interfere with vitamin testing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Vitamin D is measured as 25-Hydroxy Vitamin D [25(OH)D] using fully automated Chemiluminescent Microparticle Immunoassay (CMIA) calibrated against NIST reference standards."
+              "text": "High-dose biotin supplements (>5 mg/day) commonly found in hair and nail products can interfere with streptavidin-biotin immunoassays. It is recommended to withhold high-dose biotin for 48 hours before testing."
             }
           }
         ]
@@ -101,10 +102,10 @@ export default function VitaminDeficiencyProfilePage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="vitamin-panel-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumbs */}

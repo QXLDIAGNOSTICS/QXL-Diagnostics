@@ -1,10 +1,13 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import type { Guide } from './content';
 import { SITE, REVIEWER, approved, pathFor } from './config';
 export function guideMetadata(g:Guide, existing:Metadata={}, newPage=false):Metadata {
  if (!approved(g)) return newPage ? {title:g.title, robots:{index:false,follow:false}} : existing;
- const url=SITE+pathFor(g);
- return {...existing,title:{absolute:g.title},description:g.description,alternates:{...existing.alternates,canonical:url},openGraph:{...existing.openGraph,title:g.title,description:g.description,url},twitter:{...existing.twitter,title:g.title,description:g.description}, ...(newPage?{robots:{index:true,follow:true}}:{})};
+ const url=SITE+pathFor(g), title=fitTitle(g.title), description=fitDescription(g.description);
+ return {...existing,title:{absolute:title},description,alternates:{...existing.alternates,canonical:url},openGraph:{images:[DEFAULT_OG_IMAGE],...existing.openGraph,title,description,url},twitter:{...existing.twitter,title,description}, ...(newPage?{robots:{index:true,follow:true}}:{})};
 }
 // Use existing global entity IDs if they differ. Merge by @id, do not duplicate existing FAQ/breadcrumb nodes.
 export function guideSchema(g:Guide, interactive=false) {

@@ -339,6 +339,8 @@ export default function Footer() {
               <span className="text-white/30 text-[10px]">•</span>
               <Link href="/refund-and-cancellation-policy" className="text-slate-200 hover:text-white transition-colors">Refund &amp; Cancellation</Link>
               <span className="text-white/30 text-[10px]">•</span>
+              <Link href="/editorial-policy" className="text-slate-200 hover:text-white transition-colors">Editorial Policy</Link>
+              <span className="text-white/30 text-[10px]">•</span>
               <ConsentSettingsLink className="text-slate-200 hover:text-white transition-colors" />
             </div>
           </div>

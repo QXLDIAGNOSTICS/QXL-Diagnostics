@@ -1,4 +1,6 @@
 import { findMasterBySlug, nameMatchesMaster } from "./masterCatalogue";
+import { EXTRA_CONDITIONS } from "./conditionsExtra";
+import { catalogueItem } from "./seoPages/cataloguePrice";
 
 export interface ConditionItem {
   slug: string;
@@ -7,7 +9,8 @@ export interface ConditionItem {
   subtitle: string;
   category: string;
   symptoms: string[];
-  recommendedTests: { name: string; slug: string; price: string; description: string }[];
+  /** catalogueIds: the exact catalogue items this card stands for; the price is their sum. */
+  recommendedTests: { name: string; slug: string; price: string; description: string; catalogueIds?: string[] }[];
   overview: string[];
   guidelines: string[];
   faqs: { question: string; answer: string }[];
@@ -23,7 +26,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     symptoms: ["Increased thirst (polydipsia)", "Frequent urination (polyuria)", "Unexplained weight loss", "Chronic fatigue", "Blurred vision"],
     recommendedTests: [
       { name: "HbA1c Glycated Haemoglobin", slug: "hba1c-test-bangalore", price: "399", description: "Reflects average blood sugar over 2–3 months without fasting." },
-      { name: "Fasting Blood Sugar (FBS)", slug: "fasting-blood-sugar-test-bangalore", price: "150", description: "Measures baseline glucose after 8–10 hours overnight fast." },
+      { name: "Fasting Blood Sugar (FBS)", slug: "fasting-blood-sugar-test-bangalore", price: "150", catalogueIds: ["fbs"], description: "Measures baseline glucose after 8–10 hours overnight fast." },
       { name: "Fasting Insulin & HOMA-IR", slug: "homa-ir-test-bangalore", price: "650", description: "Evaluates cellular insulin resistance and hyperinsulinaemia." },
       { name: "C-Peptide Blood Test", slug: "c-peptide-test-bangalore", price: "750", description: "Measures natural pancreatic insulin production." }
     ],
@@ -50,8 +53,8 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     symptoms: ["Unexplained weight gain or difficulty losing weight", "Cold intolerance or excessive sweating", "Chronic fatigue & muscle weakness", "Hair thinning & dry skin", "Irregular menstrual cycles"],
     recommendedTests: [
       { name: "TSH (Thyroid Stimulating Hormone)", slug: "tsh-test-bangalore", price: "350", description: "Primary first-line laboratory test for thyroid screening." },
-      { name: "Free T3 (FT3)", slug: "free-t3-test-bangalore", price: "450", description: "Measures active unbound triiodothyronine hormone." },
-      { name: "Free T4 (FT4)", slug: "free-t4-test-bangalore", price: "450", description: "Measures active unbound thyroxine gland output." },
+      { name: "Free T3 (FT3)", slug: "free-t3-test-bangalore", price: "450", catalogueIds: ["ft3"], description: "Measures active unbound triiodothyronine hormone." },
+      { name: "Free T4 (FT4)", slug: "free-t4-test-bangalore", price: "450", catalogueIds: ["ft4"], description: "Measures active unbound thyroxine gland output." },
       { name: "Anti-TPO Autoantibodies", slug: "anti-tpo-test-bangalore", price: "750", description: "Diagnoses autoimmune Hashimoto's thyroiditis or Graves' disease." }
     ],
     overview: [
@@ -75,7 +78,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     symptoms: ["Pale skin and inner eyelids", "Shortness of breath on mild exertion", "Dizziness & lightheadedness", "Cold hands and feet", "Brittle nails or unusual cravings (pica)"],
     recommendedTests: [
       { name: "CBC (Complete Blood Count)", slug: "cbc-test-bangalore", price: "299", description: "Measures Haemoglobin, RBC, WBC, and Platelet count." },
-      { name: "Iron Profile & Ferritin", slug: "iron-profile-test-bangalore", price: "850", description: "Complete iron availability, TIBC, and tissue iron storage." },
+      { name: "Iron Profile & Ferritin", slug: "iron-profile-test-bangalore", price: "850", catalogueIds: ["iron-profile", "ferritin"], description: "Complete iron availability, TIBC, and tissue iron storage." },
       { name: "Vitamin B12 Blood Test", slug: "vitamin-b12-test-bangalore", price: "600", description: "Evaluates cobalamin levels for megaloblastic anaemia." }
     ],
     overview: [
@@ -99,7 +102,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     symptoms: ["Chronic abdominal bloating & gas", "Recurrent IBS symptoms", "Unexplained skin rashes or eczema", "Post-meal fatigue & brain fog", "Irritable bowel discomfort"],
     recommendedTests: [
       { name: "Comprehensive Food Sensitivity Test (287 Foods)", slug: "tests/food-sensitivity-test-bangalore", price: "14500", description: "Evaluates delayed IgG antibody reactivity against 287 food antigens." },
-      { name: "Total IgE Allergy Panel", slug: "ige-allergy-test", price: "1200", description: "Screens for immediate IgE-mediated allergic reactions." },
+      { name: "Total IgE Allergy Panel", slug: "total-ige-test", price: "1200", catalogueIds: ["ige-total"], description: "Screens for immediate IgE-mediated allergic reactions." },
       { name: "Liver Function Test (LFT)", slug: "liver-function-test", price: "425", description: "Evaluates hepatic digestive enzyme production and bile excretion." }
     ],
     overview: [
@@ -149,7 +152,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     symptoms: ["Excessive hair shedding (>100 strands daily)", "Widening hair partition or receding hairline", "Brittle, dull hair texture", "Chronic fatigue alongside hair thinning", "Scalp sensitivity or unexplained patchy loss"],
     recommendedTests: [
       { name: "Hair Fall Comprehensive Screen", slug: "packages", price: "2399", description: "Includes Serum Ferritin, Thyroid (TSH), Vitamin D3, Vitamin B12, Iron & CBC." },
-      { name: "Serum Ferritin & Iron Studies", slug: "iron-profile-test-bangalore", price: "850", description: "Evaluates cellular iron storage essential for hair follicle matrix replication." },
+      { name: "Serum Ferritin & Iron Studies", slug: "iron-profile-test-bangalore", price: "850", catalogueIds: ["iron-profile", "ferritin"], description: "Evaluates cellular iron storage essential for hair follicle matrix replication." },
       { name: "Vitamin D3 (25-OH) Total", slug: "vitamin-d-test", price: "990", description: "Critical for hair follicle stem cell activation and cycling." },
       { name: "Vitamin B12 Blood Assay", slug: "vitamin-b12-test", price: "990", description: "Supports oxygen transport and red blood cell nourishment of hair roots." }
     ],
@@ -175,9 +178,9 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     symptoms: ["Morning stiffness in fingers, knees or joints lasting >30 mins", "Joint swelling, redness and tenderness", "Persistent lower back or hip discomfort", "Difficulty climbing stairs or bearing weight", "Sudden acute throbbing pain in big toe (Gout)"],
     recommendedTests: [
       { name: "Arthritis & Joint Profile", slug: "packages", price: "1899", description: "Comprehensive RA Factor, Serum Uric Acid, Calcium, Vitamin D & hs-CRP." },
-      { name: "Anti-CCP Autoantibody Test", slug: "speciality-tests", price: "1250", description: "Gold standard diagnostic marker with >95% specificity for Rheumatoid Arthritis." },
-      { name: "Serum Uric Acid Test", slug: "kidney-function-test", price: "250", description: "Identifies hyperuricemia and crystal-induced gouty arthritis." },
-      { name: "Vitamin D3 & Calcium Panel", slug: "vitamin-d-test", price: "1150", description: "Evaluates bone mineral density risk, osteopenia, and calcium metabolic balance." }
+      { name: "Anti-CCP Autoantibody Test", slug: "speciality-tests", price: "1250", catalogueIds: ["anti-ccp"], description: "Gold standard diagnostic marker with >95% specificity for Rheumatoid Arthritis." },
+      { name: "Serum Uric Acid Test", slug: "uric-acid-test-bangalore", price: "250", catalogueIds: ["uric-acid"], description: "Identifies hyperuricemia and crystal-induced gouty arthritis." },
+      { name: "Vitamin D3 & Calcium Panel", slug: "vitamin-d-test", price: "1150", catalogueIds: ["vitamin-d", "calcium"], description: "Evaluates bone mineral density risk, osteopenia, and calcium metabolic balance." }
     ],
     overview: [
       "Joint pain can stem from osteoarthritis (mechanical wear), inflammatory arthritis (Rheumatoid arthritis, Ankylosing Spondylitis), metabolic crystal deposition (Gout), or underlying nutritional osteomalacia.",
@@ -200,7 +203,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     category: "Allergy & Clinical Immunology",
     symptoms: ["Frequent sneezing, runny or congested nose (Rhinitis)", "Itchy, watery or red eyes", "Skin urticaria, hives, itching or eczema", "Wheezing, nocturnal cough or breathing tightness", "Immediate food reactions (swelling, gastrointestinal distress)"],
     recommendedTests: [
-      { name: "Total IgE Serum Test", slug: "speciality-tests", price: "600", description: "Quantitative measurement of total circulating allergic immunoglobulin E." },
+      { name: "Total IgE Serum Test", slug: "total-ige-test", price: "600", catalogueIds: ["ige-total"], description: "Quantitative measurement of total circulating allergic immunoglobulin E." },
       { name: "Complete Blood Count (CBC) with Absolute Eosinophils", slug: "cbc-test", price: "250", description: "Evaluates allergic cellular response through circulating eosinophil levels." },
       { name: "Phadiatop Inhalant Allergy Screen", slug: "speciality-tests", price: "1800", description: "Screens for common aeroallergens including pollen, dust mites, and pet dander." },
       { name: "Comprehensive Food Allergy Profile", slug: "speciality-tests", price: "4500", description: "Specific IgE antibody panels for dairy, nuts, seafood, wheat, and eggs." }
@@ -259,9 +262,9 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
       "Mood fluctuations, fatigue, and difficulty conceiving (ovulatory subfertility)"
     ],
     recommendedTests: [
-      { name: "Total & Free Testosterone", slug: "tests/testosterone-test-bangalore", price: "600", description: "Measures circulating androgen levels responsible for hirsutism, acne, and ovulatory arrest." },
-      { name: "Anti-Müllerian Hormone (AMH)", slug: "tests/amh-test-bangalore", price: "1600", description: "Evaluates ovarian antral follicle reserve; elevated AMH is a classic biomarker of polycystic ovaries." },
-      { name: "Fasting Insulin & HOMA-IR", slug: "tests/homa-ir-test-bangalore", price: "650", description: "Detects underlying hyperinsulinaemia and cellular insulin resistance that drives ovarian androgen overproduction." },
+      { name: "Total & Free Testosterone", slug: "testosterone-test-bangalore", price: "600", catalogueIds: ["testosterone-total", "testosterone-free"], description: "Measures circulating androgen levels responsible for hirsutism, acne, and ovulatory arrest." },
+      { name: "Anti-Müllerian Hormone (AMH)", slug: "amh-test", price: "1600", catalogueIds: ["amh"], description: "Evaluates ovarian antral follicle reserve; elevated AMH is a classic biomarker of polycystic ovaries." },
+      { name: "Fasting Insulin & HOMA-IR", slug: "homa-ir-test-bangalore", price: "650", description: "Detects underlying hyperinsulinaemia and cellular insulin resistance that drives ovarian androgen overproduction." },
       { name: "Thyroid Stimulating Hormone (TSH)", slug: "tsh-test-bangalore", price: "180", description: "Rules out concurrent subclinical hypothyroidism which mimics PCOS menstrual irregularity." }
     ],
     overview: [
@@ -293,9 +296,9 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     ],
     recommendedTests: [
       { name: "Lipid Profile Complete", slug: "lipid-profile-test", price: "550", description: "Direct measurement of Total Cholesterol, HDL, LDL, VLDL, and Triglycerides with atherogenic ratios." },
-      { name: "High Sensitivity C-Reactive Protein (hs-CRP)", slug: "tests/hscrp-test-bangalore", price: "650", description: "Gold-standard inflammatory marker evaluating arterial plaque vulnerability and baseline vascular inflammation." },
-      { name: "Apolipoprotein B (ApoB)", slug: "tests/apob-test-bangalore", price: "500", description: "Quantifies the exact total number of atherogenic particles (LDL + VLDL + IDL); superior to LDL-C alone." },
-      { name: "High Sensitivity Troponin-I", slug: "tests/troponin-test-bangalore", price: "1400", description: "Ultra-sensitive myocardial injury biomarker for clinical cardiac muscle evaluation." }
+      { name: "High Sensitivity C-Reactive Protein (hs-CRP)", slug: "hs-crp", price: "650", catalogueIds: ["hscrp"], description: "Gold-standard inflammatory marker evaluating arterial plaque vulnerability and baseline vascular inflammation." },
+      { name: "Apolipoprotein B (ApoB)", slug: "apob-test", price: "500", catalogueIds: ["apob-test"], description: "Quantifies the exact total number of atherogenic particles (LDL + VLDL + IDL); superior to LDL-C alone." },
+      { name: "High Sensitivity Troponin-I", slug: "high-sensitivity-troponin-test", price: "1400", catalogueIds: ["hs-troponin"], description: "Ultra-sensitive myocardial injury biomarker for clinical cardiac muscle evaluation." }
     ],
     overview: [
       "Cardiovascular disease remains the leading cause of premature mortality among urban working populations in Bengaluru, often developing asymptomatically over decades.",
@@ -326,7 +329,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     recommendedTests: [
       { name: "Liver Function Test (LFT Complete)", slug: "liver-function-test", price: "650", description: "Includes Total & Direct Bilirubin, SGOT/AST, SGPT/ALT, Alkaline Phosphatase, Total Protein, Albumin, and A/G ratio." },
       { name: "Lipid Profile Complete", slug: "lipid-profile-test", price: "550", description: "Evaluates hypertriglyceridemia, which is directly linked to hepatic steatosis (fat accumulation)." },
-      { name: "Fasting Blood Sugar & HbA1c", slug: "tests/hba1c-test-bangalore", price: "350", description: "Screens for insulin resistance and type 2 diabetes, the primary metabolic drivers of fatty liver." },
+      { name: "Fasting Blood Sugar & HbA1c", slug: "hba1c", price: "350", catalogueIds: ["fbs", "hba1c"], description: "Screens for insulin resistance and type 2 diabetes, the primary metabolic drivers of fatty liver." },
       { name: "Hepatitis B & C Serology", slug: "sexual-health/hepatitis-b-triple-panel", price: "1250", description: "Rules out chronic viral hepatitis B or C as an underlying cause of transaminitis." }
     ],
     overview: [
@@ -357,9 +360,9 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     ],
     recommendedTests: [
       { name: "Kidney Function Test (KFT with Electrolytes)", slug: "kidney-function-test", price: "650", description: "Measures Blood Urea, Serum Creatinine, BUN, Uric Acid, Sodium, Potassium, and Chloride." },
-      { name: "Serum Creatinine with eGFR Calculation", slug: "tests/creatinine-test-bangalore", price: "180", description: "Standard clinical marker of glomerular filtration rate and staging of chronic kidney disease." },
-      { name: "Serum Uric Acid", slug: "tests/uric-acid-test-bangalore", price: "180", description: "Screens for hyperuricemia, gout, and uric acid nephrolithiasis (kidney stones)." },
-      { name: "Urine Routine & Microscopy", slug: "tests/urine-test-bangalore", price: "150", description: "Evaluates proteinuria, microhematuria, urinary casts, pus cells, and specific gravity." }
+      { name: "Serum Creatinine with eGFR Calculation", slug: "creatinine-test-bangalore", price: "180", description: "Standard clinical marker of glomerular filtration rate and staging of chronic kidney disease." },
+      { name: "Serum Uric Acid", slug: "uric-acid-test-bangalore", price: "180", catalogueIds: ["uric-acid"], description: "Screens for hyperuricemia, gout, and uric acid nephrolithiasis (kidney stones)." },
+      { name: "Urine Routine & Microscopy", slug: "urine-routine-microscopy", price: "150", catalogueIds: ["urine-routine"], description: "Evaluates proteinuria, microhematuria, urinary casts, pus cells, and specific gravity." }
     ],
     overview: [
       "Chronic Kidney Disease (CKD) progresses silently without early symptoms. Up to 90% of renal nephron function can be lost before noticeable symptoms appear.",
@@ -392,7 +395,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
       { name: "Vitamin D3 (25-Hydroxycholecalciferol ECLIA)", slug: "vitamin-d-test", price: "999", description: "Measures circulating storage 25-OH Vitamin D; crucial for calcium absorption, bone mineralization, and immunity." },
       { name: "Vitamin B12 (Cyanocobalamin ECLIA)", slug: "vitamin-b12-test", price: "799", description: "Essential for healthy myelin nerve sheath maintenance, red blood cell synthesis, and brain neurochemistry." },
       { name: "Complete Blood Count (CBC) with Smear", slug: "cbc-test", price: "250", description: "Screens for macrocytic megaloblastic anemia characteristic of B12 or folate deficiency." },
-      { name: "Iron Profile Complete", slug: "tests/iron-profile-test-bangalore", price: "380", description: "Evaluates serum iron and ferritin stores to rule out concurrent iron-deficiency fatigue." }
+      { name: "Iron Profile Complete", slug: "iron-profile-test-bangalore", price: "380", description: "Evaluates serum iron and ferritin stores to rule out concurrent iron-deficiency fatigue." }
     ],
     overview: [
       "Over 80% of urban Bengaluru residents suffer from subclinical or severe Vitamin D3 deficiency (<20 ng/mL) due to indoor lifestyles, atmospheric pollution, and lack of midday sun exposure.",
@@ -423,7 +426,7 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
     recommendedTests: [
       { name: "Q-Master Pro Full Body Package (92 Parameters)", slug: "packages", price: "2499", description: "Our most comprehensive health checkup: covers Vitamin D3, B12, Thyroid T3/T4/TSH, HbA1c, CBC, LFT, KFT, Lipid Profile, hs-CRP, and Urine Analysis." },
       { name: "Kidney Function Test (KFT with Electrolytes)", slug: "kidney-function-test", price: "650", description: "Essential monitor for age-related decline in glomerular filtration rate (eGFR) and drug clearance." },
-      { name: "HbA1c Glycated Hemoglobin", slug: "tests/hba1c-test-bangalore", price: "350", description: "Accurate quarterly monitor of glycemic control without risk of hypoglycemic fasting episodes." },
+      { name: "HbA1c Glycated Hemoglobin", slug: "hba1c-test-bangalore", price: "350", description: "Accurate quarterly monitor of glycemic control without risk of hypoglycemic fasting episodes." },
       { name: "Lipid Profile Complete", slug: "lipid-profile-test", price: "550", description: "Evaluates cardiovascular atherogenic risk and monitors statin therapy efficacy." }
     ],
     overview: [
@@ -448,11 +451,14 @@ const RAW_CONDITIONS_DATA: Record<string, ConditionItem> = {
  * the card's name matches the catalogue item behind its link; otherwise it is kept.
  */
 export const CONDITIONS_DATA: Record<string, ConditionItem> = Object.fromEntries(
-  Object.entries(RAW_CONDITIONS_DATA).map(([key, condition]) => [
+  Object.entries({ ...RAW_CONDITIONS_DATA, ...EXTRA_CONDITIONS }).map(([key, condition]) => [
     key,
     {
       ...condition,
       recommendedTests: condition.recommendedTests.map((test) => {
+        if (test.catalogueIds) {
+          return { ...test, price: String(test.catalogueIds.reduce((sum, id) => sum + catalogueItem(id).price, 0)) };
+        }
         const master = findMasterBySlug(test.slug);
         return master && nameMatchesMaster(test.name, master) ? { ...test, price: String(master.price) } : test;
       }),

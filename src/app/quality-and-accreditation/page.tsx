@@ -1,3 +1,4 @@
+import { fitDescription } from "@/lib/seo/description";
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -7,7 +8,7 @@ import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
   title: "Quality & NABL Accreditation (NABLM1126KA10694) | QXL Diagnostics",
-  description: "Official QXL Diagnostics Quality & NABL Accreditation documentation. ISO 15189:2022 standards, Internal Quality Control (IQC), External Quality Assessment Schemes (EQAS), and critical value protocols.",
+  description: fitDescription("Official QXL Diagnostics Quality & NABL Accreditation documentation. ISO 15189:2022 standards, Internal Quality Control (IQC), External Quality Assessment Schemes (EQAS), and critical value protocols."),
   keywords: ["NABL Accredited lab bangalore", "NABLM1126KA10694", "ISO 15189 laboratory", "quality control diagnostic lab", "QXL accreditation"],
   alternates: {
     canonical: "https://qxldiagnostics.com/quality-and-accreditation",

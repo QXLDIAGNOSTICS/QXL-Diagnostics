@@ -1,3 +1,5 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { APPROVER_ID, DOCTORS, doctor, doctorLine } from "@/lib/qxl/doctors";
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, siteName: "QXL Diagnostics", locale: "en_IN", type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: URL, siteName: "QXL Diagnostics", locale: "en_IN", type: "website" },
 };
 
 const link = "text-[#2563eb] hover:underline font-bold";
@@ -37,6 +39,7 @@ export default function EditorialPolicyPage() {
   const team = Object.values(DOCTORS);
   return (
     <main id="main" className="min-h-screen bg-[#f8faff] py-10 px-4">
+      <BreadcrumbLd path="/editorial-policy" name="Editorial & Medical Review Policy" />
       <article className="max-w-3xl mx-auto bg-white rounded-3xl border border-blue-100 p-6 md:p-10">
         <h1 className="text-2xl md:text-3xl font-black text-[#0f2d5e] mb-6">Editorial &amp; medical review policy</h1>
 

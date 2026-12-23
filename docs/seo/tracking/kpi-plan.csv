@@ -1,0 +1,17 @@
+kpi,type,source,baseline,day_30,day_60,day_90,note
+Sitemap URLs returning 200 with self-canonical,Within QXL's control,scripts/crawl-audit.ts,Run on day 1,100%,100%,100%,"Deliverable, not a forecast"
+Duplicate test clusters resolved (16 identified),Within QXL's control,duplicate_url_clusters.csv,0 of 16,"Top 4 (CBC, HbA1c, vitamin D, lipid)",16 of 16,16 of 16,
+Test-by-locality pages in sitemap,Within QXL's control,Sitemap,576 or more,0,0,0,Pages stay reachable; canonical points to the test page
+Test pages with approved medical review and sources,Within QXL's control,review_status.csv,0 of 124,20,60,124,Depends on reviewer hours; adjust to real capacity
+"Tests with verified price, specimen, turnaround",Within QXL's control,Manifest,0 of 124,124,124,124,Operations data entry
+Localities with verified coverage,Within QXL's control,locality_coverage_manifest.csv,0 of 314,9 priority,All neighbourhoods actually served,Maintained,
+Open data discrepancies,Within QXL's control,data_discrepancies.csv,15,0 P0 items,0,0,
+"Mobile Core Web Vitals, share of URLs rated good",Measured,Search Console CWV report / CrUX,Record on day 1,Set after baseline,Set after baseline,Set after baseline,"Thresholds: LCP 2.5 s, INP 200 ms, CLS 0.1"
+Indexed share of sitemap URLs,Measured,Search Console Pages report,Record on day 1,Set after baseline,Set after baseline,Set after baseline,
+"Clicks and impressions, non-brand",Outcome,Search Console,Record on day 1,Set after baseline,Set after baseline,Set after baseline,Report as change against baseline
+Share of tracked queries in top 3 / top 10 / position 1,Outcome,"Search Console average position per query, plus manual checks from Bengaluru",Record on day 1,Set after baseline,Set after baseline,Set after baseline,Use keyword_question_matrix.csv; T1 rows first
+Jayanagar: tracked local queries in top 3,Outcome,Manual checks from a Jayanagar location; Search Console filtered by query,Record on day 1,Set after baseline,Set after baseline,Set after baseline,First local target
+AI answers citing a QXL URL (20 tracked prompts x platforms),Outcome,Manual log,Record on day 1,Set after baseline,Set after baseline,Set after baseline,"Record platform, prompt, date, location, cited URL"
+"Business Profile calls, directions, website clicks per lab",Outcome,Business Profile,Record on day 1,Set after baseline,Set after baseline,Set after baseline,Kengeri and Yelahanka only
+"Qualified enquiries (calls, WhatsApp, prescription uploads)",Outcome,First-party events,Record on day 1,Set after baseline,Set after baseline,Set after baseline,
+"Home collection bookings completed, by hub",Outcome,Booking system,Record on day 1,Set after baseline,Set after baseline,Set after baseline,The number that matters most

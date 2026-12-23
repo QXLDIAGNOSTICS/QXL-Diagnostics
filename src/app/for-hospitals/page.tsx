@@ -1,3 +1,7 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -23,12 +27,12 @@ import { SITE_URL, PHONE_DISPLAY, PHONE_E164, EMAIL, NABL_CERTIFICATE, ISO_STAND
 import B2bInquiryForm from "./B2bInquiryForm";
 
 export const metadata: Metadata = {
-  title: "Reference Laboratory for Hospitals & Clinics in Bengaluru | QXL Diagnostics",
+  title: fitTitle("Reference Laboratory for Hospitals & Clinics in Bengaluru | QXL Diagnostics"),
   description:
-    "NABL-accredited (NABLM1126KA10694) reference lab for hospitals, nursing homes and clinics. Autoimmune, SPEP/IFE, IHC, molecular and cardiometabolic testing with consultant sign-off, scheduled pickups and fortnightly billing.",
+    fitDescription("NABL-accredited (NABLM1126KA10694) reference lab for hospitals, nursing homes and clinics. Autoimmune, SPEP/IFE, IHC, molecular and cardiometabolic testing with consultant sign-off, scheduled pickups and fortnightly billing."),
   alternates: { canonical: `${SITE_URL}/for-hospitals` },
-  openGraph: {
-    title: "Reference Laboratory for Hospitals & Clinics in Bengaluru | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Reference Laboratory for Hospitals & Clinics in Bengaluru | QXL Diagnostics"),
     description:
       "NABL-accredited reference laboratory services across Bengaluru. MD consultant sign-off, cold-chain pickups, custom report headers, and fortnightly billing.",
     url: `${SITE_URL}/for-hospitals`,
@@ -131,6 +135,7 @@ export default function ForHospitalsPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen text-slate-800">
+      <BreadcrumbLd path="/for-hospitals" name="For Hospitals" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* ── 2. HERO SECTION ── */}

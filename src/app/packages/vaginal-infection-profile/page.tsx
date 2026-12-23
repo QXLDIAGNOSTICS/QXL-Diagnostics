@@ -1,7 +1,9 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import { ShieldCheck, ChevronRight, Phone, MessageSquare, ArrowRight, FlaskConical, Clock, Lock } from 'lucide-react';
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK } from '@/lib/businessInfo';
 import { QXL_STI_PACKAGES } from '@/lib/sexualHealthData';
@@ -13,13 +15,13 @@ import { HivTestingSafeguards } from "@/components/qxl/HivTestingSafeguards";
 const pkg = QXL_STI_PACKAGES.find(p => p.code === 'QXL-STI-08')!;
 
 export const metadata: Metadata = {
-  title: "Vaginal Infection Diagnostic Profile (Vaginitis & BV) | QXL Diagnostics",
+  title: fitTitle("Vaginal Infection Diagnostic Profile (Vaginitis & BV) | QXL Diagnostics"),
   description:
-    "Comprehensive diagnostic evaluation for abnormal vaginal discharge, bacterial vaginosis (Nugent scoring), candidiasis culture, and Trichomonas/Chlamydia/Gonorrhea PCR in Bengaluru.",
+    fitDescription("Comprehensive diagnostic evaluation for abnormal vaginal discharge, bacterial vaginosis (Nugent scoring), candidiasis culture, and Trichomonas/Chlamydia/Gonorrhea PCR in Bengaluru."),
   alternates: {
     canonical: `${SITE_URL}/packages/vaginal-infection-profile`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Vaginal Infection Diagnostic Profile | QXL Diagnostics",
     description: "Clinical evaluation for bacterial vaginosis, yeast infections, and sexually transmitted cervicitis in Bengaluru.",
     url: `${SITE_URL}/packages/vaginal-infection-profile`,
@@ -62,10 +64,10 @@ export default function VaginalInfectionPackagePage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="vaginal-infection-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

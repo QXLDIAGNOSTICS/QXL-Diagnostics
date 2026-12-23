@@ -1,4 +1,5 @@
 "use client";
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { 
@@ -1093,6 +1094,7 @@ export default function SymptomGuideFaq() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+      <BreadcrumbLd path="/faq" name="FAQ" />
       
       <script
         type="application/ld+json"

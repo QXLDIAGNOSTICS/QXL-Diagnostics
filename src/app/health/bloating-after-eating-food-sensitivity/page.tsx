@@ -1,7 +1,8 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import {
   Stethoscope,
   ShieldCheck,
@@ -33,9 +34,9 @@ export const metadata: Metadata = {
     "max-snippet": -1,
     "max-video-preview": -1
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     type: "article",
-    title: "Why Am I Bloated After Eating? Food Sensitivity, IBS, SIBO & Food Intolerance Explained",
+    title: fitTitle("Why Am I Bloated After Eating? Food Sensitivity, IBS, SIBO & Food Intolerance Explained"),
     description:
       "Dr Shantakumar Muruda explains the medical differences between food sensitivity, food intolerance, allergy, lactose intolerance, celiac disease, IBS and SIBO.",
     url: "https://qxldiagnostics.com/health/bloating-after-eating-food-sensitivity",
@@ -171,10 +172,10 @@ export default function BloatingFoodSensitivityArticle() {
   return (
     <div className="bg-slate-50 min-h-screen text-slate-900 font-sans antialiased">
       {/* Schema Injection */}
-      <Script
+      <script
         id="bloating-article-ld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Top Breadcrumb & Metadata Header */}

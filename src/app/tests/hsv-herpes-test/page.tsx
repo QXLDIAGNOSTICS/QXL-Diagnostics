@@ -1,8 +1,9 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Lock,
@@ -28,8 +29,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/tests/hsv-herpes-test`,
   },
-  openGraph: {
-    title: "Genital Herpes Test in Bangalore | HSV-1 & HSV-2 PCR | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Genital Herpes Test in Bangalore | HSV-1 & HSV-2 PCR | QXL Diagnostics"),
     description:
       "Direct viral detection via PCR lesion swab and type-specific IgG serology for Herpes Simplex Virus in Bengaluru.",
     url: `${SITE_URL}/tests/hsv-herpes-test`,
@@ -97,10 +98,10 @@ export default function HsvHerpesTestPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="hsv-herpes-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

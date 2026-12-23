@@ -1,3 +1,5 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,12 +29,12 @@ import { SITE_URL, PHONE_DISPLAY, PHONE_E164, EMAIL, NABL_CERTIFICATE, ISO_STAND
 export const metadata: Metadata = {
   title: "Careers at QXL Diagnostics | Lab Jobs Bengaluru | QXL Diagnostics",
   description:
-    "Join QXL Diagnostics — NABL-accredited super speciality diagnostic laboratory in Bengaluru. Explore career opportunities for laboratory scientists, pathologists, biochemists, microbiologists, phlebotomists and support staff.",
+    fitDescription("Join QXL Diagnostics — NABL-accredited super speciality diagnostic laboratory in Bengaluru. Explore career opportunities for laboratory scientists, pathologists, biochemists, microbiologists, phlebotomists and support staff."),
   alternates: { canonical: `${SITE_URL}/careers` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Careers at QXL Diagnostics | Lab Jobs Bengaluru",
     description:
-      "Join QXL Diagnostics — NABL-accredited super speciality diagnostic laboratory in Bengaluru. Explore careers for laboratory scientists, pathologists, biochemists, microbiologists and phlebotomists.",
+      fitDescription("Join QXL Diagnostics — NABL-accredited super speciality diagnostic laboratory in Bengaluru. Explore careers for laboratory scientists, pathologists, biochemists, microbiologists and phlebotomists."),
     url: `${SITE_URL}/careers`,
     siteName: "QXL Diagnostics",
     type: "website",
@@ -611,7 +613,7 @@ export default function CareersPage() {
           <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap justify-center gap-5">
             <Link href="/" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">Home</Link>
             <Link href="/for-hospitals" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">For Hospitals</Link>
-            <Link href="/quality-and-accreditation" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">Quality & Accreditation</Link>
+            <Link href="/quality-accreditation" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">Quality & Accreditation</Link>
             <Link href="/about" className="text-xs text-sky-300 hover:text-white font-semibold transition-colors">About QXL</Link>
           </div>
         </div>

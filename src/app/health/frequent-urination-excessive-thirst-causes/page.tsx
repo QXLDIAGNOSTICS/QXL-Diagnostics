@@ -1,12 +1,14 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
 export const metadata: Metadata = {
-  title: "Frequent Urination & Excessive Thirst: Causes & Tests | QXL Diagnostics",
+  title: fitTitle("Frequent Urination & Excessive Thirst: Causes & Tests | QXL Diagnostics"),
   description: "Frequent urination and excessive thirst may be caused by diabetes, UTI, kidney disease, overactive bladder, diabetes insipidus or medications. Learn tests.",
     alternates: { canonical: `${SITE_URL}/health/frequent-urination-excessive-thirst-causes` },
-  openGraph: {
-    title: "Frequent Urination & Excessive Thirst: Causes & Tests | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Frequent Urination & Excessive Thirst: Causes & Tests | QXL Diagnostics"),
     description: "Frequent urination and excessive thirst may be caused by diabetes, UTI, kidney disease, overactive bladder, diabetes insipidus or medications. Learn tests.",
     url: `${SITE_URL}/health/frequent-urination-excessive-thirst-causes`,
     siteName: "QXL Diagnostics",
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Frequent Urination & Excessive Thirst: Causes & Tests | QXL Diagnostics",
+    title: fitTitle("Frequent Urination & Excessive Thirst: Causes & Tests | QXL Diagnostics"),
     description: "Frequent urination and excessive thirst may be caused by diabetes, UTI, kidney disease, overactive bladder, diabetes insipidus or medications. Learn tests.",
   },
 };

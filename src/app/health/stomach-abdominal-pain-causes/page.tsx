@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Stomach Pain: Abdominal Pain Causes & Tests | QXL Diagnostics",
   description: "Stomach or abdominal pain may come from gastritis, ulcers, gallstones, pancreas, bowel, appendix, urinary or gynaecological causes. Learn warning signs.",
     alternates: { canonical: `${SITE_URL}/health/stomach-abdominal-pain-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Stomach Pain: Abdominal Pain Causes & Tests | QXL Diagnostics",
     description: "Stomach or abdominal pain may come from gastritis, ulcers, gallstones, pancreas, bowel, appendix, urinary or gynaecological causes. Learn warning signs.",
     url: `${SITE_URL}/health/stomach-abdominal-pain-causes`,

@@ -13,7 +13,7 @@ export const dynamic = 'force-static';
 
 export function GET() {
   const lastmod = SITE.lastReviewed;
-  const urls: string[] = [routes.cityHub(), ...FAQ_CATEGORIES.filter((c) => faqsFor(c.id).length > 0).map((c) => routes.faqCategory(c.id))];
+  const urls: string[] = [routes.cityHub(), '/home-test-price', ...FAQ_CATEGORIES.filter((c) => faqsFor(c.id).length > 0).map((c) => routes.faqCategory(c.id))];
   for (const t of TESTS) if (isTestCityIndexable(t)) urls.push(routes.testCity(t.slug));
   for (const l of PAGE_LOCALITIES) {
     // Hub is skipped where /locations/<area> already ranks; its test pages still qualify.

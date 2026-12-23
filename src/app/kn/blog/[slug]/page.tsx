@@ -1,3 +1,5 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import KnArticle from "@/components/kn/KnArticle";
@@ -24,10 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // No hreflang: these articles have no equivalent English article (the English
   // test pages are booking pages with a different intent).
   return {
-    title: post.seoTitle,
+    title: fitTitle(post.seoTitle),
     description: post.description,
     alternates: { canonical: url },
-    openGraph: { title: post.seoTitle, description: post.description, url, type: "article", locale: "kn_IN", siteName: "QXL Diagnostics" },
+    openGraph: { images: [DEFAULT_OG_IMAGE], title: fitTitle(post.seoTitle), description: post.description, url, type: "article", locale: "kn_IN", siteName: "QXL Diagnostics" },
   };
 }
 

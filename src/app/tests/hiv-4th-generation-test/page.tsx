@@ -1,8 +1,9 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Lock,
@@ -29,8 +30,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/tests/hiv-4th-generation-test`,
   },
-  openGraph: {
-    title: "HIV 4th Generation Test (p24 Antigen + Antibody) | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("HIV 4th Generation Test (p24 Antigen + Antibody) | QXL Diagnostics"),
     description:
       "Advanced 4th Gen HIV ECLIA screening in Bengaluru. Simultaneous p24 antigen and antibody detection. Typical detection window 18–45 days.",
     url: `${SITE_URL}/tests/hiv-4th-generation-test`,
@@ -104,10 +105,10 @@ export default function HivFourthGenTestPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="hiv-4th-gen-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

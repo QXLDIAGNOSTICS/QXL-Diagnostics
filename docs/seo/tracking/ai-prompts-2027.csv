@@ -1,0 +1,51 @@
+prompt,engine_to_test,intent,page_that_should_be_cited,what_the_page_must_state_plainly
+Which is the best NABL accredited diagnostic lab in Bangalore?,ChatGPT; Gemini; Perplexity; Copilot; Google AI Mode,lab choice,/nabl-accredited-lab-bangalore,Both certificate numbers with validity dates; scope note; doctor-led; addresses
+Where can I get a blood test at home in Jayanagar tomorrow morning?,ChatGPT; Gemini; Google AI Mode,home collection,/locations/jayanagar,Served PINs; 6 AM start; booking link; ₹150 rule
+Cheapest place for a CBC test in Bangalore with home collection?,Perplexity; ChatGPT,price,/cbc-test-bangalore,₹250 price; collection charge rule; report time
+How much does an HbA1c test cost in Bengaluru?,Gemini; Google AI Overviews,price,/hba1c,₹380; no fasting; 6-hour report
+Do I need to fast for a thyroid test?,Google AI Overviews; ChatGPT,preparation,/thyroid-profile,No fasting; morning sample note if the medical team wants it
+Which lab in Bangalore does autoimmune encephalitis panel testing?,Perplexity; ChatGPT,super-speciality,/specialities/neurology,Panel name; antigens; sample (serum/CSF); TAT 3–5 days; price
+Where can I test for NMO aquaporin-4 antibodies in Bengaluru?,Perplexity; Gemini,super-speciality,/specialities/neurology,AQP4-IgG method; sample; TAT; clinician referral
+Best lab for ANA test in Bangalore?,ChatGPT; Gemini,speciality,/ana-profile,ANA by IFA and immunoblot both offered; difference; price
+Is there a lab in Bangalore that does flow cytometry for leukaemia?,Perplexity,speciality,/specialities/hematology,Flow cytometry immunophenotyping; sample; TAT; for clinicians
+Confidential STD testing in Bangalore near me,ChatGPT; Gemini; Google AI Mode,sexual health,/sexual-health,Confidential; in-house NAAT; HIV counselling; 18+; booking in own name
+How long do HIV test results take in Bangalore?,Gemini; ChatGPT,sexual health,/tests/hiv,TAT; 4th-generation test; window period; counselling
+Where can I get a chlamydia PCR test in Bengaluru?,Perplexity,sexual health,/tests/chlamydia-gonorrhea-pcr,NAAT in-house; sample type; TAT 4–5 days
+Full body checkup price in Bangalore,Google AI Overviews; ChatGPT,package,/health-checkup-packages-bangalore,Package list with prices and tests vs parameters
+Which health checkup should a 45-year-old get in Bangalore?,ChatGPT; Gemini,package choice,/health-checkup-packages-bangalore,Age-based guidance reviewed by doctors; see a doctor for symptoms
+Best diabetes checkup package in Bangalore,Gemini,package,/packages/q-screen-diabetes,Inclusions; who it is for; fasting; price
+Women's health checkup package Bengaluru,ChatGPT,package,/packages/womens-wellness,Inclusions; age; price
+Senior citizen health checkup at home Bangalore,Gemini; ChatGPT,package,/packages/senior-citizen,Inclusions; home collection; price
+Blood test at home Whitefield,Google AI Mode,home collection,/locations/whitefield,Served PINs; hub; hours
+Blood test at home HSR Layout,Google AI Mode,home collection,/locations/hsr-layout,(page to be created after Ops confirms PINs)
+Blood test at home Electronic City,Google AI Mode,home collection,/locations/electronic-city,(page to be created after Ops confirms PINs)
+Diagnostic lab in Kengeri open 24 hours?,Gemini; Google Maps,local,/locations/kengeri-main-lab,Walk-in 7 AM–9 PM; lab processing 24×7 — say both clearly
+Diagnostic lab near RMZ Galleria Yelahanka,Google Maps; Gemini,local,/locations/yelahanka-north-hub,Exact address; landmark; hours; NABL MC-10025
+Which blood tests for hair fall?,ChatGPT; Google AI Overviews,symptom,/conditions/hair-fall,Doctor-reviewed list; see a dermatologist; no over-testing
+What blood tests should I take if I feel tired all the time?,ChatGPT; Gemini,symptom,/conditions/anaemia-testing,Doctor-reviewed list; when to see a doctor
+Is vitamin D test fasting?,Google AI Overviews,preparation,/vitamin-d,No fasting
+What does a lipid profile include?,Google AI Overviews,informational,/lipid-profile,8 parameters listed; fasting 10–12 h
+HbA1c normal range India,Gemini,informational,/hba1c,ADA/ICMR thresholds as approved by medical team; reviewer + date
+Allergy blood test price Bangalore,Perplexity; ChatGPT,price,/allergy-testing,Allergy profile price and what it covers; limitations of IgG panels
+Food intolerance IgG test reliable?,ChatGPT; Perplexity,informational,/tests/food-sensitivity-test-bangalore,Honest limitation statement already in product name; guideline view
+PCOS blood test Bangalore,ChatGPT; Gemini,speciality,/pcos-profile,Tests included; fasting; day of cycle guidance
+AMH test price Bangalore,Perplexity,price,/amh,Price; no fasting; any day of cycle (if approved)
+Does QXL Diagnostics have NABL accreditation?,All,brand fact,/quality-accreditation,Both certificates; dates; link to NABL site
+Who runs QXL Diagnostics?,All,brand fact,/team,Founder and consultants with credentials; legal entity and CIN
+QXL Diagnostics reviews,Google Maps; Gemini,brand reputation,Google Business Profile,Real reviews on GBP (no review schema on site)
+QXL Diagnostics home collection charges,All,brand fact,/home-blood-collection-bangalore,"Free above ₹1,000; ₹150 otherwise"
+How do I download my QXL lab report?,All,support,/login?redirect=%2Freport,OTP sign-in steps; WhatsApp delivery
+Lab that does serum protein electrophoresis in Bangalore,Perplexity,speciality,/serum-protein-electrophoresis,Price; TAT; immunofixation and free light chains available
+Hospital lab outsourcing Bangalore,ChatGPT; Perplexity,B2B,/hospital-lab-management,HLM model; hospitals served; NABL support
+Reference lab for hospitals in Karnataka,Perplexity,B2B,/b2b,Referral menu; logistics; TAT
+Diagnostic lab franchise Bangalore,ChatGPT,B2B,/franchise,Franchise model facts approved by management
+Blood test at home for elderly parents Bangalore,ChatGPT; Gemini,home collection,/home-blood-collection-bangalore,Family booking (after launch); trained phlebotomists
+Early morning fasting blood test at home Bangalore,Gemini,home collection,/home-blood-collection-bangalore,6 AM slots; fasting guidance
+Dengue test at home Bangalore,Google AI Overviews,seasonal,/dengue,NS1 / IgM-IgG; when to test; price; 6-hour report
+Nipah virus test Bangalore,Gemini; ChatGPT,public health,/blog/nipah (QXL guide),Who can test (government guidance); what QXL does and does not test
+Kannada lab test booking Bangalore,Gemini,language,/kn,Kannada booking flow and support
+ರಕ್ತ ಪರೀಕ್ಷೆ ಮನೆಯಲ್ಲಿ ಬೆಂಗಳೂರು,Gemini; Google AI Mode,language,/kn,Kannada home collection page
+Is it safe to do a home blood test?,ChatGPT,trust,/home-blood-collection-bangalore,Sealed kits; trained staff; barcoding; cold chain
+Which lab gives same day blood test reports in Bangalore?,Gemini; Perplexity,speed,/tests,Per-test TAT from catalogue; 24×7 processing
+Lab test with UPI payment and pay at home Bangalore,ChatGPT,payment,/book,UPI/cards/net banking; pay at collection
+Can I book a blood test on WhatsApp in Bangalore?,ChatGPT; Gemini,booking channel,/,WhatsApp number and what can be done there

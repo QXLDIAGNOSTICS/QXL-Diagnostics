@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React from 'react';
 import { ArrowLeft, Scale, Building2, Phone, Mail, MapPin, Clock, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
@@ -57,6 +58,7 @@ function InfoTable({ rows }: { rows: [string, React.ReactNode][] }) {
 export default function PaymentTermsPage() {
   return (
     <div className="min-h-screen" style={{ background: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)' }}>
+      <BreadcrumbLd path="/payment-terms" name="Payment Terms" />
       <div
         className="w-full py-12 px-4 relative overflow-hidden"
         style={{ background: 'linear-gradient(135deg, #38bdf8 0%, #0ea5e9 60%, #0284c7 100%)' }}

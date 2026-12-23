@@ -1,3 +1,5 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, siteName: "QXL Diagnostics", locale: "en_IN", type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: TITLE, description: DESCRIPTION, url: URL, siteName: "QXL Diagnostics", locale: "en_IN", type: "website" },
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -33,6 +35,7 @@ const link = "text-[#2563eb] hover:underline font-bold";
 export default function RefundAndCancellationPolicyPage() {
   return (
     <main id="main" className="min-h-screen bg-[#f8faff] py-10 px-4">
+      <BreadcrumbLd path="/refund-and-cancellation-policy" name="Refund & Cancellation Policy" />
       <article className="max-w-3xl mx-auto bg-white rounded-3xl border border-blue-100 p-6 md:p-10">
         <h1 className="text-2xl md:text-3xl font-black text-[#0f2d5e] mb-2">Refund &amp; Cancellation Policy</h1>
         <p className="text-xs text-slate-500 mb-6">

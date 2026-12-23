@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   description:
     "Understand common symptoms, possible causes, warning signs and when laboratory tests may be considered. Clinically reviewed health information from QXL Diagnostics.",
   alternates: { canonical: `${SITE_URL}/health/symptoms-causes` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Symptoms & Causes: Common Health Symptoms | QXL Diagnostics",
     description:
       "Understand common symptoms, possible causes, warning signs and when laboratory tests may be considered. Clinically reviewed health information from QXL Diagnostics.",

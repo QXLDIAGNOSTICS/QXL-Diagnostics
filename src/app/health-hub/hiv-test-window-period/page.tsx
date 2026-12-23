@@ -1,7 +1,8 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Calendar,
@@ -26,8 +27,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/health-hub/hiv-test-window-period`,
   },
-  openGraph: {
-    title: "HIV Test Window Period: 14, 28, 45 & 90 Days Explained | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("HIV Test Window Period: 14, 28, 45 & 90 Days Explained | QXL Diagnostics"),
     description:
       "When is an HIV test conclusive? Explore the CDC window period milestones with our interactive testing calculator.",
     url: `${SITE_URL}/health-hub/hiv-test-window-period`,
@@ -108,10 +109,10 @@ export default function HivTestWindowPeriodGuidePage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="hiv-window-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

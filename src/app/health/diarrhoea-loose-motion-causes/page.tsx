@@ -1,12 +1,14 @@
+import { fitTitle } from "@/lib/seo/title";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
 export const metadata: Metadata = {
-  title: "Diarrhoea & Loose Motions: Causes & Warning Signs | QXL Diagnostics",
+  title: fitTitle("Diarrhoea & Loose Motions: Causes & Warning Signs | QXL Diagnostics"),
   description: "Diarrhoea and loose motions may be caused by viral or bacterial infection, food poisoning, IBS, IBD, lactose intolerance or medications. Learn warning signs.",
     alternates: { canonical: `${SITE_URL}/health/diarrhoea-loose-motion-causes` },
-  openGraph: {
-    title: "Diarrhoea & Loose Motions: Causes & Warning Signs | QXL Diagnostics",
+  openGraph: { images: [DEFAULT_OG_IMAGE],
+    title: fitTitle("Diarrhoea & Loose Motions: Causes & Warning Signs | QXL Diagnostics"),
     description: "Diarrhoea and loose motions may be caused by viral or bacterial infection, food poisoning, IBS, IBD, lactose intolerance or medications. Learn warning signs.",
     url: `${SITE_URL}/health/diarrhoea-loose-motion-causes`,
     siteName: "QXL Diagnostics",
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Diarrhoea & Loose Motions: Causes & Warning Signs | QXL Diagnostics",
+    title: fitTitle("Diarrhoea & Loose Motions: Causes & Warning Signs | QXL Diagnostics"),
     description: "Diarrhoea and loose motions may be caused by viral or bacterial infection, food poisoning, IBS, IBD, lactose intolerance or medications. Learn warning signs.",
   },
 };

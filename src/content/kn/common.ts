@@ -1,3 +1,6 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { PHONE_DISPLAY, PHONE_E164, WHATSAPP_LINK, EMAIL, SITE_URL } from "@/lib/businessInfo";
 import type { KnLink, KnPageData } from "./types";
 import type { Metadata } from "next";
@@ -31,15 +34,15 @@ export function knMetadata(page: KnPageData): Metadata {
   const knUrl = `${SITE_URL}${page.knPath}`;
   const enUrl = `${SITE_URL}${page.enPath === "/" ? "" : page.enPath}`;
   return {
-    title: page.seoTitle,
-    description: page.description,
+    title: fitTitle(page.seoTitle),
+    description: fitDescription(page.description),
     alternates: {
       canonical: knUrl,
       languages: { "en-IN": enUrl, "kn-IN": knUrl, "x-default": enUrl },
     },
-    openGraph: {
-      title: page.seoTitle,
-      description: page.description,
+    openGraph: { images: [DEFAULT_OG_IMAGE],
+      title: fitTitle(page.seoTitle),
+      description: fitDescription(page.description),
       url: knUrl,
       locale: "kn_IN",
       alternateLocale: ["en_IN"],

@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import Link from "next/link";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -44,6 +45,7 @@ export default function KnArticle({ post }: { post: KnBlogPost & { markdown: str
   const { body, refs } = splitReferences(post.markdown);
   return (
     <article className="bg-white">
+      <BreadcrumbLd path={`/kn/blog/${post.slug}`} name={post.enName} home={{ name: "ಮುಖಪುಟ", path: "/kn" }} />
       <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
         <nav aria-label="ಬ್ರೆಡ್‌ಕ್ರಂಬ್" className="mb-6 text-sm text-slate-500">
           <ol className="flex flex-wrap items-center gap-1">

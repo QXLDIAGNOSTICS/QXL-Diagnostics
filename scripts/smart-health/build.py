@@ -95,7 +95,9 @@ body='<section class="hero"><div><span class="pill">QXL Smart Health</span><h1>F
 if LIVE: body+=f'<p class="note">{E(reviewtext)}</p>'
 for g,title in GROUP.items():
  body+=f'<h2>{E(title)}</h2><div class="cards">'+''.join(f'<article class="card"><a href="/health-tools/{t["slug"]}">{E(t["title"])}</a><p lang="kn">{E(t["kn"])}</p><p>{E(t["description"])}</p></article>' for t in TOOLS if t['group']==g)+'</div>'
-(DIR/'index.html').write_text(shell('Free Health Calculators and Assessments','45 free interactive health calculators, screening guides and result explainers from QXL Diagnostics Bengaluru.','/health-tools',body))
+ORDER=[t for g in GROUP for t in TOOLS if t['group']==g]
+HUB={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','@id':BASE+'/health-tools#page','url':BASE+'/health-tools','name':'Free Health Calculators and Assessments','description':'45 free interactive health calculators, screening guides and result explainers from QXL Diagnostics Bengaluru.','inLanguage':'en-IN','mainEntity':{'@type':'ItemList','numberOfItems':len(ORDER),'itemListElement':[{'@type':'ListItem','position':i+1,'name':t['title'],'url':f"{BASE}/health-tools/{t['slug']}"} for i,t in enumerate(ORDER)]}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'QXL Diagnostics','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'Health Tools','item':BASE+'/health-tools'}]}]}
+(DIR/'index.html').write_text(shell('Free Health Calculators and Assessments','45 free interactive health calculators, screening guides and result explainers from QXL Diagnostics Bengaluru.','/health-tools',body,HUB))
 # Stage sitemap outside public unless release explicitly approved.
 urls=[BASE+'/health-tools']+[BASE+'/health-tools/'+t['slug'] for t in TOOLS]
 sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+xe(u)+'</loc></url>' for u in urls)+'</urlset>'

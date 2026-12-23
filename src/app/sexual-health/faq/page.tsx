@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
  title: 'Sexual Health FAQ: HIV, STI, Itching, Discharge & Testing | QXL',
  description: 'Clinically reviewed answers about HIV testing windows, STI symptoms, genital sores, itching, urine and swab tests, privacy and testing options in Bengaluru.',
  alternates: { canonical }, robots: { index: approved, follow: approved },
- openGraph: { title:'Sexual Health Questions & STI Testing | QXL Diagnostics', description:'Evidence-informed answers and Bengaluru laboratory testing guidance.',url:canonical,type:'article',locale:'en_IN' }
+ openGraph: { images: [DEFAULT_OG_IMAGE], title:'Sexual Health Questions & STI Testing | QXL Diagnostics', description:'Evidence-informed answers and Bengaluru laboratory testing guidance.',url:canonical,type:'article',locale:'en_IN' }
 };
 export default function Page(){
  if(!approved && process.env.NODE_ENV==='production') notFound();

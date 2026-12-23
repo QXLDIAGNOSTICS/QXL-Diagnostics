@@ -1,3 +1,5 @@
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,18 +7,18 @@ import Image from "next/image";
 import { ArrowRight, ChevronRight, Newspaper, Building2, ExternalLink, ShieldCheck, Microscope, Award, FileText, CheckCircle2, MessageSquareText, Phone } from "lucide-react";
 import { SITE_URL, PHONE_DISPLAY, PHONE_E164 } from "@/lib/businessInfo";
 
-const ARTICLE_URL = `${SITE_URL}/news/qxl-diagnostics-60-hospital-laboratory-partnerships-2028/`;
+const ARTICLE_URL = `${SITE_URL}/news/qxl-diagnostics-60-hospital-laboratory-partnerships-2028`;
 const OG_IMAGE_URL = `${SITE_URL}/images/news/qxl-hlm-expansion-banner.svg`;
 
 export const metadata: Metadata = {
-  title: "QXL Diagnostics Targets 60 Hospital Laboratory Partnerships by 2028 | Media Coverage",
+  title: fitTitle("QXL Diagnostics Targets 60 Hospital Laboratory Partnerships by 2028 | Media Coverage"),
   description:
-    "Read national media coverage of QXL Diagnostics' plan to expand Hospital Laboratory Management partnerships across India, targeting 60 hospital laboratory partnerships by 2028.",
+    fitDescription("Read national media coverage of QXL Diagnostics' plan to expand Hospital Laboratory Management partnerships across India, targeting 60 hospital laboratory partnerships by 2028."),
   alternates: {
     canonical: ARTICLE_URL,
   },
   openGraph: {
-    title: "QXL Diagnostics Targets 60 Hospital Laboratory Partnerships by 2028",
+    title: fitTitle("QXL Diagnostics Targets 60 Hospital Laboratory Partnerships by 2028"),
     description: "National media coverage of QXL Diagnostics' Hospital Laboratory Management expansion strategy.",
     url: ARTICLE_URL,
     type: "article",
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "QXL Diagnostics Targets 60 Hospital Laboratory Partnerships by 2028",
+    title: fitTitle("QXL Diagnostics Targets 60 Hospital Laboratory Partnerships by 2028"),
     description: "Media coverage of QXL Diagnostics' Hospital Laboratory Management expansion.",
     images: [OG_IMAGE_URL],
   },
@@ -178,7 +180,7 @@ export default function MediaCoveragePage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "News", item: `${SITE_URL}/news/` },
+      { "@type": "ListItem", position: 2, name: "News", item: `${SITE_URL}/news` },
       { "@type": "ListItem", position: 3, name: "QXL Diagnostics Targets 60 Hospital Laboratory Partnerships by 2028", item: ARTICLE_URL },
     ],
   };
@@ -202,7 +204,7 @@ export default function MediaCoveragePage() {
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-sky-300 mb-6 font-semibold flex-wrap">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-sky-400" />
-            <Link href="/news/" className="hover:text-white transition-colors">News</Link>
+            <Link href="/news" className="hover:text-white transition-colors">News</Link>
             <ChevronRight className="w-3.5 h-3.5 text-sky-400" />
             <span className="text-white">Hospital Laboratory Partnerships</span>
           </nav>
@@ -378,7 +380,7 @@ export default function MediaCoveragePage() {
               <Link href="/locations" className="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl hover:border-[#2563EB] hover:text-[#0f2d5e] transition-colors">
                 Locations →
               </Link>
-              <Link href="/test-directory" className="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl hover:border-[#2563EB] hover:text-[#0f2d5e] transition-colors">
+              <Link href="/home-test-price" className="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl hover:border-[#2563EB] hover:text-[#0f2d5e] transition-colors">
                 Test Directory →
               </Link>
             </div>

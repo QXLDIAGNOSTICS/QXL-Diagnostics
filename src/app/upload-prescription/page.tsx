@@ -1,4 +1,5 @@
 "use client";
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { Upload, FileText, CheckCircle, Phone, MessageCircle, Brain, X, AlertCircle } from 'lucide-react';
@@ -88,6 +89,7 @@ export default function UploadPrescriptionPage() {
 
   return (
     <div className="bg-[#f8faff] min-h-screen">
+      <BreadcrumbLd path="/upload-prescription" name="Upload Prescription" />
       {/* Hero */}
       <section className="bg-gradient-to-r from-[#e0f2fe] to-[#eff6ff] py-14 border-b border-gray-100">
         <div className="max-w-[1260px] mx-auto px-4">

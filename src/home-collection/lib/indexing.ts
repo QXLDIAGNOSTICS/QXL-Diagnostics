@@ -38,7 +38,7 @@ export const INDEX_ALL_TEST_LOCALITY_PAGES = false;
  * and every existing URL keeps its role, per the KEEP list). Test x area pages are unaffected.
  */
 export const EXISTING_LOCATION_PAGE: Record<string, string> = {
-  kengeri: '/locations/kengeri',
+  kengeri: '/locations/kengeri-main-lab',
   'rajarajeshwari-nagar': '/locations/rajarajeshwari-nagar',
   nagarbhavi: '/locations/nagarabhavi',
   vijayanagar: '/diagnostic-lab-vijayanagar',
@@ -48,7 +48,7 @@ export const EXISTING_LOCATION_PAGE: Record<string, string> = {
   whitefield: '/locations/whitefield',
   indiranagar: '/locations/indiranagar',
   domlur: '/locations/domlur',
-  yelahanka: '/locations/yelahanka',
+  yelahanka: '/locations/yelahanka-north-hub',
   vidyaranyapura: '/locations/vidyaranyapura',
   'sanjay-nagar': '/locations/sanjaynagar',
   nayandahalli: '/locations/nayandahalli',

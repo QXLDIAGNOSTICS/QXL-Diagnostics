@@ -83,7 +83,7 @@ export const anaTest: SeoLandingData = {
   ],
   relatedLinks: [
     { label: "Autoimmune Speciality", href: "/specialities/autoimmune-testing-bengaluru", desc: "Complete immunopathology services" },
-    { label: "CBC Test", href: "/cbc-test", desc: "Check white cell & platelet counts" },
+    { label: "CBC Test", href: "/cbc-test-bangalore", desc: "Check white cell & platelet counts" },
     { label: "Doctor Partnership", href: "/doctor-partnership", desc: "B2B referral details for rheumatologists" },
     { label: "Book a Test", href: "/book", desc: "Schedule ANA collection at home" },
   ],

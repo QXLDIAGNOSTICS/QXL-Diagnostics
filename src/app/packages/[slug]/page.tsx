@@ -2,6 +2,7 @@
  * One page per health package (/packages/quick-fit-package), fed by the CMS.
  * Only packages that pass src/lib/qxl/packagePages.ts get a page; every other slug is a 404.
  */
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: 'website', locale: 'en_IN', siteName: facts.brand.name },
+    openGraph: { images: [DEFAULT_OG_IMAGE], title, description, url, type: 'website', locale: 'en_IN', siteName: facts.brand.name },
   };
 }
 

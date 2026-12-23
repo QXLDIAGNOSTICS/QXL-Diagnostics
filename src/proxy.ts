@@ -1,3 +1,4 @@
+import specialityTopics from './config/speciality-topic-redirects.json';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
@@ -57,6 +58,12 @@ export function proxy(request: NextRequest) {
         'X-Robots-Tag': 'noindex, nofollow, noarchive',
       },
     });
+  }
+
+  // Single-test addresses under /specialities open that topic inside the test guides.
+  const topic = /^\/specialities\/([a-z0-9-]+)\/?$/.exec(lowerPath)?.[1];
+  if (topic && Object.hasOwn(specialityTopics, topic)) {
+    return NextResponse.redirect(new URL((specialityTopics as Record<string, string>)[topic], request.url), 308);
   }
 
   // 2. Legacy WordPress 301 Redirects

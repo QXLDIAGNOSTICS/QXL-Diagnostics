@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "Fatigue & Tiredness: Causes & Blood Tests | QXL Diagnostics",
   description: "Persistent tiredness can be linked to sleep, anaemia, iron deficiency, thyroid disease, diabetes and other conditions. Learn causes, tests and warning signs.",
     alternates: { canonical: `${SITE_URL}/health/fatigue-tiredness` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Fatigue & Tiredness: Causes & Blood Tests | QXL Diagnostics",
     description: "Persistent tiredness can be linked to sleep, anaemia, iron deficiency, thyroid disease, diabetes and other conditions. Learn causes, tests and warning signs.",
     url: `${SITE_URL}/health/fatigue-tiredness`,

@@ -790,5 +790,767 @@
     "destination": "/refund-and-cancellation-policy",
     "permanent": true,
     "reason": "Short form of the refund policy URL (audit A06)"
+  },
+  {
+    "source": "/allergy-testing",
+    "destination": "/conditions/allergy",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/ferritin",
+    "destination": "/ferritin-test",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/lab-test-bangalore/jayanagar",
+    "destination": "/locations/jayanagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/amruthahalli",
+    "destination": "/blood-test-at-home/amruthahalli",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/anjanapura",
+    "destination": "/blood-test-at-home/anjanapura",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/arekere",
+    "destination": "/blood-test-at-home/arekere",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/begur",
+    "destination": "/blood-test-at-home/begur",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/brigade-road",
+    "destination": "/blood-test-at-home/brigade-road",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/byatarayanapura",
+    "destination": "/blood-test-at-home/byatarayanapura",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/carmelaram",
+    "destination": "/blood-test-at-home/carmelaram",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/chamarajpet",
+    "destination": "/blood-test-at-home/chamarajpet",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/chikkabanavara",
+    "destination": "/blood-test-at-home/chikkabanavara",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/commercial-street",
+    "destination": "/blood-test-at-home/commercial-street",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/cv-raman-nagar",
+    "destination": "/blood-test-at-home/cv-raman-nagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/dasarahalli",
+    "destination": "/blood-test-at-home/dasarahalli",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/doddanekkundi",
+    "destination": "/blood-test-at-home/doddanekkundi",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/doorvaninagar",
+    "destination": "/blood-test-at-home/doorvaninagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/girinagar",
+    "destination": "/blood-test-at-home/girinagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/goraguntepalya",
+    "destination": "/blood-test-at-home/goraguntepalya",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/gottigere",
+    "destination": "/blood-test-at-home/gottigere",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/gunjur",
+    "destination": "/blood-test-at-home/gunjur",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/herohalli",
+    "destination": "/blood-test-at-home/herohalli",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/hongasandra",
+    "destination": "/blood-test-at-home/hongasandra",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/hoodi",
+    "destination": "/blood-test-at-home/hoodi",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/horamavu",
+    "destination": "/blood-test-at-home/horamavu",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/hrbr-layout",
+    "destination": "/blood-test-at-home/hrbr-layout",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/hulimavu",
+    "destination": "/blood-test-at-home/hulimavu",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/jakkur",
+    "destination": "/blood-test-at-home/jakkur",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/jalahalli-cross",
+    "destination": "/blood-test-at-home/jalahalli-cross",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/jnana-bharathi",
+    "destination": "/blood-test-at-home/jnana-bharathi",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/k-narayanapura",
+    "destination": "/blood-test-at-home/k-narayanapura",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kadugodi",
+    "destination": "/blood-test-at-home/kadugodi",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kamakshipalya",
+    "destination": "/blood-test-at-home/kamakshipalya",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kengeri-satellite-town",
+    "destination": "/blood-test-at-home/kengeri-satellite-town",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kodigehalli",
+    "destination": "/blood-test-at-home/kodigehalli",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kogilu",
+    "destination": "/blood-test-at-home/kogilu",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kothanur",
+    "destination": "/blood-test-at-home/kothanur",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kudlu",
+    "destination": "/blood-test-at-home/kudlu",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kundalahalli",
+    "destination": "/blood-test-at-home/kundalahalli",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/langford-town",
+    "destination": "/blood-test-at-home/langford-town",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/lingarajapuram",
+    "destination": "/blood-test-at-home/lingarajapuram",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/madavara",
+    "destination": "/blood-test-at-home/madavara",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/madiwala",
+    "destination": "/blood-test-at-home/madiwala",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/malleswaram",
+    "destination": "/blood-test-at-home/malleswaram",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/mathikere",
+    "destination": "/blood-test-at-home/mathikere",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/nagasandra",
+    "destination": "/blood-test-at-home/nagasandra",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/nandini-layout",
+    "destination": "/blood-test-at-home/nandini-layout",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/rmv-extension",
+    "destination": "/blood-test-at-home/rmv-extension",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/rt-nagar",
+    "destination": "/blood-test-at-home/rt-nagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/sadashivanagar",
+    "destination": "/blood-test-at-home/sadashivanagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/sahakar-nagar",
+    "destination": "/blood-test-at-home/sahakar-nagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/seshadripuram",
+    "destination": "/blood-test-at-home/seshadripuram",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/shanthinagar",
+    "destination": "/blood-test-at-home/shanthinagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/singasandra",
+    "destination": "/blood-test-at-home/singasandra",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/soladevanahalli",
+    "destination": "/blood-test-at-home/soladevanahalli",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/srirampura",
+    "destination": "/blood-test-at-home/srirampura",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/sunkadakatte",
+    "destination": "/blood-test-at-home/sunkadakatte",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/talaghattapura",
+    "destination": "/blood-test-at-home/talaghattapura",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/tyagaraja-nagar",
+    "destination": "/blood-test-at-home/tyagaraja-nagar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/ullal",
+    "destination": "/blood-test-at-home/ullal",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/vajarahalli",
+    "destination": "/blood-test-at-home/vajarahalli",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/varthur",
+    "destination": "/blood-test-at-home/varthur",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/west-of-chord-road",
+    "destination": "/blood-test-at-home/west-of-chord-road",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/yelahanka-new-town",
+    "destination": "/blood-test-at-home/yelahanka-new-town",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/yemalur",
+    "destination": "/blood-test-at-home/yemalur",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/packages/q-screen-diabetes",
+    "destination": "/packages/diabetes-health-check",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/packages/senior-citizen",
+    "destination": "/conditions/senior-citizen-health-screening",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/packages/womens-wellness",
+    "destination": "/specialities/womens-health",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/pcos-profile",
+    "destination": "/conditions/pcos-pcod-hormone-testing",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/psa",
+    "destination": "/psa-test",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/allergen-specific-immunoglobulin-e",
+    "destination": "/specific-ige-test",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/cbc-test",
+    "destination": "/cbc-test-bangalore",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/creatine-kinase-mb-mass",
+    "destination": "/ck-mb",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/electrolyte-panel",
+    "destination": "/electrolytes",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/fasting-plasma-glucose",
+    "destination": "/fasting-blood-sugar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/follicle-stimulating-hormone",
+    "destination": "/fsh",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/free-thyroxine",
+    "destination": "/free-t4",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/free-triiodothyronine",
+    "destination": "/free-t3",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/high-sensitivity-cardiac-troponin",
+    "destination": "/high-sensitivity-troponin-test",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/hiv",
+    "destination": "/tests/hiv-4th-generation-test",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/homa-ir-calculation",
+    "destination": "/homa-ir",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/hscrp-test",
+    "destination": "/hs-crp",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/insulin-serum",
+    "destination": "/insulin-fasting",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/iron-profile-test",
+    "destination": "/iron-profile",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/luteinizing-hormone",
+    "destination": "/lh",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/postprandial-blood-glucose",
+    "destination": "/post-prandial-blood-sugar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/random-plasma-glucose",
+    "destination": "/random-blood-sugar",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/thyroid-peroxidase-antibody",
+    "destination": "/anti-tpo",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/thyroid-test",
+    "destination": "/thyroid-profile",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/total-calcium",
+    "destination": "/calcium",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/total-immunoglobulin-e",
+    "destination": "/total-ige-test",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/total-testosterone",
+    "destination": "/testosterone-total",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/tests/urine-albumin-creatinine-ratio",
+    "destination": "/urine-microalbumin",
+    "permanent": true,
+    "reason": "Address used in the add-on packs; returned 404 (23 Dec 2026)"
+  },
+  {
+    "source": "/test-directory",
+    "destination": "/home-test-price",
+    "permanent": true,
+    "reason": "Placeholder page replaced by the full test price list (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/food-sensitivity",
+    "destination": "/conditions/food-intolerance-digestive",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/hair-fall-investigation",
+    "destination": "/conditions/hair-fall",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/joint-pain-arthritis",
+    "destination": "/conditions/joint-pain",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/allergy-testing",
+    "destination": "/conditions/allergy",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/anaemia",
+    "destination": "/conditions/anaemia-testing",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/fatigue",
+    "destination": "/conditions/vitamin-deficiency-fatigue",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/fever",
+    "destination": "/conditions/fever-season",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/pcos",
+    "destination": "/conditions/pcos-pcod-hormone-testing",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/preconception",
+    "destination": "/conditions/preconception-testing",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/fever-infections",
+    "destination": "/conditions/fever-season",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/thyroid-health",
+    "destination": "/conditions/thyroid",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/heart-health",
+    "destination": "/conditions/cardiac-risk-heart-health",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/conditions/womens-health",
+    "destination": "/conditions/pcos-pcod-hormone-testing",
+    "permanent": true,
+    "reason": "Short condition address; the page-level redirect sent a doubled Location header (23 Dec 2026)"
+  },
+  {
+    "source": "/complete-blood-count",
+    "destination": "/cbc-test-bangalore",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/cbc-test",
+    "destination": "/cbc-test-bangalore",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/hba1c-test",
+    "destination": "/hba1c",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/kengeri/hba1c-test",
+    "destination": "/hba1c",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/yelahanka/hba1c-test",
+    "destination": "/hba1c",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/fasting-blood-sugar-test",
+    "destination": "/fasting-blood-sugar",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/thyroid-profile-test",
+    "destination": "/thyroid-profile",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/tsh-test",
+    "destination": "/tsh",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/lipid-profile-test",
+    "destination": "/lipid-profile",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/lft-test",
+    "destination": "/liver-function-test",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/kft-test",
+    "destination": "/kidney-function-test",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/crp-test",
+    "destination": "/crp",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/vitamin-d-test",
+    "destination": "/vitamin-d",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/vitamin-b12-test",
+    "destination": "/vitamin-b12",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/beta-hcg-test",
+    "destination": "/beta-hcg",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/esr-test",
+    "destination": "/erythrocyte-sedimentation-rate",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/iron-profile-test",
+    "destination": "/iron-profile",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/urine-routine-test",
+    "destination": "/urine-routine-microscopy",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-test-price/dengue-ns1-test",
+    "destination": "/dengue-ns1-antigen",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/home-collection",
+    "destination": "/home-blood-collection-bangalore",
+    "permanent": true,
+    "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
   }
 ]

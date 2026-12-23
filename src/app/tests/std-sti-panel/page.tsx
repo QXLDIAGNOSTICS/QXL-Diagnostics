@@ -1,8 +1,8 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   Lock,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/tests/std-sti-panel`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Full STD/STI Testing Panels in Bangalore | QXL Diagnostics",
     description:
       "NABL Accredited multi-pathogen STD screening combining 4th Gen serology and molecular NAAT PCR in Bengaluru. Same-day & 24h reports.",
@@ -117,10 +117,10 @@ export default function StdStiPanelPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="std-sti-panel-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-slate-50 border-b border-slate-200 py-3">

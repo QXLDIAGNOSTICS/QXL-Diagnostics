@@ -1,7 +1,8 @@
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import {
   ShieldCheck,
   ChevronRight,
@@ -23,11 +24,11 @@ const cardioPkg = PACKAGE_MASTER.find((p) => p.package_id === 'PKG-QCARDIO-001')
 export const metadata: Metadata = {
   title: "Cardiac Risk Blood Tests Bangalore | Lipids, ApoB & Lp(a) | QXL",
   description:
-    "Cardiovascular risk blood testing in Bengaluru. Comprehensive Lipid Profile, High-Sensitivity CRP (hs-CRP), ApoB, Lipoprotein(a) & Homocysteine. NABL Accredited reference lab.",
+    fitDescription("Cardiovascular risk blood testing in Bengaluru. Comprehensive Lipid Profile, High-Sensitivity CRP (hs-CRP), ApoB, Lipoprotein(a) & Homocysteine. NABL Accredited reference lab."),
   alternates: {
     canonical: `${SITE_URL}/packages/cardiac-risk-profile`,
   },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Cardiac Risk Blood Tests Bangalore | Lipids, ApoB & Lp(a) | QXL",
     description: "Advanced cardiac risk biomarkers in Bengaluru: ApoB, Lp(a), hs-CRP, Homocysteine and Lipid Profile. Doctor-led laboratory medicine.",
     url: `${SITE_URL}/packages/cardiac-risk-profile`,
@@ -71,26 +72,26 @@ export default function CardiacRiskProfilePage() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Why is hs-CRP important for heart risk?",
+            "name": "Who should test Lipoprotein(a)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "High-Sensitivity C-Reactive Protein (hs-CRP) measures low-grade vascular inflammation in arterial walls, identifying cardiovascular risk even in individuals with normal cholesterol levels."
+              "text": "Major international cardiometabolic guidelines recommend measuring Lipoprotein(a) at least once in adulthood, particularly for adults with a family history of premature heart disease, recurrent events despite low LDL, or calcific aortic valve stenosis."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the clinical difference between LDL cholesterol and ApoB?",
+            "name": "Can hs-CRP be elevated by common infections?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ApoB measures the exact particle count of all atherogenic lipoproteins (LDL, VLDL remnants, and Lp(a)), providing a superior assessment of plaque-building particle burden, especially in insulin resistance and metabolic syndrome."
+              "text": "Yes. Acute viral or bacterial infections, trauma, or dental abscesses cause transient, marked spikes in CRP. For accurate cardiovascular risk stratification, hs-CRP testing should be deferred until 2 to 3 weeks after recovery from any acute systemic infection."
             }
           },
           {
             "@type": "Question",
-            "name": "Is this test suitable for sudden chest pain?",
+            "name": "How is cold-chain maintained for sensitive cardiac markers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. New, severe or unexplained chest pain requires immediate emergency hospital evaluation. Do not delay emergency care to book routine outpatient blood tests."
+              "text": "Venous samples are collected in standardized SST vacutainers, centrifuged promptly, and transported in temperature-logged cool boxes (2°C–8°C) directly to QXL’s Kengeri Reference Lab to guarantee specimen stability."
             }
           }
         ]
@@ -109,10 +110,10 @@ export default function CardiacRiskProfilePage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Script
+      <script
         id="cardio-panel-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumbs */}

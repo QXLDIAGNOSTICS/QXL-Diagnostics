@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import SeoLandingPage from "@/components/seo/SeoLandingPage";
 import { lipidProfileTest } from "@/lib/seoPages/data/lipidProfileTest";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: CANONICAL },
-  openGraph: { title, description, url: CANONICAL },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title, description, url: CANONICAL },
 };
 
 export default function Page() {

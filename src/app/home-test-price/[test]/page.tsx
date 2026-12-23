@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({
     path: routes.testCity(t.slug),
     title: `${cap(t.searchName)} Price in Bangalore${price} | Home Sample Collection 6 AM–9 PM | QXL`,
-    description: `${t.name} at home in Bangalore: ${priceText(t)}. Home collection 6 AM to 9 PM, all 7 days, free above ₹1,000. ${t.fasting}. NABL-accredited QXL lab.`,
+    description: `${t.name} at home in Bangalore: ${priceText(t)}. NABL-accredited lab, home collection 6 AM to 9 PM, free above ₹1,000. ${t.fasting}.`,
     index: isTestCityIndexable(t),
   });
 }

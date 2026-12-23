@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/businessInfo";
 import SymptomPageLayout from "@/components/SymptomPageLayout";
@@ -5,7 +6,7 @@ export const metadata: Metadata = {
   title: "Unexplained Weight Loss: Causes & Tests | QXL Diagnostics",
   description: "Unintentional weight loss may be linked to diabetes, thyroid disease, infections, digestive disorders, poor nutrition or chronic disease. Learn warning signs.",
     alternates: { canonical: `${SITE_URL}/health/unexplained-weight-loss` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Unexplained Weight Loss: Causes & Tests | QXL Diagnostics",
     description: "Unintentional weight loss may be linked to diabetes, thyroid disease, infections, digestive disorders, poor nutrition or chronic disease. Learn warning signs.",
     url: `${SITE_URL}/health/unexplained-weight-loss`,

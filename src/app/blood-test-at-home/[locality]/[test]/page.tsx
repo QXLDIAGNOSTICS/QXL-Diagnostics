@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({
     path: routes.testLocality(loc.slug, t.slug),
     title: `${cap(t.searchName)} Price in ${loc.name}, Bangalore${price} | Home Collection from 6 AM | QXL`,
-    description: `${t.name} at home in ${loc.name}: ${priceText(t)}. Sample collected 6 AM to 9 PM, all 7 days. ${t.fasting}. Tested at QXL's NABL-accredited lab.`,
+    description: `${t.name} at home in ${loc.name}: ${priceText(t)}. NABL-accredited lab, home collection 6 AM to 9 PM, all 7 days. ${t.fasting}.`,
     index: isTestLocalityIndexable(loc, t),
   });
 }

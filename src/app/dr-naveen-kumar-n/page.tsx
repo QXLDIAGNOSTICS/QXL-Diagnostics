@@ -1,13 +1,17 @@
+import { BreadcrumbLd } from "@/components/qxl/BreadcrumbLd";
+import { fitTitle } from "@/lib/seo/title";
+import { fitDescription } from "@/lib/seo/description";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Award, GraduationCap, CheckCircle2, Phone, Mail, ArrowRight, Building2 } from 'lucide-react';
 import { SITE_URL, NABL_CERTIFICATE, PHONE_DISPLAY, EMAIL } from '@/lib/businessInfo';
 
 export const metadata: Metadata = {
-  title: "Dr. Naveen Kumar N (DNB Pathology) | Consultant Haematopathologist",
-  description: "Consultant Pathologist & Haematologist at QXL Diagnostics Bengaluru. Specialist in CBC cell morphology, peripheral blood smears, flow cytometry, and autoimmune panels.",
+  title: fitTitle("Dr. Naveen Kumar N (DNB Pathology) | Consultant Haematopathologist"),
+  description: fitDescription("Consultant Pathologist & Haematologist at QXL Diagnostics Bengaluru. Specialist in CBC cell morphology, peripheral blood smears, flow cytometry, and autoimmune panels."),
   alternates: { canonical: `${SITE_URL}/dr-naveen-kumar-n` },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Dr. Naveen Kumar N — Consultant Pathologist, QXL Diagnostics",
     description: "Pathologist & Haematology Specialist at QXL Diagnostics Bengaluru.",
     url: `${SITE_URL}/dr-naveen-kumar-n`,
@@ -48,6 +52,7 @@ export default function DrNaveenKumarPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen pb-20">
+      <BreadcrumbLd path="/dr-naveen-kumar-n" name="Dr. Naveen Kumar N" parents={[{ name: "Our Doctors", path: "/team" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianSchema) }} />
 
       {/* Hero */}

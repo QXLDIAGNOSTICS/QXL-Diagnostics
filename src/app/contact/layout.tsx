@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Call or WhatsApp +91 9964 639 639, email info@qxldiagnostics.com, or visit our labs in Kengeri (Mysore Road) and Yelahanka. Walk-in 7 AM–9 PM, every day.",
   alternates: { canonical: "/contact" },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Contact QXL Diagnostics",
     description: "Get in touch for lab test bookings, home sample collection, or support.",
     url: "https://qxldiagnostics.com/contact",
