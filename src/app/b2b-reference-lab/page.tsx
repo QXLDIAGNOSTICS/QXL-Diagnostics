@@ -118,7 +118,7 @@ export default function B2bReferenceLabPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-2">Facility / Clinic Name *</label>
-                  <input
+                  <input aria-label="Facility / Clinic Name"
                     type="text"
                     required
                     placeholder="e.g. City Polyclinic & Nursing Home"
@@ -129,7 +129,7 @@ export default function B2bReferenceLabPage() {
                 </div>
                 <div>
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-2">Facility Type *</label>
-                  <select
+                  <select aria-label="Facility Type"
                     required
                     value={formData.facilityType}
                     onChange={(e) => setFormData({ ...formData, facilityType: e.target.value })}
@@ -143,7 +143,7 @@ export default function B2bReferenceLabPage() {
                 </div>
                 <div>
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-2">Contact Person *</label>
-                  <input
+                  <input aria-label="Contact Person"
                     type="text"
                     required
                     placeholder="Dr. / Mr. / Ms. Full Name"
@@ -154,7 +154,7 @@ export default function B2bReferenceLabPage() {
                 </div>
                 <div>
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-2">Phone Number *</label>
-                  <input
+                  <input aria-label="Phone Number"
                     type="tel"
                     required
                     placeholder="+91 Contact Number"
@@ -165,7 +165,7 @@ export default function B2bReferenceLabPage() {
                 </div>
                 <div className="md:col-span-2">
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-2">Email Address *</label>
-                  <input
+                  <input aria-label="Email Address"
                     type="email"
                     required
                     placeholder="official@facility.com"
@@ -176,7 +176,7 @@ export default function B2bReferenceLabPage() {
                 </div>
                 <div className="md:col-span-2">
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-2">Locality / Address in Bengaluru *</label>
-                  <textarea
+                  <textarea aria-label="Locality / Address in Bengaluru"
                     rows={3}
                     required
                     placeholder="Full address with pincode"

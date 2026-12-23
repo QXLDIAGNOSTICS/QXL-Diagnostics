@@ -98,7 +98,7 @@ export default async function DoctorsPage() {
               {activeDoctors.map((doc) => (
                 <Link
                   key={doc.id}
-                  href={resolveRedirect(`/doctors/${doc.slug}`)}
+                  href={doc.slug.startsWith("dr-shantakumar-muruda") ? "/dr-shantakumar-muruda" : resolveRedirect(`/doctors/${doc.slug}`)}
                   className="group bg-white rounded-2xl border border-gray-100 hover:border-[#2563eb] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center"
                 >
                   <div className="w-28 h-28 rounded-full overflow-hidden bg-blue-50 mb-4 relative flex-shrink-0">

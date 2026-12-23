@@ -185,23 +185,23 @@ export default function FranchisePage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">Full Name</label>
-                    <input required type="text" value={formData.name} onChange={e=>setFormData({...formData, name:e.target.value.replace(/[^a-zA-Z\s]/g, '')})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="John Doe" />
+                    <input aria-label="Full Name" required type="text" value={formData.name} onChange={e=>setFormData({...formData, name:e.target.value.replace(/[^a-zA-Z\s]/g, '')})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="John Doe" />
                   </div>
                   <div>
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">Mobile</label>
-                    <input required type="tel" value={formData.phone} onChange={e=>setFormData({...formData, phone:e.target.value.replace(/\D/g, '')})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="+91" />
+                    <input aria-label="Mobile" required type="tel" value={formData.phone} onChange={e=>setFormData({...formData, phone:e.target.value.replace(/\D/g, '')})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="+91" />
                   </div>
                 </div>
 
                 <div>
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">Email</label>
-                  <input type="email" value={formData.email} onChange={e=>setFormData({...formData, email:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="mail@example.com" />
+                  <input aria-label="Email" type="email" value={formData.email} onChange={e=>setFormData({...formData, email:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="mail@example.com" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">Capital City</label>
-                    <select value={formData.state} onChange={e=>setFormData({...formData, state:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50">
+                    <select aria-label="Capital City" value={formData.state} onChange={e=>setFormData({...formData, state:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50">
                       <option value="">Select City</option>
                       <option value="Bengaluru">Bengaluru</option>
                       <option value="Mumbai">Mumbai</option>
@@ -221,13 +221,13 @@ export default function FranchisePage() {
                   </div>
                   <div>
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">Region</label>
-                    <input type="text" value={formData.city} onChange={e=>setFormData({...formData, city:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="Region" />
+                    <input aria-label="Region" type="text" value={formData.city} onChange={e=>setFormData({...formData, city:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="Region" />
                   </div>
                 </div>
 
                 <div>
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">Preferred Model</label>
-                  <select value={formData.model} onChange={e=>setFormData({...formData, model:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50">
+                  <select aria-label="Preferred Model" value={formData.model} onChange={e=>setFormData({...formData, model:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50">
                     <option value="">Select Model</option>
                     <option value="HLM & LMS">Hospital & Laboratory Management (HLM/LMS)</option>
                     <option value="Lab Referral">Lab-to-Lab Referral & Super Speciality Testing</option>
@@ -240,7 +240,7 @@ export default function FranchisePage() {
 
                 <div>
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1 block">Investment Budget</label>
-                  <input type="text" value={formData.budget} onChange={e=>setFormData({...formData, budget:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="e.g. 5 Lakhs" />
+                  <input aria-label="Investment Budget" type="text" value={formData.budget} onChange={e=>setFormData({...formData, budget:e.target.value})} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:border-[#2563eb] outline-none bg-gray-50/50" placeholder="e.g. 5 Lakhs" />
                 </div>
 
                 <div className="flex items-start gap-2 pt-1">

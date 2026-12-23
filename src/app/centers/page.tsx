@@ -418,7 +418,7 @@ export default function CentersPage() {
                   <input
                     type="text"
                     maxLength={6}
-                    placeholder="6-digit Pincode (e.g. 560060)"
+                    aria-label="PIN code" placeholder="6-digit Pincode (e.g. 560060)"
                     value={pincodeQuery}
                     onChange={(e) => setPincodeQuery(e.target.value.replace(/\D/g, ''))}
                     className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-600"

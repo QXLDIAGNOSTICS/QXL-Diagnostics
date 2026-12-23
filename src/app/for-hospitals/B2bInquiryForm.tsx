@@ -99,7 +99,7 @@ export default function B2bInquiryForm() {
             <label className="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
               Your Name <span className="text-rose-500">*</span>
             </label>
-            <input
+            <input aria-label="Your Name"
               type="text"
               required
               placeholder="Dr. / Mr. / Ms. Full Name"
@@ -113,7 +113,7 @@ export default function B2bInquiryForm() {
             <label className="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
               Institution / Hospital Name <span className="text-rose-500">*</span>
             </label>
-            <input
+            <input aria-label="Institution / Hospital Name"
               type="text"
               required
               placeholder="e.g. City Care Hospital & Polyclinic"
@@ -128,7 +128,7 @@ export default function B2bInquiryForm() {
               <label className="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
                 Your Role <span className="text-rose-500">*</span>
               </label>
-              <select
+              <select aria-label="Your Role"
                 value={formState.role}
                 onChange={(e) => setFormState({ ...formState, role: e.target.value })}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#2563eb]"
@@ -145,7 +145,7 @@ export default function B2bInquiryForm() {
               <label className="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
                 Mobile Number <span className="text-rose-500">*</span>
               </label>
-              <input
+              <input aria-label="Mobile Number"
                 type="tel"
                 required
                 placeholder="+91 Mobile Number"
@@ -161,7 +161,7 @@ export default function B2bInquiryForm() {
               <label className="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
                 What are you looking for? <span className="text-rose-500">*</span>
               </label>
-              <select
+              <select aria-label="What are you looking for?"
                 value={formState.intent}
                 onChange={(e) => setFormState({ ...formState, intent: e.target.value })}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#2563eb]"
@@ -177,7 +177,7 @@ export default function B2bInquiryForm() {
               <label className="block text-[11px] font-extrabold text-slate-700 uppercase tracking-wider mb-1">
                 Monthly Sample Volume
               </label>
-              <select
+              <select aria-label="Monthly Sample Volume"
                 value={formState.volume}
                 onChange={(e) => setFormState({ ...formState, volume: e.target.value })}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#2563eb]"
