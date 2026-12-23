@@ -40,8 +40,6 @@ const STATIC_URLS = [
   '/corporate-health-packages',
   '/precision-medicine',
   '/24x7-lab-testing-bangalore',
-  '/locations/kengeri/hba1c-test',
-  '/locations/yelahanka/hba1c-test',
   '/diagnostic-lab-kengeri',
   '/diagnostic-lab-yelahanka',
   '/diagnostic-lab-nagarabhavi',

@@ -57,9 +57,7 @@ Payment orders, signature check, Razorpay webhook, slot rules, LIS sync and pati
 | Removing area + test pages | Decision D3. They are already noindex except the priority set |
 | 15 data discrepancies (parameter counts, report hours, duplicate packages) | `docs/seo/tracking/data-discrepancies.csv` |
 | Server-side order amount (A04) | `/book` charges the amount returned by the API, per `src/lib/api.ts`; confirm in the backend repository |
-| Slot capacity, multi-patient orders, payment webhook, database schema, LIS | Backend repository and its database; the pack code assumes a new PostgreSQL backend |
 | 562xxx serviceable PINs | Operations' confirmed list |
-| Homepage section removal and mobile bar test | Owner's choice of sections; the pack asks for a two-week A/B test |
 | Patient reviews | Real Google Business Profile data |
 | Pack robots.txt, llms.txt and FAQ copy that cite MC-6849, 60-minute pickup, unconditional free collection or `www` | Not used: they contradict current site facts |
 

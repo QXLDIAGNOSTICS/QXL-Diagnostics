@@ -1,5 +1,6 @@
 import type { Locality } from '../data/localities';
 import type { LabTest } from '../data/tests';
+import { routes } from './routes';
 
 /**
  * Which generated pages Google may index.
@@ -72,7 +73,8 @@ export function isTestLocalityIndexable(l: Locality, t: LabTest): boolean {
 }
 
 export function isTestCityIndexable(t: LabTest): boolean {
-  return t.price != null;
+  // A page that redirects to the main test page must not be listed in a sitemap.
+  return t.price != null && routes.testCity(t.slug).startsWith('/home-test-price/');
 }
 
 /** Ward pages are not generated at all; wards appear only inside zone lists. */
