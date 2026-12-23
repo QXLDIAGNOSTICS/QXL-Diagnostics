@@ -1552,5 +1552,29 @@
     "destination": "/home-blood-collection-bangalore",
     "permanent": true,
     "reason": "Duplicate page; owner asked for all proposed redirects (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/gandhinagar",
+    "destination": "/blood-test-at-home/majestic-gandhinagar",
+    "permanent": true,
+    "reason": "Keyword target in the Number One pack had no page; the area page answers it (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/hampi-nagar",
+    "destination": "/blood-test-at-home/hampinagar",
+    "permanent": true,
+    "reason": "Keyword target in the Number One pack had no page; the area page answers it (23 Dec 2026)"
+  },
+  {
+    "source": "/locations/jeevanbhima-nagar",
+    "destination": "/blood-test-at-home/hal-jeevanbhimanagar",
+    "permanent": true,
+    "reason": "Keyword target in the Number One pack had no page; the area page answers it (23 Dec 2026)"
+  },
+  {
+    "source": "/blood-test-at-home/puttenahalli",
+    "destination": "/blood-test-at-home/puttenahalli-sarakki-lake",
+    "permanent": true,
+    "reason": "Short name of the area in the Number One pack (23 Dec 2026)"
   }
 ]

@@ -283,16 +283,16 @@ function QuickBookingForm({ formState, setFormState, handleContactSubmit, formSt
       <form className="flex flex-col gap-3 md:gap-5" onSubmit={handleContactSubmit}>
         <div>
           <label className="block text-[11px] md:text-xs font-bold text-slate-700 mb-1 md:mb-1.5 uppercase tracking-wider">Full Name <span className="text-red-500">*</span></label>
-          <input type="text" required placeholder="Enter your name" value={formState.name} onChange={e => setFormState({...formState, name: e.target.value.replace(/[^a-zA-Z\s]/g, '')})} className="w-full bg-[#f8fafc] border border-gray-200 rounded-xl md:rounded-2xl px-3.5 py-2.5 md:px-5 md:py-4 text-xs md:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-xs" />
+          <input type="text" required aria-label="Name" placeholder="Enter your name" value={formState.name} onChange={e => setFormState({...formState, name: e.target.value.replace(/[^a-zA-Z\s]/g, '')})} className="w-full bg-[#f8fafc] border border-gray-200 rounded-xl md:rounded-2xl px-3.5 py-2.5 md:px-5 md:py-4 text-xs md:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-xs" />
         </div>
         <div>
           <label className="block text-[11px] md:text-xs font-bold text-slate-700 mb-1 md:mb-1.5 uppercase tracking-wider">Phone Number <span className="text-red-500">*</span></label>
-          <input type="tel" required placeholder="+91 Contact number" value={formState.phone} onChange={e => setFormState({...formState, phone: e.target.value.replace(/\D/g, '')})} className="w-full bg-[#f8fafc] border border-gray-200 rounded-xl md:rounded-2xl px-3.5 py-2.5 md:px-5 md:py-4 text-xs md:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-xs" />
+          <input type="tel" required aria-label="Mobile number" placeholder="+91 Contact number" value={formState.phone} onChange={e => setFormState({...formState, phone: e.target.value.replace(/\D/g, '')})} className="w-full bg-[#f8fafc] border border-gray-200 rounded-xl md:rounded-2xl px-3.5 py-2.5 md:px-5 md:py-4 text-xs md:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-xs" />
         </div>
 
         <div>
           <label className="block text-[11px] md:text-xs font-bold text-slate-700 mb-1 md:mb-1.5 uppercase tracking-wider">Message (Optional)</label>
-          <textarea rows={1} placeholder="Any specific requirements?" value={formState.message} onChange={e => setFormState({...formState, message: e.target.value})} className="w-full bg-[#f8fafc] border border-gray-200 rounded-xl md:rounded-2xl px-3.5 py-2 md:px-5 md:py-4 text-xs md:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-xs resize-none" />
+          <textarea rows={1} aria-label="Message" placeholder="Any specific requirements?" value={formState.message} onChange={e => setFormState({...formState, message: e.target.value})} className="w-full bg-[#f8fafc] border border-gray-200 rounded-xl md:rounded-2xl px-3.5 py-2 md:px-5 md:py-4 text-xs md:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-xs resize-none" />
         </div>
         
         <div className="flex items-start gap-2 pt-1">
@@ -651,7 +651,7 @@ export default function Home() {
               <Link
                 href="/upload-prescription"
                 className="w-9 h-9 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center relative active:scale-95 transition-transform shrink-0 ml-2 shadow-2xs"
-                title="Upload Prescription"
+                title="Upload Prescription" aria-label="Upload prescription"
               >
                 <FileText className="w-5 h-5 text-[#2563EB]" />
                 <span className="absolute -top-1 -right-1 bg-red-500 text-white font-black text-[9px] w-4 h-4 rounded-full flex items-center justify-center">

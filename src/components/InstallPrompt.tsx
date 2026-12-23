@@ -124,7 +124,7 @@ export default function InstallPrompt() {
                 alt="QXL Diagnostics Logo"
                 className="w-full h-full object-contain"
                 onError={(e) => {
-                  e.currentTarget.src = "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150185/Assets-QXL/legacy-assets/image/logo.png";
+                  e.currentTarget.src = "/images/qxl-logo-square.png";
                 }}
               />
             </div>

@@ -193,5 +193,17 @@
   "/conditions/autoimmune-disease-lupus": "2026-12-23",
   "/conditions/hepatitis-b-and-c": "2026-12-23",
   "/home-test-price": "2026-12-23",
-  "/conditions": "2026-12-23"
+  "/conditions": "2026-12-23",
+  "/conditions/dengue": "2026-12-23",
+  "/conditions/typhoid-and-malaria": "2026-12-23",
+  "/conditions/rheumatoid-arthritis": "2026-12-23",
+  "/conditions/hashimotos-graves-thyroid-antibodies": "2026-12-23",
+  "/conditions/kidney-stones": "2026-12-23",
+  "/conditions/heart-failure": "2026-12-23",
+  "/conditions/cortisol-adrenal-problems": "2026-12-23",
+  "/conditions/multiple-myeloma": "2026-12-23",
+  "/conditions/vasculitis-anca": "2026-12-23",
+  "/conditions/autoimmune-brain-nerve-disorders": "2026-12-23",
+  "/conditions/tumour-marker-tests": "2026-12-23",
+  "/conditions/unexplained-weight-gain": "2026-12-23"
 }

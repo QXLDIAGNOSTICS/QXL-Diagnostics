@@ -1,6 +1,22 @@
 import type { NextConfig } from "next";
 import path from "path";
 import { mergeRedirects } from "./src/config/merge-redirects";
+import { LOCALITIES } from "./src/home-collection/data/localities";
+
+/** Other spellings of an area ("J P Nagar", "Madivala") open that area's page instead of a 404. */
+function localitySpellingRedirects() {
+  const slug = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const taken = new Set(LOCALITIES.map((l) => l.slug));
+  return LOCALITIES.flatMap((l) =>
+    l.aliases
+      .map(slug)
+      .filter((a) => a && !taken.has(a))
+      .flatMap((a) => [
+        { source: `/blood-test-at-home/${a}`, destination: `/blood-test-at-home/${l.slug}`, permanent: true },
+        { source: `/blood-test-at-home/${a}/:test`, destination: `/blood-test-at-home/${l.slug}/:test`, permanent: true },
+      ]),
+  );
+}
 import qxlRedirects from "./src/config/redirects.json";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -100,6 +116,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Canonical test/location redirects (src/config/redirects.json) are merged in by mergeRedirects.
     return mergeRedirects([
+      ...localitySpellingRedirects(),
       // ── Host canonicalisation: one indexable host (https://qxldiagnostics.com) ──
       // www.qxldiagnostics.com currently serves a duplicate 200; qxldiagnostics.in is a legacy domain
       // (takes effect once the .in domain is attached to this Vercel project).

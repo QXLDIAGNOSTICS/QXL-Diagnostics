@@ -177,7 +177,7 @@ export default function CallbackModal() {
                     <input
                       type="tel"
                       required
-                      placeholder="10-digit mobile number"
+                      aria-label="Mobile number" placeholder="10-digit mobile number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                       className="flex-1 bg-transparent text-xs text-slate-800 placeholder-slate-400 focus:outline-none font-medium"
@@ -200,7 +200,7 @@ export default function CallbackModal() {
                 >
                   <input
                     type="text"
-                    placeholder="Any specific requirements?"
+                    aria-label="Message" placeholder="Any specific requirements?"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     className="flex-1 bg-transparent text-xs text-slate-800 placeholder-slate-400 focus:outline-none font-medium"

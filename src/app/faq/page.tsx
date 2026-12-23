@@ -1128,6 +1128,7 @@ export default function SymptomGuideFaq() {
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
+              aria-label="Search FAQs"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search 174 FAQs (e.g., fasting, 6 AM, NABL, HbA1c, Kengeri, ₹1,000)..."

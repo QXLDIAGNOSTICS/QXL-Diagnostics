@@ -156,7 +156,7 @@ export default function BookingModal({
                   <input
                     type="tel"
                     required
-                    placeholder="10-digit mobile number"
+                    aria-label="Mobile number" placeholder="10-digit mobile number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A8A8] focus:bg-white transition-all"

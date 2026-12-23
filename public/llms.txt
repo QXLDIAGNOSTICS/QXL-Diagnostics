@@ -12,7 +12,7 @@ Facts as of 2026-12-18. If another page disagrees, this file and https://qxldiag
 - NABL accreditation, Kengeri: certificate NABLM1126KA10694 (replaces MC-6849), issued 2026-11-23, valid until 2030-11-22.
 - NABL accreditation, Yelahanka: certificate MC-10025, issued 2026-04-02, valid until 2030-04-01.
 - Accreditation applies only to the tests in each laboratory's approved NABL scope.
-- Home sample collection: 06:00-21:00 every day. Free for orders above ₹1,000, anywhere in Bengaluru; orders of ₹1,000 or less carry a ₹150 collection charge.
+- Home sample collection: 06:00-21:00 every day. Free for orders above ₹1,000, anywhere in Bengaluru; orders of ₹1,000 or less carry a ₹220 collection charge.
 - Partner collection centres (07:00-20:00 every day): Spandana Hospital, Nayandahalli (Mysore Road) 560039; Astrio Multispeciality Hospital, Nagarabhavi 560072; Nandi Diagnostics, Chandra Layout 560040; Shushrusha Hospital, Yelahanka Old Town 560064; Nisarga Diagnostics, Sanjaynagar 560094; Dr. Abhi Kollur's Clinic, Vidyaranyapura 560097.
 - Home-collection hubs (no walk-in): Jayanagar, Indiranagar and Whitefield.
 - Phone and WhatsApp: +91 9964 639 639. Email: info@qxldiagnostics.com.

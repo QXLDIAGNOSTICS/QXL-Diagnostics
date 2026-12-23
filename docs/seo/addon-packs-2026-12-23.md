@@ -29,7 +29,7 @@ Source: the git-ignored `add on/` folder (six packs and three loose files).
 
 | Change | Where |
 | --- | --- |
-| 16 new condition guides. **Doctor sign-off is still needed before deployment** | `src/lib/conditionsExtra.ts` |
+| 28 new condition guides. **Doctor sign-off is still needed before deployment** | `src/lib/conditionsExtra.ts` |
 | Full test price list at `/home-test-price`, built from the catalogue. Replaces the `/test-directory` placeholder, which redirects to it | `src/app/home-test-price/page.tsx` |
 | 98 addresses the packs use, which returned 404, now redirect to the matching page | `src/config/redirects.json` |
 | JSON-LD that was added by JavaScript is now in the server HTML, so crawlers that do not run scripts can read it | `<Script>` to `<script>` across `src/` |
@@ -48,6 +48,57 @@ Source: the git-ignored `add on/` folder (six packs and three loose files).
 | Mobile bar: Home, Search, Book, Cart, Reports. Ask AI is in the Help button | `src/components/Header.tsx` |
 
 Payment orders, signature check, Razorpay webhook, slot rules, LIS sync and patient records already exist on the `backend` branch, so the pack's sample routes were not copied here.
+
+## Recheck against the folder, 23 Dec 2026
+
+Confirmed present: all 1,000 QXL 2 topics on 251 pages, all 347 and 323 localities, all 174 FAQs, all keyword and AI-prompt target pages.
+
+| Gap found and closed | Where |
+| --- | --- |
+| Package comparison table (T11) | `src/components/qxl/PackageCompare.tsx` |
+| Booking funnel events: add_to_cart, search, begin_checkout, purchase, payment_failed. Counts only, no test names | `src/lib/qxl/analytics.ts` |
+| Sort menus on `/book` had no label (B05) | `src/app/book/page.tsx` |
+| The prescription popup on `/book` showed "submitted" but sent nothing. The button now opens the working upload page | `src/app/book/page.tsx` |
+
+Still open from the packs: therapeutic drug monitoring hub (the pack says confirm the test menu first), merging duplicate packages (B08), evidence for struck-through prices (B09), Google Translate widget (C03), AI training-crawler policy (D2), family booking in one order (B06).
+
+## Full crawl, 23 Dec 2026
+
+All 1,625 sitemap URLs on a local build return 200 with one h1, own title and description, self canonical, share image and valid JSON-LD.
+
+| Change | Where |
+| --- | --- |
+| Package comparison: "Add to cart" and "Details" under each column, larger tap targets, keyboard focus ring | `src/components/qxl/PackageCompare.tsx` |
+| 35 health-tool pages had a meta description under 110 characters; a standard context line is appended (page text unchanged) | `scripts/smart-health/build.py`, `public/health-tools/` |
+| Audit read child sitemaps from the live site even when pointed at a local build, and reported FAQs with an apostrophe as hidden | `scripts/seo-pack/site-audit.mjs` |
+
+The audit's only remaining failures are the "Medically reviewed by" checks on five test pages (B10, below). 97 titles are longer than 65 characters because words are never cut; they were left as they are.
+
+## Owner instructions and second crawl, 23 Dec 2026 (evening)
+
+| Change | Where |
+| --- | --- |
+| Beta HCG (quantitative) is ₹550 | `src/lib/masterCatalogue.ts` |
+| Home collection charge is ₹220 on orders of ₹1,000 or less (was ₹150) | `src/data/facts.json` (`chargeInr`), AI prompts, `public/llms.txt`, `public/llms-full.txt`, QXL Collect portal |
+| `/book` showed a test twice when the admin panel holds a second entry for it (30 cases). Each test now shows once; where the two entries differ in price, the one matching the site's price list is sold | `src/app/book/page.tsx` |
+| 16 repeated entries whose prices disagree with the site's, for the owner to settle in the admin panel | `docs/seo/tracking/repeated-tests-price-conflicts.csv` |
+| Links that pointed at redirected or missing pages now go straight to the final page (homepage carousel, area lists, doctor list, links inside blog articles); blog links to our own site open in the same tab | `MostBookedTestsCarousel.tsx`, `locations/[slug]/page.tsx`, `doctors/page.tsx`, `blog/[id]/page.tsx` |
+| Screen-reader labels on booking, callback, search and HIV-calculator fields | 15 component files |
+| Footer links to five service pages no other page linked to | `src/components/Footer.tsx` |
+
+Every page the packs expect was checked against a local build: 118 test-guide pages, all 1,000 topics on 251 pages, 221 keyword target pages, 21 FAQ and home-collection hubs, and all 347 areas.
+
+| Gap found in that check | Change |
+| --- | --- |
+| 30 BBMP ward names in the area list had no page | They now have one, noindex and out of the sitemap (`src/home-collection/lib/indexing.ts`) |
+| 31 alternate spellings ("J P Nagar", "Madivala") returned 404 | They redirect to the area's page (`next.config.ts`, built from the aliases in `localities.ts`) |
+| 4 area addresses used by the Number One pack returned 404 | Redirects in `src/config/redirects.json` |
+
+The geo pack's `/<test>-in-<area>` addresses were never live; the same content is at `/blood-test-at-home/<area>/<test>`.
+
+**Needs the backend:** online payments add the server's `HOME_COLLECTION_FEE` (150 in the backend's `.env.example`). Set it to 220 on the server, or card payments will charge ₹150 while the site says ₹220.
+
+New loose files in `add on/` (Dr Suhas card, FAQ review copy, `labMetadata.ts`, the "(1)" copies) were checked: their content is already on the site. `labMetadata.ts` still says ₹150 and was not used.
 
 ## Not applied, and why
 

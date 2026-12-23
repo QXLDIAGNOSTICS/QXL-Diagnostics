@@ -32,6 +32,8 @@ export default function HomeBloodCollectionPage() {
     <main className="bg-[#f8faff] min-h-screen text-slate-900">
       <BreadcrumbLd path="/home-blood-collection-bangalore" name="Home Blood Collection" />
       {/* ── MOBILE VIEW (lg:hidden) ── */}
+      {/* One page heading for both layouts; the desktop hero below repeats it visually. */}
+      <h1 className="px-4 pt-5 text-xl font-black text-[#0f2d5e] lg:sr-only">Home blood collection in Bengaluru</h1>
       <div className="lg:hidden flex flex-col w-full pb-16">
 
         <div className="max-w-md mx-auto p-4 flex flex-col gap-4">
@@ -114,9 +116,9 @@ export default function HomeBloodCollectionPage() {
                 NABL Accredited Medical Laboratory (NABLM1126KA10694)
               </div>
               
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-white drop-shadow-sm">
+              <p className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-white drop-shadow-sm">
                 Home blood collection in Bengaluru
-              </h1>
+              </p>
 
               <p className="text-blue-100 text-base sm:text-lg leading-relaxed max-w-2xl">
                 Professional, hygienic home blood draw by QXL-trained phlebotomy specialists. Samples transported in temperature-monitored cold chain containers to our NABL Accredited laboratory.

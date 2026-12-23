@@ -7,6 +7,12 @@
 export type QxlEvent =
   // No test names: a booking can include HIV or STI tests, which must not reach analytics or ad platforms.
   | { event: 'booking_submit'; test_count: number; sensitive_booking: boolean; value?: number; collection: 'home' | 'walk_in' }
+  // Booking funnel. Counts only: never test names, search words, slots or booking ids.
+  | { event: 'add_to_cart' }
+  | { event: 'search'; result_count: number }
+  | { event: 'begin_checkout'; test_count: number }
+  | { event: 'purchase'; test_count: number; payment: 'online' | 'on_collection' }
+  | { event: 'payment_failed' }
   | { event: 'whatsapp_click'; placement: string }
   | { event: 'call_click'; placement: string }
   | { event: 'pincode_check'; serviceable: boolean }

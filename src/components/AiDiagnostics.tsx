@@ -818,7 +818,7 @@ export default function AiDiagnostics({ decorativeHeading = false }: { decorativ
                   type="text" 
                   value={searchVal}
                   onChange={(e) => setSearchVal(e.target.value)}
-                  placeholder="Ask about tests, symptoms, or packages..."
+                  aria-label="Ask a question about tests, symptoms or packages" placeholder="Ask about tests, symptoms, or packages..."
                   className="flex-1 bg-white rounded-full px-4 py-2.5 text-[13px] text-slate-800 placeholder-gray-400 shadow-sm border border-gray-200 focus:outline-none focus:ring-1 focus:ring-[#128C7E] transition-all"
                   disabled={isTyping || isScanning}
                 />

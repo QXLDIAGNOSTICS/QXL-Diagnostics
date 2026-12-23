@@ -137,6 +137,7 @@ export default function HivWindowCalculator() {
             </label>
             <input
               type="date"
+              aria-label="Date of potential exposure"
               value={exposureDate}
               onChange={(e) => setExposureDate(e.target.value)}
               max={new Date().toISOString().split('T')[0]}
@@ -189,6 +190,7 @@ export default function HivWindowCalculator() {
               <ShieldCheck className="w-4 h-4 text-[#2563eb]" /> 2. Selected Laboratory Assay
             </label>
             <select
+              aria-label="Laboratory test type"
               value={testType}
               onChange={(e) => setTestType(e.target.value as TestType)}
               className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563eb]"

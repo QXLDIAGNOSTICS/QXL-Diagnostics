@@ -136,7 +136,7 @@ export const SecureReportPortalView: React.FC<SecureReportPortalViewProps> = ({
                   type="tel"
                   value={mobileNumber}
                   onChange={e => setMobileNumber(e.target.value)}
-                  placeholder="10-digit mobile number"
+                  aria-label="Mobile number" placeholder="10-digit mobile number"
                   className="w-full px-3 py-2 border border-gray-300 rounded-r-lg"
                 />
               </div>

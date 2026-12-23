@@ -90,7 +90,7 @@ export const PatientBookingView: React.FC<PatientBookingViewProps> = ({
 
   // Cart Calculations
   const grossTotal = cartItems.reduce((sum, item) => sum + item.price, 0);
-  const collectionFee = grossTotal > 1000 || grossTotal === 0 ? 0 : 150;
+  const collectionFee = grossTotal > 1000 || grossTotal === 0 ? 0 : 220;
   const grandTotal = grossTotal + collectionFee;
   const hasFasting = cartItems.some(i => i.fasting);
 
@@ -533,7 +533,7 @@ export const PatientBookingView: React.FC<PatientBookingViewProps> = ({
                       value={mobileNumber}
                       onChange={e => setMobileNumber(e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-                      placeholder="10-digit mobile number"
+                      aria-label="Mobile number" placeholder="10-digit mobile number"
                     />
                   </div>
                 </div>
@@ -800,9 +800,9 @@ export const PatientBookingView: React.FC<PatientBookingViewProps> = ({
                   <span>Home Collection Fee:</span>
                   <span>
                     {collectionFee === 0 ? (
-                      <span className="text-emerald-700 font-bold">FREE (Orders ≥ ₹1000)</span>
+                      <span className="text-emerald-700 font-bold">FREE (orders above ₹1,000)</span>
                     ) : (
-                      '₹150'
+                      `₹${collectionFee}`
                     )}
                   </span>
                 </div>

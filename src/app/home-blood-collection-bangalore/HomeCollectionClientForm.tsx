@@ -51,7 +51,7 @@ export default function HomeCollectionClientForm() {
             <input
               type="text"
               required
-              placeholder="Enter full name"
+              aria-label="Full name" placeholder="Enter full name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value.replace(/[^a-zA-Z\s]/g, '') })}
               className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#2563EB] bg-gray-50/50"
@@ -65,7 +65,7 @@ export default function HomeCollectionClientForm() {
             <input
               type="tel"
               required
-              placeholder="+91 Contact number"
+              aria-label="Mobile number" placeholder="+91 Contact number"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '') })}
               className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#2563EB] bg-gray-50/50"
@@ -78,7 +78,7 @@ export default function HomeCollectionClientForm() {
             </label>
             <input
               type="text"
-              placeholder="e.g. CBC, Thyroid, Lipid Profile"
+              aria-label="Tests needed" placeholder="e.g. CBC, Thyroid, Lipid Profile"
               value={formData.tests}
               onChange={(e) => setFormData({ ...formData, tests: e.target.value })}
               className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#2563EB] bg-gray-50/50"
@@ -92,7 +92,7 @@ export default function HomeCollectionClientForm() {
             <textarea
               required
               rows={3}
-              placeholder="House No, Street, Area, Pincode"
+              aria-label="Collection address" placeholder="House No, Street, Area, Pincode"
               value={formData.address}
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
               className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#2563EB] bg-gray-50/50 resize-none"

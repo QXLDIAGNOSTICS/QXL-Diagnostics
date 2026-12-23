@@ -1,3 +1,4 @@
+import { resolveRedirect } from "@/lib/qxl/canonical";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import { requirePageMeta } from "@/lib/qxl/meta";
 import { breadcrumbNode, faqNode, graph, homeCollectionServiceNode, labPageGraph, schemaIds } from "@/lib/qxl/schema";
@@ -565,7 +566,7 @@ export default async function CombinedLocationPage({ params }: Props) {
                   {otherAreas.map((a) => (
                     <Link
                       key={a.slug}
-                      href={`/locations/${a.slug}`}
+                      href={resolveRedirect(`/locations/${a.slug}`)}
                       className="text-xs font-semibold text-slate-700 hover:text-[#2563eb] flex items-center gap-1 bg-slate-50 p-2.5 rounded-xl border border-slate-100 hover:border-blue-200 transition-all"
                     >
                       <ChevronRight className="w-3 h-3 text-[#2563eb]" />

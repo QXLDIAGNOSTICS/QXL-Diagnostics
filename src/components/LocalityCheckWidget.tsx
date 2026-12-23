@@ -138,7 +138,7 @@ export default function LocalityCheckWidget({
               setIsOpen(true);
             }}
             onFocus={() => setIsOpen(true)}
-            placeholder="Enter Pincode (e.g. 560078) or Area (e.g. JP Nagar)..."
+            aria-label="PIN code or area" placeholder="Enter Pincode (e.g. 560078) or Area (e.g. JP Nagar)..."
             className="w-full bg-transparent text-xs font-extrabold text-[#0B2545] placeholder:text-slate-400 focus:outline-none"
           />
           {query && (

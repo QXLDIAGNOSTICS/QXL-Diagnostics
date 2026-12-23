@@ -1,5 +1,6 @@
 "use client";
 
+import { pushEvent } from "@/lib/qxl/analytics";
 import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -121,6 +122,14 @@ export default function SmartSearchBar({
   const searchResult = query.trim() ? searchTests(query) : null;
   const matchedResults: TestMatch[] = searchResult ? searchResult.hits.map(toTestMatch) : [];
 
+  // One event per settled query; the words typed are never sent.
+  const resultCount = matchedResults.length;
+  useEffect(() => {
+    if (query.trim().length < 3) return;
+    const id = window.setTimeout(() => pushEvent({ event: "search", result_count: resultCount }), 1200);
+    return () => window.clearTimeout(id);
+  }, [query, resultCount]);
+
   const handleSelectSearch = (term: string) => {
     setQuery(term);
     saveRecentSearch(term);
@@ -189,7 +198,7 @@ export default function SmartSearchBar({
             window.dispatchEvent(new CustomEvent("openPrescriptionModal"));
           }}
           className="relative flex items-center justify-center p-1.5 hover:bg-amber-50 rounded-xl transition-all cursor-pointer shrink-0 border-l border-slate-200/80 pl-2 group/rx z-10"
-          title="Upload Prescription"
+          title="Upload Prescription" aria-label="Upload prescription"
         >
           <FileText className="w-5 h-5 text-[#0f2d5e] group-hover/rx:text-[#2563EB] group-hover/rx:scale-110 transition-all duration-200" strokeWidth={1.8} />
           <span className="absolute -bottom-1 -right-1.5 w-3.5 h-3.5 bg-rose-500 rounded-full border border-white flex items-center justify-center shadow-2xs group-hover/rx:scale-110 transition-transform">
@@ -246,7 +255,7 @@ export default function SmartSearchBar({
                 window.dispatchEvent(new CustomEvent("openPrescriptionModal"));
               }}
               className="w-9 h-9 rounded-full bg-amber-50 border border-[#BFDBFE] flex items-center justify-center text-[#2563EB] shrink-0 cursor-pointer"
-              title="Upload Prescription"
+              title="Upload Prescription" aria-label="Upload prescription"
             >
               <FileText className="w-4 h-4 text-[#2563EB]" />
             </button>

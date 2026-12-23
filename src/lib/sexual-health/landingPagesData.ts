@@ -2716,7 +2716,7 @@ export const SEXUAL_HEALTH_LANDING_PAGES: SexualHealthLandingPage[] = [
       },
       {
         "label": "QXL Diagnostics \u2014 Bengaluru Serviceability & Localities Directory",
-        "url": "https://qxldiagnostics.com/home-collection-areas"
+        "url": "https://qxldiagnostics.com/locations"
       }
     ],
     "relatedSlugs": [

@@ -50,7 +50,7 @@ export default function StickyBookingForm() {
                 <input
                   type="text"
                   required
-                  placeholder="Enter your name"
+                  aria-label="Name" placeholder="Enter your name"
                   value={name}
                   onChange={(e) => setName(e.target.value.replace(/[^a-zA-Z\s]/g, ''))}
                   className="w-full bg-[#f8fafc] border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-2xs"
@@ -64,7 +64,7 @@ export default function StickyBookingForm() {
                 <input
                   type="tel"
                   required
-                  placeholder="+91 Contact number"
+                  aria-label="Mobile number" placeholder="+91 Contact number"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                   className="w-full bg-[#f8fafc] border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-2xs"
@@ -77,7 +77,7 @@ export default function StickyBookingForm() {
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="Any specific requirements or test names?"
+                  aria-label="Message" placeholder="Any specific requirements or test names?"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="w-full bg-[#f8fafc] border border-slate-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#0f2d5e] placeholder:text-slate-400 focus:outline-none focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-2xs resize-none"

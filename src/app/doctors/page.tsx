@@ -2,6 +2,7 @@ import { fitDescription } from "@/lib/seo/description";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { resolveRedirect } from "@/lib/qxl/canonical";
 import Image from "next/image";
 import { ChevronRight, GraduationCap, Stethoscope } from "lucide-react";
 import { serverApi } from "@/lib/serverApi";
@@ -97,7 +98,7 @@ export default async function DoctorsPage() {
               {activeDoctors.map((doc) => (
                 <Link
                   key={doc.id}
-                  href={`/doctors/${doc.slug}`}
+                  href={resolveRedirect(`/doctors/${doc.slug}`)}
                   className="group bg-white rounded-2xl border border-gray-100 hover:border-[#2563eb] hover:shadow-lg transition-all p-6 flex flex-col items-center text-center"
                 >
                   <div className="w-28 h-28 rounded-full overflow-hidden bg-blue-50 mb-4 relative flex-shrink-0">

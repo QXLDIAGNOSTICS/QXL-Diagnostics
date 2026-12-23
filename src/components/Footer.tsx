@@ -27,6 +27,14 @@ const specialities = [
 ];
 
 /** Deep navy base + frosted glass panels matching QXL design mockup. */
+const moreServices = [
+  { label: "Corporate Health Packages", href: "/corporate-health-packages" },
+  { label: "24x7 Lab Testing", href: "/24x7-lab-testing-bangalore" },
+  { label: "Doctor-Led Diagnostics", href: "/doctor-led-diagnostics" },
+  { label: "Precision Medicine", href: "/precision-medicine" },
+  { label: "Insights", href: "/insights" },
+];
+
 const BASE = "#082142";
 const GLASS = "rgba(255, 255, 255, 0.04)";
 const GLASS_BORDER = "1px solid rgba(255, 255, 255, 0.08)";
@@ -289,6 +297,13 @@ export default function Footer() {
           </p>
         </div>
       </div>
+
+      {/* Service pages that no other page links to */}
+      <nav aria-label="More services" className="relative z-10 max-w-[1260px] mx-auto px-4 pb-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold">
+        {moreServices.map((l) => (
+          <Link key={l.href} href={l.href} className="text-slate-200 hover:text-white transition-colors py-1">{l.label}</Link>
+        ))}
+      </nav>
 
       {/* Bottom bar — with pb-20 on mobile to avoid overlapping fixed mobile nav bar */}
       <div

@@ -224,8 +224,8 @@ export class CollectService {
       return { success: false, error: 'Invalid payable amount. Total must be greater than zero.' };
     }
 
-    // Free home collection for orders >= ₹1000, else ₹150 collection fee
-    const collectionFee = calculatedGross > 1000 ? 0 : 150;
+    // Free home collection for orders above ₹1,000, else ₹220 collection fee
+    const collectionFee = calculatedGross > 1000 ? 0 : 220;
     const netPayable = calculatedGross + collectionFee;
 
     const dateSlug = payload.slot.slotDate.replace(/-/g, '');

@@ -3,6 +3,7 @@ import { CANONICAL_PACKAGES, type PackageItem } from '@/lib/packagesCatalogue';
 import { isPublicPackage, toPackageItem } from '@/lib/packageMapper';
 import { isPublishablePackage, packagePath } from '@/lib/qxl/packagePages';
 import PopularPackagesGrid from './PopularPackagesGrid';
+import PackageCompare from './qxl/PackageCompare';
 
 const SITE = 'https://qxldiagnostics.com';
 
@@ -38,6 +39,7 @@ export default async function PackagesCatalog({ headingLevel }: { headingLevel?:
         dangerouslySetInnerHTML={{ __html: JSON.stringify(packageListJsonLd(packages)).replace(/</g, '\\u003c') }}
       />
       <PopularPackagesGrid packages={packages} headingLevel={headingLevel} />
+      <PackageCompare packages={packages} />
     </>
   );
 }

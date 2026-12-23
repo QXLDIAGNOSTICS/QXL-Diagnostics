@@ -273,7 +273,7 @@ function istMinutesNow(): number {
   const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
   return get("hour") * 60 + get("minute");
 }
-const COLLECT_FEE = facts.homeCollection.chargeInr ?? 150;
+const COLLECT_FEE = facts.homeCollection.chargeInr ?? 220;
 /** Home collection is free only when the order is above this amount (facts.json). */
 const FREE_ABOVE = facts.homeCollection.freeAboveInr ?? 1000;
 const GENDERS = ["Female", "Male", "Other"];
@@ -340,14 +340,18 @@ function IncludedNotices({ notices, onRemove, compact = false }: { notices: Incl
   );
 }
 
+const normName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/** Ways one test name can be written: whole, without its bracketed part, and each bracketed part alone. */
+const nameForms = (name: string) =>
+  [name, name.replace(/\s*[([][^()[\]]*[)\]]/g, ""), ...[...name.matchAll(/[([]([^()[\]]+)[)\]]/g)].map((m) => m[1])]
+    .map(normName)
+    .filter((f) => f.length > 2);
+
 export default function BookPage() {
   const [screen, setScreen] = useState<"catalog" | "confirmed">("catalog");
   const [selectedCat, setSelectedCat] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [showRxModal, setShowRxModal] = useState(false);
   const [mobileCheckoutOpen, setMobileCheckoutOpen] = useState(false);
-  const [rxPhone, setRxPhone] = useState("");
-  const [rxSent, setRxSent] = useState(false);
 
   const [allTests, setAllTests] = useState<TestItem[]>(INITIAL_TESTS);
   const [cartIds, setCartIds] = useState<string[]>([]);
@@ -481,13 +485,40 @@ export default function BookPage() {
             .filter((t) => byName.has(t.name))
             .map((t) => {
               const price = byName.get(t.name);
-              return price && price !== t.price ? { ...t, price, mrp: Math.max(t.mrp, price) } : t;
+              return price && price !== t.price ? { ...t, price, mrp: Math.max(t.mrp, price), listPrice: t.price } : { ...t, listPrice: t.price };
             });
+          // The admin panel sometimes holds a second entry for a test the site already lists
+          // ("Beta Human Chorionic Gonadotropin (Beta-hCG)" beside "Quantitative Beta Human
+          // Chorionic Gonadotropin"). Show each test once. When the two entries differ in price,
+          // the one that agrees with the site's own price list is the one sold.
+          const rowByForm = new Map<string, number>();
+          kept.forEach((t, i) => {
+            const m = MASTER_CATALOGUE.find((x) => x.id === t.id);
+            const forms = [...nameForms(t.name), ...(m ? [...nameForms(m.shortName), ...m.aliases.map(normName)] : [])];
+            for (const f of forms) if (f.length > 2 && !rowByForm.has(f)) rowByForm.set(f, i);
+          });
+          const fresh: TestItem[] = [];
+          for (const e of extras) {
+            const i = nameForms(e.name).map((f) => rowByForm.get(f)).find((x) => x !== undefined);
+            const row = i === undefined ? undefined : kept[i];
+            const differentTest = !row || / with /i.test(e.name) || /\bfree\b/i.test(e.name) !== /\bfree\b/i.test(row.name);
+            if (differentTest) fresh.push(e);
+            else if (e.price !== row.price && e.price === row.listPrice) kept[i!] = { ...row, name: e.name, price: e.price, mrp: Math.max(row.mrp, e.price) };
+          }
           // A package the admin renamed ("Q-Oncoscreen Package" for the site's
           // "Q-Oncology Biomarker Panel") is the same offering when both its
           // price and MRP match a bundled discounted item - don't list it twice.
           const seen = new Set(kept.filter((t) => t.mrp > t.price).map((t) => `${t.price}/${t.mrp}`));
-          return [...kept, ...extras.filter((t) => !(t.mrp > t.price && seen.has(`${t.price}/${t.mrp}`)))];
+          const seenNames = new Set<string>();
+          return [
+            ...kept.map(({ listPrice: _listPrice, ...t }) => t),
+            ...fresh.filter((t) => {
+              const n = normName(t.name);
+              if (seenNames.has(n) || (t.mrp > t.price && seen.has(`${t.price}/${t.mrp}`))) return false;
+              seenNames.add(n);
+              return true;
+            }),
+          ];
         });
       })
       .catch(() => {
@@ -645,6 +676,7 @@ export default function BookPage() {
   };
 
   const toggleCart = (id: string) => {
+    if (!cartIds.includes(id)) pushEvent({ event: "add_to_cart" });
     setCartIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
@@ -747,6 +779,7 @@ export default function BookPage() {
       setDetailsError("");
     }
 
+    pushEvent({ event: "begin_checkout", test_count: cartItems.length });
     if (!valid) return;
     if (!customAddress.trim()) {
       showToast("Please enter your house number and street so the collector can find you.");
@@ -829,6 +862,7 @@ export default function BookPage() {
     };
 
     if (paymentMethod === "cod") {
+      pushEvent({ event: "purchase", test_count: cartItems.length, payment: "on_collection" });
       savedBookingsRef.current = { key: "", byItem: {} };
       setIsSubmitting(false);
       setMobileCheckoutOpen(false);
@@ -860,6 +894,7 @@ export default function BookPage() {
           contact: patientPhone.trim()
         },
         onSuccess: async (payload) => {
+          pushEvent({ event: "purchase", test_count: cartItems.length, payment: "online" });
           let verified = false;
           try {
             await api.payments.verify(payload);
@@ -882,6 +917,7 @@ export default function BookPage() {
           showToast(verified ? "Payment Successful via Razorpay!" : "Payment received — we're confirming it now.");
         },
         onFailure: (msg) => {
+          pushEvent({ event: "payment_failed" });
           setIsSubmitting(false);
           showToast(msg || "Payment cancelled. You can try again or choose Cash on Collection.");
         },
@@ -949,21 +985,6 @@ export default function BookPage() {
       <BookingConsent adultOnly={adultOnly} hivConsent={hivInCart} onChange={onChange} />
     </div>
   );
-
-  const handleRxSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!/^[6-9]\d{9}$/.test(rxPhone.trim())) {
-      showToast("Please enter a valid 10-digit mobile number");
-      return;
-    }
-    setRxSent(true);
-    setTimeout(() => {
-      setRxSent(false);
-      setShowRxModal(false);
-      setRxPhone("");
-      showToast("Prescription received! Our lab technician will call you shortly.");
-    }, 1500);
-  };
 
   const isPackageItem = (t: TestItem) => {
     return (
@@ -1051,65 +1072,6 @@ export default function BookPage() {
       {toastMsg && (
         <div className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0284c7] text-white text-xs md:text-sm font-extrabold px-6 py-3 rounded-full shadow-2xl border border-sky-300 animate-in fade-in zoom-in duration-200">
           {toastMsg}
-        </div>
-      )}
-
-      {/* Prescription Upload Quick Modal */}
-      {showRxModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative animate-in zoom-in duration-200">
-            <button
-              type="button"
-              onClick={() => setShowRxModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 grid place-items-center font-bold text-sm cursor-pointer"
-            >
-              ✕
-            </button>
-
-            <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] flex items-center justify-center text-xl mb-3 shadow-2xs">
-              <FileText className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-black text-[#0B2545]">Upload Doctor Prescription</h3>
-            <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">
-              Don&apos;t know which tests to select? Share your prescription or mobile number and our clinical coordinator will select tests for you.
-            </p>
-
-            {rxSent ? (
-              <div className="my-6 p-4 bg-emerald-50 text-emerald-800 rounded-2xl text-xs font-bold text-center border border-emerald-200 flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Prescription Submitted! Our phlebotomist is reviewing your request...</span>
-              </div>
-            ) : (
-              <form onSubmit={handleRxSubmit} className="mt-4 space-y-3">
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Your Mobile Number <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    maxLength={10}
-                    placeholder="Enter 10-digit mobile number"
-                    value={rxPhone}
-                    onChange={(e) => setRxPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs font-extrabold outline-none focus:border-amber-400"
-                    required
-                  />
-                </div>
-
-                <div className="border-2 border-dashed border-slate-200 rounded-2xl p-4 text-center bg-slate-50">
-                  <div className="text-xs font-bold text-slate-600">Attach Prescription Image / PDF</div>
-                  <input type="file" accept="image/*,.pdf" className="mt-2 text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#2563EB] file:text-white cursor-pointer" />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-black py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
-                >
-                  Request Call Back &amp; Test Booking
-                </button>
-              </form>
-            )}
-          </div>
         </div>
       )}
 
@@ -1276,7 +1238,7 @@ export default function BookPage() {
                   Sort Order
                 </label>
                 <select
-                  value={sortBy}
+                  aria-label="Sort tests" value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-extrabold outline-none focus:border-[#0B2545]"
                 >
@@ -1378,15 +1340,14 @@ export default function BookPage() {
                 {/* Desktop-Only Quick Filter Pills (Hidden on Mobile for Ultra-Clean Layout) */}
                 <div className="hidden lg:flex items-center gap-1.5 ml-1">
                   {/* Upload Prescription Button */}
-                  <button
-                    type="button"
-                    onClick={() => setShowRxModal(true)}
+                  <Link
+                    href="/upload-prescription"
                     className="px-2.5 py-1 rounded-md text-[10.5px] font-black transition-all cursor-pointer flex items-center gap-1 bg-[#EFF6FF] hover:bg-blue-100 text-[#0B2545] border border-[#BFDBFE] shadow-2xs"
                     title="Upload Doctor Prescription"
                   >
                     <FileText className="w-3 h-3 text-[#2563EB]" />
                     <span>Upload Rx</span>
-                  </button>
+                  </Link>
 
                   {/* Desktop WhatsApp Support Pill */}
                   <a
@@ -1471,7 +1432,7 @@ export default function BookPage() {
               <div className="flex items-center gap-1 shrink-0 ml-auto">
                 <ArrowUpDown className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-400 shrink-0" />
                 <select
-                  value={sortBy}
+                  aria-label="Sort tests" value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
                   className="bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md sm:rounded-lg px-1.5 py-0.5 sm:px-2 sm:py-1 text-[10.5px] sm:text-xs font-extrabold text-slate-700 outline-none cursor-pointer"
                 >

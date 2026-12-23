@@ -23,7 +23,7 @@ export const MOST_BOOKED_TESTS: MostBookedTest[] = [
     originalPrice: 350,
     discountPercent: 28,
     currentPrice: 250,
-    slug: "cbc-test",
+    slug: "cbc-test-bangalore",
   },
   {
     id: "hba1c",
@@ -33,7 +33,7 @@ export const MOST_BOOKED_TESTS: MostBookedTest[] = [
     originalPrice: 720,
     discountPercent: 47,
     currentPrice: 380,
-    slug: "hba1c-test",
+    slug: "hba1c",
   },
   {
     id: "tft",
@@ -43,7 +43,7 @@ export const MOST_BOOKED_TESTS: MostBookedTest[] = [
     originalPrice: 550,
     discountPercent: 36,
     currentPrice: 350,
-    slug: "thyroid-test",
+    slug: "thyroid-profile",
   },
   {
     id: "vit-d",
@@ -53,7 +53,7 @@ export const MOST_BOOKED_TESTS: MostBookedTest[] = [
     originalPrice: 1300,
     discountPercent: 68,
     currentPrice: 410,
-    slug: "vitamin-d-test",
+    slug: "vitamin-d",
   },
   {
     id: "vit-b12",
@@ -63,7 +63,7 @@ export const MOST_BOOKED_TESTS: MostBookedTest[] = [
     originalPrice: 1600,
     discountPercent: 62,
     currentPrice: 600,
-    slug: "vitamin-b12-test",
+    slug: "vitamin-b12",
   },
   {
     id: "lipid",

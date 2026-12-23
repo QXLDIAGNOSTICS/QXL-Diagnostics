@@ -182,7 +182,7 @@ export default function BlogPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by topic, symptom, or test (e.g. pregnancy, ApoB, liver, thyroid)..."
+              aria-label="Search articles" placeholder="Search by topic, symptom, or test (e.g. pregnancy, ApoB, liver, thyroid)..."
               className="w-full pl-10 pr-10 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 placeholder-slate-400 shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
             />
             {searchQuery && (
@@ -504,7 +504,7 @@ export default function BlogPage() {
                   "url": "https://qxldiagnostics.com/",
                   "logo": {
                     "@type": "ImageObject",
-                    "url": "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150212/Assets-QXL/legacy-assets/image/qxl_logo.png"
+                    "url": "https://qxldiagnostics.com/images/qxl-logo-square.png"
                   }
                 }
               },

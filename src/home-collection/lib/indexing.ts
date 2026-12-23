@@ -77,7 +77,10 @@ export function isTestCityIndexable(t: LabTest): boolean {
   return t.price != null && routes.testCity(t.slug).startsWith('/home-test-price/');
 }
 
-/** Ward pages are not generated at all; wards appear only inside zone lists. */
-export function hasOwnPage(l: Locality): boolean {
-  return l.type === 'area';
+/**
+ * Every listed place has a page, BBMP ward names included (owner's instruction, 23 Dec 2026).
+ * Ward pages stay noindex and out of the sitemap: see isLocalityIndexable.
+ */
+export function hasOwnPage(_l: Locality): boolean {
+  return true;
 }

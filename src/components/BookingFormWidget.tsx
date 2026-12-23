@@ -459,7 +459,7 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
                     </label>
                     <input
                       type="text"
-                      placeholder="Type test name (e.g. CBC, HbA1c, Vitamin D)..."
+                      aria-label="Test name" placeholder="Type test name (e.g. CBC, HbA1c, Vitamin D)..."
                       value={testInput}
                       onChange={(e) => {
                         setTestInput(e.target.value);
@@ -565,7 +565,7 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
                       <input
                         type="text"
                         required
-                        placeholder="Full Name"
+                        aria-label="Full name" placeholder="Full Name"
                         value={formData.name}
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value.replace(/[^a-zA-Z\s]/g, "") })
@@ -581,7 +581,7 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
                       <input
                         type="tel"
                         required
-                        placeholder="10-digit mobile number"
+                        aria-label="Mobile number" placeholder="10-digit mobile number"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, "") })}
                         className="w-full bg-[#FAFBFD] border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-[#0B2545]"
@@ -647,7 +647,7 @@ export function BookingFormWidget({ showSidebar = true }: { showSidebar?: boolea
                       <textarea
                         rows={2}
                         required
-                        placeholder="Flat, Street, Area, Pincode..."
+                        aria-label="Collection address" placeholder="Flat, Street, Area, Pincode..."
                         value={formData.address}
                         onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                         className="w-full bg-[#FAFBFD] border border-slate-200 rounded-xl p-2.5 text-xs font-extrabold text-[#0B2545] resize-none"

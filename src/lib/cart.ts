@@ -1,3 +1,4 @@
+import { pushEvent } from "./qxl/analytics";
 import { matchMasterItem } from "./masterCatalogue";
 
 export interface CartItem {
@@ -119,6 +120,7 @@ export function addItemToCart(
     }
     localStorage.setItem("qxl_cart", JSON.stringify(current));
     window.dispatchEvent(new CustomEvent("cartChange", { detail: { items: current } }));
+    pushEvent({ event: "add_to_cart" });
   } catch (e) {
     console.error("Cart error:", e);
   }

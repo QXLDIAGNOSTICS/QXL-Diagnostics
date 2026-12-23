@@ -1,6 +1,7 @@
 import { fitTitle } from "@/lib/seo/title";
 import { TestGuideInsert } from "@/components/test-guides/TestGuideInsert";
 import type { Metadata } from "next";
+import { resolveRedirect } from "@/lib/qxl/canonical";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -65,6 +66,19 @@ const hasFaqHeading = (markdown = "") => /^#{2,4}\s.*(faq|frequently asked)/im.t
 
 export function generateStaticParams() {
   return defaultBlogs.map((b: any) => ({ id: b.slug }));
+}
+
+/** Links written in an article: own-site URLs become paths, and old addresses go straight to where they redirect. */
+function articleHref(href?: string): string | undefined {
+  if (!href) return href;
+  const own = href.replace(/^https?:\/\/(www\.)?qxldiagnostics\.com(?=\/|$)/i, "") || "/";
+  if (!own.startsWith("/")) return href;
+  const cut = own.search(/[?#]/);
+  const path = cut < 0 ? own : own.slice(0, cut);
+  let final = resolveRedirect(path);
+  // A few old addresses redirect twice.
+  for (let i = 0; i < 3 && resolveRedirect(final) !== final; i++) final = resolveRedirect(final);
+  return final + (cut < 0 ? "" : own.slice(cut));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -335,7 +349,7 @@ export default async function SingleBlogPage({ params }: Props) {
           url: SITE,
           logo: {
             "@type": "ImageObject",
-            url: "https://res.cloudinary.com/btjglif5/image/upload/f_auto,q_auto/v1784150212/Assets-QXL/legacy-assets/image/qxl_logo.png",
+            url: "https://qxldiagnostics.com/images/qxl-logo-square.png",
           },
         },
       },
@@ -760,14 +774,19 @@ export default async function SingleBlogPage({ params }: Props) {
                     strong: ({ node, ...props }) => (
                       <strong className="font-bold text-[#0d2e42]" {...props} />
                     ),
-                    a: ({ node, ...props }) => (
-                      <a
-                        className="text-blue-600 hover:text-blue-800 hover:underline font-semibold"
-                        target={props.href?.startsWith("http") ? "_blank" : undefined}
-                        rel={props.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-                        {...props}
-                      />
-                    ),
+                    a: ({ node, href, ...props }) => {
+                      const link = articleHref(href);
+                      const external = link?.startsWith("http");
+                      return (
+                        <a
+                          className="text-blue-600 hover:text-blue-800 hover:underline font-semibold"
+                          target={external ? "_blank" : undefined}
+                          rel={external ? "noopener noreferrer" : undefined}
+                          {...props}
+                          href={link}
+                        />
+                      );
+                    },
                     hr: ({ node, ...props }) => (
                       <hr className="my-10 border-slate-200" {...props} />
                     ),

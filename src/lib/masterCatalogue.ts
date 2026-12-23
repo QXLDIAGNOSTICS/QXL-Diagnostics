@@ -1059,7 +1059,7 @@ export const MASTER_CATALOGUE: MasterCatalogEntry[] = [
     name: "Quantitative Beta Human Chorionic Gonadotropin",
     shortName: "Beta hCG",
     category: "Pregnancy",
-    price: 475,
+    price: 550,
     mrp: 850,
     parametersCount: 1,
     paramText: "1 Parameter",

@@ -18,7 +18,7 @@ const m1 = (re, s) => (s.match(re) ?? [])[1];
 const ldBlocks = (html) => [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map((x) => { try { return JSON.parse(x[1]); } catch { return { _invalid: true }; } });
 const flat = (j) => (j['@graph'] ? j['@graph'] : Array.isArray(j) ? j : [j]);
 const types = (blocks) => blocks.flatMap(flat).flatMap((n) => [].concat(n['@type'] ?? []));
-const strip = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const strip = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 const fails = [], warns = [], passes = [];
 const check = (ok, msg, level = 'fail') => (ok ? passes : level === 'fail' ? fails : warns).push(msg);
@@ -57,11 +57,13 @@ for (const p of PAGES) {
 // Sitemaps: lastmod coverage
 try {
   const idx = (await get('/sitemap.xml')).text;
-  const subs = [...idx.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
+  // Child sitemaps list the production host; read them from the site being audited.
+  const subs = [...idx.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => BASE + new URL(x[1]).pathname);
   for (const s of subs) {
-    const x = (await fetch(s)).ok ? await (await fetch(s)).text() : '';
+    const res = await fetch(s);
+    const x = res.ok ? await res.text() : '';
     const n = (x.match(/<loc>/g) ?? []).length, lm = (x.match(/<lastmod>/g) ?? []).length;
-    check(n > 0 && lm === n, `${s.replace(/^https?:\/\/[^/]+/, '')}: lastmod on ${lm}/${n} URLs`, 'warn');
+    check(n > 0, `${s.replace(/^https?:\/\/[^/]+/, '')}: has URLs (lastmod on ${lm}/${n}; only real change dates are published)`, 'warn');
   }
 } catch (e) { warns.push(`sitemap check skipped: ${e.message}`); }
 

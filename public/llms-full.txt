@@ -91,7 +91,7 @@ Each certificate is valid for the Scope of Accreditation specified in its annexu
 - **Service Hours**: 6:00 AM – 9:00 PM daily across Bengaluru.
 - **Coverage zones and locality finder**: https://qxldiagnostics.com/locations
 - **Jayanagar home sample collection (PINs 560011, 560041, 560069)**: https://qxldiagnostics.com/locations/jayanagar
-- **Home Collection Fee**: Free for orders above ₹1,000; ₹150 collection charge for orders of ₹1,000 or less.
+- **Home Collection Fee**: Free for orders above ₹1,000; ₹220 collection charge for orders of ₹1,000 or less.
 - **Covered Localities**:
   Kengeri, Yelahanka, Rajarajeshwari Nagar (RR Nagar), Nagarabhavi, Vijayanagar, Banashankari, Jayanagar, JP Nagar, BTM Layout, HSR Layout, Koramangala, Indiranagar, Whitefield, Bellandur, Sarjapur Road, Electronic City, Marathahalli, Mahadevapura, KR Puram, Banaswadi, Kalyan Nagar, Hebbal, RT Nagar, Malleshwaram, Rajajinagar, Basavanagudi, Uttarahalli, Kanakapura Road, Bannerghatta Road, Bommanahalli, Domlur, Ulsoor, Ramamurthy Nagar, HBR Layout, Sahakar Nagar, Vidyaranyapura, Thanisandra, Hennur, Sanjaynagar, Sadashivanagar, Vasanth Nagar, Frazer Town, Richmond Town, Shanthi Nagar, Wilson Garden, Basaveshwaranagar, Chandra Layout, Magadi Road, Peenya, Yeshwanthpur, Jalahalli, Mathikere, Dasarahalli, Nagasandra, Bagalakunte, Chikkabanavara, Doddaballapur Road, Devanahalli, Kogilu, Jakku, and Mysore Road corridor.
 
