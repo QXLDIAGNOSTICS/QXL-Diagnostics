@@ -214,7 +214,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
     final result = await showModalBottomSheet<(bool, DateTime, String?)>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _IdentitySheet(patientName: job.patientName),
+      builder: (_) => _IdentitySheet(patientName: job.patientName, needsCode: job.patientDob == null),
     );
     if (result == null) return;
     await _act(
@@ -831,9 +831,13 @@ class _RequirementTile extends StatelessWidget {
 }
 
 class _IdentitySheet extends StatefulWidget {
-  const _IdentitySheet({required this.patientName});
+  const _IdentitySheet({required this.patientName, required this.needsCode});
 
   final String patientName;
+
+  /// No date of birth on file (an older website booking): the visit code
+  /// is the check instead.
+  final bool needsCode;
 
   @override
   State<_IdentitySheet> createState() => _IdentitySheetState();
@@ -866,6 +870,13 @@ class _IdentitySheetState extends State<_IdentitySheet> {
             Text('Verify the patient', style: context.text.titleLarge),
             const SizedBox(height: 6),
             const Text('Ask the patient to say their full name and date of birth. Don’t read them out yourself.'),
+            if (widget.needsCode) ...[
+              const SizedBox(height: 12),
+              const MedicalNotice(
+                text: 'This booking has no date of birth on file. Ask for the 4-digit visit code from their '
+                    'booking confirmation or the QXL app.',
+              ),
+            ],
             const SizedBox(height: 12),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
@@ -887,9 +898,11 @@ class _IdentitySheetState extends State<_IdentitySheet> {
               controller: _code,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
-              decoration: const InputDecoration(
-                labelText: 'Visit code (optional)',
-                helperText: 'Ask for the 4-digit code in their QXL app if anything is unclear.',
+              decoration: InputDecoration(
+                labelText: widget.needsCode ? 'Visit code' : 'Visit code (optional)',
+                helperText: widget.needsCode
+                    ? 'Needed for this booking.'
+                    : 'Ask for the 4-digit code in their QXL app if anything is unclear.',
               ),
             ),
             if (_error != null) ...[
@@ -902,6 +915,10 @@ class _IdentitySheetState extends State<_IdentitySheet> {
                 final dob = _parseDob();
                 if (dob == null) {
                   setState(() => _error = 'Enter the date of birth as DD/MM/YYYY.');
+                  return;
+                }
+                if (widget.needsCode && _code.text.trim().length != 4) {
+                  setState(() => _error = 'Enter the 4-digit visit code the patient gives you.');
                   return;
                 }
                 Navigator.pop(context, (_nameMatches, dob, _code.text.trim().isEmpty ? null : _code.text.trim()));
