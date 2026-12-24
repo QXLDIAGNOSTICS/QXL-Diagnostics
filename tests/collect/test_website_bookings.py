@@ -206,3 +206,117 @@ async def test_centre_bookings_stay_out_of_dispatch():
         )
     assert r.status_code == 201, r.text
     assert r.json()["visit_id"] is None
+
+
+@db_only
+async def test_website_booking_keeps_dob_and_returns_the_visit_code():
+    phone, day = _phone(), _day()
+    (cbc,) = await _tests(400)
+    body = _body(phone, day, cbc, payment_mode="pay_on_visit", patient_dob="1990-05-04")
+    body.pop("patient_age")
+    async with _anon() as c:
+        r = await c.post("/api/v1/bookings", json=body)
+        future = await c.post(
+            "/api/v1/bookings",
+            json=_body(phone, day, cbc, patient_dob=(date.today() + timedelta(days=1)).isoformat()),
+        )
+    assert r.status_code == 201, r.text
+    out = r.json()
+    visit = await _visit(out["visit_id"])
+    assert visit.patient_dob == date(1990, 5, 4)
+    assert out["patient_age"] >= 36
+    assert out["visit_code"] == visit.visit_code and len(out["visit_code"]) == 4
+    assert out["visit_reference"] == visit.reference
+    assert future.status_code == 422
+    assert future.json()["error"]["message"] == "Please enter a valid date of birth."
+
+
+@db_only
+async def test_guest_booking_goes_to_the_account_with_that_phone():
+    patient = await _user("patient")
+    day = _day()
+    (cbc,) = await _tests(400)
+    typed = patient.phone[-10:]  # the website takes the 10-digit number
+    async with _anon() as c:
+        r = await c.post(
+            "/api/v1/bookings", json=_body(typed, day, cbc, payment_mode="pay_on_visit")
+        )
+    assert r.status_code == 201, r.text
+    assert r.json()["user_id"] == str(patient.id)
+    visit = await _visit(r.json()["visit_id"])
+    assert visit.account_id == patient.id
+
+    async with await _client(patient) as c:
+        mine = await c.get("/api/v1/bookings/me")
+        visits = await c.get("/api/v1/home-visits")
+    row = next(b for b in mine.json()["items"] if b["id"] == r.json()["id"])
+    assert row["visit_code"] == visit.visit_code
+    assert str(visit.id) in [v["id"] for v in visits.json()["items"]]
+
+
+@db_only
+async def test_signing_in_claims_bookings_made_as_a_guest():
+    from app.db.session import AsyncSessionLocal
+    from app.models.user import User
+    from app.services.collect.website import claim_guest_bookings
+
+    phone, day = _phone(), _day()
+    (cbc,) = await _tests(400)
+    async with _anon() as c:
+        r = await c.post(
+            "/api/v1/bookings", json=_body(phone[-10:], day, cbc, payment_mode="pay_on_visit")
+        )
+    assert r.status_code == 201 and r.json()["user_id"] is None
+
+    async with AsyncSessionLocal() as db:
+        user = User(phone=phone, role="patient")
+        db.add(user)
+        await db.flush()
+        assert await claim_guest_bookings(db, user) == 1
+        await db.commit()
+        await db.refresh(user)
+    visit = await _visit(r.json()["visit_id"])
+    assert visit.account_id == user.id
+    async with await _client(user) as c:
+        visits = await c.get("/api/v1/home-visits")
+    assert str(visit.id) in [v["id"] for v in visits.json()["items"]]
+
+
+@db_only
+async def test_without_a_dob_the_collector_checks_the_visit_code():
+    from sqlalchemy.orm import selectinload
+
+    from app.core.exceptions import ValidationError
+    from app.db.session import AsyncSessionLocal
+    from app.models.collect import CollectionJob
+    from app.services.collect.field import verify_identity
+
+    phone, day = _phone(), _day()
+    (cbc,) = await _tests(400)
+    async with _anon() as c:
+        r = await c.post(
+            "/api/v1/bookings", json=_body(phone, day, cbc, payment_mode="pay_on_visit")
+        )
+    visit = await _visit(r.json()["visit_id"])
+    assert visit.patient_dob is None
+    collector = await _user("collector")
+
+    async with AsyncSessionLocal() as db:
+        job = await db.get(
+            CollectionJob, visit.jobs[0].id, options=[selectinload(CollectionJob.visit)]
+        )
+        job.status = "arrived"
+        said = date(1985, 2, 3)
+
+        async def check(code):  # noqa: ANN001, ANN202
+            return await verify_identity(
+                db, job, collector, name_confirmed=True, stated_dob=said, visit_code=code
+            )
+
+        with pytest.raises(ValidationError, match="no date of birth on file"):
+            await check(None)
+        with pytest.raises(ValidationError, match="visit code"):
+            await check("0000" if visit.visit_code != "0000" else "1111")
+        out = await check(visit.visit_code)
+    assert out == {"verified": True, "method": "name+visit_code"}
+    assert (await _visit(r.json()["visit_id"])).patient_dob == date(1985, 2, 3)

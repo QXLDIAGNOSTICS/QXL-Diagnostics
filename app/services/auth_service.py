@@ -247,6 +247,15 @@ async def _maybe_complete_login(db: AsyncSession, challenge: LoginChallenge) -> 
         raise AccountDisabledError("This account has been disabled. Contact your QXL administrator.")
 
     challenge.consumed_at = datetime.now(UTC)
+    if user.role == "patient":
+        # Bookings made on the website with this number before signing in.
+        from app.services.collect.website import claim_guest_bookings
+
+        try:
+            async with db.begin_nested():
+                await claim_guest_bookings(db, user)
+        except Exception:  # noqa: BLE001 - never block a sign-in
+            logger.exception("Could not attach guest bookings for user=%s", user.id)
     await db.commit()
 
     return await session_service.create_session(

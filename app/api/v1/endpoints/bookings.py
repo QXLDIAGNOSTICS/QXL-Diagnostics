@@ -20,6 +20,8 @@ from app.schemas.booking import (
     BookingFeedItem,
     BookingList,
     BookingReceipt,
+    MyBookingList,
+    MyBookingRead,
     BookingRead,
     BookingRescheduleRequest,
     BookingStatusUpdate,
@@ -33,12 +35,12 @@ from app.services import appointment_stats_service, booking_notification_service
 router = APIRouter(prefix="/bookings", tags=["bookings"])
 
 
-@router.post("", response_model=BookingRead, status_code=201)
+@router.post("", response_model=MyBookingRead, status_code=201)
 async def create_booking(
     body: BookingCreate, db: DbSession, user: CurrentUserOptional
-) -> BookingRead:
+) -> MyBookingRead:
     booking = await booking_service.create_booking(db, body.model_dump(), user)
-    return BookingRead.model_validate(booking)
+    return MyBookingRead.from_booking(booking)
 
 
 @router.get("/slot-availability")
@@ -69,10 +71,10 @@ async def slot_availability(date: str, db: DbSession, center_id: uuid.UUID | Non
     }
 
 
-@router.get("/me", response_model=BookingList)
-async def list_my_bookings(db: DbSession, user: CurrentUser, limit: int = 50, offset: int = 0) -> BookingList:
+@router.get("/me", response_model=MyBookingList)
+async def list_my_bookings(db: DbSession, user: CurrentUser, limit: int = 50, offset: int = 0) -> MyBookingList:
     items, count = await booking_service.list_my_bookings(db, user, limit=limit, offset=offset)
-    return BookingList(items=[BookingRead.model_validate(b) for b in items], count=count)
+    return MyBookingList(items=[MyBookingRead.from_booking(b) for b in items], count=count)
 
 
 @router.get("/stats")

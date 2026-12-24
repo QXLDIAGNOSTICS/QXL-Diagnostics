@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -28,6 +28,8 @@ class BookingCreate(BaseModel):
     patient_email: str | None = None
     patient_age: int | None = Field(None, ge=0, le=130)
     patient_gender: str | None = None
+    # Home collection: the collector asks the patient for it at the door.
+    patient_dob: date | None = None
 
     test_name: str | None = None
     test_id: uuid.UUID | None = None
@@ -58,6 +60,13 @@ class BookingCreate(BaseModel):
     def _valid_type(cls, v: str) -> str:
         if v not in {"home", "center"}:
             raise ValueError("collection_type must be 'home' or 'center'")
+        return v
+
+    @field_validator("patient_dob")
+    @classmethod
+    def _valid_dob(cls, v: date | None) -> date | None:
+        if v is not None and (v > date.today() or v.year < 1900):
+            raise ValueError("Please enter a valid date of birth.")
         return v
 
     @field_validator("visit_type")
@@ -180,8 +189,33 @@ class BookingRead(BaseModel):
     updated_at: datetime | None = None
 
 
+class MyBookingRead(BookingRead):
+    """A booking as its own patient sees it: with the home visit it belongs
+    to and the 4-digit code they give the collector."""
+
+    visit_reference: str | None = None
+    visit_status: str | None = None
+    visit_code: str | None = None
+
+    @classmethod
+    def from_booking(cls, booking) -> "MyBookingRead":
+        out = cls.model_validate(booking)
+        visit = booking.__dict__.get("visit")  # only when loaded; never lazy-load
+        if visit is not None:
+            out.visit_reference = visit.reference
+            out.visit_status = visit.status
+            if visit.status not in {"completed", "cancelled"}:
+                out.visit_code = visit.visit_code
+        return out
+
+
 class BookingList(BaseModel):
     items: list[BookingRead]
+    count: int
+
+
+class MyBookingList(BaseModel):
+    items: list[MyBookingRead]
     count: int
 
 

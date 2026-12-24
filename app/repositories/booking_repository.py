@@ -51,7 +51,7 @@ class BookingRepository:
             (
                 await self.db.execute(
                     select(Booking)
-                    .options(selectinload(Booking.assigned_staff))
+                    .options(selectinload(Booking.assigned_staff), selectinload(Booking.visit))
                     .where(Booking.user_id == user_id)
                     .order_by(Booking.created_at.desc())
                     .limit(limit)

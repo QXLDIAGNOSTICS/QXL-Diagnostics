@@ -8,6 +8,11 @@ shows in Dispatch for a collector to be assigned.
 - Pay on collection: the visit is confirmed and queued for dispatch at once.
 - Pay online: the visit waits for payment; ``visits.on_bookings_paid``
   confirms and queues it when the payment is verified.
+
+The website takes the patient's date of birth, which the collector checks at
+the door. Bookings belong to the patient account with the same phone number:
+at once when it exists, otherwise when that number first signs in
+(``claim_guest_bookings``), so they show in the app with their visit code.
 """
 
 from __future__ import annotations
@@ -15,12 +20,14 @@ from __future__ import annotations
 import re
 from datetime import date, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.core.security import normalize_phone_number
 from app.models.booking import Booking
 from app.models.collect import HomeVisit
+from app.models.user import User
 from app.services.collect import patients
 from app.services.collect.common import now_utc, record_event, visit_code, visit_reference
 from app.services.collect.notify import notify_user
@@ -47,6 +54,59 @@ def split_address(text: str) -> tuple[str, str, str | None]:
     # The house line stops before the area, which the visit keeps separately.
     house = (", ".join(named[:-1]) or locality)[:200]
     return house, locality, pincode
+
+
+def _phone_key(column):
+    """The last 10 digits of a stored phone number, however it was typed."""
+    return func.right(func.regexp_replace(column, r"\D", "", "g"), 10)
+
+
+async def patient_account_for_phone(db: AsyncSession, phone: str) -> User | None:
+    try:
+        normalized = normalize_phone_number(phone)
+    except ValueError:
+        return None
+    user = (await db.execute(select(User).where(User.phone == normalized))).scalars().first()
+    if user is None or user.role != "patient" or not user.is_active:
+        return None
+    return user
+
+
+async def claim_guest_bookings(db: AsyncSession, user: User) -> int:
+    """Give a patient account the bookings made as a guest with its phone
+    number (website checkout without signing in), and their visits.
+
+    Only someone who proved they hold the number (OTP sign-in) gets here, so
+    they see what was booked with it. Referral orders are left alone: those
+    belong to the partner lab. Caller commits."""
+    if user.role != "patient":
+        return 0
+    phone = user.phone or ""
+    key = phone[3:]
+    if not phone.startswith("+91") or len(key) != 10:
+        return 0
+    website_visits = select(HomeVisit.id).where(HomeVisit.source == "website")
+    claimed = await db.execute(
+        update(Booking)
+        .where(
+            Booking.user_id.is_(None),
+            _phone_key(Booking.patient_phone) == key,
+            or_(Booking.visit_id.is_(None), Booking.visit_id.in_(website_visits)),
+        )
+        .values(user_id=user.id)
+        .execution_options(synchronize_session=False)
+    )
+    await db.execute(
+        update(HomeVisit)
+        .where(
+            HomeVisit.account_id.is_(None),
+            HomeVisit.source == "website",
+            _phone_key(HomeVisit.patient_phone) == key,
+        )
+        .values(account_id=user.id)
+        .execution_options(synchronize_session=False)
+    )
+    return claimed.rowcount or 0
 
 
 def site_fee_paise(items_total_paise: int) -> int:
@@ -83,11 +143,19 @@ async def _open_visit_for(
 
 
 async def link_website_booking(
-    db: AsyncSession, booking: Booking, *, payment_mode: str | None
+    db: AsyncSession,
+    booking: Booking,
+    *,
+    payment_mode: str | None,
+    patient_dob: date | None = None,
 ) -> HomeVisit | None:
     """Put a new home-collection booking under a visit. Caller commits."""
     from app.services.collect.visits import _open_job
 
+    if booking.user_id is None:
+        owner = await patient_account_for_phone(db, booking.patient_phone)
+        if owner is not None:
+            booking.user_id = owner.id
     if booking.collection_type != "home" or booking.visit_id is not None:
         return None
     try:
@@ -102,6 +170,10 @@ async def link_website_booking(
     visit = await _open_visit_for(db, booking, slot_date=slot_date, payment_mode=mode)
     if visit is not None:
         booking.visit_id = visit.id
+        if visit.patient_dob is None and patient_dob is not None:
+            visit.patient_dob = patient_dob
+        if visit.account_id is None and booking.user_id is not None:
+            visit.account_id = booking.user_id
         visit.items_total_paise += amount
         visit.collection_fee_paise = site_fee_paise(visit.items_total_paise)
         await record_event(
@@ -125,6 +197,7 @@ async def link_website_booking(
         payment_mode=mode,
         patient_name=booking.patient_name[:120],
         patient_gender=booking.patient_gender,
+        patient_dob=patient_dob,
         patient_phone=booking.patient_phone,
         visit_code=visit_code(),
         house=house,

@@ -522,11 +522,18 @@ async def verify_identity(
     failures = []
     if not name_confirmed:
         failures.append("name")
-    if v.patient_dob is None or stated_dob != v.patient_dob:
-        failures.append("date_of_birth")
     code = (visit_code or "").strip()
-    if code and code != v.visit_code:
-        failures.append("visit_code")
+    # Bookings made without a date of birth (older website bookings) are
+    # checked with the visit code instead, which only the patient has.
+    by_code = v.patient_dob is None
+    if by_code:
+        if code != v.visit_code:
+            failures.append("visit_code")
+    else:
+        if stated_dob != v.patient_dob:
+            failures.append("date_of_birth")
+        if code and code != v.visit_code:
+            failures.append("visit_code")
     if failures:
         job.identity_failures += 1
         job.identity_verified_at = None
@@ -540,13 +547,23 @@ async def verify_identity(
             details={"failed": failures, "attempt": job.identity_failures},
         )
         await db.commit()
+        if by_code and not code:
+            raise ValidationError(
+                "This booking has no date of birth on file. Ask the patient for the 4-digit "
+                "visit code from their booking confirmation or the QXL app, and enter it."
+            )
         raise ValidationError(
             "Identity check failed: "
             + ", ".join(f.replace("_", " ") for f in failures)
             + ". Do not collect. Re-check with the patient or contact dispatch."
         )
     job.identity_verified_at = now_utc()
-    job.identity_method = "name+dob" + ("+visit_code" if code else "")
+    if by_code:
+        job.identity_method = "name+visit_code"
+        if stated_dob is not None:
+            v.patient_dob = stated_dob  # verified by the code; kept for labels and the lab
+    else:
+        job.identity_method = "name+dob" + ("+visit_code" if code else "")
     await record_event(
         db,
         entity_type="job",

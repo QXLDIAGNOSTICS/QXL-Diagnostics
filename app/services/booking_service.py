@@ -479,6 +479,12 @@ async def create_booking(db: AsyncSession, data: dict, user: User | None) -> Boo
     repo = BookingRepository(db)
     data = dict(data)
     payment_mode = data.pop("payment_mode", None)
+    patient_dob = data.pop("patient_dob", None)
+    if patient_dob is not None and data.get("patient_age") is None:
+        today = date.today()
+        data["patient_age"] = today.year - patient_dob.year - (
+            (today.month, today.day) < (patient_dob.month, patient_dob.day)
+        )
     if payment_mode is None and user is not None and R.is_staff(user.role):
         # Staff scheduling for a patient: the collector takes payment.
         payment_mode = "pay_on_visit"
@@ -486,9 +492,10 @@ async def create_booking(db: AsyncSession, data: dict, user: User | None) -> Boo
     await _validate_slot(db, data)
     booking = await repo.create(**data, user_id=user.id if user else None)
     # Home collection goes to Dispatch as a visit (tests of one checkout share it).
-    await link_website_booking(db, booking, payment_mode=payment_mode)
+    await link_website_booking(db, booking, payment_mode=payment_mode, patient_dob=patient_dob)
     await db.commit()
     await db.refresh(booking)
+    await db.refresh(booking, attribute_names=["visit"])
 
     # Everything below (acknowledgement message, payment-reminder scheduling,
     # staff auto-assignment + its email) is best-effort and deliberately NOT

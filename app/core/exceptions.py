@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from fastapi import FastAPI, Request, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -104,9 +105,14 @@ def register_exception_handlers(app: FastAPI) -> None:
                 "status_code": 422,
             },
         )
+        # A validator's own ValueError sits in "ctx" and isn't JSON; keep its text.
+        errors = [{k: v for k, v in e.items() if k != "ctx"} for e in exc.errors()]
+        message = "Request validation failed"
+        if len(errors) == 1 and errors[0].get("type") == "value_error":
+            message = str(errors[0].get("msg", message)).removeprefix("Value error, ")
         return JSONResponse(
             status_code=422,
-            content=_envelope("validation_error", "Request validation failed", exc.errors()),
+            content=_envelope("validation_error", message, jsonable_encoder(errors)),
         )
 
     @app.exception_handler(Exception)
