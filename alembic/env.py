@@ -9,8 +9,9 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
-from app.db.session import _connect_args, _normalize_database_url
 from app.core.config import settings
+from app.db.lockdown import LOCK_PUBLIC_SCHEMA
+from app.db.session import _connect_args, _normalize_database_url
 from app.models import Base  # noqa: F401 - ensures models are registered
 
 config = context.config
@@ -43,6 +44,8 @@ def do_run_migrations(connection: Connection) -> None:
     )
     with context.begin_transaction():
         context.run_migrations()
+        # New tables stay closed to Supabase's Data API (app/db/lockdown.py).
+        connection.exec_driver_sql(LOCK_PUBLIC_SCHEMA)
 
 
 async def run_migrations_online() -> None:
