@@ -70,7 +70,8 @@ function LoginPageInner() {
           ) : !user ? (
             <LoginFlow
               onComplete={(signedInUser) => {
-                router.push(signedInUser?.name ? returnTo : profileReturnTo);
+                // Name and date of birth first: the collector checks the date of birth at the door.
+                router.push(signedInUser?.name && signedInUser?.date_of_birth ? returnTo : profileReturnTo);
               }}
               loginVariant="patient_phone_otp"
             />

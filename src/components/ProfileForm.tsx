@@ -32,6 +32,11 @@ export default function ProfileForm({ firstLogin = false, onSaved }: ProfileForm
       setError("Please enter your name.");
       return;
     }
+    const born = dateOfBirth ? new Date(`${dateOfBirth}T00:00:00`) : null;
+    if (!born || Number.isNaN(born.getTime()) || born > new Date() || born.getFullYear() < 1900) {
+      setError("Please enter your date of birth. Our collector checks it before taking a sample.");
+      return;
+    }
 
     setSaving(true);
     setSaved(false);
@@ -40,7 +45,7 @@ export default function ProfileForm({ firstLogin = false, onSaved }: ProfileForm
       const updated = await api.users.updateMe({
         name: trimmedName,
         email: email.trim() || null,
-        date_of_birth: dateOfBirth || null,
+        date_of_birth: dateOfBirth,
       });
       await refresh();
       setSaved(true);
@@ -105,10 +110,14 @@ export default function ProfileForm({ firstLogin = false, onSaved }: ProfileForm
 
         <label className="flex flex-col gap-2">
           <span className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#2563eb]" /> Date of Birth
+            <Calendar className="w-3.5 h-3.5 text-[#2563eb]" /> Date of Birth <span className="text-red-500">*</span>
           </span>
           <input
             type="date"
+            required
+            autoComplete="bday"
+            min="1900-01-01"
+            max={new Date().toISOString().slice(0, 10)}
             value={dateOfBirth}
             onChange={(event) => setDateOfBirth(event.target.value)}
             className="border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2563eb] transition-colors bg-gray-50/50 text-slate-600"

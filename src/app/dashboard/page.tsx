@@ -78,6 +78,14 @@ export default function DashboardPage() {
             Welcome{user?.name ? `, ${user.name}` : ""}
           </h1>
           <p className="text-slate-500 text-sm font-medium">Track your bookings, prescriptions, and reports in one place.</p>
+          {user && !user.date_of_birth && (
+            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900">
+              Add your date of birth to your profile. Our collector checks it before taking a sample.{" "}
+              <Link href="/profile?first_login=1&return_to=%2Fdashboard" className="font-extrabold text-[#2563eb] underline">
+                Add it now
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 
@@ -115,7 +123,17 @@ export default function DashboardPage() {
                         <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> {b.patient_phone}</span>
                         {b.preferred_date && <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {b.preferred_date}</span>}
                         <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> {b.collection_type === "home" ? "Home Collection" : "Center Visit"}</span>
+                        {b.visit_reference && <span className="font-semibold text-slate-600">{b.visit_reference}</span>}
                       </div>
+                      {b.visit_code && b.status !== "cancelled" && (
+                        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2">
+                          <p className="text-[11px] font-semibold text-slate-600">
+                            <span className="block font-extrabold text-[#0f2d5e]">Visit code</span>
+                            Tell it to the collector when they arrive.
+                          </p>
+                          <span className="text-2xl font-black tracking-[0.25em] text-[#0f2d5e] tabular-nums">{b.visit_code}</span>
+                        </div>
+                      )}
                       
                       <div className="mt-3 flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
                         <button

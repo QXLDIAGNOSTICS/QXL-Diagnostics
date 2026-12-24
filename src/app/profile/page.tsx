@@ -21,7 +21,9 @@ function ProfilePageInner() {
   const { user, loading, refresh } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const firstLogin = searchParams.get("first_login") === "1" || Boolean(user && !user.name);
+  // Name and date of birth are required: the collector checks the date of birth at the door.
+  const profileIncomplete = Boolean(user && (!user.name || !user.date_of_birth));
+  const firstLogin = searchParams.get("first_login") === "1" || profileIncomplete;
   const returnTo = searchParams.get("return_to") || "/";
   const [loggingOut, setLoggingOut] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -99,10 +101,10 @@ function ProfilePageInner() {
           </div>
 
           {/* Inline Profile Form when Edit is clicked */}
-          {isEditing && (
+          {(isEditing || profileIncomplete) && (
             <div className="bg-white rounded-3xl p-5 border border-amber-200 shadow-sm animate-in fade-in zoom-in-95 duration-200">
               <ProfileForm
-                firstLogin={false}
+                firstLogin={profileIncomplete}
                 onSaved={() => setIsEditing(false)}
               />
             </div>
@@ -171,7 +173,7 @@ function ProfilePageInner() {
               <ProfileForm
                 firstLogin={firstLogin}
                 onSaved={() => {
-                  if (firstLogin) router.push(returnTo);
+                  if (searchParams.get("first_login") === "1") router.push(returnTo);
                 }}
               />
             </div>

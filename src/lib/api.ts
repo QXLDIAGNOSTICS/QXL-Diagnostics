@@ -162,6 +162,12 @@ export interface Booking {
   test_names?: string;
   package_name?: string;
   pdf_report_url?: string;
+  /** Home collection: the visit this booking belongs to. The code is only
+   * returned to the patient (their own bookings) while the visit is open. */
+  visit_id?: string | null;
+  visit_reference?: string | null;
+  visit_status?: string | null;
+  visit_code?: string | null;
 }
 
 export interface BookingCreate {
@@ -169,6 +175,8 @@ export interface BookingCreate {
   patient_phone: string;
   patient_email?: string | null;
   patient_age?: number | null;
+  /** YYYY-MM-DD. Home collection: the collector checks it at the door. */
+  patient_dob?: string | null;
   patient_gender?: string | null;
   test_name?: string | null;
   test_id?: string | null;

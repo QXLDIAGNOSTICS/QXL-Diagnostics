@@ -9,6 +9,7 @@ import { pushEvent } from "@/lib/qxl/analytics";
 import Link from "next/link";
 import { MASTER_CATALOGUE, matchMasterItem } from "@/lib/masterCatalogue";
 import { api, ApiError, type CreateOrderResponse } from "@/lib/api";
+import { useAuth } from "@/lib/useAuth";
 import { openRazorpayCheckout } from "@/lib/razorpay";
 import { detectIncluded, noticeText, type IncludedNotice } from "@/lib/cart/overlap";
 
@@ -317,7 +318,27 @@ interface OrderDetails {
   phone: string;
   paymentMethod?: "online" | "cod";
   paymentStatus?: string;
+  /** The 4-digit code the patient tells the collector at the door. */
+  visitCode?: string | null;
 }
+
+/** Full years from an ISO date of birth to today; null if the date isn't usable. */
+function ageFromDob(iso: string): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const born = new Date(y, mo - 1, d);
+  const now = new Date();
+  if (born.getFullYear() !== y || born.getMonth() !== mo - 1 || born > now || y < 1900) return null;
+  let age = now.getFullYear() - y;
+  if (now.getMonth() < mo - 1 || (now.getMonth() === mo - 1 && now.getDate() < d)) age -= 1;
+  return age;
+}
+
+const todayIso = () => {
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+};
 
 /** Audit A03: warn when a test is already part of a package in the cart. Never auto-removes. */
 function IncludedNotices({ notices, onRemove, compact = false }: { notices: IncludedNotice[]; onRemove: (id: string) => void; compact?: boolean }) {
@@ -365,7 +386,7 @@ export default function BookPage() {
 
   const [patientName, setPatientName] = useState("");
   const [patientPhone, setPatientPhone] = useState("");
-  const [patientAge, setPatientAge] = useState("");
+  const [patientDob, setPatientDob] = useState("");
   const [patientGender, setPatientGender] = useState("");
   const [detailsError, setDetailsError] = useState("");
   const [pincode, setPincode] = useState("");
@@ -378,6 +399,18 @@ export default function BookPage() {
 
   const [order, setOrder] = useState<OrderDetails | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Signed in: start from the account's own details (still editable for a family member).
+  const { user } = useAuth();
+  const prefilledFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!user || prefilledFor.current === user.id) return;
+    prefilledFor.current = user.id;
+    if (user.name) setPatientName((v) => v || user.name || "");
+    const ten = (user.phone || "").replace(/\D/g, "").slice(-10);
+    if (ten.length === 10) setPatientPhone((v) => v || ten);
+    if (user.date_of_birth) setPatientDob((v) => v || user.date_of_birth || "");
+  }, [user]);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // Advanced Filter & Sort State
@@ -768,9 +801,13 @@ export default function BookPage() {
       setPhoneError("");
     }
 
-    const age = Number(patientAge);
-    if (!patientAge || !Number.isInteger(age) || age < 0 || age > 120 || !patientGender) {
-      setDetailsError("Please enter the patient's age and sex");
+    const age = ageFromDob(patientDob);
+    if (age === null || age > 120 || !patientGender) {
+      setDetailsError(
+        patientDob && age === null
+          ? "Please enter a valid date of birth"
+          : "Please enter the patient's date of birth and sex"
+      );
       valid = false;
     } else if (adultOnly && age < facts.hivTestingPolicy.minimumAge) {
       setDetailsError(`HIV and STI tests are for patients aged ${facts.hivTestingPolicy.minimumAge} and over`);
@@ -813,11 +850,13 @@ export default function BookPage() {
     // Save one booking per cart item. Items already saved by an earlier
     // attempt with the same details are reused, so retrying after a failure
     // (or after closing the payment window) never creates duplicates.
-    const attemptKey = [finalName, patientPhone.trim(), patientAge, patientGender, selectedDate.iso, slot, finalAddr, paymentMethod].join("|");
+    const attemptKey = [finalName, patientPhone.trim(), patientDob, patientGender, selectedDate.iso, slot, finalAddr, paymentMethod].join("|");
     if (savedBookingsRef.current.key !== attemptKey) savedBookingsRef.current = { key: attemptKey, byItem: {} };
     const saved = savedBookingsRef.current.byItem;
 
     const failures: string[] = [];
+    let visitCode: string | null = null;
+    let visitReference: string | null = null;
     for (const item of cartItems) {
       if (saved[item.id]) continue;
       try {
@@ -825,6 +864,7 @@ export default function BookPage() {
           patient_name: finalName,
           patient_phone: patientPhone.trim(),
           patient_age: age,
+          patient_dob: patientDob,
           patient_gender: patientGender,
           test_name: item.name,
           collection_type: "home",
@@ -836,6 +876,8 @@ export default function BookPage() {
           payment_mode: paymentMethod === "cod" ? "pay_on_visit" : "online",
         });
         saved[item.id] = booking.id;
+        visitCode = booking.visit_code ?? visitCode;
+        visitReference = booking.visit_reference ?? visitReference;
       } catch (err) {
         failures.push(`${item.name}: ${err instanceof ApiError ? err.message : "could not be booked"}`);
       }
@@ -849,7 +891,8 @@ export default function BookPage() {
     const createdBookingIds = cartItems.map((item) => saved[item.id]);
 
     const newOrder: OrderDetails = {
-      id: "QXL-" + createdBookingIds[0].slice(0, 8).toUpperCase(),
+      id: visitReference ?? "QXL-" + createdBookingIds[0].slice(0, 8).toUpperCase(),
+      visitCode,
       items: cartItems,
       date: selectedDate,
       slot,
@@ -939,17 +982,17 @@ export default function BookPage() {
     <div>
       <div className="grid grid-cols-2 gap-2">
         <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider">
-          Age <span className="text-red-500">*</span>
+          Date of birth <span className="text-red-500">*</span>
           <input
-            type="text"
-            inputMode="numeric"
-            maxLength={3}
-            name="age"
+            type="date"
+            name="bday"
+            autoComplete="bday"
             required
-            placeholder="Years"
-            value={patientAge}
-            onChange={(e) => setPatientAge(e.target.value.replace(/\D/g, "").slice(0, 3))}
-            className="mt-0.5 w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-extrabold outline-none focus:border-amber-400"
+            min="1900-01-01"
+            max={todayIso()}
+            value={patientDob}
+            onChange={(e) => setPatientDob(e.target.value)}
+            className="mt-0.5 w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-extrabold outline-none focus:border-amber-400"
           />
         </label>
         <label className="block text-[10px] font-bold text-slate-700 uppercase tracking-wider">
@@ -968,7 +1011,11 @@ export default function BookPage() {
           </select>
         </label>
       </div>
-      {detailsError && <p className="text-red-500 text-[10px] font-bold mt-0.5">{detailsError}</p>}
+      {detailsError ? (
+        <p className="text-red-500 text-[10px] font-bold mt-0.5">{detailsError}</p>
+      ) : (
+        <p className="text-slate-500 text-[10px] font-medium mt-0.5">The collector checks it with the patient at the door.</p>
+      )}
     </div>
   );
 
@@ -2281,6 +2328,28 @@ export default function BookPage() {
                 Booking ID: <strong className="text-slate-900">{order.id}</strong> • Sent to WhatsApp ({order.phone})
               </p>
             </div>
+
+            {order.visitCode && (
+              <div className="rounded-2xl border-2 border-[#2563EB] bg-blue-50 p-4 text-left">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-extrabold text-[#0f2d5e]">Your visit code</div>
+                    <p className="text-[10.5px] text-slate-600 font-medium mt-0.5">
+                      Tell this code to the collector when they arrive. They check it before collecting.
+                    </p>
+                  </div>
+                  <div
+                    className="text-3xl font-black tracking-[0.25em] text-[#0f2d5e] tabular-nums"
+                    aria-label={`Visit code ${order.visitCode.split("").join(" ")}`}
+                  >
+                    {order.visitCode}
+                  </div>
+                </div>
+                <p className="text-[10.5px] text-slate-600 font-medium mt-2">
+                  It&apos;s also in the QXL app and under My bookings here: sign in with {order.phone}.
+                </p>
+              </div>
+            )}
 
             <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 text-left space-y-2 text-xs">
               <div className="flex justify-between border-b border-slate-200 pb-1.5">
